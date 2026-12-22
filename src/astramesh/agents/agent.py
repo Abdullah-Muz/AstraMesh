@@ -112,6 +112,8 @@ class AgentSettings:
     handover: HandoverPolicy | None = None  # None = reactive baseline (DL-094)
     share_window: bool = True  # announce the window in status (False: ablation)
     ownership_sync: OwnershipSync | None = None  # None = B4 as recorded (DL-122)
+    status_on_mode_change: bool = False  # extra STATUS on entering/leaving tasking (DL-146)
+    supervisor_enabled: bool = True  # False = H4 "without" arm: shadow supervisor (DL-146)
 
     def __post_init__(self) -> None:
         if self.status_interval_ns <= 0 or self.status_lifetime_ns <= 0:
@@ -311,7 +313,19 @@ class SpacecraftAgent:
 
     @property
     def mode(self) -> str:
+        """The mode the agent acts on: NOMINAL throughout when the supervisor is off (H4)."""
+        if self._sup is None or not self.settings.supervisor_enabled:
+            return NOMINAL
+        return self._sup.mode
+
+    @property
+    def shadow_mode(self) -> str:
+        """The supervisor's own mode, acted on or not (evaluation only; DL-146)."""
         return self._sup.mode if self._sup is not None else NOMINAL
+
+    def shadow_reason(self) -> str | None:
+        """Reason of the supervisor's latest transition (evaluation only; DL-146)."""
+        return self._sup.history[-1][3] if self._sup is not None and self._sup.history else None
 
     def risk_inputs(self, now_ns: int) -> dict[str, float | None]:
         """The environment inputs the supervisor sees at ``now_ns`` (read-only; for metrics)."""
@@ -343,15 +357,32 @@ class SpacecraftAgent:
             forecast_enabled=self._forecast is not None,
             recovery_checks_ok=self._recovery_checks_ok(now_ns),
         )
+        if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
+            for t, old, new, why in sup.history[self._sup_seen :]:
+                self._log.append({"kind": "shadow_mode_changed", "from": old, "to": new,
+                                  "reason": why, "t_ns": t})  # fmt: skip
+            self._sup_seen = len(sup.history)
+            for t, note in sup.notes:
+                self._log.append({"kind": "supervisor_note", "note": note, "t_ns": t})
+            sup.notes.clear()
+            return True
+        crossed = False
         for t, old, new, why in sup.history[self._sup_seen :]:
             self._log.append({"kind": "mode_changed", "from": old, "to": new, "reason": why,
                               "t_ns": t})  # fmt: skip
+            crossed = crossed or ((old in TASKING_MODES) != (new in TASKING_MODES))
             leaving = old in TASKING_MODES and new not in TASKING_MODES
             if leaving and isinstance(self._alloc, CbbaState):
                 self._alloc.release_all()  # stop claiming; peers re-auction (DL-054)
                 self._refresh_plan(now_ns)
             elif leaving and self._plan_algorithm == "B4-rule-redistribution":
                 self._b4_hand_on(now_ns)  # DL-094: hand tasks on, as for a bad payload
+        if (crossed and self.settings.status_on_mode_change
+                and self._plan_algorithm == "B4-rule-redistribution"):  # fmt: skip
+            self._outbox.append(self._status(now_ns))  # peers see the new mode now (DL-146)
+            interval = (self.settings.watch_status_interval_ns if self.mode == STORM_WATCH
+                        else self.settings.status_interval_ns)  # fmt: skip
+            self._next_status_ns = now_ns + interval
         self._sup_seen = len(sup.history)
         for t, note in sup.notes:
             self._log.append({"kind": "supervisor_note", "note": note, "t_ns": t})
@@ -555,10 +586,12 @@ class SpacecraftAgent:
     def _refresh_plan(self, now_ns: int) -> None:
         """Rebuild the executable plan from the allocation state (B2/B3)."""
         alloc = self._alloc
-        tasks = alloc.winning() if isinstance(alloc, CbbaState) else (
-            alloc.won if isinstance(alloc, AuctionState) else ())  # fmt: skip
-        plan = tuple(PlannedObservation(t.task_id, t.start_ns, t.stop_ns)
-                     for t in sorted(tasks, key=lambda t: t.start_ns))  # fmt: skip
+        if isinstance(alloc, CbbaState):
+            plan = alloc.planned()  # the same tuple, cached, while nothing changed (DL-071 (b))
+        else:
+            tasks = alloc.won if isinstance(alloc, AuctionState) else ()
+            plan = tuple(PlannedObservation(t.task_id, t.start_ns, t.stop_ns)
+                         for t in sorted(tasks, key=lambda t: t.start_ns))  # fmt: skip
         if plan != self._plan:
             self._plan = plan
             self.plan_version += 1
@@ -791,6 +824,13 @@ class SpacecraftAgent:
         return list(self._payload.history) if self._payload is not None else []
 
     def mode_history(self) -> list[tuple[int, str, str, str]]:
+        """Transitions of the mode acted on (none when the supervisor is off, DL-146)."""
+        if self._sup is None or not self.settings.supervisor_enabled:
+            return []
+        return list(self._sup.history)
+
+    def shadow_history(self) -> list[tuple[int, str, str, str]]:
+        """The supervisor's own transitions, acted on or not (evaluation only; DL-146)."""
         return list(self._sup.history) if self._sup is not None else []
 
     def health_beliefs(self) -> dict[str, str]:
@@ -842,6 +882,10 @@ class SpacecraftAgent:
             }
             for p, r in sorted(self._peer_table.items())
         }
+
+    def reported_modes(self) -> dict[str, str | None]:
+        """Each peer's mode as last reported to this agent (evaluation only; DL-146)."""
+        return {p: r.reported_mode for p, r in self._peer_table.items()}
 
     def drain_log(self) -> list[dict[str, Any]]:
         out, self._log = self._log, []

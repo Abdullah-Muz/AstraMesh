@@ -28,6 +28,11 @@ Fault types and their *truth* effects while active (``start_ns <= t < end_ns``):
     unaffected.
 ``forecast_delay``
     Environment inputs reach the spacecraft ``delay_ns`` later than nominal.
+``stale_status``
+    The spacecraft's status reports are stale (S06, DL-146): every STATUS it sends
+    while the fault is active carries the mode and self-reported health of its last
+    STATUS sent before the fault started, whatever its true state. The simulator
+    rewrites the message on its way out; the agent itself is unaffected.
 
 Agents learn of faults only through effects (missing messages, housekeeping),
 never from this module (enforced by the agent import rule).
@@ -48,6 +53,7 @@ FAULT_TYPES = (
     "critical_fault",
     "forecast_outage",
     "forecast_delay",
+    "stale_status",
 )
 
 
@@ -155,6 +161,14 @@ class FaultSchedule:
         """Extra delivery latency of environment inputs for ``sc`` at ``t_ns``."""
         return max((f.delay_ns for f in self._active("forecast_delay", t_ns)
                     if sc in f.spacecraft), default=0)  # fmt: skip
+
+    @property
+    def has_stale_status(self) -> bool:
+        return any(f.fault_type == "stale_status" for f in self.faults)
+
+    def status_stale(self, sc: str, t_ns: int) -> bool:
+        """True while a stale_status fault covers ``sc`` (S06, DL-146)."""
+        return any(sc in f.spacecraft for f in self._active("stale_status", t_ns))
 
     def transitions(self, end_ns: int) -> list[tuple[int, str, Fault]]:
         """(time, 'fault_started' | 'fault_ended', fault) within [0, end_ns], time-ordered."""

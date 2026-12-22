@@ -16,7 +16,8 @@ import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
-from types import MappingProxyType
+from json.encoder import encode_basestring_ascii
+from types import MappingProxyType, NoneType
 from typing import Any
 
 Frozen = None | bool | int | float | str | tuple[Any, ...] | Mapping[str, Any]
@@ -39,6 +40,11 @@ class _Invalid(Exception):
     """Internal: ``_freeze_fast`` met data that ``freeze`` must reject."""
 
 
+_FLAT_LEAVES = frozenset({str, int, bool, NoneType})  # leaves returned as they are
+_FLOAT = frozenset({float})
+_STR = frozenset({str})
+
+
 def _freeze_fast(value: Any) -> Frozen:
     """``freeze`` without building error paths; raises ``_Invalid`` on bad data."""
     t = type(value)
@@ -49,6 +55,12 @@ def _freeze_fast(value: Any) -> Frozen:
             raise _Invalid
         return value  # type: ignore[no-any-return]
     if t is dict:
+        # Flat dict of str keys and exact-type scalars (CBBA's y, z, s): a copy is the
+        # frozen value; the type and finiteness checks run at C level.
+        vt = set(map(type, value.values()))
+        flat = vt <= _FLAT_LEAVES or (vt == _FLOAT and all(map(math.isfinite, value.values())))
+        if flat and set(map(type, value)) <= _STR:
+            return MappingProxyType(value.copy())
         out: dict[str, Any] = {}
         for k, v in value.items():
             if type(k) is not str:
@@ -150,9 +162,16 @@ class Message:
         """Encoded size (canonical JSON, as ``canonical_json(self.to_dict())``), used for
         packet/byte accounting. The frozen payload is encoded directly: the encoder
         writes tuples as lists and turns read-only mappings into dicts as it meets
-        them, which gives the same text without first copying the whole payload."""
+        them, which gives the same text without first copying the whole payload.
+
+        The text is ASCII, so its length is the size. It is the header without the
+        payload plus ``"payload":`` and a comma plus the payload's text, whose length
+        is braces, colons, commas and each key's and value's text (key order does not
+        change it). Flat mappings in the payload (CBBA's y and z) take their length
+        from ``_flat_len``; everything else is encoded as before."""
         d = self._to_dict_frozen()
-        return len(_ENCODER.encode(d).encode("ascii"))
+        p = d.pop("payload")
+        return len(_ENCODER.encode(d)) + len('"payload":,') + _payload_len(p)
 
     def _to_dict_frozen(self) -> dict[str, Any]:
         """``to_dict`` with the payload left frozen (for encoding only)."""
@@ -176,6 +195,50 @@ def _mapping_as_dict(o: Any) -> dict[str, Any]:
 # Same settings as ``core.events.canonical_json``, plus frozen mappings.
 _ENCODER = json.JSONEncoder(sort_keys=True, separators=(",", ":"), ensure_ascii=True,
                             allow_nan=False, default=_mapping_as_dict)  # fmt: skip
+
+
+def _payload_len(p: Mapping[str, Any]) -> int:
+    """Length of ``_ENCODER.encode(p)`` for a frozen payload (str keys, as ``freeze``
+    guarantees), computed entry by entry."""
+    if not p:
+        return 2
+    n = 1 + 2 * len(p)  # "{" and "}", one ":" per entry, one "," between entries
+    for k, v in p.items():
+        n += len(encode_basestring_ascii(k))
+        n += _flat_len(v) if type(v) is MappingProxyType else len(_ENCODER.encode(v))
+    return n
+
+
+#: Recently encoded flat mappings by (value type, size): [(copy, text length)], newest first.
+_FLAT_LENS: dict[tuple[type, int], list[tuple[dict[str, Any], int]]] = {}
+
+
+def _flat_len(v: Mapping[str, Any]) -> int:
+    """Length of ``_ENCODER.encode(v)``. A flat mapping whose keys are exact str and
+    whose values are all of one exact type, str, int or non-zero float, encodes to the
+    same text as any equal mapping of that kind (equal values of one such type have
+    the same text; zero is excluded because 0.0 == -0.0), so its length is taken from
+    a small cache of recently encoded equal mappings. B3 agents send the same claims
+    over and over. Anything else is encoded."""
+    vt = set(map(type, v.values()))
+    if len(vt) == 1 and set(map(type, v)) == _STR:
+        t = vt.pop()
+        if t is str or t is int or (t is float and 0.0 not in v.values()):
+            key = (t, len(v))
+            seen = _FLAT_LENS.get(key)
+            if seen is not None:
+                for d, n in seen:
+                    if d == v:
+                        return n
+            n = len(_ENCODER.encode(v))
+            if seen is None:
+                if len(_FLAT_LENS) >= 64:  # bounded memory: start again
+                    _FLAT_LENS.clear()
+                seen = _FLAT_LENS[key] = []
+            seen.insert(0, (dict(v), n))
+            del seen[4:]
+            return n
+    return len(_ENCODER.encode(v))
 
 
 @dataclass(frozen=True, slots=True)

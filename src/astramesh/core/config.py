@@ -104,6 +104,11 @@ class _ScenarioBase(_Model):
             ag.pop("handover")  # DL-094
         if isinstance(ag, dict) and ag.get("ownership_sync", 0) is None:
             ag.pop("ownership_sync")  # DL-122: absent = recorded B4
+        if isinstance(ag, dict) and ag.get("status_on_mode_change") is False:
+            ag.pop("status_on_mode_change")  # DL-146: false = recorded B4
+        sv = d.get("supervisor")
+        if isinstance(sv, dict) and sv.get("enabled") is True:
+            sv.pop("enabled")  # DL-146: true = the recorded supervisor
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
@@ -492,6 +497,11 @@ class AgentsConfig(_Model):
     ownership_sync: OwnershipSyncConfig | None = Field(
         default=None, description="B4 ownership re-sync (DL-122); absent = B4 as recorded"
     )
+    status_on_mode_change: bool = Field(
+        default=False,
+        description="B4 only (DL-146): send a STATUS at once when the mode enters or leaves "
+        "the tasking modes, besides the periodic reports; false = B4 as recorded",
+    )
 
     @model_validator(mode="after")
     def _health_order(self) -> AgentsConfig:
@@ -553,6 +563,7 @@ class FaultConfig(_Model):
         "critical_fault",
         "forecast_outage",
         "forecast_delay",
+        "stale_status",
     ]
     spacecraft: list[Identifier] = Field(
         default_factory=list, description="Affected spacecraft (not used for partition)"
@@ -717,6 +728,11 @@ class EnvironmentConfig(_Model):
 class SupervisorConfig(_Model):
     """Protection supervisor guards (DL-054; PROVISIONAL)."""
 
+    enabled: bool = Field(
+        default=True,
+        description="False = H4 'without' arm (DL-146): the supervisor runs in shadow; its "
+        "mode is logged but the payload, tasking and hand-ons see NOMINAL",
+    )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)
     safe_exit_dwell_s: NonNegativeFloat = 600.0
@@ -797,6 +813,8 @@ class NominalOperationsScenario(MissionScenarioBase):
         self._require_on_grid(self.operations.min_observation_s, "operations.min_observation_s")
         if self.agents.ownership_sync is not None and self.operations.algorithm != "rule_b4":
             raise ValueError("agents.ownership_sync applies to rule_b4 only (DL-122)")
+        if self.agents.status_on_mode_change and self.operations.algorithm != "rule_b4":
+            raise ValueError("agents.status_on_mode_change applies to rule_b4 only (DL-146)")
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")

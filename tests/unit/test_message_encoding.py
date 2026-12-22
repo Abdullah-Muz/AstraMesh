@@ -218,3 +218,35 @@ def test_deeply_buried_unusual_types_give_old_values_errors_and_sizes(
     if got[0] == "ok":
         m = Message("sc00", 1, 0, 10, MessageType.PLAN_SYNC, 0, payload)
         assert m.size_bytes == len(canonical_json(m.to_dict()).encode("ascii"))
+
+
+flat_values = (st.integers(-5, 5) | st.floats(-3, 3, allow_nan=False) | st.just(-0.0)
+               | st.booleans() | st.sampled_from(["a", "b", "é", '"'])
+               | st.sampled_from([Mode.SAFE, Level.HIGH]))  # fmt: skip
+flat = st.dictionaries(st.sampled_from(["a", "b", "c", Key("a")]), flat_values, max_size=3)
+
+
+@settings(max_examples=300, deadline=None)
+@given(st.lists(st.tuples(flat, flat), min_size=1, max_size=8))
+def test_cached_flat_mapping_sizes_are_exact(payloads: list[tuple[Any, Any]]) -> None:
+    """Sizes of flat mappings come from a cache of equal mappings (DL-071 (b)); values
+    that are equal but encode differently (1 / 1.0 / True, 0.0 / -0.0, str / StrEnum,
+    int / IntEnum) must never share an entry. Each payload is sent twice, so the second
+    size is always a cache candidate."""
+    for y, z in payloads:
+        for _ in range(2):
+            m = Message("sc00", 1, 0, 10, MessageType.PLAN_SYNC, 0, {"y": y, "z": z, "n": 1})
+            assert m.size_bytes == len(canonical_json(m.to_dict()).encode("ascii"))
+
+
+def test_equal_flat_mappings_that_encode_differently_get_their_own_sizes() -> None:
+    tricky: list[dict[str, Any]] = [
+        {"a": 2}, {"a": 2.0}, {"a": Level.HIGH}, {"a": True}, {"a": 1}, {"a": 1.0},
+        {"a": 0.0}, {"a": -0.0}, {"a": 0}, {"a": False}, {"a": "safe"}, {"a": Mode.SAFE},
+        {"a": 1, "b": 2.0}, {"a": True, "b": 2.0}, {"a": 1.0, "b": 2.0}, {"a": 1.0, "b": 2},
+        {Key("a"): 1}, {"a": 10**20}, {"a": 1e20},
+    ]  # fmt: skip
+    for _ in range(2):
+        for y in tricky + tricky[::-1]:
+            m = Message("sc00", 1, 0, 10, MessageType.PLAN_SYNC, 0, {"y": y})
+            assert m.size_bytes == len(canonical_json(m.to_dict()).encode("ascii")), y

@@ -1,6 +1,6 @@
 # Literature verification pack
 
-> **Status:** prepared 2026-11-16 for owner verification (DL-132, approved 2026-11-16). **Verified 2026-11-16 (DL-133):** the owner approved every check, V1 – V29 and M1 – M20 ("all approved"); V29 was accepted as worded, without a repeat search. Before that, every literature row in [`LITERATURE_REVIEW.md`](../LITERATURE_REVIEW.md) was an assistant draft that the owner had not verified, carried since DL-049. This pack lists the claims that AstraMesh actually relies on, each with the place in the source to check, so they can be verified without re-reading every paper. It adds no new readings.
+> **Status:** prepared 2026-11-16 for owner verification (DL-132, approved 2026-11-16). **Verified 2026-11-16 (DL-133):** the owner approved every check, V1 – V29 and M1 – M20 ("all approved"); V29 was accepted as worded, without a repeat search. Before that, every literature row in [`LITERATURE_REVIEW.md`](../LITERATURE_REVIEW.md) was an assistant draft that the owner had not verified, carried since DL-049. This pack lists the claims that AstraMesh actually relies on, each with the place in the source to check, so they can be verified without re-reading every paper. It adds no new readings. **Part 4 (added 2026-12-22)** adds checks V30 – V50 and M21 – M43 from new readings (R07, Priorities B–D, and rechecks of P01 and P21). Part 4 is an assistant draft and has not been verified.
 
 ## How to use it
 
@@ -18,6 +18,7 @@
 - **Part 1** covers numbers and rules built into the simulation code. If one is wrong, results change.
 - **Part 2** covers claims made in the released report (§7).
 - **Part 3** is the bibliographic metadata, which the spec requires before any row enters `references.bib`.
+- **Part 4** (2026-12-22, pending) adds claims and metadata for the items read after v2.0.x.
 
 The remaining analysis cells in `LITERATURE_REVIEW.md` are not listed here. They stay drafts unless you read the full per-item reports.
 
@@ -127,3 +128,94 @@ What follows from the outcomes is proposed in DL-132:
 - A row whose Part 1 to 3 checks all pass is marked **key claims verified (owner, date)** in `LITERATURE_REVIEW.md`. Its "unverified" label is removed from REPORT §7, and its metadata may enter `references.bib`.
 - **Any ✗ in Part 1** gets its own design entry. That entry says which results the value affects and whether they need a rerun.
 - **Any ✗ in Parts 2 or 3** is fixed in the per-item report, the review table and REPORT §7, with a dated note.
+
+## Part 4, added 2026-12-22 (literature backlog: R07, Priorities B–D, P01 and P21 rechecks)
+
+> **Status:** assistant draft (Claude), 2026-12-22. **Owner verification pending for every check in this part.** No check here has been verified. Parts 1–3 above are unaffected. Each check comes from a per-item report in this folder, which gives longer quotes. Mark outcomes as in "How to use it" above.
+
+### Sources for Part 4
+
+| ID | Short reference | Copy to open |
+|---|---|---|
+| R07 | Zilberstein, Chien 2026, arXiv:2601.06188v4 | `data/literature/R07.pdf` · https://arxiv.org/abs/2601.06188 |
+| P18 | Kenneally, Piggott, Schaub 2020, *JAIS* 17(9):496–507 | `data/literature/P18.pdf` (author copy) |
+| P23 | Vaz Carneiro, Schaub 2024, *Adv. Space Res.* 73(11):5416–5425 | `data/literature/P23.pdf` (author copy) |
+| P16 | Sinopoli et al. 2004, *IEEE TAC* 49(9):1453–1464 | `data/literature/P16.pdf` (author copy; page numbers are the copy's) |
+| P12 | Andrievsky et al. 2022, *Automation* 3(3):511–544 | `data/literature/P12.pdf` · https://doi.org/10.3390/automation3030026 |
+| D03 | Hundman et al. 2018, KDD '18 (read as arXiv:1802.04431v3) | `data/literature/D03.pdf` |
+| D04 | Kotowski et al., ESA-ADB, arXiv:2406.17826v2 | `data/literature/D04.pdf` · https://doi.org/10.5281/zenodo.12528696 (data) |
+| D05 | Ruszczak et al. 2025, *Sci. Data* 12:710 | `data/literature/D05.pdf` |
+| D06 | UCAR COSMIC Program, COSMIC-2 Data Products (DataCite) | https://doi.org/10.5065/t353-c093 · https://www.ucar.edu/terms-of-use/data |
+| D07 | NOAA NCEI, Total Electron Content (US-TEC and GloTEC) | https://www.ncei.noaa.gov/products/space-weather/ionospheric-program/total-electron-content |
+| P02 | Zilberstein et al. 2024, ICAPS | `data/literature/P02_Zilberstein_2024.pdf` |
+| P04 | Ferrari et al. 2025, *Comput. Oper. Res.* 173:106875 | `data/literature/P04.pdf` |
+| P07 | Choi, Whitten, How 2010, ACC pp. 3057–3062 | `data/literature/P07.pdf` (MIT DSpace final version) |
+| P10 | Niziolek et al. 2026, arXiv:2610.15949v1 (AAS 26-027) | `data/literature/P10.pdf` |
+| P01, P05, P11, P13, P14, P15, P17, P20, P21 | records only (closed, blocked or no abstract) | DOI landing pages; see each report |
+
+### Part 4a: claims (V30 – V50)
+
+| Check | Source, location | Claim as the assistant states it | Where it bears | Outcome |
+|---|---|---|---|---|
+| V30 | R07, p. 16; §5.4.2 p. 26 | R07 has no communication latency or loss model: "all agents synchronously begin the iteration phase" (p. 16), and "communication latencies … [are] beyond the scope of this work" (p. 26). | `LITERATURE_REVIEW.md` Finding 2 | |
+| V31 | R07, whole paper; §5.1.3 | R07 has no space-weather, protection-mode, health or failure content; its dynamics are request additions and removals only. It is therefore not a G3 method and does not change the gap statement (V29). | REPORT §7 Gap (V29); Finding 5 | |
+| V32 | R07, Tables 3–4 p. 21; §5.4.1 p. 26 | Small instances: D-NSS gap to the optimum 1.867 % (Planet) and 0.142 % (Walker); metareasoning gives "nearly identical utility" with "between 20% and 70% fewer messages" at low volatility. | R07.md only | |
+| V33 | R07, Proposition 1 p. 12; p. 30 | Replanning is worth it when the estimated opportunity exceeds the planning cost; the heuristic "is not guaranteed to be optimistic" (p. 13). Deployment on FAME (more than 60 spacecraft) is a stated plan, not a result (p. 30). | R07.md (possible citation for replanning cost) | |
+| V34 | P18, §VII p. 502 | "Basilisk uses an Internet Systems Consortium license, which is a permissive software license that simply requires attribution." (This is for the 2020 code; the 2.12.2 licence should be read from the repository.) | `results/BASILISK_COMPARISON.md` (ISC, DL-116) | |
+| V35 | P18, §IX p. 506 | HST example: fixed-step RK4 with GGM03 to degree 100, up to 856 m from the SPICE kernel over 100 min; GMAT (RK45) "within 100 m"; the authors attribute the difference to "the less capable fixed time-step RK4 integrator". | P18.md; context for the RK4/RKF78 settings in `BASILISK_COMPARISON.md` | |
+| V36 | P18, whole paper | P18 mentions no atmosphere model, MSIS or NRLMSISE-00. The statement "Basilisk's MSIS module is NRLMSISE-00" (`BASILISK_COMPARISON.md`, "This checks the implementation" bullet) is therefore **not supported by P18**; it needs the Basilisk documentation (D09, not reviewed). | `results/BASILISK_COMPARISON.md` | |
+| V37 | P16, §I p. 1; Theorem 2 p. 4; p. 5; §VI pp. 7–8 | Results assume independent Bernoulli arrivals; a critical arrival rate λ_c exists (Theorem 2); λ_c = 1 − 1/α² when C is invertible, and 0.36 in the scalar example; "significant delay is equivalent to loss"; correlated losses are named as open. | AstraMesh's i.i.d. 1 % crosslink loss (DL-040) | |
+| V38 | P12, p. 513; p. 518 | HCW equations are "linearized with respect to the near-circular reference orbit" (p. 513); closed forms are obtained "in the limiting case of near-circular orbits and close formations (with a distance of less than 1 km)" (p. 518). This is a survey statement, consistent with PA-07 quantifying the CW error at 20 km. | `NUMERICAL_MISSION_DESIGN.md` §B.4.3 | |
+| V39 | D06, DataCite rights field; UCAR data terms page | DataCite: "Free access; Subject to UCAR terms and conditions"; UCAR's data terms: CC BY 4.0 unless otherwise stated (read through a summarising fetch tool, so check the exact wording). | REPORT §3 "COSMIC-2 (licence unverified)" (DL-071) | |
+| V40 | D07, coverage text and data links | NCEI archives "USTEC (2004-Oct to 2023-Nov)" and "GloTEC (2025-Feb to present)", so neither covers the May 2024 storm. | spec §16; REPORT §3 (DL-071) | |
+| V41 | D05, Table 3 p. 7 | The XGBOD, LR, OCSVM, IForest and MO-GAAL rows transcribed in D05.md §3, including MO-GAAL F1 = 0.726. | REPORT §5; `results/GATE_P4.md` (reproduction within 0.025) | |
+| V42 | D05, Table 1 p. 5; p. 7 | Stratified random split, 1494 training / 529 test segments: "We performed stratified random sampling to maintain the original percentage of anomalies". | REPORT §5 (time-ordered split finding) | |
+| V43 | D03, Table 1 p. 5; Table 2 p. 7; §4.3 p. 7 | 105 anomalies (62 point, 43 contextual); nonparametric thresholding with pruning: precision 87.5 %, recall 80.0 %, F0.5 printed as 0.71 (arithmetically 0.86; see D03.md); the authors say precision is "overly optimistic". | spec §15.2; DS-02 choice | |
+| V44 | D04, §5 Data availability p. 35; DataCite record for 10.5281/zenodo.12528696 | "The dataset is publicly available at https://doi.org/10.5281/zenodo.12528696 under CC BY 3.0 IGO license"; DataCite lists rights "CC BY 3.0 IGO". | `DATASET_REGISTRY.md` DS-01 and `results/GATE_P4.md` ("Zenodo record carries none; to confirm") | |
+| V45 | P07, §III.B p. 3059 | The CBBA authors restate that the SGA equivalence and the N_min·D bound hold "Provided that the scoring function is DMG, … with a synchronized conflict resolution phase over a static communication network with diameter D", and that the bound "does not depend on the inconsistency in the situational awareness". | consistent with V12 | |
+| V46 | P07, §IV.B.2 p. 3061 | A local stop rule exists in the CBBA literature: "over a strongly connected network … CBBA has converged if z_i and y_i has been the same for D communication rounds". V13 (P06 gives no local stop rule) stays true of P06. | V13; DL-045; REPORT §4 B3 row ("no stop rule") | |
+| V47 | P10, p. 9; p. 10 | BWCBBA: MILP marginal scores are "not strictly submodular" and are warped (Eq. 8) "to maintain consensus properties"; stop rule: "one iteration without received messages, or until an iteration limit is met". | DL-045 (B3 score is DMG) | |
+| V48 | P10, pp. 13–14; Table 1 p. 15 | "Communication is modeled as lossless between line-of-sight neighbors"; utilisation roughly 50 % (centralised) vs. 25 % (decentralised); global score "within 1% of the centralized score (37.5312)"; completeness 0.873 / 0.364 / 0.347 / 0.192. | P10.md only | |
+| V49 | P02, p. 5, p. 6, Table 2 p. 7; P19 §5.3 | P02 is the conference version of P19 (same method and constellation). "NSS-Random" means random **initial schedules** in P02 (p. 6) but a random **decomposition** in P19 (§5.3), so results with that label must not be compared across the two papers. | spec §15.1 note; V22 | |
+| V50 | P04, p. 4 | The survey excludes onboard autonomous scheduling: "we do not treat this problem in this survey". It therefore neither supports nor challenges the G3 gap. | V29 | |
+
+### Part 4b: metadata (M21 – M43)
+
+| Check | ID | Title as recorded | Authors | Venue, year | Outcome |
+|---|---|---|---|---|---|
+| M21 | R07 | Scalable Dynamic Distributed Constraint Optimization with Metareasoning and Application to Continual Satellite Operations (v4; v1 of 2026-01-08 had a different title) | Zilberstein, Chien | arXiv:2601.06188v4, 2026 | |
+| M22 | P18 | Basilisk: A Flexible, Scalable and Modular Astrodynamics Simulation Framework | Kenneally, Piggott, Schaub | *JAIS* 17(9):496–507, 2020; doi:10.2514/1.I010762 | |
+| M23 | P23 | Scalable architecture for rapid setup and execution of multi-satellite simulations | Vaz Carneiro, Schaub | *Adv. Space Res.* 73(11):5416–5425, 2024 (online 2023-11-20); doi:10.1016/j.asr.2023.11.026 | |
+| M24 | P16 | Kalman Filtering With Intermittent Observations | Sinopoli, Schenato, Franceschetti, Poolla, Jordan, Sastry | *IEEE TAC* 49(9):1453–1464, 2004; doi:10.1109/TAC.2004.834121 | |
+| M25 | P12 | Modeling and Control of Satellite Formations: A Survey | Andrievsky, Popov, Kostin, Fadeeva | *Automation* 3(3):511–544, 2022; doi:10.3390/automation3030026 | |
+| M26 | P11 | Terminal Guidance System for Satellite Rendezvous | Clohessy, Wiltshire | *J. Aerospace Sci.* 27(9):653–658, 1960; doi:10.2514/8.8704 | |
+| M27 | P13 | Distributed Event-Triggered Model Predictive Control for Spacecraft Swarm | Sun, Wu, Chen | *IEEE TAES* 61(2):3273–3290, **2025** (online 2024-10-24; the spec says 2024); doi:10.1109/TAES.2024.3485601 | |
+| M28 | P14 | Computationally efficient distributed model predictive control of satellite swarms | Chen, Wu, Sun | *Adv. Space Res.* 77(2):2183–2202, 2026; doi:10.1016/j.asr.2025.11.014 | |
+| M29 | P15 | Event-triggered Distributed Model Predictive Control for Spacecraft Formation with Collision Avoidance | Zhao, Zuo, Shen, Wang | *IFAC-PapersOnLine* 59(20):905–910, 2025; doi:10.1016/j.ifacol.2025.11.268 | |
+| M30 | P17 | Adaptive fault-tolerant control with communication delays and its application in spacecraft formation | Li G., Zhou S., Guo S., Meng F. | *J. Chongqing Univ.* 47(4):104–113, 2024; doi:10.11835/j.issn.1000.582X.2024.04.009 (**not in Crossref**; from the journal's record) | |
+| M31 | D06 | COSMIC-2 Data Products | UCAR COSMIC Program | Dataset, 2019; doi:10.5065/t353-c093 (DataCite) | |
+| M32 | D07 | Total Electron Content (US-TEC and GloTEC) | NOAA NCEI | web page, undated (read 2026-12-22) | |
+| M33 | D05 | The OPS-SAT benchmark for detecting anomalies in satellite telemetry | Ruszczak, Kotowski, Evans, Nalepa | *Sci. Data* 12:710, 2025; doi:10.1038/s41597-025-05035-3; data doi:10.5281/zenodo.15108715 is a version of concept 10.5281/zenodo.12588358 | |
+| M34 | D03 | Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding | Hundman, Constantinou, Laporte, Colwell, Soderstrom | KDD '18, pp. 387–395, 2018; doi:10.1145/3219819.3219845 | |
+| M35 | D04 | European Space Agency Benchmark for Anomaly Detection in Satellite Telemetry | Kotowski, Haskamp, Andrzejewski, Ruszczak, Nalepa, Lakey, Collins, Kolmas, Bartesaghi, Martínez-Heras, De Canio | arXiv:2406.17826 (v1 2024; v2 2025-08-17); no journal version found | |
+| M36 | P07 | Decentralized Task Allocation for Heterogeneous Teams with Cooperation Constraints | **Choi**, Whitten, How | ACC 2010, pp. 3057–3062; doi:10.1109/ACC.2010.5530496 | |
+| M37 | P10 | Distributed Observation Scheduling and Sensor Fusion for Large Agile Constellations | Niziolek, Draves, Ales, Stevenson, Jones, Frew, Ahmed | arXiv:2610.15949v1, 2026; AAS 26-027 (2026 AAS Rocky Mountain GN&C Conference) | |
+| M38 | P02 | (adds to M5) volume and pages | as M5 | *ICAPS* 34(1):716–724, 2024 | |
+| M39 | P04 | Satellite Scheduling Problems: A survey of applications in Earth and outer space observation | Ferrari, Cordeau, Delorme, Iori, Orosei | *Comput. Oper. Res.* 173:106875, 2025 (online 2024-10-19); doi:10.1016/j.cor.2024.106875; CC BY | |
+| M40 | P05 | Decentralized Satellite Constellation Replanning for Event Observation | Gorr, Aguilar Jaramillo, Gao, Selva, Mehta, Sun, Ravindra, David, Allen | *J. Spacecraft Rockets* 62(4):1170–1188, 2025; doi:10.2514/1.A36143 | |
+| M41 | P20 | An Improvement of Contract Net Protocol for Distributed Satellite Collaborative Task Planning | Guo, Wu, Luo, Song | *Int. J. Aerospace Eng.* 2026:5536856; doi:10.1155/ijae/5536856; CC BY 4.0 | |
+| M42 | P01 | Advancing autonomy in distributed space systems: insights from on-orbit testing with the Starling 1.0 Mission | Adams, Iatauro, Gridnev, Kempa, Lassiter, Levinson, Frank (NTRS order; Crossref lists them alphabetically after Adams) | 4S 2024, Proc. SPIE 13546, paper 21, published 2025-03-21; doi:10.1117/12.3061017 | |
+| M43 | P21 | Decentralized Proof-of-Benefit mission negotiation method for satellite clusters | Ye, Dong (Semantic Scholar: "Qiaoguan Ye") | *Adv. Space Res.* 78(3):2064–2084, August 2026; doi:10.1016/j.asr.2026.05.020 | |
+
+### Part 4c: discrepancies and points for the owner
+
+1. **Basilisk MSIS (V36).** `BASILISK_COMPARISON.md` says "Basilisk's MSIS module is NRLMSISE-00". P18 cannot confirm this, and D09 (Basilisk documentation) has not been reviewed. Nothing was run with Basilisk's MSIS, so no result depends on it; until D09 is read, the sentence is unsourced.
+2. **ESA-ADB licence (V44).** The paper and DataCite both give CC BY 3.0 IGO for the Zenodo record. If confirmed, the "confirm the license applies to the data files" caveat in DS-01 and GATE_P4 can be resolved. The data set is unused (DL-062).
+3. **COSMIC-2 licence (V39).** If confirmed, REPORT §3's "licence unverified" can name CC BY 4.0 per UCAR's data terms. The data are unused.
+4. **P07 authors (M36).** The spec gives no authors. The first author is Han-Lim Choi (the DSpace record and the paper), not Whitten.
+5. **P13 year (M27).** The issue year is 2025; the spec gives 2024, which is the online-first year.
+6. **P01 is now published (M42)** as SPIE proceedings (doi:10.1117/12.3061017), still closed. P01S remains the citable full-text source.
+7. **CBBA stop rule (V46, V47).** V13 is about P06 and remains correct. Two later CBBA papers (P07 by the same authors, and P10) add local stop rules, so AstraMesh should not describe the absence of a stop rule as a gap in the CBBA literature. B3's "no stop rule" is a labelled design choice (DL-045).
+8. **P02 vs P19 label clash (V49):** "NSS-Random" means different things in the two papers.
+9. **D03 F0.5 (V43):** the printed F0.5 values do not follow from the printed precision and recall.
+10. **R07 (V31):** read in full; it is not a G3 method, so the G3 gap statement (V29) stands. This is one more paper read, not a new search.

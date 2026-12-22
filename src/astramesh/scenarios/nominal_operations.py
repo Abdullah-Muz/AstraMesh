@@ -346,6 +346,8 @@ def run_nominal_operations(
         handover=_handover_policy(config),
         share_window=config.agents.handover is None or config.agents.handover.share_window,
         ownership_sync=_ownership_sync(config),
+        status_on_mode_change=config.agents.status_on_mode_change,
+        supervisor_enabled=config.supervisor.enabled,
     )
     agents = {a: SpacecraftAgent(a, tuple(p for p in ids if p != a), settings) for a in ids}
     for a in ids:
@@ -384,6 +386,14 @@ def run_nominal_operations(
     storage = dict.fromkeys(ids, 0.0)
     min_wh = {a: batteries[a].stored_wh for a in ids}
     protection_violations = dict.fromkeys(ids, 0)
+    shadow_on = not config.supervisor.enabled  # H4 "without" arm (DL-146)
+    # payload steps executed while the shadow supervisor would have kept the payload off,
+    # by the shadow mode and by the reason of its latest transition
+    unsafe: dict[str, dict[str, int]] = {a: {} for a in ids}
+    unsafe_why: dict[str, dict[str, int]] = {a: {} for a in ids}
+    # S06 (DL-146): time an observer's stored mode of a peer differs from the peer's mode
+    stale_on = bool(faults) and faults.has_stale_status
+    mismatch_s: dict[str, float] = {}
     rp = config.environment.replay if config.environment is not None else None
     series = StormSeries.load(rp.series_file, rp.series_sha256) if rp is not None else None
     epoch_unix_ns = int(config.time.epoch_utc.timestamp()) * 10**9
@@ -426,6 +436,14 @@ def run_nominal_operations(
             for a in ids:
                 if not faults.unavailable(a, t):
                     agents[a].observe(GroundNotice(t, confirmed_now))
+        if stale_on and k < n_ticks - 1:  # sampled before this tick's updates
+            for obs in ids:
+                if faults.unavailable(obs, t):
+                    continue
+                for peer, seen in agents[obs].reported_modes().items():
+                    if seen is not None and seen != agents[peer].mode:
+                        key = f"{obs}->{peer}"
+                        mismatch_s[key] = mismatch_s.get(key, 0.0) + step_s
         for j, a in enumerate(ids):
             bat = batteries[a]
             down = bool(faults) and faults.unavailable(a, t)
@@ -463,6 +481,10 @@ def run_nominal_operations(
             cmd = None if down else agents[a].payload_command(t, step_ns, mb_per_step)
             if cmd is not None and agents[a].mode not in SCIENCE_MODES:  # truth check (Gate P3)
                 protection_violations[a] += 1
+            if shadow_on and cmd is not None and agents[a].shadow_mode not in SCIENCE_MODES:
+                sm, why = agents[a].shadow_mode, str(agents[a].shadow_reason())
+                unsafe[a][sm] = unsafe[a].get(sm, 0) + 1
+                unsafe_why[a][why] = unsafe_why[a].get(why, 0) + 1
             if series is not None and rp is not None and not down:  # S11 truth (DL-069)
                 flux = series.truth(epoch_unix_ns + t)
                 if flux is None:
@@ -551,6 +573,12 @@ def run_nominal_operations(
         health["model"] = config.agents.health.model
         health["payload_check"] = pc is not None
         health["payload"] = _payload_metrics(agents, ids, faults, spec.duration_ns, step_ns)
+    extra: dict[str, Any] = {}  # DL-146 blocks, present only in runs that use them
+    if shadow_on:
+        extra["supervisor_shadow"] = _shadow_summary(agents, ids, spec.duration_ns, unsafe,
+                                                     unsafe_why)  # fmt: skip
+    if stale_on:
+        extra["stale_status"] = {"mode_mismatch_s": dict(sorted(mismatch_s.items()))}
     summary = dict(formation.summary)
     summary.update({
         "operations": {
@@ -586,6 +614,7 @@ def run_nominal_operations(
         },
         "health": health,
         "protection": _protection_summary(agents, ids, spec.duration_ns, protection_violations),
+        **extra,
         **({"storm": {"forecast": rp.forecast,
                       "radiation_tolerance_pfu": rp.radiation_tolerance_pfu, **storm,
                       "unprotected_hazard_intervals": unprotected,
@@ -713,6 +742,29 @@ def _payload_metrics(
                 None if hit is None else (hit - f.start_ns) / 1e9
             )
     return out
+
+
+def _shadow_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_ns: int,
+                    unsafe: dict[str, dict[str, int]],
+                    unsafe_why: dict[str, dict[str, int]]) -> dict[str, Any]:  # fmt: skip
+    """H4 "without" arm (DL-146): what the supervisor would have done, and the payload
+    steps executed while it would have kept the payload off."""
+    time_s: dict[str, dict[str, float]] = {}
+    for a in ids:
+        hist = agents[a].shadow_history()
+        bounds = [0, *[t for t, _, _, _ in hist], end_ns]
+        modes = [NOMINAL, *[new for _, _, new, _ in hist]]
+        acc = dict.fromkeys(MODES, 0.0)
+        for (t0, t1), m in zip(itertools.pairwise(bounds), modes, strict=False):
+            acc[m] += (t1 - t0) / 1e9
+        time_s[a] = acc
+    return {
+        "shadow_time_in_mode_s": time_s,
+        "shadow_transitions": {a: len(agents[a].shadow_history()) for a in ids},
+        "unsafe_payload_steps": {a: sum(unsafe[a].values()) for a in ids},
+        "unsafe_payload_steps_by_mode": unsafe,
+        "unsafe_payload_steps_by_reason": unsafe_why,
+    }
 
 
 def _protection_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_ns: int,

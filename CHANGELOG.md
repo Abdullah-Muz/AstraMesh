@@ -2,6 +2,15 @@
 
 Release versions of the AstraMesh software and results. The specification has its own version history (`ASTRAMESH_MASTER_SPEC.md`, currently v1.0); a software release number is not a specification version.
 
+## Unreleased
+
+Follow-ups after v2.0.3 (DL-146). No recorded result changes; every new option is off by default and leaves existing configuration hashes as they were.
+
+- **Faster B3 consensus** (DL-148), with bit-identical outputs on four comparison runs; an 8-day storm run takes about half the time.
+- **New options and fault type** (DL-146): `supervisor.enabled` (off for the H4 comparison, with the supervisor kept as a logged shadow), `agents.status_on_mode_change` (B4) and the `stale_status` fault (scenario S06).
+- **Experiment scripts** for the B1/B2 and H4 storm runs, S06 and H4 on the fault scenarios, the B4 status fix, three unrecorded diagnostics and the NRLMSIS comparison with Basilisk. Their results are not recorded yet.
+- **Literature** (DL-147): R07 and the Priority B – D items entered as assistant drafts, pending owner verification.
+
 ## v2.0.3 — 2026-11-17
 
 Maintenance release after v2.0.2. A new measurement, a data-citation fix and a CI pin; no code path or recorded result changes.

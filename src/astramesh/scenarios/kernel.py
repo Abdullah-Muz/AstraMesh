@@ -18,6 +18,7 @@ tick, with the agent as the source.
 from __future__ import annotations
 
 from collections.abc import Callable, Generator
+from dataclasses import replace
 from typing import Any
 
 import networkx as nx
@@ -26,7 +27,7 @@ import simpy
 
 from astramesh.agents.agent import REJECT_REASONS, SpacecraftAgent
 from astramesh.agents.packets import NavigationFix
-from astramesh.communications.messages import Delivery, Message
+from astramesh.communications.messages import Delivery, Message, MessageType
 from astramesh.communications.network import LinkModel, connectivity_graph, transmit
 from astramesh.core.events import EventLog
 from astramesh.faults.schedule import FaultSchedule
@@ -72,6 +73,11 @@ class AgentKernel:
         if self.faults is not None:
             self.counts["suppressed_radio_off"] = 0
             self.counts["dropped_receiver_down"] = 0
+        # S06 (DL-146): the last status fields each sender reported before a stale_status
+        # fault; kept only when such a fault exists, so other runs take the unchanged path
+        self._stale_fields: dict[str, dict[str, Any]] | None = (
+            {} if self.faults is not None and self.faults.has_stale_status else None
+        )
 
     # -- events -------------------------------------------------------------------
     def record(self, t_ns: int, source: str, kind: str, data: dict[str, Any]) -> None:
@@ -129,6 +135,8 @@ class AgentKernel:
             self.trace.append({"t_ns": now, "event": "send_suppressed", "sender": msg.sender,
                                "seq": msg.seq, "type": str(msg.msg_type)})  # fmt: skip
             return
+        if self._stale_fields is not None and msg.msg_type is MessageType.STATUS:
+            msg = self._stale_status(msg, now)
         g = self._graph_at(now)
         gs, c = self.graph_stats, self.counts
         gs["epochs"] += 1
@@ -158,6 +166,24 @@ class AgentKernel:
                            "unreachable": list(out.out_of_range)})  # fmt: skip
 
     # -- driver ---------------------------------------------------------------------
+    def _stale_status(self, msg: Message, now: int) -> Message:
+        """S06 truth effect (DL-146): while ``stale_status`` covers the sender, its STATUS
+        carries the mode and self-health of its last STATUS sent before the fault."""
+        assert self.faults is not None
+        assert self._stale_fields is not None
+        keys = ("mode", "health", "payload")
+        if not self.faults.status_stale(msg.sender, now):
+            self._stale_fields[msg.sender] = {k: msg.payload[k] for k in keys if k in msg.payload}
+            return msg
+        old = self._stale_fields.get(msg.sender)
+        if old is None:  # nothing reported before the fault: nothing to repeat
+            return msg
+        stale = replace(msg, payload={**msg.payload, **old})
+        self.trace.append({"t_ns": now, "event": "status_stale", "sender": msg.sender,
+                           "seq": msg.seq, "true": {k: msg.payload.get(k) for k in old},
+                           "sent": old})  # fmt: skip
+        return stale
+
     def _nav_fixes(self, k: int, t: int) -> None:
         for j, a in enumerate(self.ids):
             dr = self.sensors.normal(0.0, 1.0, 3) * self.nav_sigma_r_m
