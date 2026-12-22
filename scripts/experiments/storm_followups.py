@@ -33,7 +33,6 @@ import hashlib
 import json
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from heldout_comparison import SEEDS, held_out_storms, interval  # noqa: E402
 from heldout_comparison import config as heldout_config  # noqa: E402
 from protection_tuning import storm_metrics  # noqa: E402
+from resumable import progress_line, provenance, run_jobs  # noqa: E402
 
 RECORDED = ROOT / "docs" / "results" / "heldout_runs.csv"
 NEW_PLANNERS = ("centralized_b1", "auction_b2")
@@ -217,14 +217,15 @@ def main() -> None:
     rec = recorded_rows(storms)
     todo = jobs(storms)
     new: list[dict[str, Any]] = []
-    with ProcessPoolExecutor(args.workers) as ex, (args.out / "progress.jsonl").open("w") as pf:
-        futs = [ex.submit(run_one, j) for j in todo]
-        for fut in as_completed(futs):
-            r = fut.result()
+    n_reused = 0
+    prov = provenance(ROOT, Path(__file__))
+    with (args.out / "progress.jsonl").open("w") as pf:
+        for _, r, reused in run_jobs(run_one, todo, args.out, args.workers, prov):
+            n_reused += reused
             r["source"] = "this run"
             new.append(r)
-            pf.write(json.dumps({k: r[k] for k in ("storm", "planner", "arm", "seed", "utility",
-                                                   "wall_s")}) + "\n")  # fmt: skip
+            keys = ("storm", "planner", "arm", "seed", "utility", "wall_s")
+            pf.write(progress_line(r, keys, reused))
             pf.flush()
     order = {j: i for i, j in enumerate(todo)}
     new.sort(key=lambda r: order[(r["storm"], r["planner"], r["arm"], r["seed"])])
@@ -240,6 +241,7 @@ def main() -> None:
         "recorded_rows": str(RECORDED.relative_to(ROOT)),
         "recorded_rows_sha256": hashlib.sha256(RECORDED.read_bytes()).hexdigest(),
         "storms": storms, "seeds": list(SEEDS), "n_new_runs": len(new),
+        "n_runs_kept_from_interrupted_attempts": n_reused,
         "n_recorded_rows_used": len(rec), "expectations": exp,
         "config_hashes": {f"{r['storm']}/{r['planner']}/{r['arm']}/seed{r['seed']}":
                           r["config_hash"] for r in new},

@@ -35,7 +35,6 @@ import hashlib
 import json
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +43,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from negative_results import AVAILABLE, classify, mode_mask  # noqa: E402
+from resumable import progress_line, provenance, run_jobs  # noqa: E402
 from resync_comparison import _protection_digest, _write, reserved_storms  # noqa: E402
 from resync_comparison import config as resync_config  # noqa: E402
 from resync_comparison import jobs as resync_jobs  # noqa: E402
@@ -205,12 +205,14 @@ def main() -> None:
     t0 = time.perf_counter()
     todo = jobs()
     rows: list[dict[str, Any]] = []
-    with ProcessPoolExecutor(args.workers) as ex, (args.out / "progress.jsonl").open("w") as pf:
-        for fut in as_completed([ex.submit(run_one, j) for j in todo]):
-            r = fut.result()
+    n_reused = 0
+    prov = provenance(ROOT, Path(__file__))
+    with (args.out / "progress.jsonl").open("w") as pf:
+        for _, r, reused in run_jobs(run_one, todo, args.out, args.workers, prov):
+            n_reused += reused
             rows.append(r)
-            pf.write(json.dumps({k: r[k] for k in ("group", "storm", "arm", "variant", "seed",
-                                                   "utility", "wall_s")}) + "\n")  # fmt: skip
+            keys = ("group", "storm", "arm", "variant", "seed", "utility", "wall_s")
+            pf.write(progress_line(r, keys, reused))
             pf.flush()
     order = {j: i for i, j in enumerate(todo)}
     rows.sort(key=lambda r: order[(r["group"], r["storm"], r["arm"], r["variant"], r["seed"])])
@@ -229,7 +231,9 @@ def main() -> None:
         "git_commit": git["commit"], "git_dirty": git["dirty"],
         "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
         "reserved_storms": sorted(reserved_storms()), "variants": VARIANTS,
-        "n_runs": len(rows), "reproduces_recorded_resync_runs": True, "expectations": exp,
+        "n_runs": len(rows),
+        "n_runs_kept_from_interrupted_attempts": n_reused,
+        "reproduces_recorded_resync_runs": True, "expectations": exp,
         "config_hashes": {"/".join(map(str, (r["group"], r["storm"], r["arm"], r["variant"],
                                              f"seed{r['seed']}"))): r["config_hash"]
                           for r in rows},

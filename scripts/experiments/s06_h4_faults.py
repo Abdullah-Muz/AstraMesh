@@ -42,7 +42,6 @@ import json
 import math
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +50,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fault_comparison import BASE, METHODS, H, _fault, draws, scenario_config  # noqa: E402
+from resumable import progress_line, provenance, run_jobs  # noqa: E402
 
 RECORDED = ROOT / "docs" / "results" / "fault_comparison.csv"
 SCENARIOS = ("S00", "S06", "S06R", "S07", "S08", "S10")
@@ -213,12 +213,14 @@ def main() -> int:
     t0 = time.perf_counter()
     todo = jobs()
     rows: list[dict[str, Any]] = []
-    with ProcessPoolExecutor(args.workers) as ex, (args.out / "progress.jsonl").open("w") as pf:
-        for fut in as_completed([ex.submit(run_one, j) for j in todo]):
-            r = fut.result()
+    n_reused = 0
+    prov = provenance(ROOT, Path(__file__))
+    with (args.out / "progress.jsonl").open("w") as pf:
+        for _, r, reused in run_jobs(run_one, todo, args.out, args.workers, prov):
+            n_reused += reused
             rows.append(r)
-            pf.write(json.dumps({k: r[k] for k in ("scenario", "method", "seed", "supervisor",
-                                                   "utility", "wall_s")}) + "\n")  # fmt: skip
+            keys = ("scenario", "method", "seed", "supervisor", "utility", "wall_s")
+            pf.write(progress_line(r, keys, reused))
             pf.flush()
     order = {j: i for i, j in enumerate(sorted(todo, key=lambda j: (
         SCENARIOS.index(j[0]), not j[3], j[2], METHODS.index(j[1]))))}  # fmt: skip
@@ -239,6 +241,7 @@ def main() -> int:
         "base_config_sha256": hashlib.sha256(BASE.read_bytes()).hexdigest(),
         "methods": list(METHODS), "scenarios": list(SCENARIOS), "seeds": list(SEEDS),
         "stale_hours": STALE_H, "n_runs": len(rows),
+        "n_runs_kept_from_interrupted_attempts": n_reused,
         "draws": {seed: draws(seed) for seed in SEEDS}, "expectations": exp,
         "reproduces_recorded_dl060_runs": True,
         "total_wall_s": round(time.perf_counter() - t0, 1),

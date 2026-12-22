@@ -50,7 +50,6 @@ import json
 import math
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -60,6 +59,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from negative_results import _hazard, mode_at, mode_mask, runs_of  # noqa: E402
+from resumable import provenance, run_jobs  # noqa: E402
 from resync_comparison import SYNC  # noqa: E402
 from spread_formation import config as spread_config  # noqa: E402
 
@@ -341,8 +341,11 @@ def main() -> None:
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(args.workers) as ex:
-        res = {j[0]: r for j, r in zip(JOBS, ex.map(run_one, JOBS), strict=True)}
+    prov = provenance(ROOT, Path(__file__))
+    done = {
+        j: (r, reused) for j, r, reused in run_jobs(run_one, JOBS, args.out, args.workers, prov)
+    }
+    res = {j[0]: done[j][0] for j in JOBS}
     v = verdicts(res)
     (args.out / "recorded_diagnostics.json").write_text(
         json.dumps({"verdict_inputs": v, "runs": res}, indent=1, default=str) + "\n"
@@ -351,6 +354,7 @@ def main() -> None:
     meta = {"experiment": "Recorded diagnostics D1 - D3 (DL-146 item 4)",
             "git_commit": git["commit"], "git_dirty": git["dirty"],
             "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
+            "n_runs_kept_from_interrupted_attempts": sum(u for _, u in done.values()),
             "shift_deg": shift_deg(), "jobs": [list(j) for j in JOBS],
             "config_hashes": {n: r["config_hash"] for n, r in res.items()},
             "total_wall_s": round(time.perf_counter() - t0, 1)}  # fmt: skip
