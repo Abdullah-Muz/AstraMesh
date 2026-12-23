@@ -1,0 +1,35 @@
+{
+  "experiment": "Storm-time density: NRLMSIS 2.0 vs Basilisk NRLMSISE-00 (DL-146)",
+  "git_commit": "19153f7b0af90b4d8d57d2ef04c81b0acee45883",
+  "git_dirty": false,
+  "lockfile_sha256": "dee982d2802ad2785aa9db811ac4809d3aaa7a7edf03b11808630f1434aff39c",
+  "basilisk_lockfile_sha256": "e9c6a8b50d68994f44a192f0e8c4d9b51c3cc0c8b6da751553ec10ddbb6be985",
+  "pymsis_version": "0.13.0",
+  "omni2_sha256": {
+    "omni2_2023.dat": "df74e09c22b126841835c0add8c46933b93118c33a1978f7e977f9488cf7d743",
+    "omni2_2024.dat": "41f3b5891ce3f1220719d5c1ea808f3014f28a1704557d3363eefb5ee7c249b1"
+  },
+  "windows": {
+    "jul18_2023": "2023-07-16",
+    "jul29_2023": "2023-07-27",
+    "jan29_2024": "2024-01-27",
+    "feb2024_tuning": "2024-02-08",
+    "mar23_2024": "2024-03-21",
+    "may2024_s11": "2024-05-08",
+    "heldout_20240606": "2024-06-06",
+    "heldout_20241007": "2024-10-07",
+    "heldout_20241025": "2024-10-25"
+  },
+  "days": 8,
+  "step_s": 60.0,
+  "altitude_m": 525000.0,
+  "inclination_deg": 97.5,
+  "implementation_tolerance": {
+    "median_and_p95_abs_rel_at_most": 0.01,
+    "held": true,
+    "median": 1.043272269296569e-06,
+    "p95": 7.754466113557564e-06,
+    "max": 1.6103749692630842e-05
+  },
+  "n_points": 103680
+}

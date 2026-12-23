@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-06 from clean commit `fc27fa3` (`git_dirty: false`); approved 2026-11-09 (DL-071). The environment inputs are real data, but the risk map, payload tolerance and the identical exposure of all four spacecraft are assumptions (see "Synthetic-vs-real interface"). **Preliminary, not a research result.** Phase 4 increment 4 (DL-068, DL-069, DL-071). The forecast skill behind P-B and P-C is in [`STORM_FORECAST.md`](STORM_FORECAST.md).
 
+> **B4 no longer reproduces (note, 2026-12-23, DL-155).** The B4 rows on this page come from `fc27fa3`. Since the B4 correction of DL-094 / DL-095 (`a7b2046`), a B4 spacecraft hands its tasks on and drops them when it enters protection. Here all four enter in the same step, so each hands its tasks to a peer that is already protected, and every remaining task is lost at the first entry. At the current code, with the same configuration hashes, B4 keeps 366 – 382 of 1 136 on the storm variants (unrecorded, seed 1), against 795 – 1 122 here. QUIET, hazard and protection are unchanged. The B3 + timeout rows are not known to be affected: P-B and P-C, seed 1, were rerun and give 980 and 946 as recorded (unrecorded). Read the retention values on this page as B3 + timeout's. Finding 4 and the sentence above the table in section 1 ("every seed and both planners gave the same value") hold only for the recorded version, and "nothing that S11 uses changed after `fc27fa3`" was true when written, not after `a7b2046`.
+
 ## Setup (DL-068, DL-069)
 
 - **Question (spec §7.3):** given the same supervisor, does feeding it a forecast (P-B, P-C) instead of the latest measurement (P-A) reduce exposure to a defined radiation hazard, and what does it cost in science?

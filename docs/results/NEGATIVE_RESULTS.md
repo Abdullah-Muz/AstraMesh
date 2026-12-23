@@ -136,6 +136,10 @@ Baseline unprotected hazard, all at onsets (s, sc00 / sc01 / sc02 / sc03):
 
 The leading spacecraft (sc00) never has unprotected hazard. The others do once they trail by thousands of kilometres. With 2 000 km spacing that is only sc02, the 50 pfu spacecraft. Why trailing spacecraft are protected late was not established: each spacecraft uses its own track's look-ahead. Like A2's extra hazard, all of this is at onsets.
 
+> **Clarified 2026-12-22** (DL-150, [`RECORDED_DIAGNOSTICS.md`](RECORDED_DIAGNOSTICS.md)). The text above is unchanged and correct in this page's terms: an onset interval starts with its own hazard *episode*, which is one spacecraft's unbroken time in hazard. It is not always the *storm's* onset. sc01's 140 s at 5 000 km starts at 222 300 s, 9 000 s after sc01 first entered protection, when sc01 was back in STORM_WATCH and the flux crossed its tolerance a second time (read from the pinned series). sc02's 280 s and sc03's 150 s come before their first protective entry.
+>
+> **Why** is now recorded, for this storm only. Each spacecraft enters protection at the same moment at every spacing. What the spacing changes is whether the spacecraft is in the access region while its radiation input lags the measured flux. Trailing itself is not the cause: the 20 km formation moved 5 000 km back gives its leader 140 s as well.
+
 ## N6: data latency at sharp onsets
 
 Baseline unprotected hazard by series latency (s, summed over the four spacecraft; 600 s is the recorded setting). Every interval is at an onset.
@@ -179,4 +183,4 @@ At 900 and 1 200 s the first records arrive after t = 0, and no run entered prot
 - The trace shows what each agent decided and from which view. It does not replay message timing, so "up to one status interval old" is inferred from the 30 s status period and the recorded views.
 - N2 classifies only the four tasks DL-100 named. N1's "lost while available" counts include tasks lost for the N2 slot reason.
 - The latency variants change only the delivery latency. The forecasts and the 5-min averaging are unchanged, and 0 s is a non-causal bound.
-- N5 does not establish why trailing spacecraft are protected late.
+- N5 does not establish why trailing spacecraft are protected late. *(2026-12-22: established afterwards for this one storm; see the note in N5.)*

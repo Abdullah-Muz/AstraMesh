@@ -4,11 +4,26 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
-Follow-ups after v2.0.3 (DL-146). No recorded result changes; every new option is off by default and leaves existing configuration hashes as they were.
+Follow-ups after v2.0.3 (DL-146). The recorded files are unchanged, but some recorded B4 results no longer reproduce (DL-155); every new option is off by default and leaves existing configuration hashes as they were.
 
 - **Faster B3 consensus** (DL-148), with bit-identical outputs on four comparison runs; an 8-day storm run takes about half the time.
 - **New options and fault type** (DL-146): `supervisor.enabled` (off for the H4 comparison, with the supervisor kept as a logged shadow), `agents.status_on_mode_change` (B4) and the `stale_status` fault (scenario S06).
-- **Experiment scripts** for the B1/B2 and H4 storm runs, S06 and H4 on the fault scenarios, the B4 status fix, three unrecorded diagnostics and the NRLMSIS comparison with Basilisk. Their results are not recorded yet.
+- **Experiment scripts** for the B1/B2 and H4 storm runs, S06 and H4 on the fault scenarios, the B4 status fix, three unrecorded diagnostics and the NRLMSIS comparison with Basilisk. All are recorded.
+- **B1, B2 and running without the supervisor on the held-out storms** ([`STORM_FOLLOWUPS.md`](docs/results/STORM_FOLLOWUPS.md); 108 runs). B1 and B2 retain 0.818, like the static B0; B3 + timeout and B4 retain 0.877. Without the supervisor both keep all the science but run the payload through the storm.
+- **B4 status on mode change** ([`B4_STATUS_FIX.md`](docs/results/B4_STATUS_FIX.md); 420 runs). Split tasks lost while available fall from 248 to 48 on the development jobs for at most 0.17 % more bytes; the re-sync alone removes them all. Off by default; not tested on an unseen storm.
+- **Stale health reports and running without the supervisor** ([`S06_H4.md`](docs/results/S06_H4.md); 540 runs on fault scenarios). Stale reports cost only B4 (144 to 134.4). With the supervisor off, every planner reaches the full 144 but runs the payload when it should be protected in at least one run.
+- **Three explanations recorded** ([`RECORDED_DIAGNOSTICS.md`](docs/results/RECORDED_DIAGNOSTICS.md); 12 runs, one storm): the hazard that spreading adds (N5), and the ownership re-sync's extra bytes and duplicates. Dated notes on [`NEGATIVE_RESULTS.md`](docs/results/NEGATIVE_RESULTS.md) N5 and in REPORT §6 and §8.
+- **Storm-time density compared** ([`MSIS_BASILISK.md`](docs/results/MSIS_BASILISK.md)): Basilisk and pymsis agree on NRLMSISE-00 (median relative difference 1.0e-6); NRLMSIS 2.0, which AstraMesh uses, gives a median 0.873 of it.
+- **Note on the recorded fault comparison:** B4's duplicates in S07, S08 and S10 ([`FAULT_COMPARISON.md`](docs/results/FAULT_COMPARISON.md), finding 4) no longer occur since the DL-095 correction.
+- **Correction: B4 on the May 2024 replay** (DL-155). The recorded B4 results of [`STORM_REPLAY.md`](docs/results/STORM_REPLAY.md) and [`PER_SPACECRAFT_RISK.md`](docs/results/PER_SPACECRAFT_RISK.md) come from the version before DL-095. Since then B4 loses every remaining task when all spacecraft enter protection in the same step, as they do there. Dated notes are added; the recorded files and the hypothesis verdicts are unchanged.
+- **`s06_h4_faults.py` corrected after its recorded runs:** it compares duplicates with DL-060 and leaves a cell empty when the value was not measured. The recorded files are unchanged.
+- **Unmeasured values left empty in the older experiment scripts** (DL-156): exposure and hazard in runs without a storm, the settle time of plans that never change, and the longest call of an entry point that is never called were written as 0. The recorded files are unchanged.
+- **Stricter reproduction checks** (DL-156): `compute_cost.py` and `belief_calibration.py` also compare duplicates, `demo_trace.py` compares every recorded outcome, and `resync_comparison.py` and `recorded_diagnostics.py` now check their reruns against the recorded runs.
+- **3D storm animation** ([`docs/media/`](docs/media/README.md#3d-storm-animation)): a GIF of the 23 March 2024 onset near the top of the README, drawn by `scripts/figures/make_globe.py` from the recorded trace. No new simulation.
+- **Links checked in every document:** `tests/unit/test_report_links.py` now covers relative links and heading anchors in every tracked Markdown file except the specification. One broken anchor in REPORT §5.4 is fixed.
+- **Documentation corrections:** the README's package list, reference-orbit status and literature status, the run-artifact table in [`EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) §1, and the message types in [`AUTONOMY_ARCHITECTURE.md`](docs/AUTONOMY_ARCHITECTURE.md) §2.
+- **Safety tests strengthened** (DL-154): 33 small bugs were injected one at a time into the protection and message code. The existing tests run against them caught 20; new tests catch the other 13. One open finding: RECOVERY can end while the forecast is invalid ([`PROTECTION_MODES.md`](docs/PROTECTION_MODES.md)).
+- **Maintenance tools:** `scripts/data/screen_storms.py` applies the DL-113 storm rule to new GOES-R data, and `scripts/data/check_iers_release.py` says whether the IERS refresh can start, with a runbook in [`IERS_REFRESH.md`](docs/IERS_REFRESH.md).
 - **Literature** (DL-147): R07 and the Priority B – D items entered as assistant drafts, pending owner verification.
 
 ## v2.0.3 — 2026-11-17

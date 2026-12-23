@@ -1,6 +1,6 @@
 # Experiment Protocol
 
-> **Owner:** Abdullah Muzher · **Status:** ACTIVE — run artifacts implemented; statistical design written 2026-11-09 (§3, DL-072) · **Spec:** §10 · **Last updated:** 2026-11-16 (addendum, DL-136)
+> **Owner:** Abdullah Muzher · **Status:** ACTIVE — run artifacts implemented; statistical design written 2026-11-09 (§3, DL-072) · **Spec:** §10 · **Last updated:** 2026-12-23 (artifact table)
 
 ## 1. Run artifacts — IMPLEMENTED (Phase 0)
 
@@ -16,10 +16,10 @@ Each run directory contains:
 | `events.jsonl` | Yes | Canonical event log (simulation time only) |
 | `summary.json` | Yes | Scenario bookkeeping counts |
 | `config.resolved.json` | Yes | The validated configuration, canonical JSON |
-| `trajectory.csv` | Yes | `formation_dynamics` and `mission_geometry`: GCRS states (m, m/s) sampled every `output.trajectory_sample_interval_s`; floats as shortest round-trip repr |
-| `messages.jsonl` | Yes | `agent_network` only: one line per message send (sender, seq, type, bytes, lost/unreachable peers) and per delivery (receiver, accepted or rejection reason) |
+| `trajectory.csv` | Yes | Every scenario except the toy one: GCRS states (m, m/s) sampled every `output.trajectory_sample_interval_s`; floats as shortest round-trip repr |
+| `messages.jsonl` | Yes | `agent_network` and `nominal_operations`: one line per message send (sender, seq, type, bytes, lost/unreachable peers) and per delivery (receiver, accepted or rejection reason) |
 | `plan.json` | Yes | `nominal_operations` only: the allocation's assignments (task, spacecraft, slot) and unassigned tasks, with a privileged-information flag |
-| `observations.json` | Yes | `nominal_operations` only: every executed observation segment with its truth outcome (completed, duplicate, invalid, aborted_power, aborted_storage) |
+| `observations.json` | Yes | `nominal_operations` only: every executed observation segment with its truth outcome (completed, duplicate, invalid, invalid_payload, aborted_power, aborted_storage) |
 | `opportunities.json` | Yes | `mission_geometry` only: science task records (spec §3.4 fields), each with the eligible spacecraft and their access windows (tick-exact), peak elevation, sunlit ticks, and payload energy (Wh) and data (MB) costs. Eligibility is geometry only (DL-033); costs follow DL-035 |
 | `manifest.json` | No (contains wall-clock `run_timestamp_utc`) | Provenance record listing the SHA-256 of the deterministic files above |
 
@@ -48,7 +48,7 @@ Diagnostic figures: `uv run astramesh plot <run_dir>` writes PNGs to `<run_dir>/
 
 ### 3.1 Scenarios
 
-- **Reference scenarios** are those of spec §10.1. S00 is the 24 h nominal base configuration (`configs/experiments/nominal_ops_*`). Fault scenarios live in `configs/experiments/faults/` or are built by the comparison scripts from the S00 base. S11 is the 8–15 May 2024 storm week (DL-069). S06 is deferred (DL-061).
+- **Reference scenarios** are those of spec §10.1. S00 is the 24 h nominal base configuration (`configs/experiments/nominal_ops_*`). Fault scenarios live in `configs/experiments/faults/` or are built by the comparison scripts from the S00 base. S11 is the 8–15 May 2024 storm week (DL-069). S06 was deferred (DL-061) and run on 2026-12-22 (DL-146 (10), [`S06_H4.md`](results/S06_H4.md)).
 - **Frozen:** each result's meta file records the config hash of every run. Changing a reference scenario after a result has been recorded needs a decision entry, and the affected results must be re-run.
 - **Real-data test sets:** the OPS-SAT-AD official test split and per-channel time split (DL-064), and the May 2024 storm week (DL-068). Each is used once, after every setting is fixed. No setting is chosen by looking at a test result.
 
@@ -128,3 +128,4 @@ The rules above stay as written. This section records where later practice depar
 5. **Run artifacts (§1).** Per-run artifacts (event logs, trajectories) are not stored. They are regenerated from the configurations, whose hashes every meta file records ([`GATE_P6.md`](results/GATE_P6.md), "Not stored"). The archive question in §1 is settled this way in practice; no decision entry records the choice.
 6. **Separation and collision (§3.4).** Spacing criteria were added with formation keeping (DL-087). Collision is not modelled ([`FORMATION_KEEPING.md`](results/FORMATION_KEEPING.md), Limits).
 7. **Regression digests (§2).** `tests/regression/test_two_body_determinism.py` also pins digests: the two-body and J2 trajectories.
+8. **Unmeasured values (added 2026-12-23, DL-156).** In files recorded before DL-156, a 0 in an exposure, hazard, `false_protection_s` or `no_truth_s` column of a run without storm input (QUIET, S00), and in `settle_s` of B0 and B1, means not measured. The scripts now leave these empty.

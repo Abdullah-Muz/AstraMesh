@@ -46,7 +46,8 @@ def test_every_measured_configuration_parses_and_hashes_as_recorded() -> None:
 
 def _row(**kw: Any) -> dict[str, Any]:
     base = {"case": "S00 30% loss", "method": "rule_b4", "repeat": 1, "utility": 144,
-            "n_completed": 43, "messages_sent": 1, "bytes_sent": 2, "config_hash": "h"}  # fmt: skip
+            "n_completed": 43, "n_duplicates": 0, "messages_sent": 1, "bytes_sent": 2,
+            "config_hash": "h"}  # fmt: skip
     return {**base, **kw}
 
 

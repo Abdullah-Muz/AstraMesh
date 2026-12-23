@@ -1,8 +1,9 @@
 """Trace of one recorded storm run for the MP4 demonstration (DL-125 design, DL-126 code).
 
-Re-runs the 23 Mar 2024 B4 baseline (Phase 5 setup, 20 km formation, seed 1), whose config
-hash must equal the one recorded in ``docs/results/resync_meta.json``
-(``phase5/mar23_2024/baseline/b4/seed1``) and whose utility must equal the recorded one.
+Re-runs the 23 Mar 2024 B4 baseline (Phase 5 setup, 20 km formation, seed 1). Its config
+hash, utility, completions, duplicates, bytes and protection digest (transitions, hazard and
+unprotected intervals) must equal the run recorded in ``docs/results/resync_runs.csv``
+(``phase5/mar23_2024/baseline/b4/seed1``); any difference stops the script.
 It writes ``demo_trace.json`` with, for a 52 h window from 6 h before the storm onset (the
 first measured record >= 100 pfu), one frame every 2 min of simulated time:
 
@@ -24,6 +25,7 @@ Everything in the file is simulated except the flux and SYM-H (measured, DS-02/D
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
@@ -37,12 +39,13 @@ import numpy.typing as npt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from negative_results import mode_at  # noqa: E402
+from resync_comparison import OUTCOMES, _protection_digest  # noqa: E402
 from resync_comparison import config as resync_config  # noqa: E402
 
 JOB = ("phase5", "mar23_2024", "baseline", "b4", 1)
 RECORDED_KEY = "phase5/mar23_2024/baseline/b4/seed1"
-RECORDED_META = ROOT / "docs/results/resync_meta.json"
-RECORDED_PAIRS = ROOT / "docs/results/resync_pairs.csv"
+RECORDED_RUNS = ROOT / "docs/results/resync_runs.csv"
+COMPARED = (*OUTCOMES, "protection_digest")
 FRAME_S = 120
 BEFORE_ONSET_S = 6 * 3600
 WINDOW_S = 52 * 3600  # long enough to include every spacecraft's return to tasking
@@ -51,16 +54,23 @@ GRID_DEG = 2.0
 TRACE_FILE = "demo_trace.json"
 
 
-def recorded() -> tuple[str, int]:
-    """(config hash, B4 utility) recorded for the run in DL-124."""
-    import csv
+def recorded() -> dict[str, str]:
+    """The run's row in DL-124's ``resync_runs.csv``."""
+    with RECORDED_RUNS.open() as f:
+        return next(r for r in csv.DictReader(f)
+                    if (r["group"], r["storm"], r["arm"], r["variant"], r["seed"])
+                    == tuple(map(str, JOB)))  # fmt: skip
 
-    meta = json.loads(RECORDED_META.read_text())
-    with RECORDED_PAIRS.open() as f:
-        row = next(r for r in csv.DictReader(f)
-                   if (r["group"], r["storm"], r["arm"], r["seed"])
-                   == ("phase5", "mar23_2024", "baseline", "1"))  # fmt: skip
-    return meta["config_hashes"][RECORDED_KEY], int(row["b4_utility"])
+
+def check_recorded(run: Any) -> list[str]:
+    """The columns of ``COMPARED`` in which ``run`` differs from the recorded run."""
+    ops = run.summary["operations"]
+    got = {"utility": ops["utility"], "n_completed": ops["n_completed"],
+           "n_duplicates": ops["n_duplicates"],
+           "bytes_sent": run.summary["network"]["bytes_sent"],
+           "protection_digest": _protection_digest(run)}  # fmt: skip
+    want = recorded()
+    return [f"{k}: {got[k]} != recorded {want[k]}" for k in COMPARED if str(got[k]) != want[k]]
 
 
 def config() -> dict[str, Any]:
@@ -113,7 +123,7 @@ def run_trace() -> dict[str, Any]:
 
     cfg = parse_scenario(config())
     assert isinstance(cfg, NominalOperationsScenario)
-    want_hash, want_utility = recorded()
+    want_hash = recorded()["config_hash"]
     if cfg.config_hash() != want_hash:
         raise ValueError(f"config hash {cfg.config_hash()} != recorded {want_hash}")
     captured: dict[str, Any] = {}
@@ -131,9 +141,10 @@ def run_trace() -> dict[str, Any]:
         wall = time.perf_counter() - t0
     finally:
         nops.geometry_products = orig_geo
+    bad = check_recorded(run)
+    if bad:
+        raise ValueError(f"the run differs from the recorded one: {bad}")
     utility = run.summary["operations"]["utility"]
-    if utility != want_utility:
-        raise ValueError(f"utility {utility} != recorded {want_utility}")
 
     ids = sorted(run.agents)
     geo = captured["geo"]

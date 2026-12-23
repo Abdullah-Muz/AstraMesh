@@ -36,6 +36,12 @@ had line of sight at any step of either observation. Hypotheses: (D3a) every dup
 re-sync adds is a task sc00 completed and sc03 repeated; (D3b) sc00 and sc03 never have
 line of sight; (D3c) at 5 000 km the re-sync adds no duplicates.
 
+**Unchanged behaviour.** Every run except the two in ``UNRECORDED`` repeats a recorded run
+of ``spread_formation.py`` or ``resync_comparison.py``. Its configuration hash, utility,
+completions, duplicates and bytes must equal the recorded ones (the spread runs hold no
+bytes, and no duplicates for QUIET). The runs are written first, without verdicts if any
+differs, and the script then stops.
+
 Writes ``recorded_diagnostics.json`` and ``recorded_diagnostics_meta.json`` to ``--out``.
 
     uv run python scripts/experiments/recorded_diagnostics.py --out /tmp/diagnostics
@@ -60,7 +66,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from negative_results import _hazard, mode_at, mode_mask, runs_of  # noqa: E402
 from resumable import provenance, run_jobs  # noqa: E402
-from resync_comparison import SYNC  # noqa: E402
+from resync_comparison import SYNC, recorded_by_hash, recorded_differences  # noqa: E402
 from spread_formation import config as spread_config  # noqa: E402
 
 SHIFT_KM = 5000.0
@@ -82,6 +88,9 @@ JOBS: tuple[Job, ...] = (
     ("d3_2000km_quiet_resync", 2000.0, "quiet", "b4_resync"),
     ("d3_2000km_baseline_resync", 2000.0, "baseline", "b4_resync"),
 )
+
+RECORDED = ("spread_runs.csv", "resync_runs.csv")
+UNRECORDED = ("d1_20km_shifted", "d2_20km_quiet_resync")  # configurations first run here
 
 
 def shift_deg(km: float = SHIFT_KM) -> float:
@@ -151,6 +160,7 @@ def run_one(job: Job) -> dict[str, Any]:
     out: dict[str, Any] = {
         "job": list(job), "config_hash": cfg.config_hash(), "wall_s": round(wall, 1),
         "utility": run.summary["operations"]["utility"],
+        "n_completed": run.summary["operations"]["n_completed"],
         "n_duplicates": run.summary["operations"]["n_duplicates"],
         "bytes_sent": run.summary["network"]["bytes_sent"],
         "status_count": len(st), "status_bytes": sum(s[0] for s in st),
@@ -325,6 +335,13 @@ def verdicts(res: dict[str, dict[str, Any]]) -> dict[str, Any]:
     return v
 
 
+def check_recorded(res: dict[str, dict[str, Any]]) -> list[str]:
+    """Runs that do not reproduce the recorded run of the same configuration."""
+    rec = recorded_by_hash(RECORDED)
+    return [x for n, r in res.items() if n not in UNRECORDED
+            for x in recorded_differences(n, r, rec)]  # fmt: skip
+
+
 def _count(items: Any) -> dict[str, int]:
     out: dict[str, int] = {}
     for x in items:
@@ -346,10 +363,13 @@ def main() -> None:
         j: (r, reused) for j, r, reused in run_jobs(run_one, JOBS, args.out, args.workers, prov)
     }
     res = {j[0]: done[j][0] for j in JOBS}
-    v = verdicts(res)
+    bad = check_recorded(res)
+    v = None if bad else verdicts(res)
     (args.out / "recorded_diagnostics.json").write_text(
         json.dumps({"verdict_inputs": v, "runs": res}, indent=1, default=str) + "\n"
     )
+    if bad:
+        raise SystemExit("behaviour changed (runs kept, no verdicts):\n" + "\n".join(bad))
     git = git_state(ROOT)
     meta = {"experiment": "Recorded diagnostics D1 - D3 (DL-146 item 4)",
             "git_commit": git["commit"], "git_dirty": git["dirty"],
@@ -357,6 +377,8 @@ def main() -> None:
             "n_runs_kept_from_interrupted_attempts": sum(u for _, u in done.values()),
             "shift_deg": shift_deg(), "jobs": [list(j) for j in JOBS],
             "config_hashes": {n: r["config_hash"] for n, r in res.items()},
+            "checked_against_recorded": {"files": list(RECORDED),
+                                         "runs": len(res) - len(UNRECORDED)},
             "total_wall_s": round(time.perf_counter() - t0, 1)}  # fmt: skip
     (args.out / "recorded_diagnostics_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps(v, indent=1, default=str))

@@ -85,6 +85,7 @@ Two candidates were tested against the reactive baseline (the Phase 4 supervisor
 
 - **Same inputs.** Same scenarios, task lists, forecasts and seeds in each pair. The baseline and QUIET config hashes are tested equal across experiments, so every comparison reuses the same baseline. The exception is the spread run, whose 20 km baseline differs only in crosslink range and gives the DL-100 result.
 - **Baseline strengthened, not weakened.** The B4 correction (DL-094) went into the baseline as well as the candidate.
+  *(Note, 2026-12-23, DL-155.)* True here only in the sense that the correction removed the duplicates: with the four different tolerances on May 2024, B4 goes from 290 duplicates to 0, while its plain utility falls from 1 136 to 1 129 (unrecorded rerun). With one common tolerance the correction weakens B4: 980 to 372 on the May 2024 replay (unrecorded).
 - **Duplicates checked.** Both utilities are reported: the Phase 4 utility and one that charges duplicates (DL-078).
 - **Rules applied as written,** including when the result was a single task (May, B3 + timeout).
 - **Test storms kept separate.** No setting was chosen on a test storm. The May storm's later second use in the ablations, where nothing is tuned, is disclosed (DL-106). So is the pipeline dry run of three May runs after the freeze, which the recorded values match (DL-096). DL-101 discloses that the 23 Mar 2024 baseline protection was inspected while shorter protection was designed; no candidate setting was run on an evaluation storm.

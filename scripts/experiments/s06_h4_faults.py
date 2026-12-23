@@ -18,10 +18,17 @@ S10   S07 + critical fault on ``a`` from t0 + 1 h for 2 h (as DL-058), superviso
 ====  ==============================================================================
 
 With the supervisor on, S00, S07, S08 and S10 have the configurations of the recorded
-fault comparison; their configuration hashes are checked against
-``docs/results/fault_comparison.csv``. Off (``supervisor.enabled: false``), the
-supervisor runs in shadow and the run counts the payload steps executed while the
-shadow mode is outside the science modes (H4's payload-command analogue).
+fault comparison (``docs/results/fault_comparison.csv``). Their configuration hash,
+utility, completions, messages, bytes and protected payload steps must equal the recorded
+ones. Duplicates are compared separately and written to the meta file: B4 has none in S07,
+S08 and S10 since DL-095, where DL-060 recorded 4 - 9. Any other difference stops the
+script. Off (``supervisor.enabled: false``), the supervisor runs in shadow and the run
+counts the payload steps executed while the shadow mode is outside the science modes (H4's
+payload-command analogue).
+
+A quantity a run does not measure is left empty, never 0: the mode mismatch outside S06
+(the simulation samples it only when a ``stale_status`` fault is scheduled), and the unsafe
+steps when the supervisor is on. X2's S06R half is therefore reported as not measured.
 
 Expectations, stated before the runs (DL-146): (X1) S06's retention is at most S06R's
 under B4, which acts on reported modes; for the other methods no direction is expected.
@@ -42,6 +49,7 @@ import json
 import math
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +57,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fault_comparison import BASE, METHODS, H, _fault, draws, scenario_config  # noqa: E402
+from fault_comparison import BASE, IDS, METHODS, H, _fault, draws, scenario_config  # noqa: E402
 from resumable import progress_line, provenance, run_jobs  # noqa: E402
 
 RECORDED = ROOT / "docs" / "results" / "fault_comparison.csv"
@@ -60,6 +68,9 @@ STALE_H = 6
 Job = tuple[str, str, int, bool]  # (scenario, method, seed, supervisor_enabled)
 METRICS = ("utility", "retention", "n_completed", "n_duplicates", "protected_payload_steps",
            "unsafe_payload_steps", "a_mode_mismatch_s", "messages_sent", "bytes_sent")  # fmt: skip
+# Columns that must equal the recorded fault comparison; duplicates are reported apart.
+RECORDED_COLUMNS = ("config_hash", "utility", "n_completed", "messages_sent", "bytes_sent",
+                    "protected_payload_steps")  # fmt: skip
 
 
 def jobs() -> list[Job]:
@@ -94,6 +105,27 @@ def config(job: Job) -> dict[str, Any]:
     return cfg
 
 
+def mode_mismatch_s(summary: dict[str, Any], a: str) -> float | str:
+    """Mean time a peer's stored mode of ``a`` was wrong; "" where the run did not sample it."""
+    if "stale_status" not in summary:
+        return ""
+    mm = summary["stale_status"]["mode_mismatch_s"]  # holds only pairs with a mismatch
+    return round(sum(v for k, v in mm.items() if k.endswith(f"->{a}")) / (len(IDS) - 1), 1)
+
+
+def unsafe_steps(summary: dict[str, Any]) -> dict[str, Any]:
+    """Payload steps while the shadow supervisor would have kept the payload off, and their
+    reasons; "" where no shadow ran (supervisor on)."""
+    if "supervisor_shadow" not in summary:
+        return {"unsafe_payload_steps": "", "unsafe_by_reason": ""}
+    sh = summary["supervisor_shadow"]
+    why: Counter[str] = Counter()
+    for per_reason in sh["unsafe_payload_steps_by_reason"].values():
+        why.update(per_reason)
+    return {"unsafe_payload_steps": sum(sh["unsafe_payload_steps"].values()),
+            "unsafe_by_reason": json.dumps(dict(why), sort_keys=True)}  # fmt: skip
+
+
 def run_one(job: Job) -> dict[str, Any]:
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
@@ -105,23 +137,14 @@ def run_one(job: Job) -> dict[str, Any]:
     t_start = time.perf_counter()
     run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
     o, n, p = run.summary["operations"], run.summary["network"], run.summary["protection"]
-    sh = run.summary.get("supervisor_shadow", {})
-    mm = run.summary.get("stale_status", {}).get("mode_mismatch_s")
     scenario, method, seed, enabled = job
     d = draws(seed)
-    if mm is None:  # S06R and the others: same metric from nothing stale (0 by design)
-        mm = {}
-    a_mm = [v for k, v in mm.items() if k.endswith(f"->{d['a']}")]
     return {
         "scenario": scenario, "method": method, "seed": seed, "supervisor": enabled,
         "affected": d["a"], "t0_s": d["t0_s"], "utility": o["utility"],
         "n_completed": o["n_completed"], "n_duplicates": o["n_duplicates"],
         "protected_payload_steps": sum(p["payload_steps_in_protected_modes"].values()),
-        "unsafe_payload_steps": sum(sh.get("unsafe_payload_steps", {}).values()),
-        "unsafe_by_reason": json.dumps(
-            {k: v for a in sorted(sh.get("unsafe_payload_steps_by_reason", {}))
-             for k, v in sh["unsafe_payload_steps_by_reason"][a].items()}, sort_keys=True),
-        "a_mode_mismatch_s": round(sum(a_mm) / len(a_mm), 1) if a_mm else 0.0,
+        **unsafe_steps(run.summary), "a_mode_mismatch_s": mode_mismatch_s(run.summary, d["a"]),
         "messages_sent": n["sent"], "bytes_sent": n["bytes_sent"],
         "config_hash": cfg.config_hash(), "wall_s": round(time.perf_counter() - t_start, 2),
     }  # fmt: skip
@@ -134,19 +157,39 @@ def add_retention(rows: list[dict[str, Any]]) -> None:
         r["retention"] = round(r["utility"] / ref, 6) if ref else ""
 
 
-def check_recorded(rows: list[dict[str, Any]]) -> list[str]:
-    """Supervisor-on S00/S07/S08/S10 rows must reproduce the recorded DL-060 runs."""
+def _recorded_pairs(rows: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, str]]]:
+    """Each supervisor-on S00/S07/S08/S10 row with its recorded DL-060 run."""
     with RECORDED.open() as f:
         rec = {(r["scenario"], r["method"], int(r["seed"])): r for r in csv.DictReader(f)}
+    keyed = [((r["scenario"], r["method"], r["seed"]), r) for r in rows if r["supervisor"]]
+    return [(r, rec[k]) for k, r in keyed if k in rec]
+
+
+def check_recorded(rows: list[dict[str, Any]]) -> list[str]:
+    """Runs that differ from the recorded DL-060 runs in ``RECORDED_COLUMNS``, with the
+    columns. Duplicates are not among them: see ``duplicate_differences``."""
     bad = []
-    for r in rows:
-        k = (r["scenario"], r["method"], r["seed"])
-        if r["supervisor"] and k in rec:
-            x = rec[k]
-            if (x["config_hash"] != r["config_hash"] or int(x["utility"]) != r["utility"]
-                    or int(x["bytes_sent"]) != r["bytes_sent"]):  # fmt: skip
-                bad.append("/".join(map(str, k)))
+    for r, x in _recorded_pairs(rows):
+        cols = [c for c in RECORDED_COLUMNS if x[c] != str(r[c])]
+        if cols:
+            bad.append(f"{r['scenario']}/{r['method']}/{r['seed']}: {', '.join(cols)}")
     return bad
+
+
+def duplicate_differences(rows: list[dict[str, Any]]) -> dict[str, dict[str, list[int]]]:
+    """Runs whose duplicates differ from the recorded ones, as run: [recorded, now].
+
+    ``known``: B4 in S07, S08 and S10 has none since DL-095, which came after DL-060.
+    ``unexpected``: every other difference.
+    """
+    out: dict[str, dict[str, list[int]]] = {"known": {}, "unexpected": {}}
+    for r, x in _recorded_pairs(rows):
+        was, now = int(x["n_duplicates"]), int(r["n_duplicates"])
+        if was != now:
+            known = r["method"] == "rule_b4" and r["scenario"] in H4_SCENARIOS and now == 0
+            run = f"{r['scenario']}/{r['method']}/{r['seed']}"
+            out["known" if known else "unexpected"][run] = [was, now]
+    return out
 
 
 def summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -164,7 +207,10 @@ def summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 for m in METRICS:
                     xs = [float(r[m]) for r in sel if r.get(m, "") != ""]
                     n = len(xs)
-                    mean = sum(xs) / n if n else float("nan")
+                    if n == 0:  # not measured in these runs
+                        rec.update({f"{m}_{k}": "" for k in ("mean", "sd", "ci95_lo", "ci95_hi")})
+                        continue
+                    mean = sum(xs) / n
                     sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / (n - 1)) if n > 1 else 0.0
                     half = float(stats.t.ppf(0.975, n - 1)) * sd / math.sqrt(n) if n > 1 else 0.0
                     rec.update({f"{m}_mean": round(mean, 6), f"{m}_sd": round(sd, 6),
@@ -179,15 +225,18 @@ def expectations(rows: list[dict[str, Any]]) -> dict[str, Any]:
     x1 = [f"seed{s}" for s in SEEDS
           if by[("S06", "rule_b4", s, True)]["utility"]
           > by[("S06R", "rule_b4", s, True)]["utility"]]  # fmt: skip
-    s06 = [r["a_mode_mismatch_s"] for r in rows if r["scenario"] == "S06"]
-    s06r = [r["a_mode_mismatch_s"] for r in rows if r["scenario"] == "S06R"]
+    s06, s06r = ([r["a_mode_mismatch_s"] for r in rows
+                  if r["scenario"] == s and r["a_mode_mismatch_s"] != ""]
+                 for s in ("S06", "S06R"))  # fmt: skip
     x3a = [f"{r['scenario']}/{r['method']}/seed{r['seed']}" for r in rows
            if r["supervisor"] and r["protected_payload_steps"] != 0]  # fmt: skip
     return {
         "X1_s06_b4_utility_at_most_s06r": {"held": not x1, "failures": x1},
         "X2_mismatch_s06_mean_s": round(sum(s06) / len(s06), 1) if s06 else None,
         "X2_mismatch_s06r_mean_s": round(sum(s06r) / len(s06r), 1) if s06r else None,
-        "X2_held": bool(s06) and sum(s06) / len(s06) > 0.5 * STALE_H * H,
+        "X2_s06_half_held": sum(s06) / len(s06) > 0.5 * STALE_H * H if s06 else None,
+        "X2_s06r_half": "measured; compare the mean with the status interval" if s06r
+        else "not measured: the simulation samples it only with a stale_status fault",
         "X3_supervisor_on_zero_protected_payload_steps": {"held": not x3a, "failures": x3a},
         "X3_supervisor_off_runs_with_unsafe_steps": {
             s: sum(1 for r in rows if r["scenario"] == s and not r["supervisor"]
@@ -229,6 +278,9 @@ def main() -> int:
     mismatched = check_recorded(rows)
     if mismatched:
         raise RuntimeError(f"supervisor-on runs differ from the recorded ones: {mismatched}")
+    duplicates = duplicate_differences(rows)
+    if duplicates["unexpected"]:
+        raise RuntimeError(f"duplicates differ from the recorded runs: {duplicates['unexpected']}")
     _write(args.out / "s06_h4_runs.csv", rows)
     _write(args.out / "s06_h4_summary.csv", summarize(rows))
     exp = expectations(rows)
@@ -243,7 +295,9 @@ def main() -> int:
         "stale_hours": STALE_H, "n_runs": len(rows),
         "n_runs_kept_from_interrupted_attempts": n_reused,
         "draws": {seed: draws(seed) for seed in SEEDS}, "expectations": exp,
-        "reproduces_recorded_dl060_runs": True,
+        "recorded_dl060_runs": {"runs_compared": len(_recorded_pairs(rows)),
+                                "columns_equal": list(RECORDED_COLUMNS),
+                                "duplicates_differ_known_since_dl095": duplicates["known"]},
         "total_wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip
     (args.out / "s06_h4_meta.json").write_text(json.dumps(meta, indent=2) + "\n")

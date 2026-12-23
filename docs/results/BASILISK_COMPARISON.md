@@ -82,7 +82,7 @@ The production run reproduces DL-083's recorded result exactly: 20.0177 → 9.20
 
 ## Limits
 
-- **This checks the implementation, not the physics.** Both codes ran the same models by construction: USSA 1976, a cannonball drag model and J2 only. Whether those models represent the real atmosphere and gravity field is outside this comparison. Storm-time density (NRLMSIS 2.0, DL-085) was not compared; Basilisk's MSIS module is NRLMSISE-00.
+- **This checks the implementation, not the physics.** Both codes ran the same models by construction: USSA 1976, a cannonball drag model and J2 only. Whether those models represent the real atmosphere and gravity field is outside this comparison. Storm-time density (NRLMSIS 2.0, DL-085) was not compared; Basilisk's MSIS module is NRLMSISE-00. *(2026-12-22: compared afterwards, density only, in [`MSIS_BASILISK.md`](MSIS_BASILISK.md).)*
 - **One orbit, one formation and one 8-day window,** with a single ballistic coefficient pair.
 - **Basilisk was configured to match AstraMesh** in its frame, constants and atmosphere. Its own defaults, such as `createEarth`'s μ and R, the GGM03S field files and SPICE orientation, were not used, so this is not a comparison with Basilisk as it is usually run.
 - **No control cases** (formation keeping) and no Vizard, as decided in DL-116.

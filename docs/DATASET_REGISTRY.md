@@ -1,6 +1,6 @@
 # Dataset Registry
 
-> **Owner:** Abdullah Muzher · **Status:** Phase 4: five bounded datasets downloaded and pinned (DS-02, DS-06, DS-07; forecast training data DS-08, DS-09); Phase 5: DS-10 (MSIS drivers); Phase 6: DS-11, DS-12 (held-out GOES-18 and OMNI series); GloTEC and COSMIC-2 left out of Phase 4 (DL-071) · **Spec:** §8 · **Last updated:** 2026-11-17
+> **Owner:** Abdullah Muzher · **Status:** Phase 4: five bounded datasets downloaded and pinned (DS-02, DS-06, DS-07; forecast training data DS-08, DS-09); Phase 5: DS-10 (MSIS drivers); Phase 6: DS-11, DS-12 (held-out GOES-18 and OMNI series); GloTEC and COSMIC-2 left out of Phase 4 (DL-071) · **Spec:** §8 · **Last updated:** 2026-12-23
 
 ## Rules (spec §8.2)
 
@@ -358,7 +358,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`opssat_score_sensor.json`](../configs/data/opssat_score_sensor.json) | DS-02 | calibrated anomaly probabilities of test segments, by true label | `scripts/data/make_score_sensor.py` (DL-066) | `a7a28cbe22e2bd93a651fb4e7f2da5d14849ca2d65c10933c63fc26833d958de` | OPS-SAT-AD |
 | [`demo_trace.json`](results/demo_trace.json) | DS-08, DS-09 (via `fold_mar23_2024_series.json`) | 23 – 24 Mar 2024 trace: measured flux and SYM-H-based cutoff with simulated states | `scripts/experiments/demo_trace.py` (design DL-125; recorded DL-127) | `e813e55323869f0eb15f795378eab0db26641ac71cf9b87bd4cf02b812956ff4` | OMNI, GOES |
 | [`storm_diagnostics.json`](results/storm_diagnostics.json) | DS-08, DS-09 (via the fold series) | protection diagnostics with measured flux at onsets | `scripts/experiments/storm_diagnostics.py` (recorded DL-108) | `ea71a70361d0d61aab2f755826658723a94382a64de1621cf34086b7fd3ebe1a` | OMNI, GOES |
-| [`figures/`](figures/README.md) F1, F9; [`media/`](media/README.md) MP4 and PNG | DS-07 – DS-09 | plots and video of measured flux and SYM-H | `scripts/figures/make_figures.py`, `scripts/figures/make_demo.py` (design DL-125, code DL-126, recorded DL-127) | not hashed (not byte-reproducible) | OMNI, GOES |
+| [`figures/`](figures/README.md) F1, F9; [`media/`](media/README.md) MP4, PNG and GIF | DS-07 – DS-09 | plots, video and animation of measured flux and SYM-H | `scripts/figures/make_figures.py`, `scripts/figures/make_demo.py` (design DL-125, code DL-126, recorded DL-127), `scripts/figures/make_globe.py` | not hashed (not byte-reproducible) | OMNI, GOES |
 
 **Notes:**
 - `negative_results.json` holds no measured values, so it is not listed.

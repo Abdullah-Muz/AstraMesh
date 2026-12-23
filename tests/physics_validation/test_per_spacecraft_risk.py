@@ -30,6 +30,7 @@ from astramesh.dynamics.geomagnetic import (
 )
 from astramesh.faults.schedule import Fault, FaultSchedule
 from astramesh.forecast.access import CutoffModel, forward_window_max
+from astramesh.scenarios import nominal_operations
 from astramesh.scenarios.nominal_operations import OperationsRun, run_nominal_operations
 
 ROOT = Path(__file__).parents[2]
@@ -294,3 +295,36 @@ def test_rk06_outage_starves_only_the_listed_spacecraft() -> None:
     st_out = out.summary["storm"]
     unprotected = st_out["hazard_s"]["sc01"] - st_out["protected_in_hazard_s"]["sc01"]
     assert unprotected > 0.0
+
+
+def test_rk05_missing_forecast_stays_invalid_on_a_track_below_the_cutoff(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A track that stays below the cutoff turns a *known* flux into zero risk, not a missing
+    one: every spacecraft sees one unbroken invalid episode and enters STORM_WATCH."""
+    monkeypatch.setattr(nominal_operations, "replay_risks", lambda *a, **k: (None, 0.1, 0.1))
+    raw = _s11(duration_s=7200)
+    raw["environment"]["replay"]["access"] = {"horizon_s": 600.0}  # shorter than a cap gap
+    cfg = parse_scenario(raw)
+    assert isinstance(cfg, NominalOperationsScenario)
+    log = EventLog()
+    run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), log)
+    for a, tr in run.summary["protection"]["transitions"].items():
+        assert [(x["to"], x["t_s"], x["reason"]) for x in tr] == [
+            ("STORM_WATCH", 610.0, "forecast_invalid>600s")]  # fmt: skip
+        notes = [e.data["note"] for e in log if e.kind == "supervisor_note" and e.source == a]
+        assert notes == ["forecast_invalid:radiation"]
+
+
+def test_rk04_each_agent_receives_only_its_own_risk(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The forecast service passes each spacecraft the risk for its own index (tolerance)."""
+
+    def risks(_c: Any, _s: Any, _t: int, index: int = 0) -> tuple[float, float, float]:
+        return (2.0 if index == 1 else 0.1, 0.1, 0.1)
+
+    monkeypatch.setattr(nominal_operations, "replay_risks", risks)
+    cfg = parse_scenario(_s11(duration_s=1200))
+    assert isinstance(cfg, NominalOperationsScenario)
+    run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
+    final = {a: tr[-1]["to"] for a, tr in run.summary["protection"]["transitions"].items() if tr}
+    assert final == {"sc01": "PROTECTIVE"}

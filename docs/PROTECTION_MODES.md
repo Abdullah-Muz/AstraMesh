@@ -18,7 +18,7 @@ Specify the five-mode local supervisor (`NOMINAL`, `STORM_WATCH`, `PROTECTIVE`, 
 
 ### Implemented: five-mode machine (`agents/supervisor.py`; DL-054–DL-057)
 
-The supervisor runs inside each agent, at the start of every `payload_command`. Science may run only in **NOMINAL** and **STORM_WATCH**. Plans, catalogues and messages cannot change the mode; only the agent's own housekeeping and risk forecast can.
+The supervisor runs inside each agent, at the start of every `payload_command`. Science may run only in **NOMINAL** and **STORM_WATCH**. Plans, catalogues and messages cannot change the mode; only the agent's own housekeeping and risk forecast can. *(2026-12-22, DL-146: the experiment-only setting `supervisor.enabled: false` makes the supervisor a logged shadow for the H4 comparison; it is on by default and in every baseline.)*
 
 **Inputs:**
 - own battery and critical flags;
@@ -36,7 +36,7 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 | RECOVERY → PROTECTIVE | valid radiation ≥ 1.0 |
 | RECOVERY → NOMINAL | ≥ 5 min in RECOVERY and checks pass: battery ≥ 20% reserve, navigation fix < 60 s old, a peer heard < 90 s ago (if any is believed up) |
 
-**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode.
+**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-22, DL-154: this holds for the exits of PROTECTIVE and STORM_WATCH. RECOVERY → NOMINAL does not look at forecast validity, as the table shows, so a spacecraft can leave RECOVERY while its radiation input is invalid.)*
 
 **Side effects:**
 - STORM_WATCH sends status every 10 s; science continues.
@@ -45,6 +45,7 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 **Tests:**
 - every guard;
 - property tests: SAFE always wins; SAFE and PROTECTIVE exit only via RECOVERY; PROTECTIVE is never entered straight from NOMINAL; the payload runs only in science modes;
+- dwell restarts, exact thresholds, the SAFE exit without battery telemetry, and the RECOVERY checks one by one (added 2026-12-22, DL-154);
 - no chatter under 3 h of jitter;
 - arbitrary messages and plan uplinks cannot reactivate a protected payload;
 - scenario truth check `payload_steps_in_protected_modes` = 0.

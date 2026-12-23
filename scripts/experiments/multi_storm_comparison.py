@@ -32,7 +32,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from handover_comparison import FROZEN  # noqa: E402
+from handover_comparison import FROZEN, storm_columns  # noqa: E402
 from storm_replay_comparison import scenario_config  # noqa: E402
 
 STORMS = {  # name -> run epoch (window start + 10 min, first record available at t = 0)
@@ -81,13 +81,11 @@ def run_one(job: tuple[str, str, str, int]) -> dict[str, Any]:
     t0 = time.perf_counter()
     log = EventLog()
     run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), log)
-    s, st = run.summary, run.summary.get("storm", {})
+    s = run.summary
     pri = {t.task_id: t.priority for t in run.catalog}
     u = s["operations"]["utility"]
     dup = sum(pri[g.task_id] for g in run.segments if g.outcome == "duplicate")
     kinds = [e.kind for e in log]
-    hz = st.get("hazard_s", {})
-    unprot = {a: hz[a] - st["protected_in_hazard_s"][a] for a in hz}
     prot = {a: sum(m.get(k, 0.0) for k in ("PROTECTIVE", "RECOVERY"))
             for a, m in s["protection"]["time_in_mode_s"].items()}  # fmt: skip
     return {
@@ -97,9 +95,7 @@ def run_one(job: tuple[str, str, str, int]) -> dict[str, Any]:
         "n_duplicates": s["operations"]["n_duplicates"],
         "tasks_taken_over": kinds.count("task_taken_over"),
         "window_releases": kinds.count("window_release"),
-        "hazard_s": sum(hz.values()), "unprotected_hazard_s": sum(unprot.values()),
-        "unprotected_by_sc": json.dumps(unprot, sort_keys=True),
-        "exposure_s": sum(st["exposed_s"].values()) if st else 0.0,
+        **storm_columns(s),
         "protected_s": sum(prot.values()),
         "payload_steps_in_protected_modes": sum(
             s["protection"]["payload_steps_in_protected_modes"].values()),

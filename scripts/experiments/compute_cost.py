@@ -21,8 +21,8 @@ This script reruns recorded configurations unchanged and measures them; nothing 
   (peak). It is whole-process memory and includes the simulator. (A spawned child's
   ``ru_maxrss`` cannot fall below the parent's RSS at spawn; the parent is smaller than
   a worker after its imports.)
-* **Unchanged behaviour.** Each run's utility, completions, messages and bytes, and its
-  config hash, must equal the recorded run's (``fault_comparison.csv``,
+* **Unchanged behaviour.** Each run's utility, completions, duplicates, messages and bytes,
+  and its config hash, must equal the recorded run's (``fault_comparison.csv``,
   ``handover_runs.csv``). The S00 loss runs were recorded in Phase 2, before fields
   were renamed to ``*_fraction`` / ``*_probability`` (DL-067), so for
   ``s00_loss_comparison.csv`` the hash is not compared. Phase 3 also added
@@ -30,7 +30,8 @@ This script reruns recorded configurations unchanged and measures them; nothing 
   (DL-052, DL-055), so their bytes must equal the recorded bytes plus 36 per status
   message (B0's message count, since B0 sends only status messages). B3 +
   timeout and B4 at 30 % loss have no recorded run, so their repeats must agree with
-  each other instead. Any mismatch stops the script.
+  each other instead. Any mismatch stops the script, except the duplicates of B4 in S10
+  (none since DL-095, where DL-060 recorded 4 - 9), which the meta file lists.
 
 Configurations (seed 1): S00 at the base 1 % loss under B0 - B4; S01 and S10 under
 B3 + timeout and B4 (``fault_comparison.py``); S00 at 30 % loss under all six
@@ -173,6 +174,7 @@ def run_one(job: Job) -> dict[str, Any]:
         "case": case, "method": method, "repeat": rep,
         "utility": run.summary["operations"]["utility"],
         "n_completed": run.summary["operations"]["n_completed"],
+        "n_duplicates": run.summary["operations"]["n_duplicates"],
         "messages_sent": run.summary["network"]["sent"],
         "bytes_sent": run.summary["network"]["bytes_sent"],
         "config_hash": cfg.config_hash(),
@@ -187,7 +189,7 @@ def run_one(job: Job) -> dict[str, Any]:
     for k, xs in by_kind.items():
         row[f"{k}_cpu_s"] = round(sum(xs) / 1e9, 3)
         row[f"{k}_calls"] = len(xs)
-        row[f"{k}_ms_max"] = round(max(xs, default=0) / 1e6, 3)
+        row[f"{k}_ms_max"] = round(max(xs) / 1e6, 3) if xs else ""  # never called
     return row | {
         "ground_plan_cpu_s": round(sum(ground) / 1e9, 3),
         "rss_baseline_mb": round(rss_base, 1),
@@ -199,6 +201,7 @@ def run_one(job: Job) -> dict[str, Any]:
 
 
 BEHAVIOUR = ("utility", "n_completed", "messages_sent", "bytes_sent")
+COMPARED = (*BEHAVIOUR, "n_duplicates", "config_hash")
 
 
 def _recorded() -> dict[tuple[str, str], dict[str, str]]:
@@ -211,7 +214,8 @@ def _recorded() -> dict[tuple[str, str], dict[str, str]]:
 
     def pick(r: dict[str, str], *, with_hash: bool) -> dict[str, str]:
         keys = BEHAVIOUR + (("config_hash",) if with_hash else ())
-        return {k: str(int(float(r[k]))) if k != "config_hash" else r[k] for k in keys}
+        want = {k: str(int(float(r[k]))) if k != "config_hash" else r[k] for k in keys}
+        return want | {"n_duplicates": r["n_duplicates"]}
 
     for r in rows("fault_comparison.csv"):
         if r["seed"] == "1" and (
@@ -233,15 +237,34 @@ def _recorded() -> dict[tuple[str, str], dict[str, str]]:
     return rec
 
 
+def known_duplicates(r: dict[str, Any], recorded: str) -> bool:
+    """B4 in S10 has no duplicates since DL-095; DL-060, recorded before, has 4 - 9."""
+    return (r["case"], r["method"], r["n_duplicates"]) == ("S10", "rule_b4", 0) and recorded != "0"
+
+
+def known_differences(rows: list[dict[str, Any]]) -> dict[str, list[int]]:
+    """Runs whose duplicates differ from the recorded ones for the known reason, as
+    case/method/repeat: [recorded, now]. ``check`` reports every other difference."""
+    rec, out = _recorded(), {}
+    for r in rows:
+        was = rec.get((r["case"], r["method"]), {}).get("n_duplicates")
+        if was is not None and known_duplicates(r, was):
+            out[f"{r['case']}/{r['method']}/{r['repeat']}"] = [int(was), r["n_duplicates"]]
+    return out
+
+
 def check(rows: list[dict[str, Any]]) -> list[str]:
-    """Each run equals its recorded run; unrecorded configurations agree across repeats."""
+    """Each run equals its recorded run, except for the duplicates in ``known_differences``;
+    unrecorded configurations agree across repeats."""
     rec, bad = _recorded(), []
     groups: dict[tuple[str, str], set[tuple[str, ...]]] = defaultdict(set)
     for r in rows:
-        groups[(r["case"], r["method"])].add(tuple(str(r[k]) for k in (*BEHAVIOUR, "config_hash")))
+        groups[(r["case"], r["method"])].add(tuple(str(r[k]) for k in COMPARED))
         want = rec.get((r["case"], r["method"]))
         if want is None:
             continue
+        if known_duplicates(r, want["n_duplicates"]):
+            want = want | {"n_duplicates": "0"}
         got = {k: str(r[k]) for k in want}
         if got != want:
             bad.append(f"{r['case']} {r['method']} rep {r['repeat']}: {got} != recorded {want}")
@@ -264,7 +287,10 @@ def summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                                "utility": sel[0]["utility"],
                                **{f"{k}_calls": sel[0][f"{k}_calls"] for k in KINDS}}  # fmt: skip
         for m in SUMMED:
-            xs = [float(r[m]) for r in sel]
+            xs = [float(r[m]) for r in sel if r[m] != ""]
+            if not xs:  # an entry point that was never called has no longest call
+                rec.update({f"{m}_{x}": "" for x in ("median", "min", "max")})
+                continue
             rec[f"{m}_median"] = round(statistics.median(xs), 4)
             rec[f"{m}_min"] = round(min(xs), 4)
             rec[f"{m}_max"] = round(max(xs), 4)
@@ -321,6 +347,7 @@ def main() -> int:
         "config_hashes": {f"{r['case']}/{r['method']}": r["config_hash"]
                           for r in rows if r["repeat"] == 1},
         "checked_against_recorded": sorted({f"{c}/{m}" for c, m in _recorded()}),
+        "duplicates_differ_known_since_dl095": known_differences(rows),
         "total_wall_s": round(time.perf_counter() - t0, 1),
         "note": ("measured on one machine in Python; CPU and memory are not portable and "
                  "not representative of flight processors; rss is whole-process"),

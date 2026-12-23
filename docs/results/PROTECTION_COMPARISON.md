@@ -24,7 +24,7 @@ Every group gave the same outcome on all three seeds, so each cell below is one 
 | 23 Mar 2024 | B3 + timeout | 969 (291) | 985 (295) | 1 136 (341) | +0.0141 | 410 |
 | 23 Mar 2024 | B4 | 969 (291) | 969 (291) | 1 136 (341) | 0 | 410 |
 
-Utility with tasks completed in brackets. No run has duplicates, exposure or payload steps in protected modes.
+Utility with tasks completed in brackets. No run has duplicates or payload steps in protected modes. Exposure is 50 s in every storm run on 18 Jul 2023, the same in both arms, and 0 on the other three storms; it is not evaluated in QUIET. *(Corrected 2026-12-23: this said that no run has exposure. The recorded file and the verdicts are unchanged.)*
 
 | Planner | Pooled gain | 95 % t-interval | Wilcoxon p | Worst extra unprotected | Verdict |
 |---|---|---|---|---|---|

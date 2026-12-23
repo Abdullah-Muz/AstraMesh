@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-11 from clean commit `45430aa` (`git_dirty: false`). Phase 5 increment 3 (DL-090, DL-091, DL-092, DL-093). Agents with the protection supervisor; position-based access is a model, not a measurement. Approved by the owner 2026-11-11.
 
+> **Note, 2026-12-23 (DL-155).** Recorded before the B4 correction of DL-094 / DL-095. At the current code, with the same configuration hashes (unrecorded, seed 1): `phase4` and `position` 372 instead of 980, `position+outage` 476 instead of 1 008, `position+tolerances` 1 115 instead of 1 122, `main` 1 129 instead of 1 136, and no duplicates in these cases. The five `main/…` sensitivity cases were not repeated. Modes, hazard and the handover-opportunity counts do not depend on this. Finding 1's "utility 980" and finding 5 describe the earlier B4.
+
 ## Setup
 
 - **Base:** the Phase 4 S11 setup (`scripts/experiments/storm_replay_comparison.py`): S00 moved to 8 May 2024 00:10 UT, 690 600 s; forecast P-B median; planner B4; seed 1. Modes depend on the planner only through recovery peer contact.

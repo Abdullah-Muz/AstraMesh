@@ -81,6 +81,12 @@ def scenario_config(variant: str, planner: str, seed: int, sha: str) -> dict[str
     return cfg
 
 
+def storm_total(summary: dict[str, Any], key: str) -> float | str:
+    """Storm truth metric ``key`` summed over the spacecraft; "" where the run evaluated none
+    (no storm input, as in QUIET), never 0."""
+    return float(sum(summary["storm"][key].values())) if "storm" in summary else ""
+
+
 def run_one(job: tuple[str, str, int, str]) -> dict[str, Any]:
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
@@ -94,7 +100,6 @@ def run_one(job: tuple[str, str, int, str]) -> dict[str, Any]:
     run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
     wall = time.perf_counter() - t0
     o, p = run.summary["operations"], run.summary["protection"]
-    st = run.summary.get("storm", {})
     modes = p["time_in_mode_s"]
     row: dict[str, Any] = {
         "variant": variant, "planner": planner, "seed": seed,
@@ -108,7 +113,7 @@ def run_one(job: tuple[str, str, int, str]) -> dict[str, Any]:
         "confirmed_while_available": run.summary["health"]["confirmed_while_available"],
     }  # fmt: skip
     for k in STORM:
-        row[k] = sum(st[k].values()) if st else ""
+        row[k] = storm_total(run.summary, k)
     row.update({"config_hash": cfg.config_hash(), "wall_s": round(wall, 2)})
     return row
 

@@ -1,6 +1,7 @@
-"""MP4 demonstration (DL-125, DL-126): the traced run reuses the recorded configuration, the
-window and coordinate helpers, and the renderer draws frames from a small synthetic trace
-without ffmpeg. When the recorded trace is committed, it must carry the recorded hash."""
+"""MP4 demonstration (DL-125, DL-126) and 3D animation: the traced run reuses the recorded
+configuration, the window and coordinate helpers, and the renderers draw frames from a small
+synthetic trace without ffmpeg. When the recorded trace is committed, it must carry the
+recorded hash."""
 
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+from PIL import Image
 
 from astramesh.core.config import parse_scenario
 
@@ -43,9 +45,9 @@ def _demo_mod() -> ModuleType:
 
 def test_trace_reuses_the_recorded_configuration() -> None:
     m = _trace_mod()
-    want_hash, want_utility = m.recorded()
-    assert parse_scenario(m.config()).config_hash() == want_hash
-    assert want_utility == 969  # DL-124: phase5 / mar23_2024 / baseline, B4, seed 1
+    want = m.recorded()
+    assert parse_scenario(m.config()).config_hash() == want["config_hash"]
+    assert want["utility"] == "969"  # DL-124: phase5 / mar23_2024 / baseline, B4, seed 1
 
 
 def test_window_starts_before_the_onset_and_is_clipped() -> None:
@@ -106,15 +108,44 @@ def test_renderer_draws_every_frame_and_a_still(tmp_path: Path) -> None:
     assert out.stat().st_size > 10_000
 
 
+def _globe_mod() -> ModuleType:
+    return _load("scripts/figures/make_globe.py", "make_globe")
+
+
+def test_globe_renders_a_gif_with_one_frame_per_trace_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    g = _globe_mod()
+    trace = _synthetic() | {"altitude_km": 525.0}
+    t = trace["frames"]["t_s"]
+    monkeypatch.setattr(g, "START_S", t[0])
+    monkeypatch.setattr(g, "STOP_S", t[-1])
+    out = tmp_path / "globe.gif"
+    assert g.render(trace, out) == len(t)  # one frame has no flux value
+    with Image.open(out) as im:
+        assert im.size == (g.WIDTH, g.HEIGHT)
+        assert getattr(im, "n_frames", 1) == len(t)
+
+
+def test_committed_globe_gif_matches_the_script() -> None:
+    g = _globe_mod()
+    trace = g.load()
+    assert set(g.frame_times()) <= set(trace["frames"]["t_s"])  # recorded frames only
+    assert g.GIF.stat().st_size < 4_500_000
+    with Image.open(g.GIF) as im:
+        assert im.size == (g.WIDTH, g.HEIGHT)
+        assert getattr(im, "n_frames", 1) == len(g.frame_times())
+
+
 def test_committed_trace_matches_the_recorded_run() -> None:
     path = ROOT / "docs/results/demo_trace.json"
     if not path.exists():
         pytest.skip("trace not recorded yet (DL-126 order: code, then the recorded trace)")
     m = _trace_mod()
     trace = json.loads(path.read_text())
-    want_hash, want_utility = m.recorded()
-    assert trace["config_hash"] == want_hash
-    assert trace["utility"] == want_utility
+    want = m.recorded()
+    assert trace["config_hash"] == want["config_hash"]
+    assert str(trace["utility"]) == want["utility"]
     assert trace["git_dirty"] is False
     keys = set(_synthetic()["frames"])
     assert set(trace["frames"]) == keys

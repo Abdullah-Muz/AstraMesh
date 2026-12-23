@@ -33,7 +33,7 @@ def _risks(
     return {"radiation": rad, "navcomms": nav, "orbital": orb}
 
 
-def _feed(sup: Supervisor, t: int, *, batt: float = 0.8, flags: tuple[str, ...] = (),
+def _feed(sup: Supervisor, t: int, *, batt: float | None = 0.8, flags: tuple[str, ...] = (),
           risks: dict[str, float | None] | None = None, enabled: bool = True,
           checks: bool = True) -> str:  # fmt: skip
     sup.update(t, battery_fraction=batt, critical_flags=flags,
@@ -139,6 +139,93 @@ def test_brief_noise_does_not_chatter() -> None:
     assert [h[2] for h in s.history] == [STORM_WATCH, PROTECTIVE]
 
 
+def _to_safe_exit_dwell(sup: Supervisor) -> int:
+    """SAFE on a critical flag, then 300 s of the 600 s exit dwell; return the next time."""
+    _feed(sup, 0, flags=("F1",))
+    t = _run(sup, STEP, 30, batt=0.6)
+    assert sup.mode == SAFE
+    return t
+
+
+def test_critical_flag_returning_in_safe_restarts_the_exit_dwell() -> None:
+    s = _sup()
+    t = _to_safe_exit_dwell(s)
+    _feed(s, t, batt=0.6, flags=("F1",))
+    t = _run(s, t + STEP, 60, batt=0.6)
+    assert s.mode == SAFE
+    assert _feed(s, t, batt=0.6) == RECOVERY
+
+
+@pytest.mark.parametrize("batt", [0.49, None])
+def test_battery_below_exit_level_or_unknown_restarts_the_safe_exit_dwell(
+    batt: float | None,
+) -> None:
+    s = _sup()
+    t = _to_safe_exit_dwell(s)
+    _feed(s, t, batt=batt)
+    t = _run(s, t + STEP, 60, batt=0.6)
+    assert s.mode == SAFE
+    assert _feed(s, t, batt=0.6) == RECOVERY
+
+
+def test_safe_is_not_left_without_battery_telemetry() -> None:
+    s = _sup()
+    _feed(s, 0, flags=("F1",))
+    _run(s, STEP, 200, batt=None)
+    assert s.mode == SAFE
+
+
+def test_calm_time_in_storm_watch_does_not_count_towards_protective_release() -> None:
+    s = _sup()
+    _feed(s, 0, risks=_risks(nav=0.7))
+    t = _run(s, STEP, 170, risks=_risks(rad=0.4))  # 28 min calm in STORM_WATCH
+    assert _feed(s, t, risks=_risks(rad=1.2)) == PROTECTIVE
+    t = _run(s, t + STEP, 180, risks=_risks(rad=0.4))
+    assert s.mode == PROTECTIVE  # 30 min below release needed from here
+    assert _feed(s, t, risks=_risks(rad=0.4)) == RECOVERY
+
+
+def test_brief_radiation_rise_restarts_the_protective_release_dwell() -> None:
+    s = _sup()
+    _feed(s, 0, risks=_risks(rad=1.2))
+    t = _run(s, STEP, 170, risks=_risks(rad=0.5))
+    _feed(s, t, risks=_risks(rad=0.9))  # above release, below protect
+    t = _run(s, t + STEP, 180, risks=_risks(rad=0.5))
+    assert s.mode == PROTECTIVE
+    assert _feed(s, t, risks=_risks(rad=0.5)) == RECOVERY
+
+
+def test_invalid_time_is_counted_per_episode() -> None:
+    s = _sup()
+    t = _run(s, 0, 40, risks=_risks(nav=None))
+    _feed(s, t)  # valid again
+    t = _run(s, t + STEP, 61, risks=_risks(nav=None))  # exactly 600 s in this episode
+    assert s.mode == NOMINAL
+    assert _feed(s, t, risks=_risks(nav=None)) == STORM_WATCH
+    assert len(s.notes) == 2  # one note per episode
+
+
+def test_thresholds_at_their_exact_values() -> None:
+    """DL-056: enter at >= 0.6 and >= 1.0; release only below 0.8 and below 0.5."""
+    assert _feed(_sup(), 0, risks=_risks(nav=0.6)) == STORM_WATCH
+    s = _sup()
+    assert _feed(s, 0, risks=_risks(rad=1.0)) == PROTECTIVE
+    _run(s, STEP, 400, risks=_risks(rad=0.8))
+    assert s.mode == PROTECTIVE
+    w = _sup()
+    _feed(w, 0, risks=_risks(nav=0.7))
+    _run(w, STEP, 400, risks=_risks(nav=0.5))
+    assert w.mode == STORM_WATCH
+
+
+def test_payload_is_allowed_only_in_nominal_and_storm_watch() -> None:
+    """Written out rather than compared with SCIENCE_MODES; `test_properties` rarely
+    reaches RECOVERY, which needs a long steady condition."""
+    allowed = {m: Supervisor(SupervisorSettings(), mode=m).allows_payload() for m in MODES}
+    assert allowed == {NOMINAL: True, STORM_WATCH: True, PROTECTIVE: False, RECOVERY: False,
+                       SAFE: False}  # fmt: skip
+
+
 inputs = st.lists(
     st.tuples(
         st.one_of(st.none(), st.floats(0.0, 1.0)),
@@ -170,6 +257,47 @@ def test_properties(
         assert not (old == PROTECTIVE and new == NOMINAL)  # PROTECTIVE exits via RECOVERY
         assert not (new == PROTECTIVE and old == NOMINAL)  # always via STORM_WATCH
         assert t >= 0
+
+
+held = st.lists(
+    st.tuples(
+        st.integers(1, 200),  # steps for which the input is held (up to 2000 s)
+        st.sampled_from([0.8, 0.8, 0.8, 0.3, 0.05, None]),
+        st.sampled_from([(), (), (), ("F1",)]),
+        st.sampled_from([0.1, 0.5, 0.79, 0.8, 0.9, 1.0, 1.5, None]),
+        st.sampled_from([0.1, 0.1, 0.7, None]),
+        st.booleans(),
+    ),
+    max_size=20,
+)
+
+
+@settings(max_examples=200)
+@given(held)
+def test_properties_with_held_inputs(
+    seq: list[tuple[int, float | None, tuple[str, ...], float | None, float | None, bool]],
+) -> None:
+    """`test_properties` changes every input at each step, so dwells rarely complete and
+    RECOVERY is rarely reached. Here each input is held, and the exits are checked as well."""
+    s = _sup()
+    t, below_release = 0, 0
+    for n, batt, flags, rad, nav, checks in seq:
+        for _ in range(n):
+            before = s.mode
+            s.update(t, battery_fraction=batt, critical_flags=flags, risks=_risks(rad, nav),
+                     forecast_enabled=True, recovery_checks_ok=checks)  # fmt: skip
+            below_release = below_release + 1 if rad is not None and rad < 0.8 else 0
+            if flags or (batt is not None and batt <= 0.10):
+                assert s.mode == SAFE
+            if s.mode in (PROTECTIVE, RECOVERY, SAFE):
+                assert not s.allows_payload()
+            if before == SAFE:
+                assert s.mode in (SAFE, RECOVERY)
+            if before == PROTECTIVE:
+                assert s.mode in (PROTECTIVE, SAFE, RECOVERY)
+                if s.mode == RECOVERY:  # 30 min of valid radiation below release, no less
+                    assert below_release > 180
+            t += STEP
 
 
 @pytest.mark.parametrize(

@@ -7,6 +7,10 @@ AstraMesh is an independent, public-methods computational research project. It i
 > **Project status: Phases 1–6 complete; Gate P6 signed off 2026-11-16 ([`docs/results/GATE_P6.md`](docs/results/GATE_P6.md)). v2.0.3 (Phases 1–6, with maintenance) is released ([`CHANGELOG.md`](CHANGELOG.md)).**
 > **Read first: the technical report, [`docs/REPORT.md`](docs/REPORT.md).** It sets out the question, the simulated system, the data, the methods and every result with its interval, the negative results, related work and limitations.
 
+![Animated globe: four simulated spacecraft cross the northern polar cap as the 23 March 2024 solar storm begins and switch from nominal to protective mode](docs/media/astramesh_3d_storm.gif)
+
+*The onset of the 23 March 2024 solar storm. The spacecraft are simulated and the radiation is measured GOES-18 proton flux. The spacing between spacecraft is drawn 50 times wider than the real 20 km ([about this animation](docs/media/README.md#3d-storm-animation)).*
+
 The repository contains:
 
 - **Dynamics.** Validated truth dynamics for a four-spacecraft formation: two-body, J2 and atmospheric drag, with physics acceptance tests and a Basilisk cross-check.
@@ -37,7 +41,8 @@ The specification defines five testable hypotheses (H1–H5) covering fault-awar
 Inside the simulation (details, intervals and sources in [`docs/REPORT.md`](docs/REPORT.md)):
 
 - **Reconciliation preserves science.** When one or two spacecraft are lost, CBBA with a health timeout and the rule-based redistribution keep all observable science, where a static schedule keeps 0.81 (one lost) or 0.68 (two lost). On six held-out storms, removing task reconciliation costs about 6 % of quiet-period utility, and both intervals exclude zero.
-- **Protection buys hazard reduction cheaply.** The supervisor's forecast, look-ahead and hysteresis each prevent unprotected hazard on some storms, at a science cost whose interval includes zero.
+- **Protection reduces hazard at a price.** On six held-out storms the supervisor costs B3 + timeout and B4 about 12 % of quiet-period utility ([`STORM_FOLLOWUPS.md`](docs/results/STORM_FOLLOWUPS.md)). Its forecast, look-ahead and hysteresis each prevent unprotected hazard on some storms, at an added cost whose interval includes zero.
+- **B4 has a known weakness.** If every spacecraft enters protection in the same 10 s step, B4 loses all its remaining tasks; the ownership re-sync avoids it in the case tested ([`REPORT.md`](docs/REPORT.md) §8).
 - **The candidates did not beat the baseline.** The two methods proposed for coordinating protection across the formation (forecast handover and shorter protection) were frozen after tuning and did not improve on the baseline, either on their Phase 5 test storms or on six storms from June 2024 – January 2026 that no method had seen.
 - **The remaining losses are explained.**
   - A close formation crosses each hazard region together, so a free peer is rare.
@@ -68,8 +73,8 @@ Reinforcement learning is **optional**, not a requirement. ML is used for predic
 | Parameter | Starting value | Status |
 |---|---|---|
 | Spacecraft | 4 × 6U CubeSat-class abstractions | Approved |
-| Orbit | ~525 km near-circular LEO, 97.5° inclination | Provisional — requires J2 validation |
-| Formation | Along-track ("string-of-pearls"), ~20 km spacing | Provisional |
+| Orbit | ~525 km near-circular LEO, 97.5° inclination | Provisional in the specification; checked under J2 and read as mean elements (DL-026, DL-027) |
+| Formation | Along-track ("string-of-pearls"), ~20 km spacing | Provisional in the specification; drift checked under J2 (DL-027) |
 | Science | Simplified dual-frequency GNSS/TEC observation scheduling | Approved — a scheduling abstraction, not RO retrieval or tomography |
 
 All physical and numerical parameters are starting points that must be validated; see §3 of the specification.
@@ -86,7 +91,7 @@ All physical and numerical parameters are starting points that must be validated
 | Atmosphere | USSA 1976 (built in); NRLMSIS 2.0 through `pymsis` (`atmosphere` group, DL-084) |
 | Data | h5py for the GOES netCDF-4 files (`data` group, DL-068) |
 | Machine learning | scikit-learn; PyOD, xgboost-cpu and CPU-only PyTorch for the anomaly benchmark (`ml` group, DL-064) |
-| Visualization | Matplotlib; ffmpeg through `imageio-ffmpeg` for the video only (`viz` group, not installed by default, DL-125) |
+| Visualization | Matplotlib and its dependency Pillow (GIF); ffmpeg through `imageio-ffmpeg` for the video only (`viz` group, not installed by default, DL-125) |
 | Validation | Basilisk 2.12.2 in its own environment, [`tools/basilisk/`](tools/basilisk/) (DL-116) |
 | Testing | pytest, Hypothesis, ruff, mypy (strict) |
 
@@ -151,8 +156,9 @@ uv run astramesh run configs/experiments/nominal_ops_b3_24h.yaml --out results/o
 uv run python scripts/data/fetch_data.py                              # pinned external data
 uv run python scripts/experiments/heldout_comparison.py --out <dir>   # e.g. the held-out storms
 
-# Report figures and the demonstration video, from committed results only
+# Report figures, the 3D animation and the demonstration video, from committed results only
 uv run python scripts/figures/make_figures.py
+uv run python scripts/figures/make_globe.py
 uv run --group viz python scripts/figures/make_demo.py   # optional ffmpeg group (GPL build, external encoder)
 ```
 
@@ -162,7 +168,7 @@ A run writes `events.jsonl`, `summary.json`, `config.resolved.json`, and a prove
 
 | Phase | Focus | Status |
 |---|---|---|
-| 0 | Research and reproducibility foundation | Complete except the Priority A full-text literature review (in parallel; see [`docs/ROADMAP.md`](docs/ROADMAP.md)) |
+| 0 | Research and reproducibility foundation | Complete except the Priority A full-text literature review (8 of 10 items read; see [`docs/ROADMAP.md`](docs/ROADMAP.md)) |
 | 1 | Validated four-spacecraft dynamics and mission geometry | Complete (Gate P1 signed off 2026-11-03) |
 | 2 | Decentralized nominal science operations | Complete (Gate P2 signed off 2026-11-03) |
 | 3 | Deterministic faults and protection supervisor | Complete (Gate P3 signed off 2026-11-04) |
@@ -174,7 +180,7 @@ Each phase has explicit exit gates defined in specification §13.
 
 ## Scope and integrity
 
-AstraMesh is a **simulation and research project**. It is **not** a real satellite constellation, flight software, a flight-validated system, or a NASA/ESA collaboration. It claims no novel algorithm: the one candidate contribution showed no improvement, and the related-work comparison is incomplete (literature Priorities B – D were not reviewed). Results are reported as **simulated**, **model-based**, **measured** or **data-informed** as appropriate, and the negative results are reported as outcomes.
+AstraMesh is a **simulation and research project**. It is **not** a real satellite constellation, flight software, a flight-validated system, or a NASA/ESA collaboration. It claims no novel algorithm: the one candidate contribution showed no improvement, and the related-work comparison is incomplete (literature Priorities B – D are assistant drafts, not yet verified by the owner). Results are reported as **simulated**, **model-based**, **measured** or **data-informed** as appropriate, and the negative results are reported as outcomes.
 
 ## Repository contents
 
@@ -184,10 +190,10 @@ AstraMesh is a **simulation and research project**. It is **not** a real satelli
 | [`docs/REPORT.md`](docs/REPORT.md) | Technical report (Phase 6) |
 | [`docs/`](docs/) | Supporting documents: conventions, physics test plan, literature matrix, dataset registry, decision log, roadmap |
 | [`docs/results/`](docs/results/) | Results pages with their per-run files and meta files (commit, config and data hashes); gate write-ups |
-| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F9 and the demonstration video, drawn from committed results |
-| [`src/astramesh/`](src/astramesh/) | Python package (`core/` clock, RNG, events, config; `dynamics/` validated truth dynamics, frames, time scales; `evaluation/` runner and manifests; `science/` region access and science opportunities; `resources/` energy, storage and Δv ledgers; `agents/` isolated spacecraft agents; `faults/` simulator-side fault injection (truth only); `datasets/` pinned external-data fetch, verification and the OPS-SAT-AD loader; `anomaly/` simulator-independent anomaly-detection benchmark on real telemetry; agent-side health beliefs and the protection supervisor in `agents/`; `planning/` external allocation (B0 static, B1 centralized reference); agent-side B2 auction and B3 CBBA in `agents/`; `communications/` messages and crosslink network; `scenarios/` runnable scenarios; `visualization/` diagnostic plots) |
+| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F9, the demonstration video and the 3D animation, drawn from committed results |
+| [`src/astramesh/`](src/astramesh/) | Python package (`core/` clock, RNG, events, config; `dynamics/` validated truth dynamics, frames, time scales; `evaluation/` runner and manifests; `science/` region access and science opportunities; `resources/` energy, storage and Δv ledgers; `agents/` isolated spacecraft agents; `faults/` simulator-side fault injection (truth only); `forecast/` proton-flux forecasts, the access cutoff and storm replay; `control/` formation keeping; `datasets/` pinned external-data fetch, verification and the OPS-SAT-AD loader; `anomaly/` simulator-independent anomaly-detection benchmark on real telemetry; agent-side health beliefs and the protection supervisor in `agents/`; `planning/` external allocation (B0 static, B1 centralized reference); agent-side B2 auction and B3 CBBA in `agents/`; `communications/` messages and crosslink network; `scenarios/` runnable scenarios; `visualization/` diagnostic plots) |
 | [`scripts/studies/`](scripts/studies/) | Reference-error studies behind every physics test tolerance |
-| [`scripts/experiments/`](scripts/experiments/), [`scripts/data/`](scripts/data/), [`scripts/figures/`](scripts/figures/) | Recorded experiments, pinned-data fetch and series builders, figure and video rendering |
+| [`scripts/experiments/`](scripts/experiments/), [`scripts/data/`](scripts/data/), [`scripts/figures/`](scripts/figures/) | Recorded experiments, pinned-data fetch and series builders, figure, animation and video rendering |
 | [`tools/basilisk/`](tools/basilisk/) | Separate environment for the Basilisk cross-check |
 | [`configs/`](configs/) | Scenario configuration files (YAML) |
 | [`tests/`](tests/) | Unit, integration, and regression tests |

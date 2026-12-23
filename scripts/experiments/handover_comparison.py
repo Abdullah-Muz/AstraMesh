@@ -46,7 +46,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from storm_replay_comparison import SERIES, scenario_config  # noqa: E402
+from storm_replay_comparison import SERIES, scenario_config, storm_total  # noqa: E402
 
 #: Frozen candidate setting from the tuning run (DL-094, DL-096: handover_tuning_meta.json
 #: from clean commit a7b2046; every setting tied, so the tie rule chose it).
@@ -94,6 +94,20 @@ def config(scenario: str, forecast: str, planner: str, arm: str, seed: int,
     return raw
 
 
+def storm_columns(summary: dict[str, Any]) -> dict[str, Any]:
+    """Hazard, unprotected hazard and exposure of one run; "" where the run had no storm
+    input (QUIET and S00) and evaluated none."""
+    st = summary.get("storm", {})
+    hz = st.get("hazard_s", {})
+    unprot = {a: hz[a] - st["protected_in_hazard_s"][a] for a in hz}
+    return {
+        "hazard_s": storm_total(summary, "hazard_s"),
+        "unprotected_hazard_s": sum(unprot.values()) if st else "",
+        "unprotected_by_sc": json.dumps(unprot, sort_keys=True),
+        "exposure_s": storm_total(summary, "exposed_s"),
+    }
+
+
 def run_one(job: tuple[Any, ...]) -> dict[str, Any]:
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
@@ -106,13 +120,11 @@ def run_one(job: tuple[Any, ...]) -> dict[str, Any]:
     t0 = time.perf_counter()
     log = EventLog()
     run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), log)
-    s, st = run.summary, run.summary.get("storm", {})
+    s = run.summary
     pri = {t.task_id: t.priority for t in run.catalog}
     u = s["operations"]["utility"]
     dup = sum(pri[g.task_id] for g in run.segments if g.outcome == "duplicate")
     kinds = [e.kind for e in log]
-    hz = {a: st["hazard_s"][a] for a in st.get("hazard_s", {})}
-    unprot = {a: hz[a] - st["protected_in_hazard_s"][a] for a in hz}
     return {
         "scenario": scenario, "forecast": forecast, "planner": planner, "arm": arm,
         "seed": seed, "utility": u, "utility_dup_charged": u - dup,
@@ -122,11 +134,9 @@ def run_one(job: tuple[Any, ...]) -> dict[str, Any]:
         "tasks_taken_over": kinds.count("task_taken_over"),
         "window_releases": kinds.count("window_release"),
         "messages_sent": s["network"]["sent"], "bytes_sent": s["network"]["bytes_sent"],
-        "hazard_s": sum(hz.values()), "unprotected_hazard_s": sum(unprot.values()),
-        "unprotected_by_sc": json.dumps(unprot, sort_keys=True),
-        "exposure_s": sum(st["exposed_s"].values()) if st else 0.0,
-        "false_protection_s": sum(st["protected_outside_hazard_s"].values()) if st else 0.0,
-        "no_truth_s": sum(st["no_truth_s"].values()) if st else 0.0,
+        **storm_columns(s),
+        "false_protection_s": storm_total(s, "protected_outside_hazard_s"),
+        "no_truth_s": storm_total(s, "no_truth_s"),
         "duration_s": cfg.time.duration_s * len(s["protection"]["time_in_mode_s"]),
         "config_hash": cfg.config_hash(), "wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip

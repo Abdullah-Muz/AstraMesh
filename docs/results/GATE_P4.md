@@ -113,6 +113,7 @@ Storm week at 1 h, median forecasts, 100 pfu tolerance. Forecast skill from [`ST
    - **Protection:** most of the gain is already P-B's. P-B closes 35 of P-A's 40 min of unprotected hazard per spacecraft; P-C closes the last 5 min, at a clearly higher false-alarm ratio and 6.8 h more false protection.
    - In these two comparisons, then, what decided the value of the learned method was whether a classical method could see the signal at all.
 2. **The distributed part of the mission is not yet exercised.** In S01 the schedule's slack absorbs detection delay; in S11 all four spacecraft see the same risk and protect together, so no task can move to a peer, and the planner and message loss make no difference. A distributed mission can only gain from better beliefs or forecasts when spacecraft differ in what they see, or when schedules are tight. This is the main input to Phase 5.
+  *(Note, 2026-12-23, DL-155.)* That the planner makes no difference in S11 holds for the recorded version (`fc27fa3`). At the current code B4 loses every task left at the first protective entry (unrecorded reruns).
 3. **Safety held throughout.** 0 payload steps in protected modes and 0 confirmed-failed beliefs about an available spacecraft in all 440 health runs and all 240 S11 runs.
 
 ## Not done in Phase 4

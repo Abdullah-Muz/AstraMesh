@@ -1,6 +1,6 @@
 # Autonomy Architecture
 
-> **Owner:** Abdullah Muzher · **Status:** IMPLEMENTED — agents, messages and network (Phase 2), allocation (Phase 2), health beliefs and fault response (Phase 3); the protection supervisor is in [`PROTECTION_MODES.md`](PROTECTION_MODES.md) · **Spec:** §5, §14.1 · **Target phase:** 2 · **Last updated:** 2026-11-16
+> **Owner:** Abdullah Muzher · **Status:** IMPLEMENTED — agents, messages and network (Phase 2), allocation (Phase 2), health beliefs and fault response (Phase 3); the protection supervisor is in [`PROTECTION_MODES.md`](PROTECTION_MODES.md) · **Spec:** §5, §14.1 · **Target phase:** 2 · **Last updated:** 2026-12-23
 
 ## Purpose
 
@@ -37,7 +37,7 @@ Agents return outbound messages from `step(now)`; they never call the network, t
 |---|---|
 | `sender`, `seq` | identity; `(sender, seq)` is unique and is the duplicate key |
 | `created_ns`, `expires_ns` | integer ns since the epoch; `expires_ns > created_ns` |
-| `msg_type` | `status` (handled); `task_bid`, `task_award`, `plan_sync` (reserved, rejected as unhandled until allocation exists) |
+| `msg_type` | `status`; `task_bid` (B2, §7) and `plan_sync` (B3, §7), each rejected as unhandled by an agent that does not run that method; `task_award` (reserved, never sent) |
 | `plan_version` | the sender's plan version |
 | `payload` | read-only mapping of JSON scalars, tuples and mappings; non-finite floats rejected |
 

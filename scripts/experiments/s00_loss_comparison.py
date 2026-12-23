@@ -16,6 +16,9 @@ Outputs (in ``--out``):
 * ``s00_loss_comparison_summary.csv`` - per (method, loss): mean, sd, 95% t-interval
 * ``s00_loss_comparison_meta.json`` - git commit, lockfile hash, base config hash, settings
 
+``settle_s`` is the last plan change by any agent. It is empty when no agent changed its
+plan (B0 and B1, whose plans arrive by uplink); the recorded files of 2026-11-03 write 0.
+
 Wall-clock time is the only non-deterministic column and is reported separately.
 Not a research result: S00 has no faults; this characterises the baselines.
 """
@@ -87,7 +90,7 @@ def run_one(job: tuple[str, float, int, float]) -> dict[str, Any]:
         "n_unassigned": len(o["unassigned"]),
         "messages_sent": net["sent"],
         "bytes_sent": net["bytes_sent"],
-        "settle_s": max(settle) if settle else 0.0,
+        "settle_s": max(settle) if settle else "",
         "privileged_information": o["privileged_information"],
         "catalog_sha256": hashlib.sha256(json.dumps(catalog).encode()).hexdigest(),
         "config_hash": cfg.config_hash(),
@@ -104,8 +107,11 @@ def summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 continue
             rec: dict[str, Any] = {"method": method, "loss": loss, "n_runs": len(sel)}
             for m in METRICS:
-                xs = [float(r[m]) for r in sel]
+                xs = [float(r[m]) for r in sel if r[m] != ""]
                 n = len(xs)
+                if n == 0:  # no value in these runs
+                    rec.update({f"{m}_{k}": "" for k in ("mean", "sd", "ci95_lo", "ci95_hi")})
+                    continue
                 mean = sum(xs) / n
                 sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / (n - 1)) if n > 1 else 0.0
                 half = float(stats.t.ppf(0.975, n - 1)) * sd / math.sqrt(n) if n > 1 else 0.0

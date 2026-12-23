@@ -16,10 +16,13 @@ Per run: utility, tasks completed, duplicates, bytes sent, the tasks whose four 
 views disagree at the end ("split"), tasks completed in the same storm's B4 QUIET but not
 here while some spacecraft was in a tasking mode for a whole window ("lost while
 available") and how many of those are split, and a digest of the protection record
-(transitions, hazard, unprotected intervals). Expectations R1 - R6 (DL-122) are evaluated
-by fixed rules, for the test and the development storms separately. B3 runs first, then
-the rest. Writes ``resync_runs.csv``, ``resync_pairs.csv``, ``resync_meta.json`` and
-``progress.jsonl`` to ``--out``.
+(transitions, hazard, unprotected intervals). The development storms' B4 runs repeat runs
+recorded earlier (``EARLIER``): their configuration hash, utility, completions and duplicates
+must equal the recorded ones. The run rows are written first; any difference then stops the
+script. The test storms and the re-sync variant have no earlier run. Expectations R1 - R6
+(DL-122) are evaluated by fixed rules, for the test and the development storms separately.
+B3 runs first, then the rest. Writes ``resync_runs.csv``, ``resync_pairs.csv``,
+``resync_meta.json`` and ``progress.jsonl`` to ``--out``.
 
     uv run python scripts/experiments/resync_comparison.py --out /tmp/resync
 """
@@ -54,6 +57,9 @@ TEST_ARMS = ("quiet", "baseline", "shorter", *ABLATIONS)
 TEST_SEEDS = (1, 2, 3)
 B3 = "cbba_b3_timeout"
 BYTES_LIMIT = 1.2  # R6
+RESULTS = ROOT / "docs" / "results"
+EARLIER = ("heldout_runs.csv", "ablation_runs.csv", "protection_runs.csv", "spread_runs.csv")
+OUTCOMES = ("utility", "n_completed", "n_duplicates", "bytes_sent")
 Job = tuple[str, str, str, str, int]  # (group, storm, arm, variant, seed)
 
 
@@ -136,6 +142,38 @@ def run_one(job: Job) -> dict[str, Any]:
             "protection_digest": _protection_digest(run),
             "completed": completed, "not_done_available": available, "split": split,
             "wall_s": round(wall, 1)}  # fmt: skip
+
+
+def recorded_by_hash(files: tuple[str, ...]) -> dict[str, list[tuple[str, dict[str, str]]]]:
+    """Configuration hash -> the recorded runs with it: (file, ``OUTCOMES`` the file holds)."""
+    out: dict[str, list[tuple[str, dict[str, str]]]] = {}
+    for name in files:
+        with (RESULTS / name).open() as f:
+            for r in csv.DictReader(f):  # an empty cell was not recorded
+                got = {k: r[k] for k in OUTCOMES if r.get(k)}
+                out.setdefault(r["config_hash"], []).append((name, got))
+    return out
+
+
+def recorded_differences(
+    run: str, row: dict[str, Any], recorded: dict[str, list[tuple[str, dict[str, str]]]]
+) -> list[str]:
+    """How ``row`` differs from every recorded run of its configuration, or that none exists."""
+    known = recorded.get(row["config_hash"], [])
+    if not known:
+        return [f"{run}: no recorded run with this configuration hash"]
+    return [f"{run}: {k} {row[k]} != {want[k]} in {name}"
+            for name, want in known for k in want if str(row[k]) != want[k]]  # fmt: skip
+
+
+def check_recorded(rows: list[dict[str, Any]]) -> list[str]:
+    """Development-storm B4 runs that do not reproduce the runs recorded earlier."""
+    rec = recorded_by_hash(EARLIER)
+    out: list[str] = []
+    for r in rows:
+        if r["variant"] == "b4" and r["group"] != "test":
+            out += recorded_differences(f"{r['group']}/{r['storm']}/{r['arm']}", r, rec)
+    return out
 
 
 def pairs(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -225,6 +263,9 @@ def main() -> None:
     flat = [{k: (json.dumps(v) if isinstance(v, list) else v) for k, v in r.items()
              if k not in ("completed", "not_done_available")} for r in rows]  # fmt: skip
     _write(args.out / "resync_runs.csv", flat)
+    bad = check_recorded(rows)
+    if bad:
+        raise SystemExit("behaviour changed (rows kept, no pairs):\n" + "\n".join(bad))
     _write(args.out / "resync_pairs.csv", prs)
     git = git_state(ROOT)
     meta = {
@@ -233,6 +274,8 @@ def main() -> None:
         "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
         "reserved_selection_sha256": hashlib.sha256(RESERVED.read_bytes()).hexdigest(),
         "ownership_sync": SYNC, "n_runs": len(rows), "expectations": exp,
+        "checked_against_recorded": {"files": list(EARLIER), "runs": sum(
+            r["variant"] == "b4" and r["group"] != "test" for r in rows)},
         "config_hashes": {"/".join(map(str, (r["group"], r["storm"], r["arm"], r["variant"],
                                              f"seed{r['seed']}"))): r["config_hash"]
                           for r in rows},

@@ -21,8 +21,8 @@ compares the probabilities the agents hold with the simulator's truth. Nothing i
   squared errors, and the same per bin (10 equal-width bins of p). Raw samples are not
   stored.
 
-**Unchanged behaviour.** Each run's utility, completions, messages, bytes and config
-hash must equal its row in ``docs/results/health_comparison.csv``. Rows are written
+**Unchanged behaviour.** Each run's utility, completions, duplicates, messages, bytes and
+config hash must equal its row in ``docs/results/health_comparison.csv``. Rows are written
 before the check, and any mismatch stops the script.
 
 Outputs in ``--out``: ``belief_calibration.csv`` (one row per run and kind: the sums and
@@ -63,7 +63,8 @@ BINS = 10
 MIN_BIN = 30  # bins with fewer samples are shown but not interpreted (DL-142)
 KINDS = ("peer", "payload")
 PLAN = tuple((m, s) for m, s in hc.PLAN if m != "H-A")  # H-A holds no probability
-BEHAVIOUR = ("utility", "n_completed", "messages_sent", "bytes_sent", "config_hash")
+BEHAVIOUR = ("utility", "n_completed", "n_duplicates", "messages_sent", "bytes_sent",
+             "config_hash")  # fmt: skip
 
 #: (scenario, planner, model, seed, hours, agents.health)
 Job = tuple[str, str, str, int, float, dict[str, Any]]
@@ -208,6 +209,7 @@ def run_one(job: Job) -> list[dict[str, Any]]:
     o, n = run.summary["operations"], run.summary["network"]
     base = {"scenario": scenario, "planner": planner, "model": model, "seed": seed,
             "utility": o["utility"], "n_completed": o["n_completed"],
+            "n_duplicates": o["n_duplicates"],
             "messages_sent": n["sent"], "bytes_sent": n["bytes_sent"],
             "config_hash": cfg.config_hash(), "wall_s": round(wall, 2)}  # fmt: skip
     return [base | {"kind": k} | a.scores() | a.to_row() for k, a in acc.items() if a.n]

@@ -32,7 +32,7 @@
 | S09 | S07 and S05 at the same t0 |
 | S10 | S07, plus a critical fault on `a` from t0 + 1 h for 2 h |
 
-S06 (stale or conflicting health reports) is deferred. S11 (the May 2024 storm) belongs to Phase 4.
+S06 (stale or conflicting health reports) is deferred *(run 2026-12-22: [`S06_H4.md`](S06_H4.md))*. S11 (the May 2024 storm) belongs to Phase 4.
 
 ## Safety invariants (Gate P3)
 
@@ -111,6 +111,7 @@ These held in **all 600 runs**:
 4. **CBBA moves work away from a protected spacecraft cleanly; B4 duplicates when it returns.**
    - In S07–S10, the protected spacecraft stops bidding (TASKING_MODES) and its peers take its tasks. B3 and B3 + timeout keep 1.00 with no duplicates.
    - B4 also keeps 1.00, but has 5–8 duplicates per run. When the spacecraft returns to NOMINAL, it resumes its original plan, because B4 does not hand tasks back.
+   - *(Note, 2026-12-22.)* These B4 duplicates no longer occur in S07, S08 and S10. Since the correction of DL-094 / DL-095 (`a7b2046`), B4 hands its tasks on when it leaves the tasking modes. The 30 B4 runs of these scenarios repeated in [`S06_H4.md`](S06_H4.md) match this page in configuration hash, utility and bytes, but have 0 duplicates instead of 4 – 9. S09 was not repeated. The tables above keep the values recorded from `311477a`. *(Added 2026-12-23, DL-155.)* S09 has now been repeated (B4, 10 seeds, unrecorded): utility 144 as recorded, 30 – 38 duplicates instead of 35 – 44 (mean 33.1 instead of 38.2). The rest come from the partition, not from protection.
    - B0, B1 and B2 lose the science the protected spacecraft would have done.
 5. **A brief alert costs far longer than the alert itself (S08).**
    - A 10 min alert at 1.1 × tolerance keeps the spacecraft out of science for about 45 min: 40 min in PROTECTIVE (the 30 min release dwell, DL-056) plus the 5 min minimum in RECOVERY.

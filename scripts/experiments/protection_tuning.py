@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from handover_tuning import EPOCH, SERIES, TOLERANCES  # noqa: E402
 from handover_tuning import config as tuning_config  # noqa: E402
+from storm_replay_comparison import storm_total  # noqa: E402
 
 HORIZONS_S = (300.0, 600.0, 1200.0)
 RELEASE_DWELLS_S = (300.0, 600.0)
@@ -98,7 +99,8 @@ def run_one(job: tuple[str, int, str]) -> dict[str, Any]:
 
 
 def storm_metrics(run: Any) -> dict[str, Any]:
-    """Science and protection metrics of one run (per spacecraft as sorted JSON)."""
+    """Science and protection metrics of one run (per spacecraft as sorted JSON). A run without
+    storm input (QUIET) measures no hazard: its hazard columns are ``{}``, its exposure ""."""
     s, p = run.summary, run.summary["protection"]
     st = s.get("storm", {})
     hz = st.get("hazard_s", {})
@@ -116,7 +118,7 @@ def storm_metrics(run: Any) -> dict[str, Any]:
         "hazard_s": per_sc(hz),
         "unprotected_hazard_s": per_sc({a: hz[a] - st["protected_in_hazard_s"][a] for a in hz}),
         "protected_outside_hazard_s": per_sc(st.get("protected_outside_hazard_s", {})),
-        "exposure_s": sum(st.get("exposed_s", {}).values()),
+        "exposure_s": storm_total(s, "exposed_s"),
         "protected_s": per_sc({a: sum(m.get(k, 0.0) for k in ("PROTECTIVE", "RECOVERY"))
                                for a, m in p["time_in_mode_s"].items()}),
         "protective_entries": json.dumps(

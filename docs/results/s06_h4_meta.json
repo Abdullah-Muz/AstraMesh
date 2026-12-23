@@ -1,0 +1,111 @@
+{
+  "experiment": "S06 stale status reports; H4 without the supervisor (DL-146)",
+  "git_commit": "4e3964236b440e4cb6d619c9ee890cf5603a9baf",
+  "git_dirty": false,
+  "lockfile_sha256": "dee982d2802ad2785aa9db811ac4809d3aaa7a7edf03b11808630f1434aff39c",
+  "base_config": "configs/experiments/nominal_ops_b0_24h.yaml",
+  "base_config_sha256": "f49f5ab909f7356e2820a2a7b9a875f537a85bb7d22b0a35e40abd552308b6d3",
+  "methods": [
+    "static_b0",
+    "centralized_b1",
+    "auction_b2",
+    "cbba_b3",
+    "cbba_b3_timeout",
+    "rule_b4"
+  ],
+  "scenarios": [
+    "S00",
+    "S06",
+    "S06R",
+    "S07",
+    "S08",
+    "S10"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "stale_hours": 6,
+  "n_runs": 540,
+  "n_runs_kept_from_interrupted_attempts": 0,
+  "draws": {
+    "1": {
+      "a": "sc01",
+      "b": "sc02",
+      "t0_s": 14810
+    },
+    "2": {
+      "a": "sc01",
+      "b": "sc02",
+      "t0_s": 17720
+    },
+    "3": {
+      "a": "sc03",
+      "b": "sc00",
+      "t0_s": 26620
+    },
+    "4": {
+      "a": "sc00",
+      "b": "sc02",
+      "t0_s": 33470
+    },
+    "5": {
+      "a": "sc01",
+      "b": "sc02",
+      "t0_s": 30740
+    },
+    "6": {
+      "a": "sc03",
+      "b": "sc01",
+      "t0_s": 15340
+    },
+    "7": {
+      "a": "sc03",
+      "b": "sc01",
+      "t0_s": 26770
+    },
+    "8": {
+      "a": "sc03",
+      "b": "sc00",
+      "t0_s": 29110
+    },
+    "9": {
+      "a": "sc02",
+      "b": "sc00",
+      "t0_s": 19600
+    },
+    "10": {
+      "a": "sc02",
+      "b": "sc00",
+      "t0_s": 25690
+    }
+  },
+  "expectations": {
+    "X1_s06_b4_utility_at_most_s06r": {
+      "held": true,
+      "failures": []
+    },
+    "X2_mismatch_s06_mean_s": 21648.0,
+    "X2_mismatch_s06r_mean_s": 0.0,
+    "X2_held": true,
+    "X3_supervisor_on_zero_protected_payload_steps": {
+      "held": true,
+      "failures": []
+    },
+    "X3_supervisor_off_runs_with_unsafe_steps": {
+      "S07": 24,
+      "S08": 8,
+      "S10": 24
+    }
+  },
+  "reproduces_recorded_dl060_runs": true,
+  "total_wall_s": 5233.0
+}

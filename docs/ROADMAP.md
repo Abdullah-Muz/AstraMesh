@@ -1,6 +1,6 @@
 # Roadmap and Gate Tracking
 
-> **Owner:** Abdullah Muzher · **Status:** ACTIVE · **Spec:** §13, §14, §17 · **Last updated:** 2026-11-17
+> **Owner:** Abdullah Muzher · **Status:** ACTIVE · **Spec:** §13, §14, §17 · **Last updated:** 2026-12-23
 
 Phase definitions and exit gates are defined in spec §13; this file tracks status only.
 
@@ -78,16 +78,16 @@ Release: v2.0.2 (2026-11-17, DL-139) carries B, C and A2; v2.0.3 (2026-11-17, DL
 
 | # | Item | Status |
 |---|---|---|
-| 1 | IERS data refresh (DL-021) | **Blocked**: the newest `astropy-iers-data` checked on 2026-12-22 still carries the leap-second table that expires on 2027-06-28; next check from 2027-01-12 |
+| 1 | IERS data refresh (DL-021) | **Blocked**: the newest `astropy-iers-data` checked on 2026-12-22 still carries the leap-second table that expires on 2027-06-28; next check from 2027-01-12 with `scripts/data/check_iers_release.py`. Runbook: [`IERS_REFRESH.md`](IERS_REFRESH.md) |
 | 2 | Faster B3 consensus, outputs bit-identical | **Done**: DL-148 |
 | 3 | Literature backlog: R07 and Priorities B – D | Assistant drafts entered (DL-147); owner verification of [`VERIFICATION.md`](literature/VERIFICATION.md) Part 4 pending |
-| 4 | Record the diagnostics that were never recorded (onset timing, re-sync bytes, re-sync duplicates) | Script ready (`recorded_diagnostics.py`); recorded run pending |
+| 4 | Record the diagnostics that were never recorded (onset timing, re-sync bytes, re-sync duplicates) | **Recorded** 2026-12-22: 12 runs from `4e39642` in [`RECORDED_DIAGNOSTICS.md`](results/RECORDED_DIAGNOSTICS.md); owner review pending |
 | 5 | Retire the old checkout; its papers moved to `data/literature/` | **Done** 2026-12-22 |
-| 6 | B1 and B2 on the held-out storms | Script ready (`storm_followups.py`); recorded run pending |
-| 7 | H4: with and without the supervisor, on storms and fault scenarios | Code and scripts ready (`storm_followups.py`, `s06_h4_faults.py`); recorded runs pending |
-| 8 | B4 ownership fix: status on mode change | Code and script ready (`b4_status_fix.py`); recorded run pending. The held-out test waits for the next qualifying storm after 2026-11-01 |
-| 9 | Storm-time density: NRLMSIS 2.0 against Basilisk's NRLMSISE-00 | Script ready (`msis_basilisk.py`); recorded run pending |
-| 10 | S06, stale or conflicting health reports | Code and script ready (`s06_h4_faults.py`); recorded run pending |
+| 6 | B1 and B2 on the held-out storms | **Recorded** 2026-12-23 from `4e39642` in [`STORM_FOLLOWUPS.md`](results/STORM_FOLLOWUPS.md); owner review pending |
+| 7 | H4: with and without the supervisor, on storms and fault scenarios | **Recorded** from `4e39642`: fault scenarios 2026-12-22 in [`S06_H4.md`](results/S06_H4.md), storms 2026-12-23 in [`STORM_FOLLOWUPS.md`](results/STORM_FOLLOWUPS.md); owner review pending. H4 as worded (manoeuvres) stays untested |
+| 8 | B4 ownership fix: status on mode change | **Recorded** 2026-12-23 from `4e39642` in [`B4_STATUS_FIX.md`](results/B4_STATUS_FIX.md); owner review pending. The held-out test waits for the next qualifying storm after 2026-11-01; `scripts/data/screen_storms.py` applies the DL-113 rule to new data |
+| 9 | Storm-time density: NRLMSIS 2.0 against Basilisk's NRLMSISE-00 | **Recorded** 2026-12-22 from `19153f7` in [`MSIS_BASILISK.md`](results/MSIS_BASILISK.md); owner review pending |
+| 10 | S06, stale or conflicting health reports | **Recorded** 2026-12-22 (S06 and S06R, 120 of the 540 runs from `4e39642`) in [`S06_H4.md`](results/S06_H4.md); owner review pending |
 
 ## Phase 6 increments (DL-111)
 

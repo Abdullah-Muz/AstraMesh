@@ -3,15 +3,18 @@ housekeeping and forecast change its mode; plans, catalogues and messages cannot
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from astramesh.agents.agent import AgentSettings, SpacecraftAgent
+from astramesh.agents.agent import DEFAULT_HEALTH, AgentSettings, SpacecraftAgent
+from astramesh.agents.health import HealthSettings
 from astramesh.agents.packets import (
     CatalogUplink,
     Housekeeping,
+    NavigationFix,
     OwnTask,
     PlannedObservation,
     PlanUplink,
@@ -106,3 +109,64 @@ def test_messages_alone_never_change_mode() -> None:
         a.receive_messages([Delivery(Message("sc01", k, 0, 10**12, MessageType.STATUS, 0,
                                              payload), "sc00", S)])  # fmt: skip
     assert a.mode == "NOMINAL"
+
+
+def _recovery_agent(health: HealthSettings) -> tuple[SpacecraftAgent, int]:
+    """In RECOVERY after a critical fault, good battery, no fix and no peer heard yet."""
+    a = SpacecraftAgent("sc00", ("sc01",), replace(SET, health=health))
+    a.observe(_hk(0, flags=("F1",)))
+    a.payload_command(0, STEP, 0.1)
+    for k in range(1, 62):
+        a.observe(_hk(k * STEP))
+        a.payload_command(k * STEP, STEP, 0.1)
+    assert a.mode == "RECOVERY"
+    a.observe(PlanUplink(61 * STEP, "B0-static-greedy", 1,
+                         (PlannedObservation("T1", 0, 10**15),)))  # fmt: skip
+    assert a.payload_command(61 * STEP, STEP, 0.1) is None  # RECOVERY keeps the payload off
+    return a, 62
+
+
+def _hold(a: SpacecraftAgent, k0: int, *, nav: bool, status: bool) -> str:
+    """400 s in which the agent gets housekeeping and, if asked, fixes and peer statuses."""
+    for k in range(k0, k0 + 40):
+        t = k * STEP
+        a.observe(_hk(t))
+        if nav:
+            a.observe(NavigationFix(t, (7e6, 0.0, 0.0), (0.0, 7.5e3, 0.0), 10.0, 0.1))
+        if status:
+            a.receive_messages([Delivery(Message("sc01", k, t, t + 60 * S, MessageType.STATUS, 0,
+                                                 {"health": "nominal"}), "sc00", t)])  # fmt: skip
+        a.payload_command(t, STEP, 0.1)
+    return a.mode
+
+
+def test_recovery_waits_for_a_fresh_navigation_fix() -> None:
+    a, k = _recovery_agent(DEFAULT_HEALTH)
+    assert _hold(a, k, nav=False, status=True) == "RECOVERY"
+    assert _hold(a, k + 40, nav=True, status=True) == "NOMINAL"
+
+
+def test_recovery_waits_for_contact_with_a_peer_believed_up() -> None:
+    """A slower health model still believes sc01 up when it was last heard 90 s ago."""
+    a, k = _recovery_agent(HealthSettings(suspect_ns=3600 * S, lost_ns=7200 * S,
+                                          recover_messages=2))  # fmt: skip
+    a.receive_messages([Delivery(Message("sc01", 0, k * STEP, (k + 9) * STEP, MessageType.STATUS,
+                                         0, {"health": "nominal"}), "sc00", k * STEP)])  # fmt: skip
+    assert _hold(a, k, nav=True, status=False) == "RECOVERY"
+    assert _hold(a, k + 40, nav=True, status=True) == "NOMINAL"
+
+
+def test_older_own_packets_do_not_undo_protection() -> None:
+    a = SpacecraftAgent("sc00", ("sc01",), SET)
+    a.observe(PlanUplink(0, "B0-static-greedy", 1, (PlannedObservation("T1", 0, 60 * S),)))
+    a.observe(_hk(STEP, flags=("F1",)))
+    a.observe(_hk(0))  # older housekeeping, without the flag, arrives late
+    assert a.payload_command(STEP, STEP, 0.1) is None
+    assert a.mode == "SAFE"
+    b = SpacecraftAgent("sc00", ("sc01",), SET)
+    b.observe(PlanUplink(0, "B0-static-greedy", 1, (PlannedObservation("T1", 0, 60 * S),)))
+    b.observe(_hk(STEP))
+    b.observe(RiskForecast(STEP, 1.3, 0.1, 0.1))
+    b.observe(RiskForecast(0, 0.1, 0.1, 0.1))  # older forecast arrives late
+    assert b.payload_command(STEP, STEP, 0.1) is None
+    assert b.mode == "PROTECTIVE"

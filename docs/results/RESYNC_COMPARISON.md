@@ -108,6 +108,6 @@ Utility (points), B4 → B4 + re-sync where they differ (bold); the last column 
 - Two test storms, both mild; n = 2, so values are per storm without intervals. No untouched storm remains in the period, so a stronger test needs new data.
 - Development results are seed 1 only, and the development storms were inspected while designing the mechanism.
 - Lost while available uses the B4 QUIET of the same storm and seed as reference, and "available" uses the recorded mode transitions, as in DL-121.
-- The duplicate diagnosis and the charged utilities come from an unrecorded re-run of the four 2 000 km configs (identical results); the diagnostic script is not part of the repo.
+- The duplicate diagnosis and the charged utilities come from an unrecorded re-run of the four 2 000 km configs (identical results); the diagnostic script is not part of the repo. *(2026-12-22: the pair behind every added duplicate, and the byte explanation, are now recorded from committed code in [`RECORDED_DIAGNOSTICS.md`](RECORDED_DIAGNOSTICS.md). The two routes and the charged utilities are not.)*
 - The test-storm split views under shorter protection were not traced.
 - `resync_runs.csv` keeps only the counts of tasks lost while available, not their IDs (the script drops the lists when writing it), so those counts, and R1, cannot be re-derived from the committed files. An independent recount (subagent) rebuilt every other pair value and every R1 – R6 verdict from `resync_runs.csv` and found no mismatch.
