@@ -4,7 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
-Follow-ups after v2.0.3 (DL-146). The recorded files are unchanged, but some recorded B4 results no longer reproduce (DL-155); every new option is off by default and leaves existing configuration hashes as they were.
+Follow-ups after v2.0.3 (DL-146). The recorded files are unchanged, but some recorded B4 results no longer reproduce (DL-155); every new option is off by default and leaves existing configuration hashes as they were. One change of behaviour (DL-158) alters some storm runs when they are repeated; DL-159 reruns them.
 
 - **Faster B3 consensus** (DL-148), with bit-identical outputs on four comparison runs; an 8-day storm run takes about half the time.
 - **New options and fault type** (DL-146): `supervisor.enabled` (off for the H4 comparison, with the supervisor kept as a logged shadow), `agents.status_on_mode_change` (B4) and the `stale_status` fault (scenario S06).
@@ -19,10 +19,13 @@ Follow-ups after v2.0.3 (DL-146). The recorded files are unchanged, but some rec
 - **`s06_h4_faults.py` corrected after its recorded runs:** it compares duplicates with DL-060 and leaves a cell empty when the value was not measured. The recorded files are unchanged.
 - **Unmeasured values left empty in the older experiment scripts** (DL-156): exposure and hazard in runs without a storm, the settle time of plans that never change, and the longest call of an entry point that is never called were written as 0. The recorded files are unchanged.
 - **Stricter reproduction checks** (DL-156): `compute_cost.py` and `belief_calibration.py` also compare duplicates, `demo_trace.py` compares every recorded outcome, and `resync_comparison.py` and `recorded_diagnostics.py` now check their reruns against the recorded runs.
+- **Rerun of the superseded storm results prepared** (DL-159; not run): `rerun_current.py` reruns every recorded storm run that DL-158 changes and the B4 rows of DL-155 (all seeds), keeps old and new values side by side and lists every verdict that changes. `current_results.py` gives the reproduction checks the current value of a rerun row. The recorded files are unchanged.
+- **Figures from the rerun** (DL-159): `make_figures.py --current` draws F2 – F7 from `docs/results/rerun_current/` into a folder of its own. The default still draws the recorded figures.
 - **3D storm animation** ([`docs/media/`](docs/media/README.md#3d-storm-animation)): a GIF of the 23 March 2024 onset near the top of the README, drawn by `scripts/figures/make_globe.py` from the recorded trace. No new simulation.
 - **Links checked in every document:** `tests/unit/test_report_links.py` now covers relative links and heading anchors in every tracked Markdown file except the specification. One broken anchor in REPORT §5.4 is fixed.
 - **Documentation corrections:** the README's package list, reference-orbit status and literature status, the run-artifact table in [`EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) §1, and the message types in [`AUTONOMY_ARCHITECTURE.md`](docs/AUTONOMY_ARCHITECTURE.md) §2.
 - **Safety tests strengthened** (DL-154): 33 small bugs were injected one at a time into the protection and message code. The existing tests run against them caught 20; new tests catch the other 13. One open finding: RECOVERY can end while the forecast is invalid ([`PROTECTION_MODES.md`](docs/PROTECTION_MODES.md)).
+- **RECOVERY waits for valid, low radiation** (DL-158): it no longer ends while the radiation input is invalid, expired or at or above the release ratio, which closes the finding of DL-154. This changes behaviour: 315 recorded storm runs of the studies it examined, and 86 more (B4 status fix and storm diagnostics), get a different mode history when repeated, and some lose up to 16 points of utility. The recorded files are unchanged ([`PROTECTION_MODES.md`](docs/PROTECTION_MODES.md)).
 - **Maintenance tools:** `scripts/data/screen_storms.py` applies the DL-113 storm rule to new GOES-R data, and `scripts/data/check_iers_release.py` says whether the IERS refresh can start, with a runbook in [`IERS_REFRESH.md`](docs/IERS_REFRESH.md).
 - **Literature** (DL-147): R07 and the Priority B – D items entered as assistant drafts, pending owner verification.
 

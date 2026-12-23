@@ -119,4 +119,4 @@ Pooled over the storms, off − on:
 - **"Unsafe" is the supervisor's own judgement.** Running the payload in hazard carries no modelled damage, so a utility gain without the supervisor is an upper bound on the benefit. Unprotected hazard and exposure use the measured flux instead.
 - **Not measured with the supervisor on:** unsafe steps. The csv holds 0 in `unsafe_payload_steps` for the 72 B1 and B2 runs; these zeros are placeholders and are not used here. So is the 0 in `exposure_s` of the 36 QUIET runs.
 - Not measured: tasks lost while a peer could take them, messages and bytes, and time the shadow spent in SAFE (`shadow_protected_s` holds PROTECTIVE and RECOVERY only).
-- The runs predate the pending change to the RECOVERY exit (DL-154). By an unrecorded replay of the supervisor's inputs, none of these configurations changes under it.
+- The runs predate the change to the RECOVERY exit (DL-158). By an unrecorded replay of the supervisor's inputs, none of these configurations changes under it.

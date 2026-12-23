@@ -9,7 +9,12 @@ OMNI SYM-H), as spec §19 requires. The PNGs are not byte-reproducible (as
 ``formation_plots.py`` notes), so they are not hashed; ``README.md`` in the output folder
 lists each figure's source files.
 
+``--current`` draws F2 - F7 from the rerun of DL-159 (``docs/results/rerun_current/``) instead,
+into a folder of its own; without it the recorded files are read, also once a rerun is
+recorded. A figure whose runs are not all rerun yet is skipped.
+
     uv run python scripts/figures/make_figures.py [--out docs/figures]
+    uv run python scripts/figures/make_figures.py --current [--out docs/figures/rerun_current]
 """
 
 from __future__ import annotations
@@ -17,6 +22,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
+import sys
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -625,11 +633,98 @@ def make(out: Path, root: Path = ROOT) -> list[Path]:
     return written
 
 
+# -- F2 - F7 from the rerun (DL-159) --------------------------------------------------------------
+#: source -> the run table it summarises; the JSON of F6 is written only from complete runs
+CURRENT: dict[str, str | None] = {
+    F2_SRC: "heldout_runs.csv",
+    F3_DEV: "ablation_runs.csv",
+    F4_SRC: "protection_tuning.csv",
+    F5_SRC: "spread_runs.csv",
+    F6_SRC: None,
+    F7_SRC: "resync_runs.csv",
+}
+
+
+def current_sources(root: Path) -> dict[str, str | None]:
+    """Source -> its file in the recorded rerun; None while runs behind it are out of date.
+    ``current_results.rows`` refuses a rerun that is a preview, from a dirty tree, or of other
+    recorded files."""
+    sys.path.insert(0, str(ROOT / "scripts" / "experiments"))
+    import current_results as cr
+
+    results = root / "docs" / "results"
+    if not (results / cr.FOLDER / cr.META).is_file():
+        raise SystemExit(f"no recorded rerun in {results / cr.FOLDER}")
+    out: dict[str, str | None] = {}
+    for rel, runs in CURRENT.items():
+        cr.rows(runs or "resync_runs.csv", results)  # checks the rerun in every case
+        withdrawn = runs is not None and len(cr.rows(runs, results)) < len(cr.read(results / runs))
+        new = results / cr.FOLDER / Path(rel).name
+        out[rel] = None if withdrawn or not new.is_file() else new.relative_to(root).as_posix()
+    return out
+
+
+def outside_axes(fig: Figure) -> bool:
+    """True if a drawn point lies outside the axes: some limits were set for recorded values."""
+    for ax in fig.axes:
+        (x0, x1), (y0, y1) = sorted(ax.get_xlim()), sorted(ax.get_ylim())
+        for line in ax.get_lines():
+            if line.get_transform() != ax.transData:  # a reference line across the axes
+                continue
+            x, y = np.asarray(line.get_xdata(), float), np.asarray(line.get_ydata(), float)
+            if np.any((x < x0) | (x > x1) | (y < y0) | (y > y1)):
+                return True
+    return False
+
+
+def make_current(out: Path, root: Path = ROOT) -> list[Path]:
+    """F2 - F7 with the draw functions above, reading the rerun files under the recorded names."""
+    sources = current_sources(root)
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    text = ["# Report figures F2 - F7 at the current code (DL-159)", "",
+            "Drawn by `scripts/figures/make_figures.py --current` from the rerun in "
+            "`docs/results/rerun_current/`. The recorded figures are in the folder above.", "",
+            "The captions are those of the recorded figures. Numbers and findings in them describe "
+            "the recorded runs and were not recomputed.", ""]  # fmt: skip
+    with tempfile.TemporaryDirectory() as tmp:
+        for rel, new in sources.items():
+            if new is not None:
+                (Path(tmp) / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / new, Path(tmp) / rel)
+        for spec in FIGURES:
+            if not set(spec.sources) <= set(sources):
+                continue
+            if any(sources[s] is None for s in spec.sources):
+                print(f"skipped {spec.name}: runs behind it are not rerun yet")
+                text += [f"## {spec.title}", "", "Not drawn: runs behind it are not rerun yet.", ""]
+                continue
+            fig = spec.draw(Path(tmp))
+            if outside_axes(fig):
+                print(f"CHECK {spec.name}: a point lies outside the axes")
+            fig.savefig(out / spec.name, dpi=DPI)
+            written.append(out / spec.name)
+            used = "Sources: " + ", ".join(f"`{sources[s]}`" for s in spec.sources)
+            text += [f"## {spec.title}", "", f"![{spec.title}]({spec.name})", "", spec.caption, "",
+                     used, ""]  # fmt: skip
+    (out / "README.md").write_text("\n".join(text))
+    return [*written, out / "README.md"]
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, default=ROOT / "docs" / "figures")
+    ap.add_argument("--out", type=Path, help="default docs/figures, or its folder rerun_current")
+    ap.add_argument("--current", action="store_true", help="F2 - F7 from the recorded rerun")
     args = ap.parse_args(argv)
-    for p in make(args.out):
+    figures = ROOT / "docs" / "figures"
+    if args.current:
+        out = args.out or figures / "rerun_current"
+        if out.resolve() == figures:
+            raise SystemExit("--current does not replace the recorded figures")
+        paths = make_current(out)
+    else:
+        paths = make(args.out or figures)
+    for p in paths:
         print(p)
 
 

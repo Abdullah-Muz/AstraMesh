@@ -218,6 +218,68 @@ def test_thresholds_at_their_exact_values() -> None:
     assert w.mode == STORM_WATCH
 
 
+def _in_recovery(how: str, risks: dict[str, float | None]) -> tuple[Supervisor, int]:
+    """Protected at 1.5, then in RECOVERY by a normal release or through SAFE, with
+    ``risks`` from the entry into RECOVERY on; return the next time."""
+    s = _sup()
+    _feed(s, 0, risks=_risks(rad=1.5))
+    if how == "release":
+        t = _run(s, STEP, 181, risks=_risks(rad=0.5))
+    else:
+        _feed(s, STEP, flags=("F1",), risks=_risks(rad=None))
+        t = _run(s, 2 * STEP, 60, risks=_risks(rad=None))
+        _feed(s, t, risks=risks)
+        t += STEP
+    assert s.mode == RECOVERY
+    return s, t
+
+
+@pytest.mark.parametrize("how", ["release", "safe"])
+@pytest.mark.parametrize("rad", [None, 0.8, 0.99])
+def test_recovery_is_not_left_without_valid_radiation_below_release(
+    how: str, rad: float | None
+) -> None:
+    """DL-158: RECOVERY is a protected mode, so an invalid input does not release it, nor
+    does a value at which PROTECTIVE would not release."""
+    s, t = _in_recovery(how, _risks(rad=rad))
+    t = _run(s, t, 1000, risks=_risks(rad=rad))
+    assert s.mode == RECOVERY
+    t = _run(s, t, 30, risks=_risks(rad=0.79))
+    assert s.mode == RECOVERY  # 5 min of valid radiation below release needed from here
+    assert _feed(s, t, risks=_risks(rad=0.79)) == NOMINAL
+
+
+@pytest.mark.parametrize("rad", [None, 0.8])
+def test_radiation_not_clear_for_one_step_restarts_the_recovery_dwell(rad: float | None) -> None:
+    s, t = _in_recovery("release", _risks(rad=0.5))
+    t = _run(s, t, 29, risks=_risks(rad=0.5))
+    _feed(s, t, risks=_risks(rad=rad))
+    t = _run(s, t + STEP, 30, risks=_risks(rad=0.5))
+    assert s.mode == RECOVERY
+    assert _feed(s, t, risks=_risks(rad=0.5)) == NOMINAL
+
+
+@pytest.mark.parametrize(("enabled", "risks"), [(True, _risks()), (False, {})])
+def test_recovery_after_safe_counts_from_entry_when_radiation_is_clear(
+    enabled: bool, risks: dict[str, float | None]
+) -> None:
+    """Also without a forecast service, which gives no radiation input to wait for."""
+    s = _sup()
+    _feed(s, 0, flags=("F1",), risks=risks, enabled=enabled)
+    t = _run(s, STEP, 61, risks=risks, enabled=enabled)
+    assert s.mode == RECOVERY
+    t = _run(s, t, 29, risks=risks, enabled=enabled)
+    assert s.mode == RECOVERY
+    assert _feed(s, t, risks=risks, enabled=enabled) == NOMINAL
+
+
+def test_other_invalid_inputs_do_not_hold_recovery() -> None:
+    """Only radiation protects, so only radiation holds RECOVERY."""
+    s, t = _in_recovery("release", _risks(rad=0.5))
+    _run(s, t, 31, risks=_risks(rad=0.5, nav=None, orb=5.0))
+    assert [h[2] for h in s.history][-2:] == [NOMINAL, STORM_WATCH]
+
+
 def test_payload_is_allowed_only_in_nominal_and_storm_watch() -> None:
     """Written out rather than compared with SCIENCE_MODES; `test_properties` rarely
     reaches RECOVERY, which needs a long steady condition."""
@@ -297,6 +359,8 @@ def test_properties_with_held_inputs(
                 assert s.mode in (PROTECTIVE, SAFE, RECOVERY)
                 if s.mode == RECOVERY:  # 30 min of valid radiation below release, no less
                     assert below_release > 180
+            if before == RECOVERY and s.mode in SCIENCE_MODES:  # and 5 min to leave RECOVERY
+                assert below_release > 30
             t += STEP
 
 

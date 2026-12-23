@@ -6,6 +6,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -154,6 +155,37 @@ def test_recovery_waits_for_contact_with_a_peer_believed_up() -> None:
                                          0, {"health": "nominal"}), "sc00", k * STEP)])  # fmt: skip
     assert _hold(a, k, nav=True, status=False) == "RECOVERY"
     assert _hold(a, k + 40, nav=True, status=True) == "NOMINAL"
+
+
+@pytest.mark.parametrize("lost", ["invalid", "expired"])
+def test_recovery_waits_for_valid_radiation(lost: str) -> None:
+    """DL-158: protected for a hazard, a critical fault takes the agent through SAFE while
+    its forecast is invalid or too old. The payload stays off until valid values return."""
+    a = SpacecraftAgent("sc00", (), replace(SET, forecast_max_age_ns=3600 * S))
+    a.observe(PlanUplink(0, "B0-static-greedy", 1, (PlannedObservation("T1", 0, 10**15),)))
+
+    def step(k: int, fc: RiskForecast, flags: tuple[str, ...] = ()) -> str | None:
+        t = k * STEP
+        a.observe(_hk(t, flags=flags))
+        a.observe(NavigationFix(t, (7e6, 0.0, 0.0), (0.0, 7.5e3, 0.0), 10.0, 0.1))
+        a.observe(fc)
+        return a.payload_command(t, STEP, 0.1)
+
+    def no_input(k: int) -> RiskForecast:
+        if lost == "invalid":
+            return RiskForecast(k * STEP, None, 0.1, 0.1, k * STEP)
+        return RiskForecast(k * STEP, 0.1, 0.1, 0.1, k * STEP - 3601 * S)
+
+    assert step(0, RiskForecast(0, 1.5, 0.1, 0.1, 0)) is None
+    assert a.mode == "PROTECTIVE"
+    assert step(1, no_input(1), flags=("F1",)) is None
+    for k in range(2, 500):
+        assert step(k, no_input(k)) is None
+    assert a.mode == "RECOVERY"
+    for k in range(500, 530):
+        assert step(k, RiskForecast(k * STEP, 0.1, 0.1, 0.1, k * STEP)) is None
+    step(530, RiskForecast(530 * STEP, 0.1, 0.1, 0.1, 530 * STEP))
+    assert a.mode == "NOMINAL"
 
 
 def test_older_own_packets_do_not_undo_protection() -> None:

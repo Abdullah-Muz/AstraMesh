@@ -131,27 +131,12 @@ def onset(run: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def main() -> None:
-    from astramesh.evaluation.manifest import git_state
-
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", type=Path, required=True)
-    args = ap.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
-    t0 = time.perf_counter()
-    with ProcessPoolExecutor(len(RUNS)) as ex:
-        runs = {(r["storm"], r["arm"]): r for r in ex.map(run_one, RUNS)}
+def assemble(runs: dict[tuple[str, str], dict[str, Any]]) -> dict[str, Any]:
+    """The diagnostics of the five ``RUNS``, by (storm, arm)."""
     mar_b, mar_c = runs[("mar23_2024", "baseline")], runs[("mar23_2024", "candidate")]
     mar_q = runs[("mar23_2024", "quiet")]
     lost_b, lost_c = lost_tasks(mar_q, mar_b), lost_tasks(mar_q, mar_c)
-    git = git_state(ROOT)
-    result = {
-        "experiment": "Storm diagnostics behind DL-100 / DL-104 and the 18 Jul 2023 onset (DL-106)",
-        "git_commit": git["commit"], "git_dirty": git["dirty"],
-        "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
-        "planner": PLANNER, "seed": SEED, "shorter": FROZEN,
-        "series_sha256": {st: hashlib.sha256(series(st).read_bytes()).hexdigest()
-                          for st in STORMS},
+    return {
         "config_hashes": {f"{s}/{a}": r["config_hash"] for (s, a), r in runs.items()},
         "lost_tasks": {
             "mar23_2024/baseline": {k: v for k, v in lost_b.items() if k != "lost"},
@@ -168,6 +153,28 @@ def main() -> None:
                 sc: spans(t) for sc, t in sorted(mar_c["transitions"].items())}},
         },
         "onset": {"jul18_2023/baseline": onset(runs[("jul18_2023", "baseline")])},
+    }  # fmt: skip
+
+
+def main() -> None:
+    from astramesh.evaluation.manifest import git_state
+
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    with ProcessPoolExecutor(len(RUNS)) as ex:
+        runs = {(r["storm"], r["arm"]): r for r in ex.map(run_one, RUNS)}
+    git = git_state(ROOT)
+    result = {
+        "experiment": "Storm diagnostics behind DL-100 / DL-104 and the 18 Jul 2023 onset (DL-106)",
+        "git_commit": git["commit"], "git_dirty": git["dirty"],
+        "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
+        "planner": PLANNER, "seed": SEED, "shorter": FROZEN,
+        "series_sha256": {st: hashlib.sha256(series(st).read_bytes()).hexdigest()
+                          for st in STORMS},
+        **assemble(runs),
         "total_wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip
     (args.out / "storm_diagnostics.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -196,8 +196,9 @@ def test_demo_trace_checks_every_outcome(column: str, monkeypatch: pytest.Monkey
     assert [x.split(":")[0] for x in m.check_recorded(_fake_run(row))] == ["protection_digest"]
 
 
-def test_resync_checks_every_development_b4_run() -> None:
+def test_resync_checks_every_development_b4_run(monkeypatch: pytest.MonkeyPatch) -> None:
     m = _mod("resync_comparison")
+    monkeypatch.setattr(m.current_results, "FOLDER", "none")  # recorded rows against recorded
     rows = _csv("resync_runs.csv")
     dev = [r for r in rows if r["variant"] == "b4" and r["group"] != "test"]
     rec = m.recorded_by_hash(m.EARLIER)
@@ -210,8 +211,12 @@ def test_resync_checks_every_development_b4_run() -> None:
         dev[0][column] = was
 
 
-def test_recorded_diagnostics_checks_every_run_recorded_before() -> None:
+def test_recorded_diagnostics_checks_every_run_recorded_before(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     m = _mod("recorded_diagnostics")
+    current = sys.modules["current_results"]
+    monkeypatch.setattr(current, "FOLDER", "none")  # recorded runs against recorded rows
     res = json.loads((RESULTS / "recorded_diagnostics.json").read_text())["runs"]
     rec = m.recorded_by_hash(m.RECORDED)
     assert {n for n, r in res.items() if r["config_hash"] not in rec} == set(m.UNRECORDED)

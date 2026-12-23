@@ -1,6 +1,6 @@
 # Protection Modes and Safety Supervisor
 
-> **Owner:** Abdullah Muzher · **Status:** IMPLEMENTED — five-mode machine (Phase 3 increments 3–4) · **Spec:** §6, §14.1 · **Target phase:** 3 · **Last updated:** 2026-11-16
+> **Owner:** Abdullah Muzher · **Status:** IMPLEMENTED — five-mode machine (Phase 3 increments 3–4) · **Spec:** §6, §14.1 · **Target phase:** 3 · **Last updated:** 2026-12-23
 
 ## Purpose
 
@@ -34,9 +34,9 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 | STORM_WATCH → NOMINAL | all risks valid and < 0.5, held 30 min |
 | PROTECTIVE → RECOVERY | valid radiation < 0.8, held 30 min |
 | RECOVERY → PROTECTIVE | valid radiation ≥ 1.0 |
-| RECOVERY → NOMINAL | ≥ 5 min in RECOVERY and checks pass: battery ≥ 20% reserve, navigation fix < 60 s old, a peer heard < 90 s ago (if any is believed up) |
+| RECOVERY → NOMINAL | valid radiation < 0.8, held 5 min in RECOVERY (without a forecast service, only the 5 min), and checks pass: battery ≥ 20% reserve, navigation fix < 60 s old, a peer heard < 90 s ago (if any is believed up) |
 
-**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-22, DL-154: this holds for the exits of PROTECTIVE and STORM_WATCH. RECOVERY → NOMINAL does not look at forecast validity, as the table shows, so a spacecraft can leave RECOVERY while its radiation input is invalid.)*
+**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-23, DL-158: this now also holds for RECOVERY → NOMINAL. Before, that exit did not look at the radiation input, so a spacecraft could leave RECOVERY while it was invalid (DL-154) or between 0.8 and 1.0. The cost: after any SAFE episode, also one with no radiation cause, the payload stays off until valid radiation below 0.8 returns. The recorded results come from the earlier rule; DL-158 lists the ones it would change.)*
 
 **Side effects:**
 - STORM_WATCH sends status every 10 s; science continues.
@@ -46,6 +46,7 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 - every guard;
 - property tests: SAFE always wins; SAFE and PROTECTIVE exit only via RECOVERY; PROTECTIVE is never entered straight from NOMINAL; the payload runs only in science modes;
 - dwell restarts, exact thresholds, the SAFE exit without battery telemetry, and the RECOVERY checks one by one (added 2026-12-22, DL-154);
+- RECOVERY is held while radiation is invalid, expired or ≥ 0.8, on both ways into it, and its 5 min restart (added 2026-12-23, DL-158);
 - no chatter under 3 h of jitter;
 - arbitrary messages and plan uplinks cannot reactivate a protected payload;
 - scenario truth check `payload_steps_in_protected_modes` = 0.

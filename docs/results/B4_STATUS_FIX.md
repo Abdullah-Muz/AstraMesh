@@ -213,7 +213,7 @@ The lost-while-available counts of B4 and B4 + re-sync equal `resync_pairs.csv` 
 
 - All storms were seen before; the held-out test is still pending (Setup).
 - Every storm here uses different tolerances. When all spacecraft enter protection in the same step, the status fix does not help: the May 2024 replay with one common tolerance keeps 372 with and without it, and 980 with the re-sync (unrecorded, DL-155).
-- 84 of the 420 runs would change under the pending change to the RECOVERY exit (DL-154), by an unrecorded replay of the supervisor's inputs; a rerun is planned.
+- 84 of the 420 runs would change under the later change to the RECOVERY exit (DL-158), by an unrecorded replay of the supervisor's inputs; DL-159 reruns them.
 - Development runs use seed 1 only.
 - The csv files keep the counts of tasks lost while available, not their IDs, so the per-pair counts cannot be re-derived from the committed files. The second half of F1 is a sum of those counts.
 - Not measured: duplicate-charged utility, the number of STATUS messages by cause (only all messages together), whether a peer received the extra STATUS before it decided a hand-on, and when a split forms. A drop in split tasks is therefore evidence about the outcome, not a trace of the N1 mechanism.

@@ -19,7 +19,8 @@ tasks at the end than B4 in total over the development jobs, and fewer lost whil
 available that are split; (F2) utility not below B4 in any storm pair; (F3) protection
 identical in every pair; (F4) QUIET utility unchanged; (F5) no added duplicates; (F6)
 bytes at most 5 % above B4 in every pair. The B4 and B4 + re-sync runs must reproduce the
-recorded ``resync_runs.csv`` (configuration hash, utility and bytes). Writes
+recorded ``resync_runs.csv`` (configuration hash, utility and bytes; the rerun rows where
+the current code gives other values, ``current_results.py``). Writes
 ``b4_status_runs.csv``, ``b4_status_pairs.csv``, ``b4_status_meta.json`` and
 ``progress.jsonl`` to ``--out``.
 
@@ -30,7 +31,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import csv
 import hashlib
 import json
 import sys
@@ -42,6 +42,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import current_results  # noqa: E402
 from negative_results import AVAILABLE, classify, mode_mask  # noqa: E402
 from resumable import progress_line, provenance, run_jobs  # noqa: E402
 from resync_comparison import _protection_digest, _write, reserved_storms  # noqa: E402
@@ -109,9 +110,8 @@ def run_one(job: Job) -> dict[str, Any]:
 
 
 def check_recorded(rows: list[dict[str, Any]]) -> list[str]:
-    with RECORDED.open() as f:
-        rec = {(r["group"], r["storm"], r["arm"], r["variant"], int(r["seed"])): r
-               for r in csv.DictReader(f)}  # fmt: skip
+    rec = {(r["group"], r["storm"], r["arm"], r["variant"], int(r["seed"])): r
+           for r in current_results.rows(RECORDED.name, RECORDED.parent)}  # fmt: skip
     bad = []
     for r in rows:
         x = rec.get((r["group"], r["storm"], r["arm"], r["variant"], r["seed"]))

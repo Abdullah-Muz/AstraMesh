@@ -18,7 +18,8 @@ here while some spacecraft was in a tasking mode for a whole window ("lost while
 available") and how many of those are split, and a digest of the protection record
 (transitions, hazard, unprotected intervals). The development storms' B4 runs repeat runs
 recorded earlier (``EARLIER``): their configuration hash, utility, completions and duplicates
-must equal the recorded ones. The run rows are written first; any difference then stops the
+must equal the recorded ones, or the rerun ones where the current code gives other values
+(``current_results.py``). The run rows are written first; any difference then stops the
 script. The test storms and the re-sync variant have no earlier run. Expectations R1 - R6
 (DL-122) are evaluated by fixed rules, for the test and the development storms separately.
 B3 runs first, then the rest. Writes ``resync_runs.csv``, ``resync_pairs.csv``,
@@ -44,6 +45,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import current_results  # noqa: E402
 from ablation_study import ABLATIONS  # noqa: E402
 from heldout_comparison import arm_config, raw_config  # noqa: E402
 from negative_results import AVAILABLE, classify, mode_mask  # noqa: E402
@@ -145,13 +147,13 @@ def run_one(job: Job) -> dict[str, Any]:
 
 
 def recorded_by_hash(files: tuple[str, ...]) -> dict[str, list[tuple[str, dict[str, str]]]]:
-    """Configuration hash -> the recorded runs with it: (file, ``OUTCOMES`` the file holds)."""
+    """Configuration hash -> the recorded runs with it: (file, ``OUTCOMES`` the file holds),
+    with the current values of the rows that were rerun."""
     out: dict[str, list[tuple[str, dict[str, str]]]] = {}
     for name in files:
-        with (RESULTS / name).open() as f:
-            for r in csv.DictReader(f):  # an empty cell was not recorded
-                got = {k: r[k] for k in OUTCOMES if r.get(k)}
-                out.setdefault(r["config_hash"], []).append((name, got))
+        for r in current_results.rows(name, RESULTS):  # an empty cell was not recorded
+            got = {k: r[k] for k in OUTCOMES if r.get(k)}
+            out.setdefault(r["config_hash"], []).append((name, got))
     return out
 
 

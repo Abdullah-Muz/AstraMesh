@@ -27,8 +27,9 @@ Guards (values are settings, PROVISIONAL):
   ``watch_release_dwell_ns``.
 * PROTECTIVE -> RECOVERY: valid radiation < ``release_ratio`` for ``release_dwell_ns``.
 * RECOVERY -> PROTECTIVE: valid radiation >= ``protect_ratio``.
-* RECOVERY -> NOMINAL: at least ``recovery_min_dwell_ns`` in RECOVERY and all
-  recovery checks pass.
+* RECOVERY -> NOMINAL: valid radiation < ``release_ratio`` for
+  ``recovery_min_dwell_ns`` in RECOVERY, and all recovery checks pass (DL-158). Without a
+  forecast service there is no radiation input, and only the time in RECOVERY counts.
 * Invalid inputs never release a protected mode (dwell clocks restart) and never
   trigger PROTECTIVE on their own.
 
@@ -84,7 +85,6 @@ class Supervisor:
     mode: str = NOMINAL
     history: list[tuple[int, str, str, str]] = field(default_factory=list)  # (t, old, new, why)
     notes: list[tuple[int, str]] = field(default_factory=list)
-    _entered_ns: int = 0
     _safe_ok_since: int | None = None
     _release_ok_since: int | None = None
     _invalid_since: int | None = None
@@ -99,9 +99,13 @@ class Supervisor:
         if new != self.mode:
             self.history.append((now_ns, self.mode, new, why))
             self.mode = new
-            self._entered_ns = now_ns
             self._safe_ok_since = None
             self._release_ok_since = None
+
+    def _enter_recovery(self, now_ns: int, why: str, rad_clear: bool) -> None:
+        """The RECOVERY dwell counts from the entry itself if radiation is clear then."""
+        self._go(now_ns, RECOVERY, why)
+        self._release_ok_since = now_ns if rad_clear else None
 
     def _dwell(self, ok: bool, now_ns: int, need_ns: int) -> bool:
         """Track a continuous condition; True once it has held for ``need_ns``."""
@@ -123,6 +127,10 @@ class Supervisor:
         recovery_checks_ok: bool = True,
     ) -> None:
         s = self.settings
+        # What PROTECTIVE and RECOVERY need for release; SAFE does not look at it.
+        rad = risks.get("radiation") if forecast_enabled else None
+        rad_below = rad is not None and rad < s.release_ratio
+        rad_clear = rad_below or not forecast_enabled
         # 1. Critical local fault -> SAFE from any mode (checked first: SAFE always wins).
         low = battery_fraction is not None and battery_fraction <= s.safe_battery_fraction
         if critical_flags or low:
@@ -138,7 +146,7 @@ class Supervisor:
             if self._safe_ok_since is None:
                 self._safe_ok_since = now_ns
             if now_ns - self._safe_ok_since >= s.safe_exit_dwell_ns:
-                self._go(now_ns, RECOVERY, "safe_exit_conditions_met")
+                self._enter_recovery(now_ns, "safe_exit_conditions_met", rad_clear)
             return
 
         # 2. Environmental inputs (three separate dimensions; never averaged).
@@ -152,9 +160,8 @@ class Supervisor:
             else:
                 self._invalid_since = None
             valid = {k: v for k, v in vals.items() if v is not None}
-            rad = valid.get("radiation")
         else:
-            invalid, valid, rad = [], {}, None
+            invalid, valid = [], {}
             self._invalid_since = None
 
         if self.mode == NOMINAL and forecast_enabled:
@@ -178,12 +185,11 @@ class Supervisor:
                     self._go(now_ns, NOMINAL, "watch_released_after_dwell")
             return
         if self.mode == PROTECTIVE:
-            ok = rad is not None and rad < s.release_ratio
-            if self._dwell(ok, now_ns, s.release_dwell_ns):
-                self._go(now_ns, RECOVERY, "radiation_released_after_dwell")
+            if self._dwell(rad_below, now_ns, s.release_dwell_ns):
+                self._enter_recovery(now_ns, "radiation_released_after_dwell", rad_clear)
             return
         if self.mode == RECOVERY:
             if rad is not None and rad >= s.protect_ratio:
                 self._go(now_ns, PROTECTIVE, "hazard_returned_during_recovery")
-            elif now_ns - self._entered_ns >= s.recovery_min_dwell_ns and recovery_checks_ok:
+            elif self._dwell(rad_clear, now_ns, s.recovery_min_dwell_ns) and recovery_checks_ok:
                 self._go(now_ns, NOMINAL, "recovery_checks_passed")

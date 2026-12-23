@@ -3,7 +3,8 @@
 Re-runs the 23 Mar 2024 B4 baseline (Phase 5 setup, 20 km formation, seed 1). Its config
 hash, utility, completions, duplicates, bytes and protection digest (transitions, hazard and
 unprotected intervals) must equal the run recorded in ``docs/results/resync_runs.csv``
-(``phase5/mar23_2024/baseline/b4/seed1``); any difference stops the script.
+(``phase5/mar23_2024/baseline/b4/seed1``), or the run that replaced it
+(``current_results.py``); any difference stops the script.
 It writes ``demo_trace.json`` with, for a 52 h window from 6 h before the storm onset (the
 first measured record >= 100 pfu), one frame every 2 min of simulated time:
 
@@ -25,7 +26,6 @@ Everything in the file is simulated except the flux and SYM-H (measured, DS-02/D
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import math
 import sys
@@ -38,6 +38,7 @@ import numpy.typing as npt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import current_results  # noqa: E402
 from negative_results import mode_at  # noqa: E402
 from resync_comparison import OUTCOMES, _protection_digest  # noqa: E402
 from resync_comparison import config as resync_config  # noqa: E402
@@ -55,11 +56,11 @@ TRACE_FILE = "demo_trace.json"
 
 
 def recorded() -> dict[str, str]:
-    """The run's row in DL-124's ``resync_runs.csv``."""
-    with RECORDED_RUNS.open() as f:
-        return next(r for r in csv.DictReader(f)
-                    if (r["group"], r["storm"], r["arm"], r["variant"], r["seed"])
-                    == tuple(map(str, JOB)))  # fmt: skip
+    """The run's row in DL-124's ``resync_runs.csv``, with its current values."""
+    rows = current_results.rows(RECORDED_RUNS.name, RECORDED_RUNS.parent)
+    return next(r for r in rows
+                if (r["group"], r["storm"], r["arm"], r["variant"], r["seed"])
+                == tuple(map(str, JOB)))  # fmt: skip
 
 
 def check_recorded(run: Any) -> list[str]:
