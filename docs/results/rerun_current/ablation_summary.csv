@@ -1,4 +1,28 @@
 scope,planner,ablation,baseline_retention,retention_change,retention_change_seed_spread,max_extra_unprotected_s,unprotected_change_s_all_sc,protected_change_h_all_sc,protective_entries_change_all_sc,n,mean,ci_lo,ci_hi,wilcoxon_p
+jul18_2023,cbba_b3_timeout,no_lookahead,0.9391,0.002648,0.0,0.0,0.0,-8.65,81.0,,,,,
+jul29_2023,cbba_b3_timeout,no_lookahead,0.992105,0.005263,0.0,0.0,0.0,-15.55,46.0,,,,,
+jan29_2024,cbba_b3_timeout,no_lookahead,1.0,0.0,0.0,0.0,0.0,-3.81,11.0,,,,,
+mar23_2024,cbba_b3_timeout,no_lookahead,0.852993,0.003521,0.0,70.0,70.0,-4.96,155.0,,,,,
+may2024,cbba_b3_timeout,no_lookahead,0.996479,0.003521,0.0,40.0,40.0,-17.82,51.0,,,,,
+pooled over storms,cbba_b3_timeout,no_lookahead,,,,70.0,,,,5,0.002991,0.000603,0.005378,0.125
+jul18_2023,cbba_b3_timeout,no_forecast,0.9391,0.002648,0.0,0.0,0.0,-1.83,0.0,,,,,
+jul29_2023,cbba_b3_timeout,no_forecast,0.992105,0.007895,0.0,50.0,50.0,-15.75,-3.0,,,,,
+jan29_2024,cbba_b3_timeout,no_forecast,1.0,0.0,0.0,560.0,1510.0,-1.25,0.0,,,,,
+mar23_2024,cbba_b3_timeout,no_forecast,0.852993,0.006162,0.0,410.0,820.0,-2.42,0.0,,,,,
+may2024,cbba_b3_timeout,no_forecast,0.996479,0.003521,0.0,600.0,1340.0,-14.42,2.0,,,,,
+pooled over storms,cbba_b3_timeout,no_forecast,,,,600.0,,,,5,0.004045,0.000224,0.007867,0.125
+jul18_2023,cbba_b3_timeout,no_hysteresis,0.9391,0.018535,0.0,0.0,0.0,-11.89,5.0,,,,,
+jul29_2023,cbba_b3_timeout,no_hysteresis,0.992105,0.005263,0.0,370.0,370.0,-21.2,11.0,,,,,
+jan29_2024,cbba_b3_timeout,no_hysteresis,1.0,0.0,0.0,0.0,0.0,-5.99,1.0,,,,,
+mar23_2024,cbba_b3_timeout,no_hysteresis,0.852993,0.002641,0.0,410.0,1020.0,-10.92,24.0,,,,,
+may2024,cbba_b3_timeout,no_hysteresis,0.996479,0.0,0.0,300.0,600.0,-31.4,25.0,,,,,
+pooled over storms,cbba_b3_timeout,no_hysteresis,,,,410.0,,,,5,0.005288,-0.004298,0.014874,0.25
+jul18_2023,cbba_b3_timeout,no_reconciliation,0.9391,-0.035305,0.0,0.0,0.0,0.0,0.0,,,,,
+jul29_2023,cbba_b3_timeout,no_reconciliation,0.992105,-0.067544,0.0,0.0,0.0,0.0,0.0,,,,,
+jan29_2024,cbba_b3_timeout,no_reconciliation,1.0,-0.023768,0.0,0.0,0.0,0.0,0.0,,,,,
+mar23_2024,cbba_b3_timeout,no_reconciliation,0.852993,-0.026408,0.0,0.0,0.0,0.0,0.0,,,,,
+may2024,cbba_b3_timeout,no_reconciliation,0.996479,-0.129401,0.0,0.0,0.0,0.0,0.0,,,,,
+pooled over storms,cbba_b3_timeout,no_reconciliation,,,,0.0,,,,5,-0.056485,-0.111536,-0.001435,0.0625
 jul18_2023,rule_b4,no_lookahead,0.932921,0.006178,0.0,0.0,0.0,-8.65,81.0,,,,,
 jul29_2023,rule_b4,no_lookahead,0.992105,0.007895,0.0,0.0,0.0,-15.55,46.0,,,,,
 jan29_2024,rule_b4,no_lookahead,1.0,0.0,0.0,0.0,0.0,-3.81,11.0,,,,,

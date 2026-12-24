@@ -1,0 +1,183 @@
+{
+  "expectations": {
+    "C3_hazard_as_recorded": {
+      "held": true,
+      "n": 100,
+      "failures": []
+    },
+    "C4_unprotected_hazard_does_not_rise": {
+      "held": true,
+      "n": 100,
+      "failures": []
+    },
+    "C5_protected_time_rises": {
+      "held": true,
+      "n": 95,
+      "failures": []
+    },
+    "C6_protection_as_recorded_in_x7_rows": {
+      "held": null,
+      "n": 0,
+      "failures": []
+    },
+    "C7_utility_falls_by_at_most_20": {
+      "held": true,
+      "n": 95,
+      "failures": []
+    },
+    "C8_b4_keeps_366_to_382": {
+      "held": null,
+      "n": 0,
+      "failures": []
+    },
+    "C8_references_keep_900": {
+      "held": null,
+      "n": 0,
+      "failures": []
+    },
+    "C9_no_ruled_verdict_changes": {
+      "held": true,
+      "n": 4,
+      "failures": []
+    }
+  },
+  "changes": {
+    "storm_replay": [],
+    "handover": [],
+    "multi_storm": [],
+    "protection": [],
+    "ablation": [
+      {
+        "verdict": "cbba_b3_timeout/interval/no_lookahead",
+        "recorded": "includes 0",
+        "current": "above 0"
+      },
+      {
+        "verdict": "cbba_b3_timeout/interval/no_forecast",
+        "recorded": "includes 0",
+        "current": "above 0"
+      }
+    ],
+    "heldout": []
+  },
+  "changed_details": {
+    "storm_replay": [],
+    "handover": [],
+    "multi_storm": [],
+    "protection": [],
+    "ablation": [],
+    "heldout": [
+      {
+        "verdict": "all/E4_ablations_add_hazard_on_most_storms/storms_with_extra_unprotected/no_lookahead/cbba_b3_timeout",
+        "recorded": 3,
+        "current": 2
+      },
+      {
+        "verdict": "all/E4_ablations_add_hazard_on_most_storms/storms_with_extra_unprotected/no_lookahead/rule_b4",
+        "recorded": 3,
+        "current": 2
+      }
+    ]
+  },
+  "incomplete": {},
+  "verdicts": {
+    "storm_replay": {},
+    "handover": {
+      "cbba_b3_timeout/hypothesis": "not rejected",
+      "rule_b4/hypothesis": "rejected"
+    },
+    "multi_storm": {
+      "cbba_b3_timeout/hazard_identical/jul18_2023": true,
+      "cbba_b3_timeout/hazard_identical/jul29_2023": true,
+      "cbba_b3_timeout/hazard_identical/jan29_2024": true,
+      "cbba_b3_timeout/hazard_identical/mar23_2024": true,
+      "cbba_b3_timeout/hypothesis/pooled over storms (utility)": "rejected",
+      "cbba_b3_timeout/hypothesis/pooled over storms (utility_dup_charged)": "rejected",
+      "rule_b4/hazard_identical/jul18_2023": true,
+      "rule_b4/hazard_identical/jul29_2023": true,
+      "rule_b4/hazard_identical/jan29_2024": true,
+      "rule_b4/hazard_identical/mar23_2024": true,
+      "rule_b4/hypothesis/pooled over storms (utility)": "rejected",
+      "rule_b4/hypothesis/pooled over storms (utility_dup_charged)": "rejected"
+    },
+    "protection": {
+      "cbba_b3_timeout/hypothesis/pooled over storms (utility)": "rejected",
+      "cbba_b3_timeout/hypothesis/pooled over storms (utility_dup_charged)": "rejected",
+      "rule_b4/hypothesis/pooled over storms (utility)": "rejected",
+      "rule_b4/hypothesis/pooled over storms (utility_dup_charged)": "rejected"
+    },
+    "ablation": {
+      "cbba_b3_timeout/interval/no_lookahead": "above 0",
+      "cbba_b3_timeout/interval/no_forecast": "above 0",
+      "cbba_b3_timeout/interval/no_hysteresis": "includes 0",
+      "cbba_b3_timeout/interval/no_reconciliation": "below 0",
+      "rule_b4/interval/no_lookahead": "includes 0",
+      "rule_b4/interval/no_forecast": "includes 0",
+      "rule_b4/interval/no_hysteresis": "includes 0",
+      "rule_b4/interval/no_reconciliation": "includes 0"
+    },
+    "heldout": {
+      "cbba_b3_timeout/interval/handover/pooled: all test storms": "includes 0",
+      "cbba_b3_timeout/interval/handover/pooled: v3-0-2": "includes 0",
+      "cbba_b3_timeout/interval/handover/pooled: v3-0-3": "no interval",
+      "cbba_b3_timeout/interval/shorter/pooled: all test storms": "includes 0",
+      "cbba_b3_timeout/interval/shorter/pooled: v3-0-2": "includes 0",
+      "cbba_b3_timeout/interval/shorter/pooled: v3-0-3": "no interval",
+      "cbba_b3_timeout/interval/no_lookahead/pooled: all test storms": "includes 0",
+      "cbba_b3_timeout/interval/no_lookahead/pooled: v3-0-2": "includes 0",
+      "cbba_b3_timeout/interval/no_lookahead/pooled: v3-0-3": "no interval",
+      "cbba_b3_timeout/interval/no_forecast/pooled: all test storms": "includes 0",
+      "cbba_b3_timeout/interval/no_forecast/pooled: v3-0-2": "includes 0",
+      "cbba_b3_timeout/interval/no_forecast/pooled: v3-0-3": "no interval",
+      "cbba_b3_timeout/interval/no_hysteresis/pooled: all test storms": "includes 0",
+      "cbba_b3_timeout/interval/no_hysteresis/pooled: v3-0-2": "includes 0",
+      "cbba_b3_timeout/interval/no_hysteresis/pooled: v3-0-3": "no interval",
+      "cbba_b3_timeout/interval/no_reconciliation/pooled: all test storms": "below 0",
+      "cbba_b3_timeout/interval/no_reconciliation/pooled: v3-0-2": "below 0",
+      "cbba_b3_timeout/interval/no_reconciliation/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/handover/pooled: all test storms": "includes 0",
+      "rule_b4/interval/handover/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/handover/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/shorter/pooled: all test storms": "includes 0",
+      "rule_b4/interval/shorter/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/shorter/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_lookahead/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_lookahead/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_lookahead/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_forecast/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_forecast/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_forecast/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_hysteresis/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_hysteresis/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_hysteresis/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_reconciliation/pooled: all test storms": "below 0",
+      "rule_b4/interval/no_reconciliation/pooled: v3-0-2": "below 0",
+      "rule_b4/interval/no_reconciliation/pooled: v3-0-3": "no interval",
+      "all/E1_handover_no_reliable_gain/held": true,
+      "all/E2_shorter_no_reliable_gain/held": true,
+      "all/E3_reconciliation_costs_science/held": true,
+      "all/E4_ablations_add_hazard_on_most_storms/held": {
+        "no_lookahead": false,
+        "no_forecast": true,
+        "no_hysteresis": false
+      },
+      "all/E4_ablations_add_hazard_on_most_storms/storms_with_extra_unprotected": {
+        "no_lookahead": {
+          "cbba_b3_timeout": 2,
+          "rule_b4": 2
+        },
+        "no_forecast": {
+          "cbba_b3_timeout": 5,
+          "rule_b4": 5
+        },
+        "no_hysteresis": {
+          "cbba_b3_timeout": 3,
+          "rule_b4": 3
+        }
+      },
+      "all/E4_ablations_add_hazard_on_most_storms/n_storms": 6,
+      "all/E5_seeds_change_no_outcome/held": true,
+      "all/E5_seeds_change_no_outcome/groups_that_differ": []
+    }
+  }
+}
