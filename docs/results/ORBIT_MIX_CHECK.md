@@ -34,7 +34,7 @@ Retention is the value observed in the storm run over the value observable witho
 4. **Other orbits help without any coordination.** The static schedule keeps 0.880 in the primary layout and 0.820 in one polar orbit, because two of the four are never protected. Spreading over planes of either kind also nearly doubles the goals that can be observed, from 916 to about 1 750.
 5. **Different limits do more for coordination than different orbits:** +0.057 in the formation as studied.
 
-**Sensitivity.** The primary gain is +0.008 with 3 h goals and +0.023 with 12 h goals. With 12 h goals the bound adds 0.062 (50 % of the loss), so with goals that loose and near-perfect radio the rule could just be reached. A 2 000 km link removes the gain in the primary layout.
+**Sensitivity.** The primary gain is +0.008 with 3 h goals and +0.023 with 12 h goals. With 12 h goals the bound adds 0.062 and recovers 49.9 % of the loss, so even goals that loose with perfect knowledge just miss the rule. A 2 000 km link removes the gain in the primary layout.
 
 **Check against the full simulation.** The formation as studied gives 0.822 static and 0.879 reactive here; the recorded planners gave 0.8175 (B0) and 0.877 (B3 + timeout, B4) on the same storms ([`STORM_FOLLOWUPS.md`](STORM_FOLLOWUPS.md)). The goals differ, so this is a plausibility check, not a match.
 
