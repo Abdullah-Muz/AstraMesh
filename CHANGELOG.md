@@ -2,6 +2,10 @@
 
 Release versions of the AstraMesh software and results. The specification has its own version history (`ASTRAMESH_MASTER_SPEC.md`, currently v1.0); a software release number is not a specification version.
 
+## Unreleased
+
+- **CI time limit** raised from 15 to 25 minutes (DL-167): on a slow GitHub runner the tests alone took 13 – 15 minutes, so two runs were cancelled after every test had passed.
+
 ## v2.1.0 — 2026-12-24
 
 Follow-up studies to the finished project (DL-146), two corrected rules of the protection supervisor, and a rerun of the recorded storm results that these and an earlier correction affect. Everything about the spacecraft is simulated; the storms are measured.
