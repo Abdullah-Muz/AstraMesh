@@ -1,0 +1,7 @@
+scope,planner,gain_utility,gain_utility_seed_spread,gain_utility_dup_charged,gain_utility_dup_charged_seed_spread,max_extra_unprotected_s,baseline_retention,n,mean,ci_lo,ci_hi,wilcoxon_p,verdict
+jul18_2023,rule_b4,0.015887,0.0,0.015887,0.0,0.0,0.932921,,,,,,
+jul29_2023,rule_b4,0.007895,0.0,0.007895,0.0,0.0,0.992105,,,,,,
+jan29_2024,rule_b4,0.0,0.0,0.0,0.0,0.0,1.0,,,,,,
+mar23_2024,rule_b4,0.0,0.0,0.0,0.0,410.0,0.852993,,,,,,
+pooled over storms (utility),rule_b4,,,,,410.0,,4,0.005945,-0.00615,0.018041,0.5,rejected
+pooled over storms (utility_dup_charged),rule_b4,,,,,410.0,,4,0.005945,-0.00615,0.018041,0.5,rejected

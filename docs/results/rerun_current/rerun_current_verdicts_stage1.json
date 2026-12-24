@@ -1,0 +1,469 @@
+{
+  "expectations": {
+    "C3_hazard_as_recorded": {
+      "held": true,
+      "n": 252,
+      "failures": []
+    },
+    "C4_unprotected_hazard_does_not_rise": {
+      "held": true,
+      "n": 252,
+      "failures": []
+    },
+    "C5_protected_time_rises": {
+      "held": true,
+      "n": 147,
+      "failures": []
+    },
+    "C6_protection_as_recorded_in_x7_rows": {
+      "held": true,
+      "n": 140,
+      "failures": []
+    },
+    "C7_utility_falls_by_at_most_20": {
+      "held": true,
+      "n": 263,
+      "failures": []
+    },
+    "C8_b4_keeps_366_to_382": {
+      "held": true,
+      "n": 110,
+      "failures": []
+    },
+    "C8_references_keep_900": {
+      "held": true,
+      "n": 18,
+      "failures": []
+    },
+    "C9_no_ruled_verdict_changes": {
+      "held": true,
+      "n": 7,
+      "failures": []
+    }
+  },
+  "changes": {
+    "storm_replay": [],
+    "handover": [],
+    "protection_tuning": [],
+    "multi_storm": [],
+    "protection": [],
+    "ablation": [],
+    "heldout": [],
+    "spread": [],
+    "resync": [],
+    "b4_status": [],
+    "recorded_diagnostics": []
+  },
+  "changed_details": {
+    "storm_replay": [],
+    "handover": [],
+    "protection_tuning": [],
+    "multi_storm": [],
+    "protection": [],
+    "ablation": [],
+    "heldout": [],
+    "spread": [],
+    "resync": [],
+    "b4_status": [
+      {
+        "verdict": "b4_status/development/totals/var_split",
+        "recorded": 609,
+        "current": 608
+      },
+      {
+        "verdict": "b4_status/development/totals/b4_lost_available_split",
+        "recorded": 248,
+        "current": 247
+      },
+      {
+        "verdict": "b4_status_resync/development/totals/var_split",
+        "recorded": 549,
+        "current": 548
+      },
+      {
+        "verdict": "b4_status_resync/development/totals/b4_lost_available_split",
+        "recorded": 248,
+        "current": 247
+      }
+    ],
+    "recorded_diagnostics": []
+  },
+  "incomplete": {
+    "storm_replay": {
+      "rows_to_rerun": 10,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    },
+    "handover": {
+      "rows_to_rerun": 10,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    },
+    "multi_storm": {
+      "rows_to_rerun": 18,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    },
+    "protection": {
+      "rows_to_rerun": 9,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    },
+    "ablation": {
+      "rows_to_rerun": 24,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    },
+    "heldout": {
+      "rows_to_rerun": 24,
+      "planners_left_out": [
+        "cbba_b3_timeout"
+      ]
+    }
+  },
+  "verdicts": {
+    "storm_replay": {},
+    "handover": {
+      "rule_b4/hypothesis": "rejected"
+    },
+    "protection_tuning": {
+      "rule_b4/chosen": "pt:600:600:none"
+    },
+    "multi_storm": {
+      "rule_b4/hazard_identical/jul18_2023": true,
+      "rule_b4/hazard_identical/jul29_2023": true,
+      "rule_b4/hazard_identical/jan29_2024": true,
+      "rule_b4/hazard_identical/mar23_2024": true,
+      "rule_b4/hypothesis/pooled over storms (utility)": "rejected",
+      "rule_b4/hypothesis/pooled over storms (utility_dup_charged)": "rejected"
+    },
+    "protection": {
+      "rule_b4/hypothesis/pooled over storms (utility)": "rejected",
+      "rule_b4/hypothesis/pooled over storms (utility_dup_charged)": "rejected"
+    },
+    "ablation": {
+      "rule_b4/interval/no_lookahead": "includes 0",
+      "rule_b4/interval/no_forecast": "includes 0",
+      "rule_b4/interval/no_hysteresis": "includes 0",
+      "rule_b4/interval/no_reconciliation": "includes 0"
+    },
+    "heldout": {
+      "rule_b4/interval/handover/pooled: all test storms": "includes 0",
+      "rule_b4/interval/handover/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/handover/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/shorter/pooled: all test storms": "includes 0",
+      "rule_b4/interval/shorter/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/shorter/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_lookahead/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_lookahead/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_lookahead/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_forecast/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_forecast/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_forecast/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_hysteresis/pooled: all test storms": "includes 0",
+      "rule_b4/interval/no_hysteresis/pooled: v3-0-2": "includes 0",
+      "rule_b4/interval/no_hysteresis/pooled: v3-0-3": "no interval",
+      "rule_b4/interval/no_reconciliation/pooled: all test storms": "below 0",
+      "rule_b4/interval/no_reconciliation/pooled: v3-0-2": "below 0",
+      "rule_b4/interval/no_reconciliation/pooled: v3-0-3": "no interval"
+    },
+    "spread": {},
+    "resync": {
+      "test/R1_no_split_task_lost_while_available": {
+        "held": true,
+        "n_pairs": 36,
+        "failures": []
+      },
+      "test/R2_utility_not_below_b4": {
+        "held": true,
+        "n_pairs": 30,
+        "failures": []
+      },
+      "test/R3_no_duplicates": {
+        "held": true,
+        "n_pairs": 36,
+        "failures": []
+      },
+      "test/R4_protection_identical": {
+        "held": true,
+        "n_pairs": 36,
+        "failures": []
+      },
+      "test/R5_quiet_unchanged": {
+        "held": true,
+        "n_pairs": 6,
+        "failures": []
+      },
+      "test/R6_bytes_at_most_20_percent_more": {
+        "held": true,
+        "n_pairs": 36,
+        "failures": []
+      },
+      "development/R1_no_split_task_lost_while_available": {
+        "held": true,
+        "n_pairs": 69,
+        "failures": []
+      },
+      "development/R2_utility_not_below_b4": {
+        "held": true,
+        "n_pairs": 56,
+        "failures": []
+      },
+      "development/R3_no_duplicates": {
+        "held": false,
+        "n_pairs": 69,
+        "failures": [
+          "2000km/baseline/seed1",
+          "2000km/quiet/seed1"
+        ]
+      },
+      "development/R4_protection_identical": {
+        "held": true,
+        "n_pairs": 69,
+        "failures": []
+      },
+      "development/R5_quiet_unchanged": {
+        "held": true,
+        "n_pairs": 13,
+        "failures": []
+      },
+      "development/R6_bytes_at_most_20_percent_more": {
+        "held": false,
+        "n_pairs": 69,
+        "failures": [
+          "5000km/baseline/seed1",
+          "5000km/quiet/seed1"
+        ]
+      }
+    },
+    "b4_status": {
+      "b4_status/test/totals": {
+        "b4_split": 22,
+        "var_split": 18,
+        "b4_lost_available_split": 0,
+        "var_lost_available_split": 0
+      },
+      "b4_status/test/F1_fewer_split": true,
+      "b4_status/test/F1_fewer_lost_available_split": true,
+      "b4_status/test/F2_utility_not_below_b4": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/test/F3_protection_identical": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/test/F4_quiet_unchanged": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/test/F5_no_added_duplicates": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/test/F6_bytes_at_most_5_percent_more": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/development/totals": {
+        "b4_split": 924,
+        "var_split": 608,
+        "b4_lost_available_split": 247,
+        "var_lost_available_split": 48
+      },
+      "b4_status/development/F1_fewer_split": true,
+      "b4_status/development/F1_fewer_lost_available_split": true,
+      "b4_status/development/F2_utility_not_below_b4": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/development/F3_protection_identical": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/development/F4_quiet_unchanged": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/development/F5_no_added_duplicates": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status/development/F6_bytes_at_most_5_percent_more": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/test/totals": {
+        "b4_split": 22,
+        "var_split": 18,
+        "b4_lost_available_split": 0,
+        "var_lost_available_split": 0
+      },
+      "b4_status_resync/test/F1_fewer_split": true,
+      "b4_status_resync/test/F1_fewer_lost_available_split": true,
+      "b4_status_resync/test/F2_utility_not_below_b4": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/test/F3_protection_identical": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/test/F4_quiet_unchanged": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/test/F5_no_added_duplicates": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/test/F6_bytes_at_most_5_percent_more": {
+        "held": false,
+        "failures": [
+          "20241119/baseline/seed1",
+          "20241119/baseline/seed2",
+          "20241119/baseline/seed3",
+          "20241119/no_forecast/seed1",
+          "20241119/no_forecast/seed2",
+          "20241119/no_forecast/seed3",
+          "20241119/no_hysteresis/seed1",
+          "20241119/no_hysteresis/seed2",
+          "20241119/no_hysteresis/seed3",
+          "20241119/no_lookahead/seed1",
+          "20241119/no_lookahead/seed2",
+          "20241119/no_lookahead/seed3",
+          "20241119/quiet/seed1",
+          "20241119/quiet/seed2",
+          "20241119/quiet/seed3",
+          "20241119/shorter/seed1",
+          "20241119/shorter/seed2",
+          "20241119/shorter/seed3",
+          "20250530/baseline/seed1",
+          "20250530/baseline/seed2",
+          "20250530/baseline/seed3",
+          "20250530/no_forecast/seed1",
+          "20250530/no_forecast/seed2",
+          "20250530/no_forecast/seed3",
+          "20250530/no_hysteresis/seed1",
+          "20250530/no_hysteresis/seed2",
+          "20250530/no_hysteresis/seed3",
+          "20250530/no_lookahead/seed1",
+          "20250530/no_lookahead/seed2",
+          "20250530/no_lookahead/seed3",
+          "20250530/quiet/seed1",
+          "20250530/quiet/seed2",
+          "20250530/quiet/seed3",
+          "20250530/shorter/seed1",
+          "20250530/shorter/seed2",
+          "20250530/shorter/seed3"
+        ]
+      },
+      "b4_status_resync/development/totals": {
+        "b4_split": 924,
+        "var_split": 548,
+        "b4_lost_available_split": 247,
+        "var_lost_available_split": 0
+      },
+      "b4_status_resync/development/F1_fewer_split": true,
+      "b4_status_resync/development/F1_fewer_lost_available_split": true,
+      "b4_status_resync/development/F2_utility_not_below_b4": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/development/F3_protection_identical": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/development/F4_quiet_unchanged": {
+        "held": true,
+        "failures": []
+      },
+      "b4_status_resync/development/F5_no_added_duplicates": {
+        "held": false,
+        "failures": [
+          "2000km/baseline/seed1",
+          "2000km/quiet/seed1"
+        ]
+      },
+      "b4_status_resync/development/F6_bytes_at_most_5_percent_more": {
+        "held": false,
+        "failures": [
+          "20240606/baseline/seed1",
+          "20240606/no_forecast/seed1",
+          "20240606/no_hysteresis/seed1",
+          "20240606/no_lookahead/seed1",
+          "20240606/quiet/seed1",
+          "20240606/shorter/seed1",
+          "20241007/baseline/seed1",
+          "20241007/no_forecast/seed1",
+          "20241007/no_hysteresis/seed1",
+          "20241007/no_lookahead/seed1",
+          "20241007/quiet/seed1",
+          "20241007/shorter/seed1",
+          "20241025/baseline/seed1",
+          "20241025/no_forecast/seed1",
+          "20241025/no_hysteresis/seed1",
+          "20241025/no_lookahead/seed1",
+          "20241025/quiet/seed1",
+          "20241025/shorter/seed1",
+          "20250330/baseline/seed1",
+          "20250330/no_forecast/seed1",
+          "20250330/no_hysteresis/seed1",
+          "20250330/no_lookahead/seed1",
+          "20250330/quiet/seed1",
+          "20250330/shorter/seed1",
+          "20251109/baseline/seed1",
+          "20251109/no_forecast/seed1",
+          "20251109/no_hysteresis/seed1",
+          "20251109/no_lookahead/seed1",
+          "20251109/quiet/seed1",
+          "20251109/shorter/seed1",
+          "20260117/baseline/seed1",
+          "20260117/no_forecast/seed1",
+          "20260117/no_hysteresis/seed1",
+          "20260117/no_lookahead/seed1",
+          "20260117/quiet/seed1",
+          "20260117/shorter/seed1",
+          "jan29_2024/baseline/seed1",
+          "jan29_2024/no_forecast/seed1",
+          "jan29_2024/no_hysteresis/seed1",
+          "jan29_2024/no_lookahead/seed1",
+          "jan29_2024/quiet/seed1",
+          "jan29_2024/shorter/seed1",
+          "jul18_2023/baseline/seed1",
+          "jul18_2023/no_forecast/seed1",
+          "jul18_2023/no_hysteresis/seed1",
+          "jul18_2023/no_lookahead/seed1",
+          "jul18_2023/quiet/seed1",
+          "jul18_2023/shorter/seed1",
+          "jul29_2023/baseline/seed1",
+          "jul29_2023/no_forecast/seed1",
+          "jul29_2023/no_hysteresis/seed1",
+          "jul29_2023/no_lookahead/seed1",
+          "jul29_2023/quiet/seed1",
+          "jul29_2023/shorter/seed1",
+          "mar23_2024/baseline/seed1",
+          "mar23_2024/no_forecast/seed1",
+          "mar23_2024/no_hysteresis/seed1",
+          "mar23_2024/no_lookahead/seed1",
+          "mar23_2024/quiet/seed1",
+          "mar23_2024/shorter/seed1",
+          "may2024/baseline/seed1",
+          "may2024/no_forecast/seed1",
+          "may2024/no_hysteresis/seed1",
+          "may2024/no_lookahead/seed1",
+          "may2024/quiet/seed1",
+          "2000km/baseline/seed1",
+          "2000km/quiet/seed1",
+          "5000km/baseline/seed1",
+          "5000km/quiet/seed1"
+        ]
+      }
+    }
+  }
+}

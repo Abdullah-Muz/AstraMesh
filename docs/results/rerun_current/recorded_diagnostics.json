@@ -1,0 +1,2287 @@
+{
+ "git_commit": "507bff5e3054d5bb80562343cfc089f89b3270fc",
+ "git_dirty": false,
+ "verdict_inputs": {
+  "D1a_same_entry_tick_all": {
+   "d1_20km": false,
+   "d1_2000km": false,
+   "d1_5000km": false,
+   "d1_20km_shifted": false
+  },
+  "D1a_same_entry_tick_within_tolerance": {
+   "d1_20km": true,
+   "d1_2000km": true,
+   "d1_5000km": true,
+   "d1_20km_shifted": true
+  },
+  "D1b_entry_is_input_cross": {
+   "d1_20km": true,
+   "d1_2000km": true,
+   "d1_5000km": true,
+   "d1_20km_shifted": true
+  },
+  "D1c_input_minus_measured_s": {
+   "d1_20km": {
+    "sc00": -1800.0,
+    "sc01": -1800.0,
+    "sc02": 600.0,
+    "sc03": 300.0
+   },
+   "d1_2000km": {
+    "sc00": -1800.0,
+    "sc01": -1800.0,
+    "sc02": 600.0,
+    "sc03": 300.0
+   },
+   "d1_5000km": {
+    "sc00": -1800.0,
+    "sc01": -1800.0,
+    "sc02": 600.0,
+    "sc03": 300.0
+   },
+   "d1_20km_shifted": {
+    "sc00": -1800.0,
+    "sc01": -1800.0,
+    "sc02": 600.0,
+    "sc03": 300.0
+   }
+  },
+  "D1d_onset_unprotected_only_with_hazard_between": {
+   "d1_20km": true,
+   "d1_2000km": true,
+   "d1_5000km": true,
+   "d1_20km_shifted": true
+  },
+  "D1f_unprotected_s_by_place": {
+   "d1_20km": {
+    "sc00": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc01": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc02": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc03": {
+     "onset": 0,
+     "after_entry": 0
+    }
+   },
+   "d1_2000km": {
+    "sc00": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc01": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc02": {
+     "onset": 420.0,
+     "after_entry": 0
+    },
+    "sc03": {
+     "onset": 0,
+     "after_entry": 0
+    }
+   },
+   "d1_5000km": {
+    "sc00": {
+     "onset": 0,
+     "after_entry": 0
+    },
+    "sc01": {
+     "onset": 0,
+     "after_entry": 140.0
+    },
+    "sc02": {
+     "onset": 280.0,
+     "after_entry": 0
+    },
+    "sc03": {
+     "onset": 150.0,
+     "after_entry": 0
+    }
+   },
+   "d1_20km_shifted": {
+    "sc00": {
+     "onset": 0,
+     "after_entry": 140.0
+    },
+    "sc01": {
+     "onset": 0,
+     "after_entry": 150.0
+    },
+    "sc02": {
+     "onset": 560.0,
+     "after_entry": 0
+    },
+    "sc03": {
+     "onset": 0,
+     "after_entry": 0
+    }
+   }
+  },
+  "D1e_shifted_sc00_unprotected_s": 140.0,
+  "D2a_same_status_count": true,
+  "D2b_rise_equals_claims_bytes": {
+   "rise": 6406539,
+   "claims_bytes": 6406539,
+   "equal": true
+  },
+  "D2c_claims_cost_fit": {
+   "a": 11.022,
+   "b": 10.997,
+   "max_abs_residual": 0.9776180844121924
+  },
+  "D2d_mean_claims": {
+   "5000km_quiet": 5.324356022761826,
+   "20km_quiet": 1.3352373919464837
+  },
+  "D3a_added_duplicates_by_pair": {
+   "sc00->sc03": 112
+  },
+  "D3b_sc00_sc03_line_of_sight_fraction": 0.0,
+  "D3c_5000km_duplicates": {
+   "d2_5000km_quiet_b4": 0,
+   "d2_5000km_quiet_resync": 0,
+   "d1_5000km": 0,
+   "d2_5000km_baseline_resync": 0
+  }
+ },
+ "runs": {
+  "d1_20km": {
+   "job": [
+    "d1_20km",
+    20.0,
+    "baseline",
+    "b4"
+   ],
+   "config_hash": "83d925e867db5984b3e4a3a8276c4a003cd33b9edbc2ff10abbc2c25f1a96beb",
+   "wall_s": 134.3,
+   "utility": 969,
+   "n_completed": 291,
+   "n_duplicates": 0,
+   "bytes_sent": 27599134,
+   "status_count": 99976,
+   "status_bytes": 27599134,
+   "status_bytes_without_claims": 27599134,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 1.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 212450.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 226640.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    }
+   }
+  },
+  "d1_20km_shifted": {
+   "job": [
+    "d1_20km_shifted",
+    20.0,
+    "baseline",
+    "b4"
+   ],
+   "config_hash": "b2a5aec1f761ef658c1844c153973f030ecdf4f528d463f12d861ba2b084735d",
+   "wall_s": 92.4,
+   "utility": 976,
+   "n_completed": 293,
+   "n_duplicates": 0,
+   "bytes_sent": 27598483,
+   "status_count": 99976,
+   "status_bytes": 27598483,
+   "status_bytes_without_claims": 27598483,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 1.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215940.0,
+     "unprotected_hazard_s": 140.0,
+     "unprotected_runs": [
+      {
+       "start_s": 222300.0,
+       "end_s": 222440.0,
+       "before_entry": false,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215950.0,
+     "unprotected_hazard_s": 150.0,
+     "unprotected_runs": [
+      {
+       "start_s": 222300.0,
+       "end_s": 222450.0,
+       "before_entry": false,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 210600.0,
+     "unprotected_hazard_s": 560.0,
+     "unprotected_runs": [
+      {
+       "start_s": 210600.0,
+       "end_s": 211160.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 227290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    }
+   }
+  },
+  "d1_2000km": {
+   "job": [
+    "d1_2000km",
+    2000.0,
+    "baseline",
+    "b4"
+   ],
+   "config_hash": "b37593dced7b3a29cffd9b114f8d3d4ef3cd0cd28f4f2eb92b2bcf72e1832140",
+   "wall_s": 136.8,
+   "utility": 2092,
+   "n_completed": 628,
+   "n_duplicates": 15,
+   "bytes_sent": 27598336,
+   "status_count": 99976,
+   "status_bytes": 27598336,
+   "status_bytes_without_claims": 27598336,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [
+    {
+     "task": "TEC_0004",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0041",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0069",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0102",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0119",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0126",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0132",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0165",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0181",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0190",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0209",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0219",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0227",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0229",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0239",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    }
+   ],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215550.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 210600.0,
+     "unprotected_hazard_s": 420.0,
+     "unprotected_runs": [
+      {
+       "start_s": 210600.0,
+       "end_s": 211020.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 227420.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    }
+   }
+  },
+  "d1_5000km": {
+   "job": [
+    "d1_5000km",
+    5000.0,
+    "baseline",
+    "b4"
+   ],
+   "config_hash": "638ccfad628ce7717ee806212caa11f439ee0ae9209bfb482f239038dabe1687",
+   "wall_s": 113.5,
+   "utility": 3743,
+   "n_completed": 1123,
+   "n_duplicates": 0,
+   "bytes_sent": 27598036,
+   "status_count": 99976,
+   "status_bytes": 27598036,
+   "status_bytes_without_claims": 27598036,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 0.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 0.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215940.0,
+     "unprotected_hazard_s": 140.0,
+     "unprotected_runs": [
+      {
+       "start_s": 222300.0,
+       "end_s": 222440.0,
+       "before_entry": false,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 210920.0,
+     "unprotected_hazard_s": 280.0,
+     "unprotected_runs": [
+      {
+       "start_s": 210920.0,
+       "end_s": 211200.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 225750.0,
+     "unprotected_hazard_s": 150.0,
+     "unprotected_runs": [
+      {
+       "start_s": 225750.0,
+       "end_s": 225900.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    }
+   }
+  },
+  "d2_5000km_quiet_b4": {
+   "job": [
+    "d2_5000km_quiet_b4",
+    5000.0,
+    "quiet",
+    "b4"
+   ],
+   "config_hash": "4f1ac65c010261b02586ec543a578a250eb2789948fee4f728133826925fa9bf",
+   "wall_s": 82.7,
+   "utility": 4536,
+   "n_duplicates": 0,
+   "bytes_sent": 25331559,
+   "status_count": 92084,
+   "status_bytes": 25331559,
+   "status_bytes_without_claims": 25331559,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 0.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 0.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d2_5000km_quiet_resync": {
+   "job": [
+    "d2_5000km_quiet_resync",
+    5000.0,
+    "quiet",
+    "b4_resync"
+   ],
+   "config_hash": "4af984209e85161cef10f79bc44d047ebeaef8542096f2f8f1b23fa01f816ade",
+   "wall_s": 207.1,
+   "utility": 4536,
+   "n_duplicates": 0,
+   "bytes_sent": 31738098,
+   "status_count": 92084,
+   "status_bytes": 31738098,
+   "status_bytes_without_claims": 25331559,
+   "claims_cost_fit": {
+    "a": 11.022,
+    "b": 10.997,
+    "max_abs_residual": 0.9776180844121924
+   },
+   "mean_claims_per_status": 5.324356022761826,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 0.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 0.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d2_5000km_baseline_resync": {
+   "job": [
+    "d2_5000km_baseline_resync",
+    5000.0,
+    "baseline",
+    "b4_resync"
+   ],
+   "config_hash": "3fe31db7ae361d32a3537257a496c63802ce1d3c232b3fe3d125771568b6a9e0",
+   "wall_s": 258.4,
+   "utility": 3743,
+   "n_completed": 1123,
+   "n_duplicates": 0,
+   "bytes_sent": 33635402,
+   "status_count": 99976,
+   "status_bytes": 33635402,
+   "status_bytes_without_claims": 27598036,
+   "claims_cost_fit": {
+    "a": 11.493,
+    "b": 10.928,
+    "max_abs_residual": 0.5073998745116892
+   },
+   "mean_claims_per_status": 4.474503880931423,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 0.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 0.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215940.0,
+     "unprotected_hazard_s": 140.0,
+     "unprotected_runs": [
+      {
+       "start_s": 222300.0,
+       "end_s": 222440.0,
+       "before_entry": false,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 210920.0,
+     "unprotected_hazard_s": 280.0,
+     "unprotected_runs": [
+      {
+       "start_s": 210920.0,
+       "end_s": 211200.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 225750.0,
+     "unprotected_hazard_s": 150.0,
+     "unprotected_runs": [
+      {
+       "start_s": 225750.0,
+       "end_s": 225900.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    }
+   }
+  },
+  "d2_20km_quiet_b4": {
+   "job": [
+    "d2_20km_quiet_b4",
+    20.0,
+    "quiet",
+    "b4"
+   ],
+   "config_hash": "0339cc7abb69ed240186d39892367596d79f556a30a9d1a84bcf0b1d9f6cb351",
+   "wall_s": 91.5,
+   "utility": 1136,
+   "n_duplicates": 0,
+   "bytes_sent": 25332344,
+   "status_count": 92084,
+   "status_bytes": 25332344,
+   "status_bytes_without_claims": 25332344,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 1.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d2_20km_quiet_resync": {
+   "job": [
+    "d2_20km_quiet_resync",
+    20.0,
+    "quiet",
+    "b4_resync"
+   ],
+   "config_hash": "f740cd38b88f5aed3fa8a071295d9f39a966d9c8fccccfd5014494190fb41d43",
+   "wall_s": 157.4,
+   "utility": 1136,
+   "n_duplicates": 0,
+   "bytes_sent": 27714976,
+   "status_count": 92084,
+   "status_bytes": 27714976,
+   "status_bytes_without_claims": 25332344,
+   "claims_cost_fit": {
+    "a": 11.624,
+    "b": 10.673,
+    "max_abs_residual": 0.376050067087494
+   },
+   "mean_claims_per_status": 1.3352373919464837,
+   "duplicates": [],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 1.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d3_2000km_quiet_b4": {
+   "job": [
+    "d3_2000km_quiet_b4",
+    2000.0,
+    "quiet",
+    "b4"
+   ],
+   "config_hash": "80802c31097399469a567aa5020fda9fae0d8e099ac972d8dc564b8cdba3e835",
+   "wall_s": 91.3,
+   "utility": 2549,
+   "n_duplicates": 49,
+   "bytes_sent": 25331690,
+   "status_count": 92084,
+   "status_bytes": 25331690,
+   "status_bytes_without_claims": 25331690,
+   "claims_cost_fit": null,
+   "mean_claims_per_status": null,
+   "duplicates": [
+    {
+     "task": "TEC_0004",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0041",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0069",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0102",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0119",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0126",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0132",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0165",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0181",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0190",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0209",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0219",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0227",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0229",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0239",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0249",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0278",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0282",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0297",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0312",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0325",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0341",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0354",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0381",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0391",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0401",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0418",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0448",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0461",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0471",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0497",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0512",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0527",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0547",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0558",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0574",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0582",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0612",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0620",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0623",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0652",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0662",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0684",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0692",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0719",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0736",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0770",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0774",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0781",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    }
+   ],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d3_2000km_quiet_resync": {
+   "job": [
+    "d3_2000km_quiet_resync",
+    2000.0,
+    "quiet",
+    "b4_resync"
+   ],
+   "config_hash": "4ed1c6fb4ed012c208cfaa16420f5e4e52819aa501ce84576eed9975d13965b9",
+   "wall_s": 203.6,
+   "utility": 2549,
+   "n_duplicates": 65,
+   "bytes_sent": 29586916,
+   "status_count": 92084,
+   "status_bytes": 29586916,
+   "status_bytes_without_claims": 25341430,
+   "claims_cost_fit": {
+    "a": 11.045,
+    "b": 10.989,
+    "max_abs_residual": 0.9550270575941369
+   },
+   "mean_claims_per_status": 3.1903805221319663,
+   "duplicates": [
+    {
+     "task": "TEC_0004",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0041",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0055",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0069",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0102",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0105",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0119",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0126",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0132",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0140",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0165",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0181",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0190",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0198",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0209",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0219",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0227",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0229",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0239",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0249",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0262",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0278",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0282",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0297",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0311",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0312",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0325",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0341",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0354",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0371",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0381",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0391",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0401",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0407",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0418",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0448",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0452",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0461",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0471",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0483",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0497",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0512",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0527",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0547",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0558",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0562",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0574",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0582",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0612",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0620",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0623",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0641",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0652",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0662",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0672",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0684",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0692",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0702",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0719",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0736",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0756",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0770",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0774",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0781",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0785",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    }
+   ],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   }
+  },
+  "d3_2000km_baseline_resync": {
+   "job": [
+    "d3_2000km_baseline_resync",
+    2000.0,
+    "baseline",
+    "b4_resync"
+   ],
+   "config_hash": "51449f60cf02dbe21e10f06002c5dc0803ed040d1c84ba9ab49a16208c985065",
+   "wall_s": 309.9,
+   "utility": 2123,
+   "n_completed": 637,
+   "n_duplicates": 111,
+   "bytes_sent": 32020943,
+   "status_count": 99976,
+   "status_bytes": 32020943,
+   "status_bytes_without_claims": 27616954,
+   "claims_cost_fit": {
+    "a": 11.424,
+    "b": 10.918,
+    "max_abs_residual": 0.5762729755096441
+   },
+   "mean_claims_per_status": 2.9884472273345604,
+   "duplicates": [
+    {
+     "task": "TEC_0004",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0041",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0055",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0069",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0090",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0102",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0119",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0126",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0132",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0140",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0165",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0181",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0190",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0209",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0219",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0227",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0229",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0239",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0246",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0379",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0381",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0386",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0391",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0398",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0401",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0407",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0410",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0418",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0422",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0427",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0429",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0434",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0439",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0448",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0449",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0452",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0456",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0461",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0462",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0468",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0471",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0478",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0483",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0486",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0495",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0496",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0497",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0501",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0509",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0512",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0518",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0519",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0527",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0533",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0534",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0535",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0544",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0547",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0551",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0558",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0562",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0568",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0569",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0574",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0579",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0580",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0582",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0591",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0595",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0600",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0602",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0607",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0612",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0620",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0623",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0629",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0633",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0641",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0645",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0650",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0652",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0657",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0662",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0671",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0672",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0674",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0678",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0684",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0686",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0692",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0694",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0702",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0707",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0710",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0719",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0720",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0721",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0725",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0733",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0736",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0742",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0743",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0750",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0756",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0757",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0758",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0767",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0770",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0774",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0781",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    },
+    {
+     "task": "TEC_0785",
+     "first": "sc00",
+     "repeat": "sc03",
+     "line_of_sight": false
+    }
+   ],
+   "line_of_sight_fraction": {
+    "sc00-sc01": 1.0,
+    "sc00-sc02": 1.0,
+    "sc00-sc03": 0.0,
+    "sc01-sc02": 1.0,
+    "sc01-sc03": 1.0,
+    "sc02-sc03": 1.0
+   },
+   "onset": {
+    "onset_s": 210600.0,
+    "sc00": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215290.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc01": {
+     "tolerance_pfu": 100.0,
+     "measured_cross_s": 215100.0,
+     "input_cross_s": 213300.0,
+     "protective_entry_s": 213300.0,
+     "first_hazard_s": 215550.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    },
+    "sc02": {
+     "tolerance_pfu": 50.0,
+     "measured_cross_s": 210600.0,
+     "input_cross_s": 211200.0,
+     "protective_entry_s": 211200.0,
+     "first_hazard_s": 210600.0,
+     "unprotected_hazard_s": 420.0,
+     "unprotected_runs": [
+      {
+       "start_s": 210600.0,
+       "end_s": 211020.0,
+       "before_entry": true,
+       "mode_at_start": "STORM_WATCH"
+      }
+     ],
+     "hazard_between_crossings": true
+    },
+    "sc03": {
+     "tolerance_pfu": 200.0,
+     "measured_cross_s": 225600.0,
+     "input_cross_s": 225900.0,
+     "protective_entry_s": 225900.0,
+     "first_hazard_s": 227420.0,
+     "unprotected_hazard_s": 0.0,
+     "unprotected_runs": [],
+     "hazard_between_crossings": false
+    }
+   }
+  }
+ }
+}
