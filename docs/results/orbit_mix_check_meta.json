@@ -1,0 +1,662 @@
+{
+  "experiment": "Mixed-orbit quick check (DL-169)",
+  "git_commit": "f0f423f93c3929ca8194bedda7d57ac32ad776a8",
+  "git_dirty": false,
+  "lockfile_sha256": "23a76dec3e0d37634b806bc646a206a7b4735b7b370e6482b17a703e28a879fd",
+  "storms": [
+    "20240606",
+    "20241007",
+    "20241025",
+    "20250330",
+    "20251109",
+    "20260117"
+  ],
+  "layouts": {
+    "line": [
+      "P0",
+      "P0",
+      "P0",
+      "P0"
+    ],
+    "line_limits": [
+      "P0",
+      "P0",
+      "P0_50",
+      "P0_200"
+    ],
+    "planes": [
+      "P0",
+      "P45",
+      "P90",
+      "P135"
+    ],
+    "mix30": [
+      "P0",
+      "P90",
+      "I30_0",
+      "I30_180"
+    ],
+    "mix40": [
+      "P0",
+      "P90",
+      "I40_0",
+      "I40_180"
+    ],
+    "mix50": [
+      "P0",
+      "P90",
+      "I50_0",
+      "I50_180"
+    ],
+    "mix40b": [
+      "P0",
+      "P90",
+      "I40b_0",
+      "I40b_180"
+    ],
+    "mix40c": [
+      "P0",
+      "P90",
+      "I40c_90",
+      "I40c_270"
+    ]
+  },
+  "spacecraft": {
+    "P0": [
+      97.5,
+      0,
+      0,
+      100
+    ],
+    "P0_50": [
+      97.5,
+      0,
+      0,
+      50
+    ],
+    "P0_200": [
+      97.5,
+      0,
+      0,
+      200
+    ],
+    "P45": [
+      97.5,
+      45,
+      90,
+      100
+    ],
+    "P90": [
+      97.5,
+      90,
+      180,
+      100
+    ],
+    "P135": [
+      97.5,
+      135,
+      270,
+      100
+    ],
+    "I30_0": [
+      30.0,
+      0,
+      90,
+      100
+    ],
+    "I30_180": [
+      30.0,
+      180,
+      270,
+      100
+    ],
+    "I40_0": [
+      40.0,
+      0,
+      90,
+      100
+    ],
+    "I40_180": [
+      40.0,
+      180,
+      270,
+      100
+    ],
+    "I50_0": [
+      50.0,
+      0,
+      90,
+      100
+    ],
+    "I50_180": [
+      50.0,
+      180,
+      270,
+      100
+    ],
+    "I40b_0": [
+      40.0,
+      0,
+      0,
+      100
+    ],
+    "I40b_180": [
+      40.0,
+      180,
+      180,
+      100
+    ],
+    "I40c_90": [
+      40.0,
+      90,
+      0,
+      100
+    ],
+    "I40c_270": [
+      40.0,
+      270,
+      180,
+      100
+    ]
+  },
+  "primary": [
+    "mix40",
+    6,
+    6000.0
+  ],
+  "rule": "recovered >= 0.5 of the static loss and gain >= 0.05",
+  "verdict": "NO-GO",
+  "primary_means": {
+    "goal_value": 1750.333333,
+    "static": 0.880036,
+    "reactive": 0.894441,
+    "any": 0.922868,
+    "lost_recovered": 0.014404,
+    "lost_too_late": 0.028428,
+    "lost_nobody_free": 0.023077,
+    "lost_nobody_else": 0.054054,
+    "median_contact_wait_min": 5290.783333
+  },
+  "single_spacecraft_runs": {
+    "20240606/P0": {
+      "config_hash": "3ed1e6988bb1ad39fd16c8c6635c0fbe3deb937600cf0ed2be457d99b75da52f",
+      "hazard_s": 18150.0,
+      "not_science_s": 77700.0
+    },
+    "20240606/P0_50": {
+      "config_hash": "d3af3f9cafb974e3c6b88fac323c9ca282c091e53239212057658287318d6325",
+      "hazard_s": 25660.0,
+      "not_science_s": 103500.0
+    },
+    "20240606/P0_200": {
+      "config_hash": "2eb323c3da42e0a91921215906b57849f5551ff3c4e6220c7cc70f26007fb1df",
+      "hazard_s": 12690.0,
+      "not_science_s": 51600.0
+    },
+    "20240606/P45": {
+      "config_hash": "3425069d267fa3282a0667222a26d6d8243caead4840b8f0ce8b1cb011de4aed",
+      "hazard_s": 18450.0,
+      "not_science_s": 77700.0
+    },
+    "20240606/P90": {
+      "config_hash": "2fe8453e6feed53203b1dafbb42b9b6469ae0b3f22abbb9399c147e66e61842f",
+      "hazard_s": 18960.0,
+      "not_science_s": 77700.0
+    },
+    "20240606/P135": {
+      "config_hash": "4a37189facb4f7d26fbd532c335e6b5ae1ecdecdd7603f2484408adbae75db5a",
+      "hazard_s": 19070.0,
+      "not_science_s": 77700.0
+    },
+    "20240606/I30_0": {
+      "config_hash": "0faafbc41c667342e2f782ff8bf130cfe6a63da6a5d38baa3497450c6578a6d9",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I30_180": {
+      "config_hash": "d543ccc4b8e40cc59d8a7c6a89e0530764346659dff178679c7a6fcf24daec58",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40_0": {
+      "config_hash": "747e4c99702a6026a98dce9871ab21ba585701276a986dc7dc27af0986bebf71",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40_180": {
+      "config_hash": "e8bd1d85496760bd19b7918bac841d2310156818774a30f8877d2a5e690730d4",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I50_0": {
+      "config_hash": "afd358d0232a231e795b9e3f1101ce458fbd16373fd979fc356c42b9e815e610",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I50_180": {
+      "config_hash": "1dfe16cd3960bd6f128e813be7775161cc1e06ba7b19aa8cb79c788fb871993c",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40b_0": {
+      "config_hash": "6a94dd023605fab2217e3ec2d9471d34a2f5ca1545de1f5b68f72983c8d7b8a5",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40b_180": {
+      "config_hash": "4d40d755dfafe259f879a3311e8d447563426f2c9983531a4613ff2ae8f64e86",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40c_90": {
+      "config_hash": "ac3d2959cfd596b2698da167cf020421701f95b1abbb929fa0798db11d86c3bd",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20240606/I40c_270": {
+      "config_hash": "016f1fa306e63e98667a2b979326037b7820b1e062cd091f24115b1d3a4b5c44",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/P0": {
+      "config_hash": "72a0980384e4bb0be8575d1e5525853a1db96e03b82bc12f319b373809035a01",
+      "hazard_s": 40280.0,
+      "not_science_s": 142200.0
+    },
+    "20241007/P0_50": {
+      "config_hash": "8f61611a349de636ae567f5b3cc619319415e92bbda987f76024618a50c9992f",
+      "hazard_s": 42490.0,
+      "not_science_s": 146400.0
+    },
+    "20241007/P0_200": {
+      "config_hash": "00012964a2780f1601f963675ecee532bf682a084003c4bb18c7480ab64f0a07",
+      "hazard_s": 36370.0,
+      "not_science_s": 131400.0
+    },
+    "20241007/P45": {
+      "config_hash": "a01be35a50767ba890108070f82c40c7e8f79cff45d3bc1ca60e5c372f2ba569",
+      "hazard_s": 40140.0,
+      "not_science_s": 142200.0
+    },
+    "20241007/P90": {
+      "config_hash": "05b13483c61678765c130bb145b23b1b4bfea3b8b422fc2fb30efc499cd8c840",
+      "hazard_s": 40030.0,
+      "not_science_s": 142200.0
+    },
+    "20241007/P135": {
+      "config_hash": "edf80845923054fd69d156fc69cccafa03fa8448f84b12d5107f414ce7a8ef17",
+      "hazard_s": 40600.0,
+      "not_science_s": 142200.0
+    },
+    "20241007/I30_0": {
+      "config_hash": "e1a49cab6f1160635b2de67d5bdfce85668008048ea472f1c048e2d5adbfe5b4",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I30_180": {
+      "config_hash": "98da08bda9a8958791462c3273badd43972e3eb916dce94dc3b356a88625571f",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I40_0": {
+      "config_hash": "a6fda2d996a845ef8caa6ae3c31805d8411ecdcb425a589cce4c5c78496fb5fc",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I40_180": {
+      "config_hash": "e6d8e6c22a2517e0f33e427e3bd17674320b50213cecf26cda2871b749db22c2",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I50_0": {
+      "config_hash": "c87314755d8c4835795c1372cd3cd8d93ed89f26f1be2c312e6f4e1615b17958",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I50_180": {
+      "config_hash": "e771de08855c6b816d92e73969a266843756e60da163e1c197e3615aab41184e",
+      "hazard_s": 2520.0,
+      "not_science_s": 16800.0
+    },
+    "20241007/I40b_0": {
+      "config_hash": "bca91f592e66e718394c3c1481715e622533d7e39878d9791a6aa5ba8200f2be",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I40b_180": {
+      "config_hash": "d0ebe56d8a35371035987b68106d3be1e1329fb9cd84a2d76c9113b05b9a0e47",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I40c_90": {
+      "config_hash": "b1a37799c3231407a8c29a0a70f41d0325e2738c494065173efb441a726218c1",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241007/I40c_270": {
+      "config_hash": "7dfabf885a52114968d46a0221f7432a16c79c1250c070ac5a2e707eee462359",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/P0": {
+      "config_hash": "dbdbb72f15aaf6ffca5a0e3d84fd23f2bd9b64774bf5dfd46d8279bde21f028f",
+      "hazard_s": 52490.0,
+      "not_science_s": 231600.0
+    },
+    "20241025/P0_50": {
+      "config_hash": "d08989d27c4ace68b97b61165faff3ac6c68ab1ccdb3ea9638e8740c29a55d68",
+      "hazard_s": 83320.0,
+      "not_science_s": 337800.0
+    },
+    "20241025/P0_200": {
+      "config_hash": "5854f722a1a80218cfcd8a6695816bee4bdc29b65fa825894101f2a6eb5d65fd",
+      "hazard_s": 29520.0,
+      "not_science_s": 164700.0
+    },
+    "20241025/P45": {
+      "config_hash": "ab5955de5d196c10bf9920acdc2d57882a246d6fddd0fd09a5eccf3c5ce2d7c2",
+      "hazard_s": 51110.0,
+      "not_science_s": 231600.0
+    },
+    "20241025/P90": {
+      "config_hash": "91f7624157b24efc8271eb10d101b5882dd0ff863175d7d574c70ffda8653f55",
+      "hazard_s": 52200.0,
+      "not_science_s": 231600.0
+    },
+    "20241025/P135": {
+      "config_hash": "238a6f96a8844357a7bc83b1d1891431f27936b222e48baf3a90fb218159bf90",
+      "hazard_s": 52030.0,
+      "not_science_s": 231600.0
+    },
+    "20241025/I30_0": {
+      "config_hash": "1f5edb0874d36dee628366cfae8e769618bfe6a5c52a03b4e30296753091011f",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I30_180": {
+      "config_hash": "31cdc43360bfef4621c5f43cd8c46a6505cf967d90bc8a0351c81c01aa187270",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40_0": {
+      "config_hash": "3bf5a7a365dd488203f7272f964e105c4e8b4553ccc8e05b13143ef2a85180eb",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40_180": {
+      "config_hash": "1f615c6423eea45e5940eed7204b50bfb7d02f3d07703a7d129b2f79a5e58a3a",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I50_0": {
+      "config_hash": "e6233c6da7ba3716a6d29c8361cecf80e7019a1a9829526781f8a8657ea55847",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I50_180": {
+      "config_hash": "b4aa80c16c14cbde2c98baec0a23729d616065c64ed4bc78c8c2abea79f49971",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40b_0": {
+      "config_hash": "0b53a3d7fb2063c47d38a0bb4470b6053591aab8a0fcc2d0cb5ce28cccf41173",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40b_180": {
+      "config_hash": "c2602ddb952f2a54f768e84a62ffa1cfac8595eba2929e1cdf91cdcd712d5c99",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40c_90": {
+      "config_hash": "9edee36da374c5528777b25fd3c1495fa3499dc62bf52d84f6f67f82b3223473",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20241025/I40c_270": {
+      "config_hash": "5adaa60732c3021236e11820f65d57dbd21b8d3550badcaabcae924f2bcf0ea3",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/P0": {
+      "config_hash": "bc4e758689447e66312709ec2554143d85631cedbb67ef4198ca9ab13b2d3760",
+      "hazard_s": 8090.0,
+      "not_science_s": 46200.0
+    },
+    "20250330/P0_50": {
+      "config_hash": "8598e74805ad071bdc0c7a18420a8c6808492ff1834cbd916f5d97a3185fda75",
+      "hazard_s": 17870.0,
+      "not_science_s": 72000.0
+    },
+    "20250330/P0_200": {
+      "config_hash": "563ac335a6f90670badf31d41a1e7a8a9c7da1349dc8f9bd6dec9d65f17f5c43",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/P45": {
+      "config_hash": "b2bf88b4b7208fc288eb0710af0b1e9b96b1fbad5c37172724435ddfe24636d4",
+      "hazard_s": 7560.0,
+      "not_science_s": 46200.0
+    },
+    "20250330/P90": {
+      "config_hash": "e14af6f105d37b18412295d1641f92bd2221e080e1f577aecaeaccc7da76e30b",
+      "hazard_s": 7060.0,
+      "not_science_s": 46200.0
+    },
+    "20250330/P135": {
+      "config_hash": "ddfb872aa4c1e72b8a43322c3aa06f80242ebd01130a62069cf83e8a4ec8d87e",
+      "hazard_s": 7050.0,
+      "not_science_s": 46200.0
+    },
+    "20250330/I30_0": {
+      "config_hash": "ee85f98ef35e6c0e225da03a8df16d7e6032328f2cb54b2bee00681446ec3453",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I30_180": {
+      "config_hash": "08594a8c13b472e78193e073a69ba4ee4bbd475cf8217443acc8727b01a88184",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40_0": {
+      "config_hash": "ffb77d7408c890f92cc789d8a65d8401a80729130e9266e83ecaf47247b22f2c",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40_180": {
+      "config_hash": "fdefeb6ebb643f3828eaebed63cfa1467b3fdf06a044d1233679e87609a2deb2",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I50_0": {
+      "config_hash": "40d71da937adfcca820de072764f82c947e607ea68658fe67bb985223e233bb0",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I50_180": {
+      "config_hash": "b3b3c3ba97b34bc49bb2ba4740c6ee618754cdf61c09a38accdfa88e321197a6",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40b_0": {
+      "config_hash": "607083bacd4d7f02e046514b2a5ace4699d1576a7b15cc574a97821a65713332",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40b_180": {
+      "config_hash": "9f9d01c5b76847b66218b780026a515b6d94b2317413781368fc3da025c5e91c",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40c_90": {
+      "config_hash": "51284c799a1654b48419320c897e341626d1cb19a7ae991bdb5027e989ff1812",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20250330/I40c_270": {
+      "config_hash": "c9d00c797cc1afbda89242d28dc5965f201db3c059ad33485eb2d49e3dc9f492",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/P0": {
+      "config_hash": "7695a42e8ca68afab2b3435dc4ce280e1f5d2af7cfa54e565e0bd272df85587e",
+      "hazard_s": 41090.0,
+      "not_science_s": 140700.0
+    },
+    "20251109/P0_50": {
+      "config_hash": "db325ec7c64f083be7995ac5e65b16baf5b934699eecc1f5331263e5b0732413",
+      "hazard_s": 49510.0,
+      "not_science_s": 150600.0
+    },
+    "20251109/P0_200": {
+      "config_hash": "91c304331a42b87b19dd1ae99fc9acc41dd14202d9af1c96f87a708427b6d3d7",
+      "hazard_s": 27850.0,
+      "not_science_s": 80100.0
+    },
+    "20251109/P45": {
+      "config_hash": "cb3d047e4c1ff329f3e779e05645aea365b14ebfaf9aeb0b663ebd6c58ef6cf5",
+      "hazard_s": 40960.0,
+      "not_science_s": 140700.0
+    },
+    "20251109/P90": {
+      "config_hash": "c86f82fc9a1be0e10c87de818638f64225f0af5dc864e4eda33175e5c00d1599",
+      "hazard_s": 40080.0,
+      "not_science_s": 140700.0
+    },
+    "20251109/P135": {
+      "config_hash": "c4ef112521dafc1799c87a5437af014516faca5c96c3033959735c70d9a35494",
+      "hazard_s": 40270.0,
+      "not_science_s": 140700.0
+    },
+    "20251109/I30_0": {
+      "config_hash": "37af02609128f84517133fad223f7b006845291237f26a3629af85dc3230415b",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I30_180": {
+      "config_hash": "dbe37d8949bd2e82fdea288ca619062c7cf2835a038df2e6556dadb97f71f62a",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I40_0": {
+      "config_hash": "015f91e7501ca8317eeb76ac95682f39dcb7bf28a0ec2834ada1b2d2503a4919",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I40_180": {
+      "config_hash": "f8154f3006e1298340a59ab06f7e1c6a68e48bced1d8f7cc325ef11a00e5e49f",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I50_0": {
+      "config_hash": "0c37473698de379084fd62d8b586b020603ed31e8e1a622410c07817a1943ed1",
+      "hazard_s": 6140.0,
+      "not_science_s": 39250.0
+    },
+    "20251109/I50_180": {
+      "config_hash": "85e21f776debb940caf8b753668a7685ea3fe3e1292cc27309802de88dd87ede",
+      "hazard_s": 2280.0,
+      "not_science_s": 28660.0
+    },
+    "20251109/I40b_0": {
+      "config_hash": "7a103c405c5687676e25b5d99691a6e97a788c467a5680d7c72473a8959979cf",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I40b_180": {
+      "config_hash": "5050da60d900d8f3e64c361b5054cc1262a5a80dfdcdd148bd31aa168620ce61",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I40c_90": {
+      "config_hash": "a8ca9885b777e42ad16c5f60e1b3ffb76891d86226bf0206f9427822e3482c54",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20251109/I40c_270": {
+      "config_hash": "f2195f9222e18b809c349400a68aeff20fc023af6461b9e92e956e3d50a270f0",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/P0": {
+      "config_hash": "2cff2f04e87de1c251247df17322dc00accf47601088c7fa8a95d2f83b14e65e",
+      "hazard_s": 32180.0,
+      "not_science_s": 127800.0
+    },
+    "20260117/P0_50": {
+      "config_hash": "5271f0d3c623c9265375dffa7ce56fe517c82e88466caf014183298e5d8ca875",
+      "hazard_s": 45190.0,
+      "not_science_s": 168600.0
+    },
+    "20260117/P0_200": {
+      "config_hash": "ba360fa847fe0fe56e7f10bd9a7a2b2515610e31932fe050513f7c6e732822d0",
+      "hazard_s": 21700.0,
+      "not_science_s": 80100.0
+    },
+    "20260117/P45": {
+      "config_hash": "57245c62fb6af14adfd17a4605f995f0bebe2d34c6e2c908ba6fd4bbd3429369",
+      "hazard_s": 31030.0,
+      "not_science_s": 127800.0
+    },
+    "20260117/P90": {
+      "config_hash": "d5307c55c271dcd772ef06a33f55bdc3e57fd831ba1cbb0627cff01a6d68f2e0",
+      "hazard_s": 31430.0,
+      "not_science_s": 127800.0
+    },
+    "20260117/P135": {
+      "config_hash": "0d778a56484ab5ced115aaf78535793862d77d16a514ccc32e0d7689a9ce4fa8",
+      "hazard_s": 31470.0,
+      "not_science_s": 127800.0
+    },
+    "20260117/I30_0": {
+      "config_hash": "ea38875289fc2e6649afbd45b21722acdf0c3852688534665edfa6a67d6eba87",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I30_180": {
+      "config_hash": "53c65123c6703a3a043cbace1c34c7f050f2b3a3a80c824250b12e06ef0bc09a",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I40_0": {
+      "config_hash": "cd5288e1ba0fed13b592bc24cc98f61e3778c63ad2fb302fa761c39a01b0d11e",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I40_180": {
+      "config_hash": "112c8fafd28610fb35b586f59d5c933fdf34de4d92fd5e585c46126b8167bacb",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I50_0": {
+      "config_hash": "9307141bfd366a95307c78335970f027ef629e65eb1f3d0ea68dfd272c08b063",
+      "hazard_s": 1690.0,
+      "not_science_s": 27300.0
+    },
+    "20260117/I50_180": {
+      "config_hash": "9e20361f2c49863005045b9d72c662776f1dc2eaefb2bc9bbfc4a7ee781d89ba",
+      "hazard_s": 620.0,
+      "not_science_s": 5700.0
+    },
+    "20260117/I40b_0": {
+      "config_hash": "0d370aeead1c6fa9fd86f74205167c66c33f21fe2020e24ad3623d474edbe61c",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I40b_180": {
+      "config_hash": "b65dedd30457d7922caf9f054db0caa9f28bc2769f3ddbc54c8dbaa0d3385a60",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I40c_90": {
+      "config_hash": "fbbf5df0c04b3c7707fcde574c6652a47230ff79944f63fa04a4d398eefa070a",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    },
+    "20260117/I40c_270": {
+      "config_hash": "9c9c7279660ec635e0fd1c99bd7c9ec3dd4384d2766ac80d6d8013d9b0d25bba",
+      "hazard_s": 0.0,
+      "not_science_s": 0.0
+    }
+  }
+}
