@@ -4,7 +4,7 @@
 
 AstraMesh is an independent, public-methods computational research project. It is a Python-first, CPU-feasible simulation platform for a **simulated four-spacecraft, decentralized low-Earth-orbit mission** that cooperatively schedules ionospheric observations, coordinates over constrained inter-satellite links, assesses its own health and environmental risk, and tries to preserve scientific value when spacecraft become unavailable or space-weather conditions worsen.
 
-> **Project status: Phases 1–6 complete; Gate P6 signed off 2026-11-16 ([`docs/results/GATE_P6.md`](docs/results/GATE_P6.md)). v2.0.3 (Phases 1–6, with maintenance) is released ([`CHANGELOG.md`](CHANGELOG.md)).**
+> **Project status: Phases 1–6 complete; Gate P6 signed off 2026-11-16 ([`docs/results/GATE_P6.md`](docs/results/GATE_P6.md)). v2.1.0 (Phases 1–6, with follow-up studies) is released ([`CHANGELOG.md`](CHANGELOG.md)).**
 > **Read first: the technical report, [`docs/REPORT.md`](docs/REPORT.md).** It sets out the question, the simulated system, the data, the methods and every result with its interval, the negative results, related work and limitations.
 
 ![Animated globe: four simulated spacecraft cross the northern polar cap as the 23 March 2024 solar storm begins and switch from nominal to protective mode](docs/media/astramesh_3d_storm.gif)
@@ -205,7 +205,7 @@ AstraMesh is a **simulation and research project**. It is **not** a real satelli
 | [`docs/REPORT.md`](docs/REPORT.md) | Technical report (Phase 6) |
 | [`docs/`](docs/) | Supporting documents: conventions, physics test plan, literature matrix, dataset registry, decision log, roadmap |
 | [`docs/results/`](docs/results/) | Results pages with their per-run files and meta files (commit, config and data hashes); gate write-ups |
-| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F10, the demonstration video and the 3D animation, drawn from committed results |
+| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F11, the demonstration video and the 3D animation, drawn from committed results |
 | [`src/astramesh/`](src/astramesh/) | Python package (`core/` clock, RNG, events, config; `dynamics/` validated truth dynamics, frames, time scales; `evaluation/` runner and manifests; `science/` region access and science opportunities; `resources/` energy, storage and Δv ledgers; `agents/` isolated spacecraft agents; `faults/` simulator-side fault injection (truth only); `forecast/` proton-flux forecasts, the access cutoff and storm replay; `control/` formation keeping; `datasets/` pinned external-data fetch, verification and the OPS-SAT-AD loader; `anomaly/` simulator-independent anomaly-detection benchmark on real telemetry; agent-side health beliefs and the protection supervisor in `agents/`; `planning/` external allocation (B0 static, B1 centralized reference); agent-side B2 auction and B3 CBBA in `agents/`; `communications/` messages and crosslink network; `scenarios/` runnable scenarios; `visualization/` diagnostic plots) |
 | [`scripts/studies/`](scripts/studies/) | Reference-error studies behind every physics test tolerance |
 | [`scripts/experiments/`](scripts/experiments/), [`scripts/data/`](scripts/data/), [`scripts/figures/`](scripts/figures/) | Recorded experiments, pinned-data fetch and series builders, figure, animation and video rendering |
@@ -213,7 +213,7 @@ AstraMesh is a **simulation and research project**. It is **not** a real satelli
 | [`configs/`](configs/) | Scenario configuration files (YAML) |
 | [`tests/`](tests/) | Unit, integration, and regression tests |
 | `data/` | Local, Git-ignored dataset area (no data committed) |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release notes (v1.0.0 – v2.0.3) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes (v1.0.0 – v2.1.0) |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Project metadata and locked dependencies |
 | `.github/workflows/ci.yml` | Continuous integration: lint, type check, tests, baseline smoke runs |
 | [`LICENSE`](LICENSE) | MIT License — applies to source code |

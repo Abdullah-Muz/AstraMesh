@@ -1,4 +1,4 @@
-"""B4 repair figure (DL-155, DL-162): drawn from a synthetic trace. No recorded trace exists yet."""
+"""B4 repair figure (DL-155, DL-162): its checks, tested on a synthetic trace."""
 
 from __future__ import annotations
 

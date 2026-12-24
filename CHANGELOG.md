@@ -2,9 +2,18 @@
 
 Release versions of the AstraMesh software and results. The specification has its own version history (`ASTRAMESH_MASTER_SPEC.md`, currently v1.0); a software release number is not a specification version.
 
-## Unreleased
+## v2.1.0 — 2026-12-24
 
-Follow-ups after v2.0.3 (DL-146). The recorded files are unchanged, but some recorded B4 results no longer reproduce (DL-155); every new option is off by default and leaves existing configuration hashes as they were. One change of behaviour (DL-158) alters some storm runs when they are repeated. Both groups were rerun at the current code (DL-159, DL-163).
+Follow-up studies to the finished project (DL-146), two corrected rules of the protection supervisor, and a rerun of the recorded storm results that these and an earlier correction affect. Everything about the spacecraft is simulated; the storms are measured.
+
+**Read this first if you compare with v2.0.x**
+
+- **A spacecraft may stay in protection longer.** Before, it could return to work while its radiation forecast was missing or still too high. It now waits for a valid, low value (DL-158), and a forecast that has never arrived counts as missing (DL-160). No setting brings the old rules back.
+- **Some storm runs give other numbers when repeated.** 401 recorded runs get a different mode history, and some lose up to 16 of about 1 136 points. No verdict of a study with a stated rule changes. [`RERUN_CURRENT.md`](docs/results/RERUN_CURRENT.md) shows old and new values side by side (DL-159, DL-163); the results pages keep the first recorded values, with dated notes.
+- **One baseline was weaker than reported** (DL-155). If all spacecraft enter protection at the same moment, B4 loses all its remaining tasks. On the May 2024 storm with one tolerance for all four it keeps about a third of the science, not the 70 – 99 % recorded earlier.
+- Old configuration files still work, every new option is off by default, and existing configuration hashes and recorded data files are unchanged.
+
+**Changes**
 
 - **Faster B3 consensus** (DL-148), with bit-identical outputs on four comparison runs; an 8-day storm run takes about half the time.
 - **New options and fault type** (DL-146): `supervisor.enabled` (off for the H4 comparison, with the supervisor kept as a logged shadow), `agents.status_on_mode_change` (B4) and the `stale_status` fault (scenario S06).
