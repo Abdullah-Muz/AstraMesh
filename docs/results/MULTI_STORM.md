@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-12 from clean commit `f25e224` (`git_dirty: false`; 72 runs, 88 min on 12 workers). Phase 5 increment 4, room for methods (DL-098 scope A, DL-099, DL-100). Nothing was tuned: the setting is the one frozen in DL-096 (θ = 0.9, L = 30 min). Approved by the owner 2026-11-12. Wording of the findings and limits revised 2026-11-13 (DL-106 F2, F3); no result changed. Diagnostic now cited from the recorded file, and the 18 Jul onset and spread limits updated, 2026-11-13 (DL-106 F1, DL-108); no number changed.
 
+> **Current values (note, 2026-12-24, DL-159).** 36 of the 72 recorded runs behind this page were recorded before a change of the code that alters them (36 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 12 of these runs: B3 + timeout, 1 067 recorded and 1 064 now, a change of −3; B4, 1 060 recorded and 1 057 now, a change of −3. Unprotected hazard, summed over the spacecraft, is unchanged. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md). `storm_diagnostics.json` was computed again from runs at the current code: 4 of its counts and times change.
+
 ## Setup
 
 - **Storms:** four out-of-sample episodes from the training-period fold blocks (DL-098), each an 8-day pinned series with P-B fitted only before its fold's start (DL-099): **18 Jul 2023** (peak 668 pfu), **29 Jul 2023** (166 pfu), **29 Jan 2024** (153 pfu), **23 – 24 Mar 2024** (1 048 pfu, SYM-H −170 nT). Each run is 690 600 s from 00:10 UT on the window's first day.
@@ -49,3 +51,18 @@ Utilities in points (tasks completed of 345 – 347 in brackets). The duplicate-
 - The setting was frozen on B4-only tuning (DL-094); B3 was not tuned.
 - The formation geometry (four spacecraft, 20 km along-track spacing) makes simultaneous protection likely. A spread formation was tested afterwards on 23 Mar 2024 only (DL-108).
 - **Generality (DL-106 F3):** at 20 km along-track spacing every task has windows on all four spacecraft, and the four cross each hazard region within seconds of each other. The conclusions hold for this close formation, not for constellations in general; a spread formation trades shared hazard for shared tasks (DL-105 preview). The recorded spread run ([`SPREAD_FORMATION.md`](SPREAD_FORMATION.md), DL-108) finds that spreading to 5 000 km does not reduce the 23 Mar 2024 loss under the baseline protection, which protects the same at every spacing.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| 18 Jul 2023, B3 + timeout | 1 067 (320 tasks), retention 0.942 | 1 064 (319), 0.939, both arms |
+| 18 Jul 2023, B4 | 1 060 (318), 0.936 | 1 057 (317), 0.933, both arms |
+| 29 Jul 2023, B3 + timeout, early releases | 6 | 4 (0 – 4 over all runs) |
+| Protected time, four spacecraft | 75, 54, 16 and 136 h | 75, 57, 16 and 137 h |
+| 18 Jul 2023, lost tasks | 22; 19 with no spacecraft available | 23; 20 with none |
+| Finding on the lost tasks | retention 0.94 on 18 Jul 2023; 68 of 72 classified tasks (94 %) | 0.93; 69 of 73 (95 %) |
+
+The candidate is still rejected under both planners.

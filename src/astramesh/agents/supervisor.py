@@ -3,7 +3,9 @@
 **Local survival takes precedence over constellation science.** The supervisor
 sits between the planner and the payload: ``allows_payload()`` is True only in
 NOMINAL and STORM_WATCH, and the agent's ``payload_command`` asks it before every
-step. Plans and messages cannot change the mode; only the agent's own inputs can.
+step. No plan or message can set the mode; it follows from the agent's own inputs. One
+of them depends on messages: RECOVERY waits until a peer believed available has been
+heard recently, so silence can prolong RECOVERY.
 
 Inputs (own packets only):
 

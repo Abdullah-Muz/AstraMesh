@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-13 from clean commit `16f038e` (`git_dirty: false`; 36 runs, 7 min on 12 workers). Phase 5 increment 5 (DL-105 preview, DL-106 design, DL-108 results). Descriptive; nothing was tuned. Approved by the owner 2026-11-13.
 
+> **Current values (note, 2026-12-24, DL-159).** 12 of the 36 recorded runs behind this page were recorded before a change of the code that alters them (12 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 6 of these runs: B4, 2 095 to 3 746 recorded and 2 092 to 3 743 now, a change of −3. Unprotected hazard, summed over the spacecraft, is unchanged. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Storm and model:** 23 – 24 Mar 2024 in the DL-100 setup ([`MULTI_STORM.md`](MULTI_STORM.md)): per-spacecraft risk, tolerances 100 / 100 / 50 / 200 pfu, P-B median, no outage. Planner B4. Seeds 1 – 3.
@@ -51,3 +53,17 @@ The baseline's protected time is the same at every spacing, to the second on eac
 - QUIET rows record utility, tasks and completions but not duplicates, so the duplicate-charged retention uses the QUIET utility as its denominator.
 - Along-track spacing in one plane, four spacecraft; spreads across planes, and the B3 + timeout planner, were not run.
 - Finding 2's mechanism is an inference from the identical protected time and the one-hour horizon; no run varies the horizon with spacing.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| 2 000 km, baseline | 2 095 (0.822); lost 136; duplicate-charged 2 046 (0.803) | 2 092 (0.821); 137; 2 043 (0.801) |
+| 5 000 km, baseline | 3 746 (0.826); lost 237 | 3 743 (0.825); 238 |
+| Protected time, baseline, every spacing | 136.2 h; sc02 158 700 s | 136.8 h; sc02 160 800 s |
+| Finding on the baseline | 0.853, 0.848, 0.822 and 0.826 | 0.853, 0.848, 0.821 and 0.825 |
+| Finding on shorter protection | gains 0, +0.022, +0.039 and +0.024 | 0, +0.022, +0.040 and +0.025 |
+
+The baseline still protects alike at every spacing. Hazard, unprotected hazard and the shorter-protection runs are unchanged.

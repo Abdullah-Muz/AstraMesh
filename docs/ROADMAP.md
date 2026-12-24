@@ -124,7 +124,7 @@ Maneuvers return as rule-based formation keeping (increment 2b, DL-086 meets the
 
 ## Gate P5 checklist (spec §13)
 
-- [x] Combined failure/science/protection scenarios reproducible (storm + forecast outage, + 2 + 2 partition, + critical fault in DL-097; 729 runs recorded from clean commits; every rerun of an earlier configuration matched it; [`GATE_P5.md`](results/GATE_P5.md))
+- [x] Combined failure/science/protection scenarios reproducible (storm + forecast outage, + 2 + 2 partition, + critical fault in DL-097; 729 runs recorded from clean commits; every rerun of an earlier configuration matched it *(true up to this gate; note, 2026-12-24: later code changes alter some storm runs, which were rerun, [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md))*; [`GATE_P5.md`](results/GATE_P5.md))
 - [x] No claims of radiation or flight safety beyond simulation assumptions (hazard modelled from a GEO proxy flux, a dipole cutoff model and synthetic tolerances; one phrase reworded, DL-109)
 - [x] Baseline and candidate methods compared fairly (candidates fixed before tuning, tuned on a training-period storm, tested on held-out and out-of-sample storms; asymmetries stated in `GATE_P5.md`)
 

@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-12 from clean commit `fd5abc3` (`git_dirty: false`; 229 runs, 4.7 h on 8 workers). Phase 5 increment 4 (DL-078, DL-094 – DL-097). The held-out storm, used once with the setting frozen in DL-096 (θ = 0.9, L = 30 min). Approved by the owner 2026-11-12. Wording of the findings and limits revised 2026-11-13 (DL-106 F2, F3); no result changed. Generality limit updated with the recorded spread run 2026-11-13 (DL-108).
 
+> **Current values (note, 2026-12-24, DL-159).** 30 of the 229 recorded runs behind this page were recorded before a change of the code that alters them (30 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 0 of these runs. Unprotected hazard, summed over the spacecraft, is unchanged. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Storm:** 8 May 2024 00:10 UT, 690 600 s (S11), position-based access, age rule 3600 s, tolerances 100 / 100 / 50 / 200 pfu.
@@ -50,3 +52,13 @@ Utilities in points (tasks of 346 in brackets). The duplicate-charging utility g
 - The schedule has slack; the tight-schedule scenario could not be built by density (DL-096).
 - **Generality (DL-106 F3):** at 20 km along-track spacing every task has windows on all four spacecraft, and the four cross each hazard region within seconds of each other. The conclusions hold for this close formation, not for constellations in general; a spread formation trades shared hazard for shared tasks (DL-105 preview). The recorded spread run ([`SPREAD_FORMATION.md`](SPREAD_FORMATION.md), DL-108) finds that spreading to 5 000 km does not reduce the 23 Mar 2024 loss under the baseline protection, which protects the same at every spacing.
 - A pipeline dry run executed three of these runs before the recorded run (DL-096); the recorded values agree with it (B4 seed 1: 1 129 / 1 129 / 1 136).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| P-C value, by cost-loss ratio | 0.72 / 0.41 / −0.31 / −4.2 | 0.71 / 0.40 / −0.33 / −4.3 |
+
+Only the P-C runs were rerun. The verdict uses P-B, whose runs do not change, so the rerun does not test it. No utility changes.

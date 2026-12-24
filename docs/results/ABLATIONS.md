@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-13 from clean commit `16f038e` (`git_dirty: false`; 180 runs, 3.7 h on 12 workers). Phase 5 increment 5 (DL-106 design, DL-107 code, DL-108 results). Descriptive: no hypothesis is accepted or rejected, nothing was tuned, and the expectations below were written into DL-106 before any run. Approved by the owner 2026-11-13.
 
+> **Current values (note, 2026-12-24, DL-159).** 57 of the 180 recorded runs behind this page were recorded before a change of the code that alters them (57 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 12 of these runs: B4, 1 060 recorded and 1 057 now, a change of −3; B0, 1 027 to 1 061 recorded and 1 024 to 1 054 now, a change of −7 to −3; B3 + timeout, 1 067 recorded and 1 064 now, a change of −3. Unprotected hazard, summed over the spacecraft, falls in 12 runs, by up to 600 s. 8 intervals change; 3 of them change their position against zero: pooled over storms, B3 + timeout, A1 no look-ahead, 0.002461 [−0.000465, 0.005387] → 0.002991 [0.000603, 0.005378]; pooled over storms, B3 + timeout, A2 no forecast, 0.003516 [−0.000914, 0.007945] → 0.004045 [0.000224, 0.007867]; pooled over storms, B4, no_reconciliation, −0.053493 [−0.107764, 0.000778] → −0.054721 [−0.109442, 0.000000]. Changed verdicts: B3 + timeout / interval / A1 no look-ahead: includes 0 → above 0; B3 + timeout / interval / A2 no forecast: includes 0 → above 0. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md). `storm_diagnostics.json` was computed again from runs at the current code: 4 of its counts and times change.
+
 ## Setup
 
 - **Storms:** the four DL-099 evaluation storms in the DL-100 setup ([`MULTI_STORM.md`](MULTI_STORM.md): 18 Jul 2023, 29 Jul 2023, 29 Jan 2024, 23 – 24 Mar 2024; per-spacecraft risk, tolerances 100 / 100 / 50 / 200 pfu, P-B median, no outage) and **May 2024** in the DL-097 S11-H main case ([`HANDOVER_COMPARISON.md`](HANDOVER_COMPARISON.md): P-B, sc01 forecast outage). May 2024 was the held-out test; this is a second use, disclosed in DL-106, and nothing is tuned on it.
@@ -99,3 +101,29 @@ Each interval is exactly 600 s, and no ablation changes it: not P-A, not the cur
 - **May 2024 is a second use** of the held-out storm (disclosed in DL-106), and its case includes the sc01 forecast outage, which enlarges the A4 loss.
 - **Not investigated:** why A1's many entries add only a few hundred seconds of hazard, and where in the storm A2's extra hazard falls. Cycling has no modelled physical cost.
 - **Generality (DL-106 F3):** the formation is four spacecraft 20 km apart, so every task has windows on all four. The results hold for this close formation; the spread run is in [`SPREAD_FORMATION.md`](SPREAD_FORMATION.md).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| Results, 18 Jul 2023, B3 + timeout | 1 067 · 1 067 · 1 067 · 1 085 · 1 027 | 1 064 · 1 067 · 1 067 · 1 085 · 1 024 (baseline, A1, A2, A3, A4) |
+| 18 Jul 2023, B4 | 1 060 · 1 064 · 1 060 · 1 078 · 1 027 | 1 057 · 1 064 · 1 060 · 1 078 · 1 024 |
+| 29 Jul 2023, A4 (B0) | 1 061 | 1 054 |
+| Pooled, A1, B3 + timeout / B4 | +0.0025 [−0.0005, +0.0054] / +0.0030 [−0.0011, +0.0070] | +0.0030 [+0.0006, +0.0054], p 0.125 / +0.0035 [−0.0009, +0.0080], p 0.25 |
+| Pooled, A2 | +0.0035 [−0.0009, +0.0079] / +0.0028 [−0.0020, +0.0077] | +0.0040 [+0.0002, +0.0079], p 0.125 / +0.0033 [−0.0011, +0.0078], p 0.25 |
+| Pooled, A3 | +0.0048 [−0.0034, +0.0129] / +0.0053 [−0.0031, +0.0137] | +0.0053 [−0.0043, +0.0149], p 0.25 / +0.0058 [−0.0039, +0.0155], p 0.25 |
+| Pooled, A4 | −0.0553 [−0.1099, −0.0006] / −0.0535 [−0.1078, +0.0008] | −0.0565 [−0.1115, −0.0014], p 0.0625 / −0.0547 [−0.1094, ends at zero], p 0.0625 |
+| Worst extra unprotected, A1 | 390 s (29 Jul, sc02) | 70 s (23 Mar, sc02) |
+| Unprotected by spacecraft, A1: 29 Jul / 23 Mar | 0 · 0 · 390 · 0 / 270 · 270 · 130 · 0 s | none / 0 · 0 · 70 · 0 s |
+| Protected time, baseline / A1, h | 18 Jul 75.3 / 66.5; 29 Jul 54.2 / 40.7; 29 Jan 16.4 / 11.7; 23 Mar 136.2 / 130.3; May 91.7 / 72.5 | 75.4 / 66.8; 56.7 / 41.1; 16.4 / 12.6; 136.8 / 131.8; 91.7 / 73.8 |
+| Expectation A1 | extra unprotected hazard on 3 of 5 storms, up to 390 s | on 2 of 5 (23 Mar and May 2024), up to 70 s |
+| Expectation A3 | up to 410 s, against A1's 390 s | against A1's 70 s |
+| Expectation A4 | −0.053 to −0.055 pooled | −0.055 to −0.056 |
+| Expectation on tolerances, 23 Mar | sc02 protected for 44.1 h | 44.7 h |
+| Finding on reconciliation | costs 5.3 – 5.5 % pooled; the B4 interval reaches +0.0008 | 5.5 – 5.6 %; the B4 interval ends at zero |
+| Finding on the components | gain at most 18 points on a storm and +0.0025 to +0.0053 pooled; the intervals include 0; extra hazard on 3 or 4 of 5 storms | at most 21 points and +0.0030 to +0.0058, upper bounds +0.005 to +0.016; four of the six intervals include 0, those of A1 and A2 under B3 + timeout start just above it; extra hazard on 2 (A1), 4 (A2) and 3 (A3) of 5 storms |
+| Finding on what each prevents | look-ahead up to 390 s; hysteresis costs at most 18 points | up to 70 s; at most 21 points |
+
+The two intervals above zero rest on one task lost by the 18 Jul 2023 baseline, not on a better arm; one point less on 29 Jan 2024 would bring zero back into either. This study states no rule for them, and both arms add unprotected hazard. The finding that by spec §10.2 none is better than the baseline stands ([`RERUN_CURRENT.md`](RERUN_CURRENT.md#findings), finding 4).

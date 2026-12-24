@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-15 from clean commit `a94b654` (`git_dirty: false`; 214 runs, 1 h 20 min on 12 workers). Phase 6 increment 3b (DL-122 design, DL-123 code, DL-124 results). Approved by the owner 2026-11-15. The mechanism, its settings and the expectations R1 – R6 were fixed in DL-122 before any test-storm run, and nothing was changed after it. The results are reported as they came out.
 
+> **Current values (note, 2026-12-24, DL-159).** 42 of the 214 recorded runs behind this page were recorded before a change of the code that alters them (42 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 11 of these runs: B4, 920 to 3 746 recorded and 904 to 3 743 now, a change of −16 to −3. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Variants:** B4 as recorded, and "B4 + re-sync": the same config with `agents.ownership_sync: {horizon_s: 10800, grace_status_intervals: 2}` (DL-122). Nothing else differs; the code tests this.
@@ -111,3 +113,20 @@ Utility (points), B4 → B4 + re-sync where they differ (bold); the last column 
 - The duplicate diagnosis and the charged utilities come from an unrecorded re-run of the four 2 000 km configs (identical results); the diagnostic script is not part of the repo. *(2026-12-22: the pair behind every added duplicate, and the byte explanation, are now recorded from committed code in [`RECORDED_DIAGNOSTICS.md`](RECORDED_DIAGNOSTICS.md). The two routes and the charged utilities are not.)*
 - The test-storm split views under shorter protection were not traced.
 - `resync_runs.csv` keeps only the counts of tasks lost while available, not their IDs (the script drops the lists when writing it), so those counts, and R1, cannot be re-derived from the committed files. An independent recount (subagent) rebuilt every other pair value and every R1 – R6 verdict from `resync_runs.csv` and found no mismatch.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| 18 Jul 2023, baseline | 1 060 → 1 067 | 1 057 → 1 064 |
+| 25 Oct 2024, A1; A2 | 921 → 930; 920 | 918 → 927; 904 |
+| 17 Jan 2026, A1 | 919 → 994; lost while available 28 (25 split) | 919 → 991; 27 (24) |
+| Mean retention change of the 56 storm pairs | 0.014 | 0.013 |
+| Lost while available, B4 → re-sync | 261 (248 split) → 14 (0) | 260 (247) → 14 (0) |
+| Split views at the end | 924 → 648 | 924 → 650 |
+| 2 000 km, baseline | 2 095 → 2 126; duplicate-charged 2 046 → 1 758 | 2 092 → 2 123; charged 2 043 for B4, not computed for the re-sync |
+| 5 000 km, baseline | 3 746 → 3 746 | 3 743 → 3 743 |
+
+R1 – R6 come out as recorded. The split of the 96 added duplicates by route and the 240 cases describe the recorded runs; the rerun did not trace them.

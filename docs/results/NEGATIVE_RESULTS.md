@@ -8,6 +8,8 @@
 >
 > Approved by the owner 2026-11-15.
 
+> **Current values (note, 2026-12-24, DL-159).** `negative_results.json` was computed again from runs at the current code: 27 of its counts and times change ([`RERUN_CURRENT.md`](RERUN_CURRENT.md)). The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026).
+
 ## Setup
 
 - **Runs:** planner B4, seed 1. Protection does not depend on the planner, and seeds change no outcome (DL-108, DL-115).
@@ -184,3 +186,18 @@ At 900 and 1 200 s the first records arrive after t = 0, and no run entered prot
 - N2 classifies only the four tasks DL-100 named. N1's "lost while available" counts include tasks lost for the N2 slot reason.
 - The latency variants change only the delivery latency. The forecasts and the 5-min averaging are unchanged, and 0 s is a non-causal bound.
 - N5 does not establish why trailing spacecraft are protected late. *(2026-12-22: established afterwards for this one storm; see the note in N5.)*
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| N1, no look-ahead (A1), lost while available | 204 | 203 |
+| N1, 17 Jan 2026 | 22 of the 63 split tasks had a spacecraft in a tasking mode for a whole window | 21 |
+| N3, 17 Jan 2026, extra at onsets without the forecast | 1 100 s | 690 s |
+| N4, protected spans, baseline (all / outside hazard) | 66 / 57 | 64 / 55 |
+| N4, protected spans, A1 (in the order of the table) | 336 / 298 / 32 / 5 / 1 | 323 / 294 / 29 / 0 / 0 |
+| N4, median gaps on the five cycling storms | 25 – 110 s | 25 – 95 s |
+| N4, A1's extra unprotected hazard | on six storms: 29 Jul 390 s after a release; 23 Mar 80 s at onsets and 590 s after a release; 25 Oct 300 s and 110 s | on four storms, all of it at onsets: none on 29 Jul and 25 Oct; 23 Mar 70 s |
+| N4 and its hypothesis | 89 % of A1's spans start and end outside hazard | 91 %; still refuted |

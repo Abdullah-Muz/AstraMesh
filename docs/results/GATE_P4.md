@@ -2,6 +2,8 @@
 
 > **Status:** written 2026-11-10 from the recorded Phase 4 results; no new runs. Approved 2026-11-10 (DL-075); Gate P4 signed off 2026-11-10 (DL-076). **Preliminary, not a research result:** every comparison that involves the simulation uses synthetic faults or a synthetic risk map, and the real data cover one mission and one storm. Phase 4 increment 5 (DL-062).
 
+> **Current values (note, 2026-12-24, DL-163).** The storm replay (S11) was rerun at the current code. For P-A and P-B under B3 + timeout nothing changes; P-C changes slightly and B4 a lot, as the notes below say. The health runs are not affected. The gate assessment is unchanged. All values: [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 This page checks the four Gate P4 criteria (spec §13) against the evidence, and sets the health and protection comparisons side by side. Every number here is quoted from the results files linked in each section; where a number is derived (for example, per spacecraft instead of summed), the derivation is stated.
 
 ## Phase 4 build list (spec §13)
@@ -103,17 +105,17 @@ Storm week at 1 h, median forecasts, 100 pfu tolerance. Forecast skill from [`ST
 | Retention (S11) | 0.912 | 0.863 | 0.833 |
 
 - **Forecasts close the reaction gap.** Both forecasts warn ahead of the hazard, and at 1 h both beat persistence in POD and pinball loss on the same days (P-C's pinball margin only just excludes 0, and at 30 min it does not). Persistence cannot warn at all.
-- **On this storm, the classical forecast is the better trade.** P-B and P-C cannot be told apart in pinball loss (+0.003 [−0.001, +0.007]); P-C's higher false-alarm ratio is clear (+0.12 [+0.01, +0.22] over P-B). In the replay, closing P-B's last 5 min of unprotected hazard per spacecraft costs P-C 6.8 h more false protection per spacecraft and 0.030 of retention. One storm and one tolerance cannot settle this in general, and P-C cannot forecast above its training range (2023 Q3 fold).
+- **On this storm, the classical forecast is the better trade.** P-B and P-C cannot be told apart in pinball loss (+0.003 [−0.001, +0.007]); P-C's higher false-alarm ratio is clear (+0.12 [+0.01, +0.22] over P-B). In the replay, closing P-B's last 5 min of unprotected hazard per spacecraft costs P-C 6.8 h more false protection per spacecraft and 0.030 of retention. One storm and one tolerance cannot settle this in general, and P-C cannot forecast above its training range (2023 Q3 fold). *(Note, 2026-12-24, DL-163.)* At the current code P-C has 21.7 h of false protection per spacecraft and retention 0.830 under B3 + timeout, so the last 5 min cost 7.4 h and 0.033.
 - **The assumptions decide more than the forecast.** At 50 pfu all three keep 0.70–0.73 of the science; at 200 pfu no median forecast anticipates the one 5-min hazard. The tolerance is synthetic.
 
 ### What the two comparisons share
 
 1. **The learned methods help where the classical ones are blind or late, and pay in false positives.**
    - **Health:** the gain is all H-C's. H-B sees nothing a timeout does not in S03, because a degraded payload keeps talking; H-C is the only model that saves science there. Its price is false-degraded time.
-   - **Protection:** most of the gain is already P-B's. P-B closes 35 of P-A's 40 min of unprotected hazard per spacecraft; P-C closes the last 5 min, at a clearly higher false-alarm ratio and 6.8 h more false protection.
+   - **Protection:** most of the gain is already P-B's. P-B closes 35 of P-A's 40 min of unprotected hazard per spacecraft; P-C closes the last 5 min, at a clearly higher false-alarm ratio and 6.8 h more false protection. *(7.4 h at the current code; note, 2026-12-24, DL-163.)*
    - In these two comparisons, then, what decided the value of the learned method was whether a classical method could see the signal at all.
 2. **The distributed part of the mission is not yet exercised.** In S01 the schedule's slack absorbs detection delay; in S11 all four spacecraft see the same risk and protect together, so no task can move to a peer, and the planner and message loss make no difference. A distributed mission can only gain from better beliefs or forecasts when spacecraft differ in what they see, or when schedules are tight. This is the main input to Phase 5.
-  *(Note, 2026-12-23, DL-155.)* That the planner makes no difference in S11 holds for the recorded version (`fc27fa3`). At the current code B4 loses every task left at the first protective entry (unrecorded reruns).
+  *(Note, 2026-12-23, DL-155.)* That the planner makes no difference in S11 holds for the recorded version (`fc27fa3`). At the current code B4 loses every task left at the first protective entry (unrecorded reruns). *(2026-12-24, DL-163: now recorded for all variants and ten seeds; B4 keeps 366 – 382 of 1 136 points, [`RERUN_CURRENT.md`](RERUN_CURRENT.md).)*
 3. **Safety held throughout.** 0 payload steps in protected modes and 0 confirmed-failed beliefs about an available spacecraft in all 440 health runs and all 240 S11 runs.
 
 ## Not done in Phase 4

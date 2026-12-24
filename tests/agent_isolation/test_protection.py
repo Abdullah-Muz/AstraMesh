@@ -1,5 +1,6 @@
 """Gate P3: distributed task (re)planning cannot defeat protection. Only the agent's own
-housekeeping and forecast change its mode; plans, catalogues and messages cannot."""
+housekeeping and forecast change its mode; plans, catalogues and what messages say cannot.
+RECOVERY also waits for a recent message from a peer believed available."""
 
 from __future__ import annotations
 

@@ -4,6 +4,8 @@
 
 > **B4 no longer reproduces (note, 2026-12-23, DL-155).** The B4 rows on this page come from `fc27fa3`. Since the B4 correction of DL-094 / DL-095 (`a7b2046`), a B4 spacecraft hands its tasks on and drops them when it enters protection. Here all four enter in the same step, so each hands its tasks to a peer that is already protected, and every remaining task is lost at the first entry. At the current code, with the same configuration hashes, B4 keeps 366 – 382 of 1 136 on the storm variants (unrecorded, seed 1), against 795 – 1 122 here. QUIET, hazard and protection are unchanged. The B3 + timeout rows are not known to be affected: P-B and P-C, seed 1, were rerun and give 980 and 946 as recorded (unrecorded). Read the retention values on this page as B3 + timeout's. Finding 4 and the sentence above the table in section 1 ("every seed and both planners gave the same value") hold only for the recorded version, and "nothing that S11 uses changed after `fc27fa3`" was true when written, not after `a7b2046`.
 
+> **Current values (note, 2026-12-24, DL-159).** 120 of the 240 recorded runs behind this page were recorded before a change of the code that alters them (20 with the earlier recovery rule (DL-158), 110 with B4 before the correction of DL-095 (DL-155); 10 fall under both). They were rerun. Utility changes in 120 of these runs: B4, 795 to 1 122 recorded and 366 to 382 now, a change of −740 to −429; B3 + timeout, 946 recorded and 943 now, a change of −3. Unprotected hazard, summed over the spacecraft, is unchanged. 24 intervals change; they are listed on the linked page. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup (DL-068, DL-069)
 
 - **Question (spec §7.3):** given the same supervisor, does feeding it a forecast (P-B, P-C) instead of the latest measurement (P-A) reduce exposure to a defined radiation hazard, and what does it cost in science?
@@ -100,3 +102,19 @@ One B3 + timeout run (P-A/tol50, seed 7) had one duplicate observation; every ot
 - **The cost side counts only tasks.** Utility does not charge for STORM_WATCH or the longer status traffic in it.
 - **No intervals.** The runs are deterministic apart from message loss, which did not matter (finding 4), so n = 10 seeds adds no information here. The uncertainty is in the one storm and the assumptions, not in the seeds.
 - **CBBA run time grows with run length.** B3 bundles and messages keep every claim made so far, including tasks finished days earlier; this is faithful to the published algorithm, which never prunes. The cost per round therefore grows through the run, so an 8-day run took about 20 min against 46 s for 1 day. A faster message encoding with identical outputs (DL-074) saves 17–18 %; most of the remaining time is CBBA's own bundle construction and consensus update. No result is affected: message size only feeds the byte counter, and the byte counts are unchanged.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| P-C, B3 + timeout | retention 0.833, 285 tasks; protected outside hazard 84.3 h | 0.830, 284; 86.7 h |
+| P-C, false protection per spacecraft | 21.1 h | 21.7 h |
+| STORM_WATCH per spacecraft | 42 – 49 h | 41 – 49 h |
+| Findings, retention P-A / P-B / P-C | 0.912 / 0.863 / 0.833; P-C loses 26 more tasks than P-A | 0.912 / 0.863 / 0.830; 27 more |
+| P-C against its 0.9 quantile | 0.833 against 0.811 | 0.830 against 0.811 |
+| B4, all storm variants, ten seeds | 795 – 1 122 points | 366 – 382 points |
+| Every seed and both planners agree | true of the recorded runs | the seeds still agree but for one duplicate (P-A at 50 pfu); B4 differs from B3 + timeout in every storm variant |
+
+These values are now recorded, for all ten seeds. They correct one point of the note of 2026-12-23: with the later change of the recovery rule (DL-158), P-C under B3 + timeout gives 943, not 946.

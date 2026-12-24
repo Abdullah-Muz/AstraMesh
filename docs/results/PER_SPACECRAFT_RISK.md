@@ -4,6 +4,8 @@
 
 > **Note, 2026-12-23 (DL-155).** Recorded before the B4 correction of DL-094 / DL-095. At the current code, with the same configuration hashes (unrecorded, seed 1): `phase4` and `position` 372 instead of 980, `position+outage` 476 instead of 1 008, `position+tolerances` 1 115 instead of 1 122, `main` 1 129 instead of 1 136, and no duplicates in these cases. The five `main/…` sensitivity cases were not repeated. Modes, hazard and the handover-opportunity counts do not depend on this. Finding 1's "utility 980" and finding 5 describe the earlier B4.
 
+> **Current values (note, 2026-12-24, DL-159).** All of the 10 recorded runs behind this page were recorded before a change of the code that alters them (10 with B4 before the correction of DL-095 (DL-155)). They were rerun. Utility changes in 10 of these runs: B4, 980 to 1 136 recorded and 372 to 1 129 now, a change of −608 to −7. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Base:** the Phase 4 S11 setup (`scripts/experiments/storm_replay_comparison.py`): S00 moved to 8 May 2024 00:10 UT, 690 600 s; forecast P-B median; planner B4; seed 1. Modes depend on the planner only through recovery peer contact.
@@ -52,3 +54,18 @@ Cutoff sensitivity (main; decisions unchanged, only the hazard moves): time in t
 - GOES at GEO stands for the interplanetary flux; tolerances are synthetic modelled limits.
 - Exposure counts payload-on time only and was 0 here; unprotected hazard is the more robust measure.
 - The outage window was placed using the known onset time (scenario definition, not tuning).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| phase4, position | 980 (295 tasks) | 372 (112) |
+| position+tolerances | 1 122 (337), 170 duplicates | 1 115 (335), 0 |
+| position+outage | 1 008 (303), 137 duplicates | 476 (143), 0 |
+| main and its five sensitivity cases | 1 136 (341), 290 duplicates | 1 129 (339), 0 |
+| Finding 1 | utility 980 as in Phase 4 | 372, in the Phase 4 case too |
+| Finding 5 | B4 made 290 and 137 duplicates; utility 1 136 against 980 with tolerances | no duplicates; 1 129 against 372 |
+
+These values are now recorded. They confirm the note of 2026-12-23 and add the five `main/…` cases that it left open.

@@ -80,13 +80,28 @@ def campaign(out: Path, monkeypatch: pytest.MonkeyPatch, stage: int, unit: Any =
     return out
 
 
+def as_507bff5(out: Path, stage: int) -> Path:
+    """The files as the script wrote them for the campaign: without what DL-161 added later."""
+    write(out / "storm_replay.csv", [{k: v for k, v in r.items() if k != "retention"}
+                                     for r in read_csv(out / "storm_replay.csv")])  # fmt: skip
+    path = out / f"{br.VERDICTS}_stage{stage}.json"
+    d = json.loads(path.read_text())
+    exp = {k: v for k, v in d["expectations"].items() if k[:2] != "C2"}
+    for x in exp.values():
+        for k in ("not_measured", "n_verdicts", "use_no_rerun_row", "waiting"):
+            x.pop(k, None)
+        x["held"] = not x["failures"] if x["n"] else None
+    path.write_text(json.dumps({**d, "expectations": exp}))
+    return out
+
+
 @pytest.fixture(scope="module")
 def stages(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(m.cr, "FOLDER", "no_rerun")
-        one = campaign(tmp_path_factory.mktemp("one"), mp, 1)
+        one = as_507bff5(campaign(tmp_path_factory.mktemp("one"), mp, 1), 1)
         mp.setattr(m.cr, "FOLDER", str(one))
-        two = campaign(tmp_path_factory.mktemp("two"), mp, 2)
+        two = as_507bff5(campaign(tmp_path_factory.mktemp("two"), mp, 2), 2)
     return one, two
 
 
@@ -156,6 +171,30 @@ def coverage_of(page: str) -> dict[str, list[str]]:
     rows = [r for r in part.splitlines() if r.startswith("| C")]
     cells = [[x.strip() for x in r.strip("|").split("|")] for r in rows]
     return {r[0]: r[1:] for r in cells}
+
+
+def test_the_page_and_the_corrected_script_agree(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The script counts the unmeasured runs itself; the page counts them from the files."""
+    monkeypatch.setattr(m.cr, "FOLDER", "no_rerun")
+    out = campaign(tmp_path, monkeypatch, 1)
+    c = br.Campaign([out])
+    page, _ = br.build(c, "d")
+    assert "need attention" not in page
+    assert "The rerun tables hold every recorded column." in page
+    assert page.count("The script's verdict file lists them too.") == 2
+    assert "`held: true`" not in page
+    script = c.judged[0]["expectations"]
+    exp = br.expectations(c)
+    for k, name in {**br.SCRIPT, "C2": "C2_no_payload_step_in_protected_mode"}.items():
+        assert script[name]["not_measured"] == dict(exp[k]["unknown"]), k
+    p = out / f"{br.VERDICTS}_stage1.json"
+    d = json.loads(p.read_text())
+    d["expectations"]["C2_no_payload_step_in_protected_mode"]["n_not_measured"] = 0
+    p.write_text(json.dumps(d))
+    page, _ = br.build(br.Campaign([out]), "d")
+    assert "C2: the script did not measure 0 configurations, this page 132" in page
 
 
 # ---- what was measured (DL-161) -------------------------------------------------------------
@@ -471,3 +510,32 @@ def test_main_writes_page_and_notes(
     blocks = [b.splitlines() for b in text.split("\n\n") if b.startswith("|")]
     assert all(len({r.count("|") for r in b}) == 1 for b in blocks)
     assert len(list(notes.glob("*.md"))) == 13
+
+
+def test_findings_replace_every_todo(stages: tuple[Path, Path], tmp_path: Path) -> None:
+    page, _ = br.build(br.Campaign(list(stages)), "2026-12-24")
+    text = "<!-- note -->\n\n## Findings\n\n1. One.\n\n## Limits\n\n- Two.\n"
+    full = br.with_findings(page, text)
+    assert br.TODO in page
+    assert br.TODO not in full
+    assert "\n## Findings\n\n1. One.\n\n## Limits\n\n- Two.\n- The reuse of" in full
+    kept = [x for x in page.splitlines() if br.TODO not in x]
+    assert all(x in full.splitlines() for x in kept)  # nothing else is lost
+    with pytest.raises(SystemExit, match="Findings and Limits"):
+        br.with_findings(page, "## Findings\n\n1. One.\n")
+
+
+def test_an_interval_that_ends_at_zero_is_named() -> None:
+    assert br._at_zero((-0.054721, -0.109442, -0.0), 6)
+    assert not br._at_zero((0.002991, 0.000603, 0.005378), 6)
+    assert not br._at_zero((0.0, 0.0, 0.0), 6)
+
+
+def test_the_committed_page_holds_the_committed_findings() -> None:
+    root = Path(__file__).resolve().parents[2]
+    text = (root / "scripts" / "experiments" / "rerun_current_findings.md").read_text("utf-8")
+    page = (root / "docs" / "results" / "RERUN_CURRENT.md").read_text("utf-8")
+    assert "TODO" not in page
+    assert "Checks that need attention" not in page
+    for part in text.split("## ")[1:]:
+        assert part.split("\n", 1)[1].strip() in page

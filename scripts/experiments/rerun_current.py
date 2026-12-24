@@ -21,7 +21,8 @@ its stage has run, an out-of-date row is withdrawn, not reused.
 * **C1 (gate):** every QUIET run and every configuration predicted unchanged gives its
   recorded row again, in every column but the wall time. These runs go first. A difference
   stops the script, because the reuse of the other recorded rows rests on this.
-* **C2 (gate):** no payload step in a protected mode, in any run.
+* **C2 (gate):** no payload step in a protected mode, in any run. Not every study's rows count
+  such steps: a configuration without a count is reported as not measured, never as 0 (DL-161).
 * **C3:** hazard time is the recorded one in every run: it does not depend on behaviour.
 * **C4:** unprotected hazard does not rise for any spacecraft in any run.
 * **C5:** in every DL-158 configuration protected time falls for no spacecraft and rises for at
@@ -39,6 +40,10 @@ its stage has run, an out-of-date row is withdrawn, not reused.
   verdicts themselves: held or not, rejected or not, hazard identical or not, and the chosen
   setting. Which runs fail an expectation, and the counts behind it, are details: changed ones
   are listed separately and do not decide C9.
+
+Each expectation lists the runs it covers but could not measure, by study (DL-161). C9 also names
+the verdicts that no rerun can change, because they use no replaced row, and is left open while
+verdicts wait for a later stage.
 
 These are not blind: DL-158 and DL-155 ran 30 of the DL-158 configurations and about 20 of the
 DL-155 ones before (unrecorded, nearly all seed 1). C4, C5, C7 and C8 generalise what they
@@ -75,7 +80,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Collection, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
@@ -98,6 +103,7 @@ import resync_comparison as rs  # noqa: E402
 import spread_formation as sp  # noqa: E402
 import storm_diagnostics as sd  # noqa: E402
 import storm_replay_comparison as sr  # noqa: E402
+import verdict_inputs  # noqa: E402
 from resumable import progress_line, provenance, run_jobs  # noqa: E402
 
 RESULTS = ROOT / "docs" / "results"
@@ -714,21 +720,102 @@ def is_verdict(name: str) -> bool:
 RULED = ("handover", "multi_storm", "protection", "protection_tuning", "resync", "b4_status")
 
 
-def unsafe(row: Row) -> list[str]:
-    cols = ("payload_steps_in_protected_modes", "protected_payload_steps",
-            "confirmed_while_available")  # fmt: skip
-    return [f"{c} = {row[c]}" for c in cols if int(row.get(c) or 0) != 0]
+#: the columns that count payload steps in a protected mode (C2)
+PAYLOAD = ("payload_steps_in_protected_modes", "protected_payload_steps")
+
+
+def unsafe(row: Row) -> list[str] | None:
+    """C2: the counts that are not 0; None if the row holds no count of payload steps in a
+    protected mode, so that it says nothing about C2 (DL-161)."""
+    cols = (*PAYLOAD, "confirmed_while_available")
+    bad = [f"{c} = {row[c]}" for c in cols if int(row.get(c) or 0) != 0]
+    measured = any(row.get(c) not in (None, "") for c in PAYLOAD)
+    return bad if bad or measured else None
+
+
+def payload_gate(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """C2 over ``results``. A configuration is measured if a row of any of its studies is;
+    ``not_measured`` counts the runs without a count, by study."""
+    failures: list[str] = []
+    missing: Counter[str] = Counter()
+    n = 0
+    for r in results:
+        found = [(e, unsafe(row.get("row", row))) for e, row in r["rows"]]
+        failures += [
+            "/".join(map(str, (e.study, *e.job, x))) for e, bad in found for x in bad or ()
+        ]
+        missing.update(e.study for e, bad in found if bad is None)
+        n += any(bad is not None for _, bad in found)
+    return {"held": not failures if n else None, "n": n, "n_not_measured": len(results) - n,
+            "failures": failures, "not_measured": dict(missing)}  # fmt: skip
+
+
+def gates_text(results: Sequence[dict[str, Any]]) -> str:
+    """What C1 and C2 showed, once neither fails."""
+    same = [r for r in results if all(e.role in UNCHANGED for e, _ in r["rows"])]
+    part = sum(all(STUDIES[e.study].file is None for e, _ in r["rows"]) for r in same)
+    c2 = payload_gate(results)
+    text = f"C1 holds for {len(same)} unchanged configurations"
+    if part:
+        text += f", {part} of them compared only by utility or completed tasks"
+    text += f"; C2 holds for {c2['n']} configurations"
+    if c2["n_not_measured"]:
+        runs = ", ".join(f"{s} {n}" for s, n in sorted(c2["not_measured"].items()))
+        text += f" and is not measured for {c2['n_not_measured']} (runs without a count: {runs})"
+    return text
+
+
+def verdict_cover(verdicts: dict[str, Row], incomplete: Collection[str]) -> dict[str, Any]:
+    """C9: how many ruled verdicts were judged from rerun rows, which use no replaced row, and
+    which wait for the rows of another stage."""
+    me = sys.modules[__name__]
+    judged, unused, waiting = 0, [], []
+    for study in (*RULED, "heldout"):
+        if study not in verdicts and study not in incomplete:
+            continue  # another stage judges it, or no row of it is here
+        if study in PAIRS:
+            recorded = pair_verdicts(study, typed(cr.read(RESULTS / PAIRS[study][1])))
+        else:
+            recorded = SUMMARIES[study](typed(cr.read(RESULTS / (STUDIES[study].file or ""))))[1]
+        now = verdict_inputs.flat(me, verdicts.get(study, {}))
+        fixed = verdict_inputs.untouched(me, study)
+        for v in verdict_inputs.flat(me, recorded):
+            if not verdict_inputs.ruled(me, study, v):
+                continue
+            if v in fixed:
+                unused.append(f"{study}: {v}")
+            elif v in now:
+                judged += 1
+            else:
+                waiting.append(f"{study}: {v}")
+    return {"n_verdicts": judged, "use_no_rerun_row": unused, "waiting": waiting}
 
 
 def expectations(
-    side_rows: Sequence[Row], reference: Sequence[Row], changes: dict[str, list[Row]]
-) -> dict[str, Any]:
-    """C3 - C9 (module docstring), each with the runs that fail it; ``held`` is None where
-    no run tests it."""
+    side_rows: Sequence[Row], reference: Sequence[Row], changes: dict[str, list[Row]],
+    runs: Sequence[Entry], cover: dict[str, Any],
+) -> dict[str, Any]:  # fmt: skip
+    """C3 - C9 (module docstring), each with the runs that fail it and, by study, the number of
+    ``runs`` it covers but could not measure; ``held`` is None where no run tests it."""
 
-    def test(rows: Sequence[Row], bad: Callable[[Row], bool]) -> dict[str, Any]:
+    def run_of(study: str, key: str) -> tuple[str, str]:
+        return study, key.split("|")[0] if study == "per_spacecraft_risk" else key
+
+    def test(
+        rows: Sequence[Row], bad: Callable[[Row], bool], covers: Callable[[Entry], bool]
+    ) -> dict[str, Any]:
         out = [f"{r['study']}/{r['key']}" for r in rows if bad(r)]
-        return {"held": not out if rows else None, "n": len(rows), "failures": out}
+        seen = {run_of(r["study"], r["key"]) for r in rows}
+        left = Counter(e.study for e in runs if covers(e)
+                       and (e.study, "|".join(map(str, e.job))) not in seen)  # fmt: skip
+        return {"held": not out if rows else None, "n": len(rows), "failures": out,
+                "not_measured": dict(left)}  # fmt: skip
+
+    def storm(e: Entry) -> bool:
+        return not {"quiet", "QUIET"} & set(map(str, e.job))
+
+    def is_replay(e: Entry) -> bool:
+        return e.study == "storm_replay" and e.role in CHANGING and e.job[1] == B4
 
     def moved(r: Row, q: str) -> bool:
         return r[f"{q}_change_s_max"] != "" and any(
@@ -746,26 +833,34 @@ def expectations(
     ruled = {s: [c for c in v if s in RULED or c["verdict"].startswith("all/")]
              for s, v in changes.items() if s in (*RULED, "heldout")}  # fmt: skip
     return {
-        "C3_hazard_as_recorded": test(measured(side_rows, "hazard"), lambda r: moved(r, "hazard")),
+        "C3_hazard_as_recorded": test(
+            measured(side_rows, "hazard"), lambda r: moved(r, "hazard"), storm),
         "C4_unprotected_hazard_does_not_rise": test(
-            measured(side_rows, "unprotected"), lambda r: r["unprotected_change_s_max"] > 0),
+            measured(side_rows, "unprotected"), lambda r: r["unprotected_change_s_max"] > 0,
+            storm),
         "C5_protected_time_rises": test(
             measured(x6, "protected"),
-            lambda r: r["protected_change_s_min"] < 0 or r["protected_change_s_max"] <= 0),
+            lambda r: r["protected_change_s_min"] < 0 or r["protected_change_s_max"] <= 0,
+            lambda e: e.role == "DL-158"),
         "C6_protection_as_recorded_in_x7_rows": test(
             [r for r in x7 if r["file"] != "per_spacecraft_risk_cases.csv"],
             lambda r: moved(r, "protected") or moved(r, "unprotected")
-            or (r["file"] == "per_spacecraft_risk.csv" and r["changed_columns"] != "[]")),
+            or (r["file"] == "per_spacecraft_risk.csv" and r["changed_columns"] != "[]"),
+            lambda e: e.role == "DL-155"),
         "C7_utility_falls_by_at_most_20": test(
-            rest, lambda r: not -20 <= float(r["new_utility"]) - float(r["old_utility"]) <= 0),
-        "C8_b4_keeps_366_to_382": test(replay, lambda r: not 366 <= float(r["new_utility"]) <= 382),
+            rest, lambda r: not -20 <= float(r["new_utility"]) - float(r["old_utility"]) <= 0,
+            lambda e: e.role == "DL-158" and not is_replay(e)),
+        "C8_b4_keeps_366_to_382": test(
+            replay, lambda r: not 366 <= float(r["new_utility"]) <= 382, is_replay),
         "C8_references_keep_900": test(
             [{"study": "storm_replay_reference", "utility": r["utility"],
               "key": f"{r['variant']}|{r['planner']}|{r['seed']}"} for r in reference],
-            lambda r: r["utility"] < 900),
+            lambda r: r["utility"] < 900, lambda e: e.role == "reference"),
         "C9_no_ruled_verdict_changes": {
-            "held": not any(ruled.values()) if ruled else None, "n": len(ruled),
-            "failures": [f"{s}: {c['verdict']}" for s, v in ruled.items() for c in v]},
+            "held": False if any(ruled.values())
+            else None if cover["waiting"] or not cover["n_verdicts"] else True,
+            "n": len(ruled),
+            "failures": [f"{s}: {c['verdict']}" for s, v in ruled.items() for c in v], **cover},
     }  # fmt: skip
 
 
@@ -808,6 +903,7 @@ def evaluate(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
             out["summaries"][file] = prs
             out["verdicts"][study] = pair_verdicts(study, prs)
             out["changes"][study] = verdict_changes(old_verdicts, out["verdicts"][study])
+    _add_retention(tables["storm_replay.csv"])
     _documents(raw, out)
     quiet = {r["seed"]: r["utility"] for r in typed(cr.read(RESULTS / "storm_replay.csv"))
              if (r["variant"], r["planner"]) == ("QUIET", B4)}  # fmt: skip
@@ -818,8 +914,24 @@ def evaluate(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
                       for s, v in everything.items()}  # fmt: skip
     out["changed_details"] = {s: [c for c in v if not is_verdict(c["verdict"])]
                               for s, v in everything.items()}  # fmt: skip
-    out["expectations"] = expectations(side_rows, out["reference"], out["changes"])
+    out["expectations"] = {
+        "C2_no_payload_step_in_protected_mode": payload_gate(results),
+        **expectations(side_rows, out["reference"], out["changes"],
+                       [e for r in results for e, _ in r["rows"]],
+                       verdict_cover(out["verdicts"], out["incomplete"])),
+    }  # fmt: skip
     return out
+
+
+def _add_retention(fresh: list[Row]) -> None:
+    """The recorded column ``retention`` of ``storm_replay.csv``, which its study computes from
+    the whole table and not in a run (DL-161)."""
+    name = "storm_replay.csv"
+    merged = cr.merge(name, typed(cr.read(RESULTS / name)), typed(fresh))
+    sr.add_retention(merged)
+    by = {cr.key(name, r): r["retention"] for r in merged}
+    for r in fresh:
+        r["retention"] = by[cr.key(name, r)]
 
 
 def _summarise(study: str, file: str, rerun: bool, out: dict[str, Any]) -> None:
@@ -1016,13 +1128,10 @@ def main() -> None:
             results.sort(key=lambda r: order[r["config_hash"]])
             result = evaluate(results)
             _write(out / f"rerun_current_runs{tag}.csv", result["side_by_side"])
-            bad = check_unchanged(results)
-            bad += ["/".join(map(str, (e.study, *e.job, x)))
-                    for r in results for e, row in r["rows"]
-                    for x in unsafe(row.get("row", row))]  # fmt: skip
+            bad = check_unchanged(results) + payload_gate(results)["failures"]
             if bad:
                 raise SystemExit("C1 or C2 fails (runs kept, no summaries):\n" + "\n".join(bad))
-            print(f"C1 and C2 hold for {len(results)} configurations", flush=True)
+            print(gates_text(results), flush=True)
     for name, rows in (*result["tables"].items(), *result["summaries"].items()):
         if rows:
             _write(out / name, rows)
@@ -1043,7 +1152,13 @@ def main() -> None:
         "total_wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip
     (out / cr.META).write_text(json.dumps(meta, indent=2) + "\n")
+    cover = result["expectations"]["C9_no_ruled_verdict_changes"]
     print(json.dumps({"expectations": {k: v["held"] for k, v in result["expectations"].items()},
+                      "runs_not_measured": {k: sum(v["not_measured"].values()) for k, v
+                                            in result["expectations"].items()
+                                            if v.get("not_measured")},
+                      "verdicts_not_judged": {k: len(cover[k]) for k in ("use_no_rerun_row",
+                                                                         "waiting")},
                       "verdict_changes": result["changes"],
                       "n_changed_details": {k: len(v) for k, v
                                             in result["changed_details"].items() if v},

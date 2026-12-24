@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-12 from clean commit `29f1b3f` (`git_dirty: false`; 60 runs, 21 min on 12 workers alongside the test suite). Phase 5 increment 4, before 4b (DL-101, DL-102, DL-103). Identical, apart from wall time, to the dirty-tree preview reported in DL-102. Approved by the owner 2026-11-13.
 
+> **Current values (note, 2026-12-24, DL-159).** 21 of the 60 recorded runs behind this page were recorded before a change of the code that alters them (21 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 3 of these runs: B4, 1 090 recorded and 1 087 now, a change of −3. Unprotected hazard, summed over the spacecraft, falls in 6 runs, by up to 730 s. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Storm:** the DL-096 tuning storm, 8 – 16 Feb 2024 (out-of-sample fold forecasts, P-B median), 690 600 s from 00:10 UT; per-spacecraft risk (position-based access, age rule 3600 s, tolerances 100 / 100 / 50 / 200 pfu, no outage). **Planner:** B4. **Seeds:** 1 – 3.
@@ -41,3 +43,17 @@ Extra unprotected hazard is the worst spacecraft's excess over the baseline (all
 - One storm, one planner (B4) for tuning; B3 + timeout is first seen on the evaluation storms.
 - The selected setting trades 6 min of unprotected hazard per 100 pfu spacecraft for the gain; the owner's 600 s limit admits it with 230 s to spare.
 - Cycling has no modelled cost (thermal, power, command load).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| 1200 / 600, no margin | 1 090 (327), 0.960, 370 s extra; protected 39.6 / 39.7 / 66.1 / 6.9 h | 1 087 (326), 0.957, 0 s; 41.9 / 41.9 / 67.0 / 8.0 h |
+| Ratio 0.9 arms, extra unprotected | 70 s | 0 – 70 s (0 for 1200 / 600) |
+| Ratio 0.9 arms, protected time, sc00 | 26.0 – 45.8 h | 26.0 – 48.0 h |
+| q90 arms, protected time, sc00 | 30.9 – 52.6 h | 31.0 – 55.5 h |
+| Finding on H = 1200 s | gain of 28 – 32 points | 25 – 32 points |
+
+The rule still chooses H = 600 s, D = 600 s and no margin.

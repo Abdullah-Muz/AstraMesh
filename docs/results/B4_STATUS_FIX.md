@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-12-22 – 23 from commit `4e39642` (`git_dirty: false`; 420 runs; 5.2 h in the last attempt, 214 runs kept from interrupted attempts). Design DL-146. Owner review pending.
 
+> **Current values (note, 2026-12-24, DL-159).** 84 of the 420 recorded runs behind this page were recorded before a change of the code that alters them (84 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 23 of these runs: B4, 920 to 3 746 recorded and 904 to 3 743 now, a change of −16 to −3. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Question (DL-146 (8)):** does a STATUS sent at once when a B4 spacecraft enters or leaves the tasking modes, besides the 30 s reports, remove the split owner views of [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md) N1? N1's hand-ons are decided from a view of the successor's mode up to one status interval old.
@@ -220,3 +222,23 @@ The lost-while-available counts of B4 and B4 + re-sync equal `resync_pairs.csv` 
 - The script reports the second half of F1 as held when B4 has no such task; this page says "nothing to reduce" instead.
 - The meta field `reproduces_recorded_resync_runs` covers configuration hash, utility and bytes only; the table above covers the rest.
 - The gain rests on few cases: 572 of the 681 points gained by the status fix come from one run (7 Oct 2024 without look-ahead).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| F1, split views | 924 → 609 (status); 924 → 549 (both) | 924 → 608; 924 → 548 |
+| F1, split tasks lost while available | 248 → 48 | 247 → 48 |
+| 20 km storms: split views, and lost while available (split) | B4 646, 252 (239); status 331; re-sync 379; both 280 | 646, 251 (238); 330; 381; 279 |
+| Spread formations, re-sync, extra bytes | +16.04 to +25.29 % | +16.02 to +25.29 % |
+| 25 Oct 2024, A1 (B4 / status / re-sync / both) | 921 / 924 / 930 / 927 | 918 / 921 / 927 / 924 |
+| 25 Oct 2024, A2 | 920 in all four | 904 in all four |
+| 17 Jan 2026, A1 | 919 / 994 / 994 / 994 | 919 / 991 / 991 / 991; gain +0.0635, recorded +0.0662 |
+| 18 Jul 2023, baseline | 1 060 / 1 060 / 1 067 / 1 067 | 1 057 / 1 057 / 1 064 / 1 064 |
+| 2 000 km / 5 000 km, baseline | 2 095 / 2 095 / 2 126 / 2 126; 3 746 in all four | 2 092 / 2 092 / 2 123 / 2 123; 3 743 in all four |
+| Finding on split views | 561 are on tasks not among the losses | 560 |
+| Limit on the gain | 572 of the 681 points | 572 of the 678 points |
+
+F1 – F6 come out as recorded. The table of the reproduction compares two recorded files and stays true of them. The limit that DL-159 would rerun older baselines is settled by this rerun.

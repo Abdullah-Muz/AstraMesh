@@ -233,7 +233,9 @@ def test_recorded_rows_change_no_verdict_and_no_column(units: list[Any]) -> None
     held = {k: v["held"] for k, v in out["expectations"].items()}
     assert held["C3_hazard_as_recorded"]
     assert held["C4_unprotected_hazard_does_not_rise"]
-    assert held["C9_no_ruled_verdict_changes"]
+    c9 = out["expectations"]["C9_no_ruled_verdict_changes"]
+    assert (c9["held"], c9["failures"]) == (None, [])  # open: the pairs are not judged here
+    assert {v.split(": ")[0] for v in c9["waiting"]} == set(m.PAIRS)
     assert held["C5_protected_time_rises"] is False  # the recorded rows did not change
     assert held["C8_b4_keeps_366_to_382"] is False
 
@@ -280,7 +282,7 @@ def test_c9_is_judged_on_verdicts_and_lists_details_apart(units: list[Any]) -> N
     verdicts, details, c9 = run("20241025")
     assert verdicts == {}
     assert details == {count + B3: (5, 4), count + B4: (5, 4)}
-    assert (c9["held"], c9["failures"]) == (True, [])
+    assert (c9["held"], c9["failures"]) == (None, [])  # open: the pairs are not judged here
     # 3 of 6 is not most storms
     verdicts, details, c9 = run("20241025", "20260117")
     assert verdicts == {f"{e4}/held/no_forecast": (True, False)}
@@ -366,6 +368,76 @@ def test_unsafe_runs_are_found() -> None:
     assert m.unsafe({"payload_steps_in_protected_modes": 0, "utility": 3}) == []
     assert m.unsafe({"payload_steps_in_protected_modes": 2})
     assert m.unsafe({"protected_payload_steps": 1})
+    assert m.unsafe({"confirmed_while_available": 1})
+
+
+def test_a_run_without_a_count_of_payload_steps_is_not_measured() -> None:
+    """DL-161: a missing or empty count is not 0."""
+    assert m.unsafe({"utility": 3}) is None
+    assert m.unsafe({"protected_payload_steps": ""}) is None
+    assert m.unsafe({"confirmed_while_available": 0}) is None
+    assert m.unsafe({"protected_payload_steps": "0"}) == []
+
+
+def test_the_message_counts_what_c1_and_c2_measured(units: list[Any]) -> None:
+    text = {s: m.gates_text([_fake_unit(u) for u in units if u.stage == s]) for s in (1, 2)}
+    assert text[1].startswith(
+        "C1 holds for 40 unchanged configurations, 16 of them compared only by utility or "
+        "completed tasks; C2 holds for 236 configurations and is not measured for 132 (runs"
+    )
+    assert text[2] == (
+        "C1 holds for 6 unchanged configurations; C2 holds for 72 configurations and is not "
+        "measured for 11 (runs without a count: handover 11)")  # fmt: skip
+
+
+def test_a_payload_step_in_a_protected_mode_fails_c2(units: list[Any]) -> None:
+    results = [_fake_unit(u) for u in units if u.stage == 2]
+    assert m.payload_gate(results)["held"] is True
+    e, row = next(x for r in results for x in r["rows"] if x[0].study == "heldout")
+    row["payload_steps_in_protected_modes"] = 2
+    got = m.payload_gate(results)
+    name = "/".join(map(str, (e.study, *e.job)))
+    assert (got["held"], got["failures"]) == (
+        False, [f"{name}/payload_steps_in_protected_modes = 2"])  # fmt: skip
+    handover = [r for r in results if {e.study for e, _ in r["rows"]} == {"handover"}]
+    assert m.payload_gate(handover)["held"] is None
+
+
+def test_expectations_list_what_they_leave_out(units: list[Any]) -> None:
+    out = m.evaluate([_fake_unit(u) for u in units])["expectations"]
+    left = {k[:2]: v["not_measured"] for k, v in out.items() if "not_measured" in v}
+    raw = {"negative": 40, "recorded_diagnostics": 6, "storm_diagnostics": 3}
+    assert left["C3"] == left["C4"] == {
+        **raw, "resync": 42, "b4_status": 84, "per_spacecraft_risk": 10,
+        "storm_replay_reference": 18}  # fmt: skip
+    assert left["C5"] == {**raw, "negative": 25, "storm_diagnostics": 2, "resync": 42,
+                          "b4_status": 84}  # fmt: skip
+    c9 = out["C9_no_ruled_verdict_changes"]
+    assert (c9["held"], c9["n_verdicts"], len(c9["use_no_rerun_row"])) == (True, 53, 13)
+    assert f"handover: {B4}/hypothesis" in c9["use_no_rerun_row"]
+
+
+def test_c9_stays_open_while_verdicts_wait_for_stage_2(units: list[Any]) -> None:
+    out = m.evaluate([_fake_unit(u) for u in units if u.stage == 1])["expectations"]
+    c9 = out["C9_no_ruled_verdict_changes"]
+    assert (c9["held"], c9["failures"], len(c9["waiting"])) == (None, [], 11)
+    assert "heldout: all/E5_seeds_change_no_outcome/held" in c9["waiting"]
+
+
+def test_storm_replay_rows_hold_the_recorded_columns(units: list[Any]) -> None:
+    """A run does not give ``retention``; the recorded values must give the recorded one."""
+    results = [_fake_unit(u) for u in units]
+    for r in results:
+        for e, row in r["rows"]:
+            if e.study == "storm_replay":
+                del row["retention"]
+    rows = m.evaluate(results)["tables"]["storm_replay.csv"]
+    recorded = {cr.key("storm_replay.csv", r): r for r in cr.read(RESULTS / "storm_replay.csv")}
+    assert len(rows) == 120
+    for r in rows:
+        old = recorded[cr.key("storm_replay.csv", r)]
+        assert list(r) == list(old)
+        assert str(r["retention"]) == old["retention"]
 
 
 # ---- one simulation for all studies ---------------------------------------------------------

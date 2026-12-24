@@ -2,6 +2,8 @@
 
 > **Status:** written 2026-11-16 from the recorded results; no new runs. Phase 6 increment 5 (DL-128 design, DL-129). Approved 2026-11-16 (DL-129); Gate P6 signed off 2026-11-16 (DL-130). **Simulation results, not flight or radiation results:** every spacecraft, task, link and tolerance is synthetic, and the radiation hazard is a model. The storms are measured.
 
+> **Current values (note, 2026-12-24, DL-163).** The held-out runs affected by a later code change (DL-158) were rerun. Finding 3 below changes in one count. Figures F2 – F7 also exist for the current code ([`rerun_current/`](../figures/rerun_current/README.md)). The demo video and still show the recorded run; the current code changes one release in it ([`docs/media/`](../media/README.md)). The gate assessment is unchanged. All values: [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 This page checks the three Gate P6 criteria (spec §13) against the evidence. The full account of the results is the technical report, [`REPORT.md`](../REPORT.md).
 
 ## Phase 6 build list (spec §13)
@@ -78,7 +80,7 @@ Every results page carries its own Limits section. The Phase 5 pages were review
 **No novelty is claimed.**
 - **Evidence.** The one candidate contribution, G3 (decentralised protection-mode coordination), showed no supported improvement, either in Phase 5 (DL-100, DL-104) or on the six held-out storms (DL-115).
 - **Prior-work comparison.** The comparison is incomplete. The literature rows are assistant drafts from full-text readings that the owner has not verified (carried since DL-049). P21 is paywalled, and Priorities B – D were not reviewed.
-- **Wording.** The report, the README and this page say "no novelty is claimed". The report's related-work section marks every source as unverified.
+- **Wording.** The report, the README and this page say "no novelty is claimed". The report's related-work section marks every source as unverified. *(Later: the owner verified the Priority A claims quoted in the report on 2026-11-16, DL-133; note added 2026-12-24.)*
 
 **Assessment: met.**
 
@@ -86,7 +88,7 @@ Every results page carries its own Limits section. The Phase 5 pages were review
 
 1. **The Phase 5 main result holds on six unseen storms.** Neither candidate improves on the baseline: forecast handover changes almost nothing, and shorter protection gains on five storms and ties on the sixth, but with an interval that includes 0 and with extra unprotected hazard on 2 of 6 storms.
 2. **Reconciliation is what protects science.** −0.0596 [−0.0915, −0.0276] (B3 + timeout) and −0.0591 [−0.0916, −0.0267] (B4) without it, on every storm.
-3. **Protection components prevent hazard, less consistently than Phase 5 suggested:** the forecast on 5 of 6 storms, look-ahead and hysteresis on 3 of 6 each.
+3. **Protection components prevent hazard, less consistently than Phase 5 suggested:** the forecast on 5 of 6 storms, look-ahead and hysteresis on 3 of 6 each. *(Look-ahead on 2 of 6 at the current code; note, 2026-12-24, DL-163.)*
 4. **B4's hand-on can split ownership** under heavy protection cycling, because it acts on peer views up to one status interval old. A re-sync recovered the loss on the development storms (seed 1, 20 km formation) and was neutral on the two test storms, which had no split loss; in the 2 000 km formation, where two spacecraft share tasks without line of sight, it adds duplicates.
 5. **The remaining baseline hazard is at onsets** and falls with data latency (to 0 at 300 s on two of four storms).
 6. **The dynamics agree with Basilisk**, given the same models and constants, to 0.22 mm without drag and 8 cm with drag over 8 days. AstraMesh's own modelling choices (ellipsoidal altitude, pole) matter far more than the implementation.

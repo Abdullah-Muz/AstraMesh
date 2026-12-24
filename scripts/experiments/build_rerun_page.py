@@ -1,7 +1,7 @@
 """Build RERUN_CURRENT.md and the dated page notes from the finished output of rerun_current.py.
 
     uv run python scripts/experiments/build_rerun_page.py [<stage 1> [<stage 2>]] \\
-        --page <out.md> --notes <folder> [--date 2026-12-24]
+        --page <out.md> --notes <folder> [--date 2026-12-24] [--findings <text.md>]
 
 Without a folder it reads ``docs/results/rerun_current``, where both stages are kept together, so
 the page can be built again from committed files. C1 - C8 are recomputed here from the csv files;
@@ -14,7 +14,8 @@ column is never read as 0, and an expectation that nothing measured reads "not m
 files cannot tell is said on the page.
 
 Refuses a folder without the meta file (written last), a preview, a run from a tree that was not
-clean, and missing or foreign rows; then nothing is written. Interpretation is left as TODO text.
+clean, and missing or foreign rows; then nothing is written. Interpretation is left as TODO text,
+unless ``--findings`` names a file with it (``rerun_current_findings.md`` for the committed page).
 No simulation is run.
 """
 
@@ -748,7 +749,7 @@ def interval_changes(study: str, res: Row) -> list[list[str]]:
                 zero = (
                     "–"
                     if tag[0] != "mean"
-                    else "no"
+                    else "no" + ("; now ends at zero" if _at_zero(y, nd) else "")
                     if _side(x) == _side(y)
                     else f"**{_side(x)} → {_side(y)}**"
                 )
@@ -762,6 +763,11 @@ def interval_changes(study: str, res: Row) -> list[list[str]]:
 
 def _side(x: Sequence[float]) -> str:
     return "above 0" if x[1] > 0 else "below 0" if x[2] < 0 else "includes 0"
+
+
+def _at_zero(x: Sequence[float], nd: int) -> bool:
+    """One end of the interval is zero at the decimals shown."""
+    return any(round(v, nd) == 0 for v in x[1:]) and x[1] != x[2]
 
 
 def _iv(x: Sequence[float], nd: int) -> str:
@@ -1052,7 +1058,8 @@ def build(c: Campaign, date: str) -> tuple[str, dict[str, str]]:
         "- One simulation serves all studies with the same configuration hash. Each study's own "
         "functions give its rows, intervals and verdicts.",
         "- **Reproduce:** `uv run --locked python scripts/experiments/rerun_current.py --out <dir> "
-        "--stage 1` (and `--stage 2`); this page: `scripts/experiments/build_rerun_page.py`.",
+        "--stage 1` (and `--stage 2`); this page: `scripts/experiments/build_rerun_page.py`, with "
+        "the Findings from `scripts/experiments/rerun_current_findings.md`.",
         f"- **Files** in `docs/results/rerun_current/`: `{RUNS}*.csv` (old and new side by side), "
         f"the rerun rows and summaries under the recorded names, `{REFERENCE}`, "
         f"`{VERDICTS}*.json` and `{META}`.",
@@ -1190,6 +1197,8 @@ def build(c: Campaign, date: str) -> tuple[str, dict[str, str]]:
         L += (
             table(["Value", "Recorded", "Current"], docs[name])
             if docs[name]
+            else ["No input of its verdicts changed. Message and byte counts are not compared.", ""]
+            if name == "recorded_diagnostics.json"
             else ["No count or time that the pages quote changed.", ""]
         )
     L += [
@@ -1220,6 +1229,20 @@ def build(c: Campaign, date: str) -> tuple[str, dict[str, str]]:
         "",
     ]
     return "\n".join(L), notes(c, exp, res, intervals, docs, date)
+
+
+def with_findings(page: str, text: str) -> str:
+    """The page with its TODO texts replaced by the two sections of ``text``."""
+    parts = dict(s.split("\n", 1) for s in text.split("## ")[1:])
+    if set(parts) != {"Findings", "Limits"}:
+        raise SystemExit("the findings file needs the sections Findings and Limits, and no other")
+    head, rest = page.split("## Findings\n", 1)
+    _, limits_ = rest.split("## Limits\n", 1)
+    kept = [x for x in limits_.strip().splitlines() if TODO not in x]
+    new = [*parts["Limits"].strip().splitlines(), *kept]
+    return "\n".join(
+        [head + "## Findings", "", parts["Findings"].strip(), "", "## Limits", "", *new, ""]
+    )
 
 
 def _count(studies: Counter[str] | dict[str, int]) -> str:
@@ -1561,7 +1584,11 @@ def notes(
     for name, pages in DOC_PAGES.items():
         n = len(docs[name])
         text_ = f"`{name}` was computed again from runs at the current code: " + (
-            f"{n} of its counts and times change" if n else "none of its counts and times changes"
+            f"{n} of its counts and times change"
+            if n
+            else "no input of its verdicts changes"
+            if name == "recorded_diagnostics.json"
+            else "none of its counts and times changes"
         )
         for page in pages:
             out[page] = (
@@ -1614,9 +1641,12 @@ def main() -> None:
     ap.add_argument("--page", type=Path, required=True)
     ap.add_argument("--notes", type=Path, required=True)
     ap.add_argument("--date", default="TODO-DATE")
+    ap.add_argument("--findings", type=Path, help="text for the TODOs: Findings and Limits")
     a = ap.parse_args()
     c = Campaign(a.out)
     page, notes_ = build(c, a.date)
+    if a.findings:
+        page = with_findings(page, a.findings.read_text(encoding="utf-8"))
     a.page.write_text(page, encoding="utf-8", newline="\n")
     a.notes.mkdir(parents=True, exist_ok=True)
     for name, text in notes_.items():

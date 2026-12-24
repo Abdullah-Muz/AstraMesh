@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-12 from clean commit `0935e98` (`git_dirty: false`; 72 runs, 113 min on 12 workers). Phase 5 increment 4, before 4b (DL-101 – DL-104). Nothing was tuned: the setting is the one frozen in DL-103 (H = 600 s, D = 600 s, no margin). Approved by the owner 2026-11-13. Wording of the findings and limits revised 2026-11-13 (DL-106 F2, F3); no result changed. Diagnostic now cited from the recorded file 2026-11-13 (DL-106 F1, DL-108); two span figures corrected, no other number changed. "Safety limit" reworded to name the modelled limit 2026-11-13 (DL-109).
 
+> **Current values (note, 2026-12-24, DL-159).** 18 of the 72 recorded runs behind this page were recorded before a change of the code that alters them (18 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 6 of these runs: B3 + timeout, 1 067 recorded and 1 064 now, a change of −3; B4, 1 060 recorded and 1 057 now, a change of −3. Unprotected hazard, summed over the spacecraft, is unchanged. 4 intervals change; none changes its position against zero. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md). `storm_diagnostics.json` was computed again from runs at the current code: 4 of its counts and times change.
+
 ## Setup
 
 - **Storms, model, seeds:** as in [`MULTI_STORM.md`](MULTI_STORM.md) (DL-099, DL-100): 18 Jul 2023, 29 Jul 2023, 29 Jan 2024 and 23 – 24 Mar 2024, each 690 600 s; per-spacecraft risk (position-based access, age rule 3600 s, tolerances 100 / 100 / 50 / 200 pfu, no outage), P-B median; planners B3 + timeout and B4; seeds 1 – 3.
@@ -66,3 +68,19 @@ Shorter protection removes about a fifth of the protected time on this storm, bu
 - **Generality (DL-106 F3):** at 20 km along-track spacing every task has windows on all four spacecraft, and the four cross each hazard region within seconds of each other. The conclusions hold for this close formation, not for constellations in general; a spread formation trades shared hazard for shared tasks (DL-105 preview). The recorded spread run ([`SPREAD_FORMATION.md`](SPREAD_FORMATION.md), DL-108) finds that spreading to 5 000 km does not reduce the 23 Mar 2024 loss under the baseline protection, which protects the same at every spacing.
 - One frozen setting from one tuning storm and one planner (B4); B3 + timeout was not tuned.
 - The diagnostic covers one storm, one planner and one seed (recorded separately, DL-108).
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| 18 Jul 2023, B3 + timeout | 1 067 (320) → 1 078, +0.0097 | 1 064 (319) → 1 078, +0.0124 |
+| 18 Jul 2023, B4 | 1 060 (318) → 1 075, +0.0132 | 1 057 (317) → 1 075, +0.0159 |
+| Pooled gain, B3 + timeout | +0.0070 [−0.0049, +0.0190], p 0.25 | +0.0077 [−0.0049, +0.0203], p 0.25 |
+| Pooled gain, B4 | +0.0053 [−0.0050, +0.0156], p 0.50 | +0.0059 [−0.0062, +0.0180], p 0.50 |
+| Gains not excluded | up to +0.019 (B3 + timeout) and +0.016 (B4), about 20 points | up to +0.020 and +0.018, about 23 and 20 points |
+| Baseline protected time by spacecraft, h | 18 Jul sc03 11.6; 29 Jul sc00 and sc01 12.4; 23 Mar sc02 44.1 | 11.8; 13.7; 44.7 (and the time outside hazard by the same amounts) |
+| Finding on 18 Jul 2023 | recovers 15 of 73 points (B4) and 11 of 66 (B3 + timeout) | 18 of 76 and 14 of 69 |
+
+The candidate is still rejected under both planners, with 410 s of extra unprotected hazard.

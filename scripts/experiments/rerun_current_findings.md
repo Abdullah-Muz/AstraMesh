@@ -1,0 +1,21 @@
+<!-- Read by build_rerun_page.py --findings: the interpretation on docs/results/RERUN_CURRENT.md. -->
+
+## Findings
+
+1. **The recovery rule costs little and only ever removes hazard.** Of the 262 configurations whose utility only this rule can change, 192 keep it, 58 lose 3 points, 3 lose 7 and 9 lose 16; none gains. (A quiet 8-day window holds about 1 136 points.) Unprotected hazard falls in 30 of the 352 runs that measure it, by up to 410 s on one spacecraft, and rises in none. The price is time: each run spends 0.2 – 8.6 h longer in protection, summed over the four spacecraft.
+2. **B4 loses the May 2024 storm when all spacecraft share one tolerance.** It keeps 366 – 382 of 1 136 points in all eleven storm variants and on all ten seeds, where 795 – 1 122 were recorded. At the first protective entry it hands every task to spacecraft that enter protection at the same moment, and none comes back (DL-155). B0 and B4 + re-sync, run here for comparison, keep 1 036, 980 and 943 points on P-A, P-B and P-C, like B3 + timeout. The recorded B4 rows were made before the correction of DL-095 and hid this.
+3. **Look-ahead prevents less hazard than recorded.** Removing it adds unprotected hazard on 2 of 6 held-out storms and 2 of 5 Phase 5 storms, where 3 and 3 were recorded. On the Phase 5 storms the worst extra time on one spacecraft falls from 390 s to 70 s; on the held-out storms it stays 490 s. Part of what was credited to look-ahead was the earlier recovery rule releasing too soon. The counts for the forecast (5 of 6 and 4 of 5) and for hysteresis (3 and 3) do not change, but the forecast's fifth held-out storm, 9 Nov 2025, counts through a single 10 s step.
+4. **Two ablation intervals now lie just above zero, and that rests on one task.** Under B3 + timeout, on the five Phase 5 storms, removing look-ahead gains +0.0030 [+0.0006, +0.0054] and removing the forecast +0.0040 [+0.0002, +0.0079] (Wilcoxon p 0.125 each).
+   - The arms did not improve. The baseline of 18 Jul 2023 lost one task more (1 067 to 1 064 points), which raises every difference from it.
+   - One point less for either arm on 29 Jan 2024, or leaving out any one storm but that one, brings zero back into its interval.
+   - They are 2 of 8 pooled intervals, with no correction for looking at eight, and this study stated no rule in advance.
+   - Both arms add unprotected hazard (on 2 and 4 of the 5 storms), so by spec §10.2 neither is better than the baseline. On the held-out storms both intervals still include zero.
+5. **Reconciliation still has the largest effect that can be told apart from zero.** Removing it costs 5.5 – 5.6 % of quiet-period utility on the Phase 5 storms (recorded: 5.3 – 5.5 %) and 5.9 – 6.0 % on the held-out storms, as recorded. On the Phase 5 storms the B4 interval ends at zero (−0.0000003 before rounding), so it should be read as touching zero, not as excluding it.
+6. **One run has a new duplicate.** On 17 Jan 2026, without the forecast, B3 + timeout with seed 3 observes one task twice; seeds 1 and 2 do not. Its utility stays 974 and is 971 with the duplicate charged. "No run has duplicates" in `HELDOUT.md` is therefore no longer true. E5 still holds, because its rule looks at utility and unprotected hazard only.
+7. **No stated verdict changes.** Shorter protection is still rejected on the Phase 5 storms, the chosen protection setting is the same, and E1 – E5, R1 – R6 and F1 – F6 come out as before. The hypothesis verdicts in the report (H1 – H5) do not change either. The study pages keep their recorded text and carry a dated note; the project README and the report quote the current values.
+
+## Limits
+
+- **25 of the 44 unchanged storm and arm groups of the ablation, held-out and shorter-protection tables had no full rerun under any planner:** no hysteresis (10), shorter protection (7), forecast handover (6), and the baseline and no forecast on 7 Oct 2024. That they do not change rests on the supervisor replay of DL-158 and on the controls, all of which matched.
+- **Stage 1 was interrupted and resumed.** 351 of its 368 configurations come from the first attempt and 17 from the second, with the same commit, script and lockfile. Stage 2 ran in one piece.
+- **The storms are few:** five and six. An interval that starts or ends at zero to three decimals should not be read as a finding in either direction.

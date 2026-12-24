@@ -87,7 +87,7 @@ def frame_times() -> Array:
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    name = "STIXGeneralBol.ttf" if bold else "STIXGeneral.ttf"  # as in the figures
     return ImageFont.truetype(
         str(Path(mpl.get_data_path()) / "fonts/ttf" / name), size * SUPERSAMPLE
     )
@@ -229,24 +229,24 @@ def build(trace: dict[str, Any]) -> Callable[[float], Image.Image]:
                 dr.ellipse([px - r, py - r, px + r, py + r], outline=mode, width=2 * ss)
 
         left, end = 14 * ss, (WIDTH - 14) * ss
-        dr.text((left, 10 * ss), "AstraMesh: simulated spacecraft in the March 2024 storm",
-                font=_font(13, True), fill=WHITE)  # fmt: skip
+        dr.text((left, 8 * ss), "AstraMesh: simulated spacecraft in the March 2024 storm",
+                font=_font(18, True), fill=WHITE)  # fmt: skip
         when = epoch + dt.timedelta(seconds=float(x))
-        dr.text((left, 31 * ss), f"{when:%d %b %Y  %H:%M} UTC", font=_font(13), fill=TEXT)
+        dr.text((left, 32 * ss), f"{when:%d %b %Y  %H:%M} UTC", font=_font(16), fill=TEXT)
         label = "Proton flux n/a" if flux is None else f"Proton flux {flux:.0f} pfu"
         high = flux is not None and flux >= lowest
-        dr.text((end, 31 * ss), label, font=_font(13, True), fill=ALERT if high else TEXT,
+        dr.text((end, 32 * ss), label, font=_font(16, True), fill=ALERT if high else TEXT,
                 anchor="ra")  # fmt: skip
         for s, (name, tol) in enumerate(zip(trace["spacecraft"], tolerance, strict=True)):
             state = fr["mode"][s][k]
             x0, y0 = (14 + 114 * s) * ss, 456 * ss
-            dr.rounded_rectangle([x0, y0, x0 + 110 * ss, y0 + 46 * ss], 6 * ss, fill=BOX,
-                                 outline=MODE_COLOURS[state], width=2 * ss)  # fmt: skip
-            dr.text((x0 + 8 * ss, y0 + 6 * ss), f"{name}: {tol:g} pfu", font=_font(12), fill=TEXT)
-            dr.text((x0 + 8 * ss, y0 + 24 * ss), state.replace("_", " ").capitalize(),
-                    font=_font(13, True), fill=MODE_COLOURS[state])  # fmt: skip
+            dr.rectangle([x0, y0, x0 + 110 * ss, y0 + 46 * ss], fill=BOX,
+                         outline=MODE_COLOURS[state], width=round(1.5 * ss))  # fmt: skip
+            dr.text((x0 + 8 * ss, y0 + 5 * ss), f"{name}: {tol:g} pfu", font=_font(15), fill=TEXT)
+            dr.text((x0 + 8 * ss, y0 + 23 * ss), state.replace("_", " ").capitalize(),
+                    font=_font(16, True), fill=MODE_COLOURS[state])  # fmt: skip
         for row, note in enumerate(notes):
-            dr.text((left, (510 + 18 * row) * ss), note, font=_font(12), fill=TEXT)
+            dr.text((left, (508 + 19 * row) * ss), note, font=_font(15), fill=TEXT)
         return im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
     return draw

@@ -13,7 +13,7 @@ AstraMesh is an independent, public-methods computational research project. It i
 
 The repository contains:
 
-- **Dynamics.** Validated truth dynamics for a four-spacecraft formation: two-body, J2 and atmospheric drag, with physics acceptance tests and a Basilisk cross-check.
+- **Dynamics.** Verified truth dynamics for a four-spacecraft formation: two-body, J2 and atmospheric drag, with physics acceptance tests and a Basilisk cross-check.
 - **Mission model.** Mission geometry and resource accounting.
 - **Agents.** Isolated spacecraft agents over a modelled crosslink network, with six allocation baselines.
 - **Faults and protection.** Deterministic fault injection, per-agent health beliefs and a five-mode local protection supervisor.
@@ -30,6 +30,10 @@ The authoritative design document is **[`ASTRAMESH_MASTER_SPEC.md`](ASTRAMESH_MA
 
 The core challenge is **decision-making under incomplete information**. A satellite that stops transmitting might be failed, healthy but disconnected, or deliberately in a protective mode. Each simulated spacecraft agent must act on its own estimates and the messages it actually receives — never on the simulator's global truth — while respecting finite power, storage, communication, propulsion, and safety constraints.
 
+![Block diagram of one simulated spacecraft agent. The protection supervisor decides from the agent's own sensor packets and recovery checks, and can switch the payload off whatever the planner says. The planner exchanges status and bids with the three other agents and uses health beliefs built from the messages that arrive](docs/figures/d1_agent.png)
+
+*How one simulated agent works ([`AUTONOMY_ARCHITECTURE.md`](docs/AUTONOMY_ARCHITECTURE.md)). It gets only its own sensor packets and the messages that reach it. The planner cannot override the supervisor: in three of its five modes ([below](#research-tracks)) the payload stays off.*
+
 ## Primary research question
 
 > Can a decentralized spacecraft constellation preserve useful scientific operations during uncertain spacecraft-health events, communication disruption, and hazardous space-weather conditions while keeping local protection and maneuver constraints satisfied?
@@ -38,25 +42,30 @@ The specification defines five testable hypotheses (H1–H5) covering fault-awar
 
 ## Results
 
-Inside the simulation (details, intervals and sources in [`docs/REPORT.md`](docs/REPORT.md)):
+Inside the simulation (details, intervals and sources in [`docs/REPORT.md`](docs/REPORT.md)). Storm results are those of the current code; [`RERUN_CURRENT.md`](docs/results/RERUN_CURRENT.md) shows them beside the values first recorded.
 
-- **Reconciliation preserves science.** When one or two spacecraft are lost, CBBA with a health timeout and the rule-based redistribution keep all observable science, where a static schedule keeps 0.81 (one lost) or 0.68 (two lost). On six held-out storms, removing task reconciliation costs about 6 % of quiet-period utility, and both intervals exclude zero.
-- **Protection reduces hazard at a price.** On six held-out storms the supervisor costs B3 + timeout and B4 about 12 % of quiet-period utility ([`STORM_FOLLOWUPS.md`](docs/results/STORM_FOLLOWUPS.md)). Its forecast, look-ahead and hysteresis each prevent unprotected hazard on some storms, at an added cost whose interval includes zero.
-- **B4 has a known weakness.** If every spacecraft enters protection in the same 10 s step, B4 loses all its remaining tasks; the ownership re-sync avoids it in the case tested ([`REPORT.md`](docs/REPORT.md) §8).
+*Science* (utility) is the summed priority of the completed observations. *Retention* is that value divided by what the same planner gets without the fault or storm (its quiet-period value). *Reconciliation* means that spacecraft take over each other's tasks. *Held-out* storms were not used to choose any method or setting. CBBA is the consensus-based bundle algorithm, a published auction method. Codes such as DL-026 point to the [decision log](docs/DECISION_LOG.md).
+
+- **Reconciliation preserves science.** When one or two of the four spacecraft are lost, a static schedule keeps 0.81 (one lost) or 0.68 (two lost) of the science. The two planners that react to a loss keep nearly all of it: 1.000 under CBBA with a health timeout (B3 + timeout) and 1.000 (one lost) and 0.998 (two lost) on average under rule-based redistribution (B4). On six held-out storms, removing task reconciliation costs about 6 % of quiet-period utility, and both intervals exclude zero.
+
+  ![Dot plot of the science kept under nine simulated faults. The static schedule falls to 0.81 with one spacecraft lost and 0.68 with two, while CBBA with a timeout and B4 stay at or close to 1.00. With a degraded payload the three keep 0.88, 0.95 and 0.88](docs/figures/f10_fault_retention.png)
+
+  *F10: simulated science kept under each synthetic fault, with 95 % intervals (10 seeds); the intervals are symmetric, so some pass the possible maximum of 1.0. Reacting does not always help: no planner notices a degraded payload (S03), and when a spacecraft is only out of contact (S04, S05) nothing is lost and reacting adds duplicate observations ([details](docs/figures/README.md#f10-fault-scenarios-science-kept-by-planner)).*
+
+- **Protection reduces hazard at a price.** On six held-out storms the supervisor costs B3 + timeout and B4 about 12 % of quiet-period utility ([`STORM_FOLLOWUPS.md`](docs/results/STORM_FOLLOWUPS.md)). Its forecast, its look-ahead along the orbit and its hysteresis (which stops it from switching back and forth) each prevent unprotected hazard on some storms. On these storms none of the three has a cost that can be told apart from zero. On the five storms studied before them, the forecast and the look-ahead cost B3 + timeout 0.3 – 0.4 %, just above zero; one lost task on one storm makes that difference ([finding 4](docs/results/RERUN_CURRENT.md#findings)).
+- **B4 has a known weakness.** If every spacecraft enters protection in the same 10 s step, B4 loses all its remaining tasks. On the May 2024 storm with one tolerance for all four, it keeps about a third of the science, where the static schedule keeps 0.83 – 0.91. An ownership re-sync avoids the loss in the three cases tested ([`REPORT.md`](docs/REPORT.md) §5.4).
 - **The candidates did not beat the baseline.** The two methods proposed for coordinating protection across the formation (forecast handover and shorter protection) were frozen after tuning and did not improve on the baseline, either on their Phase 5 test storms or on six storms from June 2024 – January 2026 that no method had seen.
-- **The remaining losses are explained.**
-  - A close formation crosses each hazard region together, so a free peer is rare.
+- **Where the remaining losses come from.**
+  - A close formation crosses each hazard region together, so a free peer is rare (checked on two storms, one planner, one seed).
   - The remaining hazard sits at sharp onsets and falls with data latency.
   - One baseline (B4) can split task ownership. A re-sync fix recovered the lost tasks on the storms used to develop it and was neutral on two test storms, but adds duplicates where spacecraft that share tasks cannot hear each other.
 - **The dynamics agree with Basilisk**, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. This checks the implementation, not the physics.
 
-![Held-out storms: retention change by arm](docs/figures/f2_heldout_retention.png)
+![Dot plot of the change in retention for six arms on the held-out storms, for B3 + timeout and B4. Only removing reconciliation has intervals that lie wholly below zero](docs/figures/rerun_current/f2_heldout_retention.png)
 
-*F2: simulated retention change against the baseline on the six held-out storms, with 95 % intervals (n = 6).*
+*F2: simulated retention change against the baseline on the six held-out storms, with 95 % intervals (n = 6), at the current code ([details](docs/figures/rerun_current/README.md#f2-held-out-storms-retention-change-by-arm)).*
 
-![Simulated formation through the measured 23 March 2024 storm](docs/media/astramesh_demo_mar2024.png)
-
-*A frame from the [demonstration video](docs/media/astramesh_demo_mar2024.mp4) (52 s, [about it](docs/media/README.md)): a simulated four-spacecraft formation through the measured 23 March 2024 solar proton event. All report figures are in [`docs/figures/`](docs/figures/README.md).*
+A [demonstration video](docs/media/astramesh_demo_mar2024.mp4) (52 s, [about it](docs/media/README.md)) follows the simulated formation through the measured 23 March 2024 solar proton event. All report figures are in [`docs/figures/`](docs/figures/README.md).
 
 ## Research tracks
 
@@ -67,6 +76,12 @@ Inside the simulation (details, intervals and sources in [`docs/REPORT.md`](docs
 5. **Reproducible experiments** — strong classical baselines, external space-data sources, Monte Carlo evaluation, and honest reporting of failures and limitations.
 
 Reinforcement learning is **optional**, not a requirement. ML is used for prediction and inference only, never as an unbounded controller.
+
+The five modes of track 4, with the default limits ([`PROTECTION_MODES.md`](docs/PROTECTION_MODES.md)):
+
+![State diagram of the five protection modes. NOMINAL and STORM_WATCH allow the payload; PROTECTIVE, RECOVERY and SAFE keep it off. Each arrow gives the condition for the change, and SAFE can be entered from any mode](docs/figures/d2_protection_modes.png)
+
+*A risk is a forecast or measured level divided by the spacecraft's modelled tolerance. A missing or invalid radiation value never releases `PROTECTIVE` or `RECOVERY`. The checks are: battery not below the science reserve, a recent position fix, and a recent message from a peer if one is believed available.*
 
 ## Reference mission (provisional values)
 
@@ -180,7 +195,7 @@ Each phase has explicit exit gates defined in specification §13.
 
 ## Scope and integrity
 
-AstraMesh is a **simulation and research project**. It is **not** a real satellite constellation, flight software, a flight-validated system, or a NASA/ESA collaboration. It claims no novel algorithm: the one candidate contribution showed no improvement, and the related-work comparison is incomplete (literature Priorities B – D are assistant drafts, not yet verified by the owner). Results are reported as **simulated**, **model-based**, **measured** or **data-informed** as appropriate, and the negative results are reported as outcomes.
+AstraMesh is a **simulation and research project**. It is **not** a real satellite constellation, flight software, a flight-validated system, or a NASA/ESA collaboration. It claims no novel algorithm: neither of the two candidate methods showed an improvement, and the related-work comparison is incomplete (literature Priorities B – D are assistant drafts, not yet verified by the owner). Results are reported as **simulated**, **model-based**, **measured** or **data-informed** as appropriate, and the negative results are reported as outcomes.
 
 ## Repository contents
 
@@ -190,7 +205,7 @@ AstraMesh is a **simulation and research project**. It is **not** a real satelli
 | [`docs/REPORT.md`](docs/REPORT.md) | Technical report (Phase 6) |
 | [`docs/`](docs/) | Supporting documents: conventions, physics test plan, literature matrix, dataset registry, decision log, roadmap |
 | [`docs/results/`](docs/results/) | Results pages with their per-run files and meta files (commit, config and data hashes); gate write-ups |
-| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F9, the demonstration video and the 3D animation, drawn from committed results |
+| [`docs/figures/`](docs/figures/README.md), [`docs/media/`](docs/media/README.md) | Report figures F1 – F10, the demonstration video and the 3D animation, drawn from committed results |
 | [`src/astramesh/`](src/astramesh/) | Python package (`core/` clock, RNG, events, config; `dynamics/` validated truth dynamics, frames, time scales; `evaluation/` runner and manifests; `science/` region access and science opportunities; `resources/` energy, storage and Δv ledgers; `agents/` isolated spacecraft agents; `faults/` simulator-side fault injection (truth only); `forecast/` proton-flux forecasts, the access cutoff and storm replay; `control/` formation keeping; `datasets/` pinned external-data fetch, verification and the OPS-SAT-AD loader; `anomaly/` simulator-independent anomaly-detection benchmark on real telemetry; agent-side health beliefs and the protection supervisor in `agents/`; `planning/` external allocation (B0 static, B1 centralized reference); agent-side B2 auction and B3 CBBA in `agents/`; `communications/` messages and crosslink network; `scenarios/` runnable scenarios; `visualization/` diagnostic plots) |
 | [`scripts/studies/`](scripts/studies/) | Reference-error studies behind every physics test tolerance |
 | [`scripts/experiments/`](scripts/experiments/), [`scripts/data/`](scripts/data/), [`scripts/figures/`](scripts/figures/) | Recorded experiments, pinned-data fetch and series builders, figure, animation and video rendering |

@@ -18,7 +18,7 @@ Specify the five-mode local supervisor (`NOMINAL`, `STORM_WATCH`, `PROTECTIVE`, 
 
 ### Implemented: five-mode machine (`agents/supervisor.py`; DL-054–DL-057)
 
-The supervisor runs inside each agent, at the start of every `payload_command`. Science may run only in **NOMINAL** and **STORM_WATCH**. Plans, catalogues and messages cannot change the mode; only the agent's own housekeeping and risk forecast can. *(2026-12-22, DL-146: the experiment-only setting `supervisor.enabled: false` makes the supervisor a logged shadow for the H4 comparison; it is on by default and in every baseline.)*
+The supervisor runs inside each agent, at the start of every `payload_command`. Science may run only in **NOMINAL** and **STORM_WATCH**. No plan, catalogue or message can set the mode. It follows from the agent's own housekeeping, its risk forecast and its recovery checks. One of these checks depends on messages: RECOVERY is left only if a peer believed available was heard recently. Silence can therefore prolong RECOVERY, but a message alone never ends it. *(Corrected 2026-12-24: this said that messages cannot change the mode, without the exception.)* *(2026-12-22, DL-146: the experiment-only setting `supervisor.enabled: false` makes the supervisor a logged shadow for the H4 comparison; it is on by default and in every baseline.)*
 
 **Inputs:**
 - own battery and critical flags;
@@ -34,9 +34,9 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 | STORM_WATCH → NOMINAL | all risks valid and < 0.5, held 30 min |
 | PROTECTIVE → RECOVERY | valid radiation < 0.8, held 30 min |
 | RECOVERY → PROTECTIVE | valid radiation ≥ 1.0 |
-| RECOVERY → NOMINAL | valid radiation < 0.8, held 5 min in RECOVERY (without a forecast service, only the 5 min), and checks pass: battery ≥ 20% reserve, navigation fix < 60 s old, a peer heard < 90 s ago (if any is believed up) |
+| RECOVERY → NOMINAL | valid radiation < 0.8, held 5 min in RECOVERY (without a forecast service, only the 5 min), and checks pass: battery ≥ 20% reserve, navigation fix at most 60 s old, a peer heard at most 90 s ago (if any is believed available) |
 
-**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-23, DL-158: this now also holds for RECOVERY → NOMINAL. Before, that exit did not look at the radiation input, so a spacecraft could leave RECOVERY while it was invalid (DL-154) or between 0.8 and 1.0. The cost: after any SAFE episode, also one with no radiation cause, the payload stays off until valid radiation below 0.8 returns. The recorded results come from the earlier rule; DL-158 lists the ones it would change.)*
+**Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-23, DL-158: this now also holds for RECOVERY → NOMINAL. Before, that exit did not look at the radiation input, so a spacecraft could leave RECOVERY while it was invalid (DL-154) or between 0.8 and 1.0. The cost: after any SAFE episode, also one with no radiation cause, the payload stays off until valid radiation below 0.8 returns. The study pages were recorded with the earlier rule; the runs it changes were rerun, [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md).)*
 
 **Side effects:**
 - STORM_WATCH sends status every 10 s; science continues.

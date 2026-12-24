@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-12-22 from clean commit `4e39642` (`git_dirty: false`; 12 runs, 15 min on 2 workers). Design DL-146 (4). These explanations were first reported from unrecorded reruns (DL-124, DL-129). Here each is stated as hypotheses and measured from committed code. One storm (23 – 24 Mar 2024), planner B4, seed 1.
 
+> **Current values (note, 2026-12-24, DL-159).** `recorded_diagnostics.json` was computed again from runs at the current code: no input of its verdicts changes ([`RERUN_CURRENT.md`](RERUN_CURRENT.md)). The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026).
+
 - **Reproduce:** `uv run --locked python scripts/experiments/recorded_diagnostics.py --out <dir> --workers 2`
 - **Files:** [`recorded_diagnostics.json`](recorded_diagnostics.json), [`recorded_diagnostics_meta.json`](recorded_diagnostics_meta.json)
 - **Added after an unrecorded preview:** the splits marked † below. They re-divide the same measurements and are not new hypotheses.
@@ -74,3 +76,13 @@ At 5 000 km three pairs lack line of sight (sc00–sc02, sc00–sc03 and sc01–
 - D1 covers 6 h before to 12 h after the storm onset. For the three recorded spacings the totals equal the whole-run totals; the shifted formation has no whole-run value.
 - One storm, one seed and one planner. The timings are this storm's; the mechanism is shown only here.
 - D3 shows who repeats what, and that the two cannot see each other. It does not trace which message would have prevented each repeat.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| D2, 5 000 km baseline arm | 100 116 messages; 6 056 194 more bytes | 99 976; 6 037 366 |
+
+No other quoted count or time changes, and no verdict.

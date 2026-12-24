@@ -2,6 +2,8 @@
 
 > **Status:** recorded 2026-11-14 from clean commit `32e005a` (`git_dirty: false`; 288 runs, 8.2 h of process time on 12 workers). Phase 6 increment 1 (DL-113 design, DL-114 data and code, DL-115 results). Every method, setting and forecast was frozen before the run, and the expectations below were written into DL-113 before any held-out run. The results are reported as they came out. Approved by the owner 2026-11-14.
 
+> **Current values (note, 2026-12-24, DL-159).** 48 of the 288 recorded runs behind this page were recorded before a change of the code that alters them (48 with the earlier recovery rule (DL-158)). They were rerun. Utility changes in 15 of these runs: B4, 920 to 921 recorded and 904 to 918 now, a change of −16 to −3; B3 + timeout, 923 to 988 recorded and 907 to 985 now, a change of −16 to −3. Unprotected hazard, summed over the spacecraft, falls in 12 runs, by up to 410 s. 8 intervals change; none changes its position against zero. Changed verdicts: none. The text and tables below are as recorded; what changes on this page is listed under [Current values](#current-values-24-december-2026), and every value is in [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+
 ## Setup
 
 - **Storms:** the six test storms that the DL-113 rule selected from 1 Jun 2024 – 31 Oct 2026 (DL-114; data DS-11 GOES-18 SGPS and DS-12 OMNI 1-min). Two more qualifying windows are reserved and were not run or inspected beyond their start dates.
@@ -148,3 +150,34 @@ This is a robustness defect in the B4 baseline. By DL-113, no result changes a m
 - **The B4 split was diagnosed on seed 1 only,** with a scratch script, from the final state. Increment 3 is to repeat it as a recorded diagnostic and locate when the split forms.
 - **Not checked:** whether the baseline's unprotected hazard at onsets matches the data latency, as on 18 Jul 2023. The model limits of Phase 5 apply unchanged: one formation (four spacecraft, 20 km apart), synthetic tolerances, a GEO proxy flux and a dipole cutoff.
 - **The two reserved windows** (from 19 Nov 2024 and 30 May 2025) remain unused for any later method.
+
+## Current values (24 December 2026)
+
+From the rerun at the current code (DL-159, DL-163). Rows not listed here did not change.
+
+| Where | Recorded | Current |
+|---|---|---|
+| Every group gave the same outcome on all three seeds | true of the recorded runs | true of utility and hazard; one seed adds a duplicate (next row) |
+| No run has duplicates | 0 duplicates in every run | one: 17 Jan 2026, A2, B3 + timeout, seed 3; utility 974, 971 with the duplicate charged |
+| 25 Oct 2024, B3 + timeout: A1, A2 | 924, 923 | 921, 907 |
+| 25 Oct 2024, B4: A1, A2 | 921, 920 | 918, 904 |
+| 17 Jan 2026, B3 + timeout: A1 | 988 | 985 |
+| Exposure, 17 Jan 2026, A2, B3 + timeout | 120 s | 110 s |
+| Pooled, A1, B3 + timeout / B4 | +0.0109 [−0.0103, +0.0321] / −0.0841 [−0.3021, +0.1339] | +0.0100 [−0.0100, +0.0300] / −0.0845 [−0.3022, +0.1331] |
+| Pooled, A2 | +0.0087 [−0.0123, +0.0297] / +0.0078 [−0.0122, +0.0278] | +0.0063 [−0.0086, +0.0213] / +0.0054 [−0.0085, +0.0194] |
+| Storms with extra unprotected hazard, A1 | 3 of 6 | 2 of 6 (25 Oct 2024 no longer); worst still 490 s |
+| Worst extra unprotected, A2 | 430 s (17 Jan, sc00) | 300 s (6 Jun, sc00 and sc01; 30 Mar, sc02); still 5 of 6 storms |
+| v3-0-2 storms only, A1 | +0.0101 [−0.0179, +0.0380] / −0.0912 [−0.3785, +0.1962] | +0.0095 [−0.0169, +0.0360] / −0.0917 [−0.3786, +0.1952] |
+| v3-0-2 storms only, A2 | +0.0099 [−0.0176, +0.0373] / +0.0094 [−0.0166, +0.0353] | +0.0071 [−0.0125, +0.0267] / +0.0065 [−0.0116, +0.0247] |
+| 17 Jan 2026 alone, A1, B3 + timeout | +0.0150 | +0.0124 |
+| Unprotected by spacecraft, 25 Oct 2024, A1 | 0 · 0 · 0 · 410 s | none, as the baseline (total 0) |
+| Unprotected by spacecraft, 17 Jan 2026, A2 | 430 · 420 · 0 · 750 s | 220 · 220 · 0 · 750 s (total 1 190 s, recorded 1 600 s) |
+| Protected time, h | 6 Jun A1 77.4; 25 Oct shorter 189.9, A1 235.2, A2 253.0; 30 Mar A1 35.4; 9 Nov A1 134.9; 17 Jan A1 132.3, A2 133.8 | 78.3; 190.4, 237.0, 255.1; 36.3; 135.7; 133.3, 134.2 |
+| E2 | the B3 + timeout mean is three times its Phase 5 value (+0.007) | 2.7 times (+0.008); still held |
+| E3 | close to Phase 5 (−0.053 to −0.055) | −0.055 to −0.056; still held |
+| E4 | held for A2 only; A1 and A3 on 3 of 6 each (Phase 5: 3 of 5 each) | the same verdict; A1 on 2 of 6, A3 on 3 of 6 (Phase 5: 2 and 3 of 5). On 9 Nov 2025 A2 adds a single 10 s step |
+| E5 | no group differs across seeds | none differs in utility or unprotected hazard, which is what E5 asks; still held |
+| Finding on the components | look-ahead and hysteresis on 3 of 6 each; at most 57 points; +0.008 to +0.015 pooled | look-ahead on 2, hysteresis on 3; at most 54 points; +0.005 to +0.015; every interval still includes 0 |
+| Findings and text on 17 Jan 2026 | the largest extra unprotected hazard under every ablation | under shorter protection, A1 and A3; no longer under A2 |
+
+Shorter protection, forecast handover, no hysteresis and no reconciliation are unchanged. The count of 18 tasks for 17 Jan 2026 in the section on split ownership views comes from an unrecorded diagnostic of the recorded run.
