@@ -88,6 +88,8 @@ Release: v2.0.2 (2026-11-17, DL-139) carries B, C and A2; v2.0.3 (2026-11-17, DL
 | 8 | B4 ownership fix: status on mode change | **Recorded** 2026-12-23 from `4e39642` in [`B4_STATUS_FIX.md`](results/B4_STATUS_FIX.md); owner review pending. The held-out test waits for the next qualifying storm after 2026-11-01; `scripts/data/screen_storms.py` applies the DL-113 rule to new data |
 | 9 | Storm-time density: NRLMSIS 2.0 against Basilisk's NRLMSISE-00 | **Recorded** 2026-12-22 from `19153f7` in [`MSIS_BASILISK.md`](results/MSIS_BASILISK.md); owner review pending |
 | 10 | S06, stale or conflicting health reports | **Recorded** 2026-12-22 (S06 and S06R, 120 of the 540 runs from `4e39642`) in [`S06_H4.md`](results/S06_H4.md); owner review pending |
+| 11 | Storm results repeated at the current code, after the recovery rule of DL-158 and the B4 correction of DL-095 | **Recorded** 2026-12-24 from `507bff5` and `e88e938` in [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md) (DL-159, DL-163); owner review pending |
+| 12 | Optional repair of the B4 loss of DL-155 (`agents.provisional_hand_on`) | **Recorded** 2026-12-24 from `faf62a6` in [`B4_PROVISIONAL.md`](results/B4_PROVISIONAL.md) (DL-162, DL-164): one of nine expectations failed (added duplicates in 2 of 76 storm pairs at 20 km), so it stays an experiment, off by default; owner review pending |
 
 ## Phase 6 increments (DL-111)
 

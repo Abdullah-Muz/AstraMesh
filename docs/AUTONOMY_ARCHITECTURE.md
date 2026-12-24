@@ -122,7 +122,7 @@ Beliefs are compared with truth only after the run, in the summary's `health` se
 |---|---|
 | `agents.ownership_sync` | status messages list the sender's tasks, and receivers settle conflicts and orphans (DL-122) |
 | `agents.status_on_mode_change` | an extra status when the mode enters or leaves the tasking modes (DL-146) |
-| `agents.provisional_hand_on` | a task handed on for protection returns to the spacecraft it came from if no new owner confirms it (DL-162; no recorded run yet). Not with the other two or with `agents.handover` |
+| `agents.provisional_hand_on` | a task handed on for protection returns to the spacecraft it came from if no new owner confirms it (DL-162). An experiment, not a recommended setting: it repairs the known loss of B4 but can repeat work after a lost report, or where spacecraft cannot hear each other ([`B4_PROVISIONAL.md`](results/B4_PROVISIONAL.md), DL-164). Not with the other two or with `agents.handover` |
 
 ### 9. Not yet implemented
 

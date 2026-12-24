@@ -13,10 +13,9 @@ There B4 hands every remaining task to a spacecraft that is protected as well, a
 It is a still and not an animation because the point is one moment and the flat line after it,
 which can be seen at once; an animation would only reveal the same curves from left to right.
 
-**Input.** One JSON file. ``b4_provisional.py`` does not write it: its tables have the tasks each
-run completed, but neither when nor the mode transitions. An export would run its two jobs
-``may2024/may2024/P-B/b4/1`` and ``.../b4_provisional/1`` again, as ``demo_trace.py`` does for
-the video, and check both against ``b4_provisional_runs.csv``. No such export exists yet. Keys:
+**Input.** One JSON file, written by ``scripts/experiments/b4_repair_trace.py``. That script runs
+the two jobs ``may2024/may2024/P-B/b4/1`` and ``.../b4_provisional/1`` of ``b4_provisional.py``
+again and checks both against ``b4_provisional_runs.csv``. Keys:
 
 * ``git_commit``, ``git_dirty``, ``epoch_utc``, ``duration_s``, ``spacecraft``,
   ``tolerance_pfu`` (one value for all spacecraft);
