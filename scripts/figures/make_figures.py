@@ -689,6 +689,21 @@ FIGURES: tuple[FigureSpec, ...] = (
 )
 
 
+#: drawn by make_b4_repair.py from its own trace; listed here so that one page has every figure
+F11_TITLE = "F11. B4 on the May 2024 storm, with and without its experimental repair"
+F11_CAPTION = (
+    "(a) Measured GOES ≥ 10 MeV proton flux, 8 - 15 May 2024. (b, c) Simulated, with "
+    "one tolerance of 100 pfu for all four spacecraft (P-B, seed 1): the mode of each"
+    " spacecraft, the same in both runs, and the priority points of the tasks "
+    "completed so far. At the dashed line all four enter protection in the same step "
+    "and B4 loses every remaining task (DL-155). With the provisional hand-on the "
+    "tasks return to the spacecraft they came from. The repair is an experiment that "
+    "failed one of its nine expectations: in two other storm runs at 20 km it repeats"
+    " work that B4 does not (B4_PROVISIONAL.md, DL-164). This storm had been seen "
+    "before."
+)
+
+
 def readme(figures: tuple[FigureSpec, ...]) -> str:
     out = [
         "# Report figures",
@@ -706,7 +721,7 @@ def readme(figures: tuple[FigureSpec, ...]) -> str:
         "**Two sets.** This folder holds every figure as first recorded; the dated results and "
         "gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from "
         "the rerun at the current code (DL-159); the project README and the report use those. "
-        "F1 and F8 - F10 have one version: the rerun replaced none of their data.",
+        "F1 and F8 - F11 have one version: the rerun replaced none of their data.",
         "",
         "Simulated: the formation, utility, hazard and protection. Measured: GOES proton flux and "
         "OMNI SYM-H. No figure shows a real mission.",
@@ -728,6 +743,14 @@ def readme(figures: tuple[FigureSpec, ...]) -> str:
             "",
         ]
     out += [
+        f"## {F11_TITLE}",
+        "",
+        f"![{F11_TITLE}](f11_b4_repair.png)",
+        "",
+        F11_CAPTION,
+        "",
+        "Drawn by `scripts/figures/make_b4_repair.py`. Source: `docs/results/b4_repair_trace.json`",
+        "",
         "## Diagrams",
         "",
         "[`d1_agent.png`](d1_agent.png) and [`d2_protection_modes.png`](d2_protection_modes.png), "
@@ -841,7 +864,7 @@ def make_current(out: Path, root: Path = ROOT, pdf: Path | None = None) -> list[
             "`docs/results/rerun_current/`, described in "
             "[`RERUN_CURRENT.md`](../../results/RERUN_CURRENT.md). They show the current values "
             "that the project README and the report quote. The same figures as first recorded are "
-            "in the [folder above](../README.md), which also holds F1 and F8 - F10.", "",
+            "in the [folder above](../README.md), which also holds F1 and F8 - F11.", "",
             "Regenerate with `uv run python scripts/figures/make_figures.py --current`. The rerun "
             "replaced only runs that the changed code affects; the other points are the recorded "
             "ones. The captions were checked against these data.", ""]  # fmt: skip

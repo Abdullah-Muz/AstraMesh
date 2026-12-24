@@ -28,7 +28,8 @@ HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
 
 
 def _recorded() -> list[Path]:
-    extra = ("storm_diagnostics.json", "demo_trace.json")
+    extra = ("storm_diagnostics.json", "demo_trace.json", "demo_trace_current.json",
+             "b4_repair_trace.json")  # fmt: skip
     return [*sorted(RESULTS.glob("*_meta.json")), *(RESULTS / n for n in extra)]
 
 

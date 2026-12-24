@@ -2,7 +2,7 @@
 
 > **Status:** written 2026-11-16 from the recorded results; no new runs. Phase 6 increment 5 (DL-128 design, DL-129). Approved 2026-11-16 (DL-129); Gate P6 signed off 2026-11-16 (DL-130). **Simulation results, not flight or radiation results:** every spacecraft, task, link and tolerance is synthetic, and the radiation hazard is a model. The storms are measured.
 
-> **Current values (note, 2026-12-24, DL-163).** The held-out runs affected by a later code change (DL-158) were rerun. Finding 3 below changes in one count. Figures F2 – F7 also exist for the current code ([`rerun_current/`](../figures/rerun_current/README.md)). The demo video and still show the recorded run; the current code changes one release in it ([`docs/media/`](../media/README.md)). The gate assessment is unchanged. All values: [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
+> **Current values (note, 2026-12-24, DL-163).** The held-out runs affected by a later code change (DL-158) were rerun. Finding 3 below changes in one count. Figures F2 – F7 also exist for the current code ([`rerun_current/`](../figures/rerun_current/README.md)). The demo video and still were redrawn for the current code, which changes one release in them (DL-165, [`docs/media/`](../media/README.md)); this page describes the first version. The gate assessment is unchanged. All values: [`RERUN_CURRENT.md`](RERUN_CURRENT.md).
 
 This page checks the three Gate P6 criteria (spec §13) against the evidence. The full account of the results is the technical report, [`REPORT.md`](../REPORT.md).
 

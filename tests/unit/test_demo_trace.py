@@ -137,8 +137,9 @@ def test_committed_globe_gif_matches_the_script() -> None:
         assert getattr(im, "n_frames", 1) == len(g.frame_times())
 
 
-def test_committed_trace_matches_the_recorded_run() -> None:
-    path = ROOT / "docs/results/demo_trace.json"
+@pytest.mark.parametrize("name", ["demo_trace.json", "demo_trace_current.json"])
+def test_committed_trace_matches_the_recorded_run(name: str) -> None:
+    path = ROOT / "docs/results" / name
     if not path.exists():
         pytest.skip("trace not recorded yet (DL-126 order: code, then the recorded trace)")
     m = _trace_mod()

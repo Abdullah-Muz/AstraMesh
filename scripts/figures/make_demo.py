@@ -1,7 +1,7 @@
 """Render the MP4 demonstration from a recorded trace (DL-125 design, DL-126 code).
 
-Reads ``docs/results/demo_trace.json`` (written by ``scripts/experiments/demo_trace.py``)
-and nothing else, and draws one frame per trace frame:
+Reads ``docs/results/demo_trace_current.json`` (written by ``scripts/experiments/demo_trace.py``
+at the current code, DL-165) and nothing else, and draws one frame per trace frame:
 
 * a map of the formation's ground track (geocentric latitude and longitude, no coastlines)
   with the access region for that frame's cutoff shaded; the four spacecraft are within
@@ -34,7 +34,7 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parents[2]
-TRACE = ROOT / "docs/results/demo_trace.json"
+TRACE = ROOT / "docs/results/demo_trace_current.json"
 MP4 = ROOT / "docs/media/astramesh_demo_mar2024.mp4"
 FPS = 30
 DPI = 100

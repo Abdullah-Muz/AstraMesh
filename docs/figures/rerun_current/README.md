@@ -1,6 +1,6 @@
 # Report figures F2 - F7 at the current code (DL-159)
 
-Drawn by `scripts/figures/make_figures.py --current` from the rerun in `docs/results/rerun_current/`, described in [`RERUN_CURRENT.md`](../../results/RERUN_CURRENT.md). They show the current values that the project README and the report quote. The same figures as first recorded are in the [folder above](../README.md), which also holds F1 and F8 - F10.
+Drawn by `scripts/figures/make_figures.py --current` from the rerun in `docs/results/rerun_current/`, described in [`RERUN_CURRENT.md`](../../results/RERUN_CURRENT.md). They show the current values that the project README and the report quote. The same figures as first recorded are in the [folder above](../README.md), which also holds F1 and F8 - F11.
 
 Regenerate with `uv run python scripts/figures/make_figures.py --current`. The rerun replaced only runs that the changed code affects; the other points are the recorded ones. The captions were checked against these data.
 

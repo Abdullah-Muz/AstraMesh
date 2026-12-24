@@ -2,7 +2,7 @@
 
 The [3D animation](#3d-storm-animation) is described at the end of this page.
 
-[`astramesh_demo_mar2024.mp4`](astramesh_demo_mar2024.mp4) (52 s, 1280 × 720, H.264) and a still of the frame with the highest flux, [`astramesh_demo_mar2024.png`](astramesh_demo_mar2024.png). The still was redrawn later with a new type and layout; the data are the same, and the video keeps the older look.
+[`astramesh_demo_mar2024.mp4`](astramesh_demo_mar2024.mp4) (52 s, 1280 × 720, H.264) and a still of the frame with the highest flux, [`astramesh_demo_mar2024.png`](astramesh_demo_mar2024.png).
 
 ![Still from the demonstration video](astramesh_demo_mar2024.png)
 
@@ -12,11 +12,11 @@ The [3D animation](#3d-storm-animation) is described at the end of this page.
 - **Flux:** the measured flux against each spacecraft's tolerance (50 / 100 / 200 pfu), with a time cursor.
 - **Modes:** one strip per spacecraft (nominal, storm watch, protective, recovery). The ticks below each strip mark hazard steps, where the spacecraft is in access and the flux is at or above its tolerance. The triangles mark tasks the spacecraft took over from peers (233 in this window, all when the formation entered protection).
 
-**At the current code** *(note, 2026-12-24, DL-163)*: this run was recorded before the recovery rule of DL-158. The rerun of the same configuration gives the same utility (969), completed tasks and take-overs. sc02 leaves protection 35 min later, near 372 000 s of simulated time; the protected spans of the other three have the same number and length. So the end of sc02's mode strip differs from the current code, in the video and in the still. The 3D animation stops at 227 400 s, long before that. The files are kept as recorded; drawing them for the current code needs a new trace run.
+**Redrawn for the current code** *(2026-12-24, DL-165)*: the first version showed the run of Phase 6, recorded before the recovery rule of DL-158 ([`demo_trace.json`](../results/demo_trace.json)). The new trace differs from it in one thing: sc02 leaves protection 35 min later, at 372 000 s of simulated time. Utility (969), completed tasks, take-overs, positions and hazard are the same. The 3D animation still reads the first trace; it stops at 227 400 s, before the difference.
 
 It is not a real mission or flight data. The planner and protection settings are those evaluated in Phase 5 (DL-100); this run's utility is 969 points, as recorded in DL-100 and checked in DL-127.
 
-**Provenance:** rendered by `scripts/figures/make_demo.py` from [`docs/results/demo_trace.json`](../results/demo_trace.json) only. The trace was written by `scripts/experiments/demo_trace.py` from clean commit `74273a0`. At that commit the script checked that the config hash (`30142d2b…`) and the utility equal the recorded run, and that its rebuilt hazard equals the run's (DL-125 – DL-127). It now also compares completions, duplicates, bytes and the protection record (DL-156).
+**Provenance:** rendered by `scripts/figures/make_demo.py` from [`docs/results/demo_trace_current.json`](../results/demo_trace_current.json) only. The trace was written by `scripts/experiments/demo_trace.py` from clean commit `087c234`. The script checked that the config hash (`30142d2b…`), utility, completions, duplicates, bytes and protection record equal those of the rerun (DL-159), and that its rebuilt hazard equals the run's (DL-125 – DL-127, DL-156).
 
 **Regenerate:**
 
@@ -29,7 +29,7 @@ The `viz` group installs `imageio-ffmpeg`, whose bundled ffmpeg is a GPL v3+ bui
 
 ![Animated globe with four simulated spacecraft crossing the polar cap during the 23 March 2024 solar storm](astramesh_3d_storm.gif)
 
-[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (15 s loop, 183 frames, 480 × 590, 2.6 MB) shows the storm onset, 23 Mar 2024 09:15 – 15:20 UTC, from the same recorded trace as the video. No simulation is run to draw it.
+[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (15 s loop, 183 frames, 480 × 590, 2.6 MB) shows the storm onset, 23 Mar 2024 09:15 – 15:20 UTC, from the trace recorded in Phase 6 ([`demo_trace.json`](../results/demo_trace.json)). No simulation is run to draw it.
 
 - **Simulated:** the four spacecraft, their orbit and their modes. **Measured:** the GOES-18 ≥ 10 MeV proton flux, and the SYM-H that moves the cap edge.
 - **Spacing is not to scale:** neighbours are 20 km apart in the simulation and are drawn 50 times wider (1 000 km), all on sc00's track. Each marker shows the mode the spacecraft has at its real position, so a mode can change before or after the drawn marker crosses the cap edge. Earth and the orbit altitude are to scale.

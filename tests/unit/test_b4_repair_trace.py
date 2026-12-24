@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 from types import ModuleType
 
@@ -57,3 +58,18 @@ def test_flux_keeps_times_and_gaps_and_stops_at_the_end(m: ModuleType, tmp_path:
                              "truth_flux_pfu": [1.0, 2.0, None, 4.0, 5.0]}))  # fmt: skip
     got = m.flux_records(300 * 10**9, 900 * 10**9, f)
     assert got == {"t_s": [0.0, 300.0, 600.0], "pfu": [2.0, None, 4.0]}
+
+
+def test_the_committed_trace_is_that_of_the_recorded_runs(m: ModuleType) -> None:
+    trace = json.loads((ROOT / "docs/results" / m.TRACE_FILE).read_text(encoding="utf-8"))
+    for job in m.JOBS:
+        run, want = trace["runs"][job[3]], m.recorded(job)
+        assert m.differences({k: run[k] for k in ("utility", "config_hash", "outputs_sha256")},
+                             want) == []  # fmt: skip
+        assert len(run["completed"]) == int(want["n_completed"])
+    assert trace["flux"] == m.flux_records(*_span(trace))
+
+
+def _span(trace: dict[str, object]) -> tuple[int, int]:
+    start = int(datetime.fromisoformat(str(trace["epoch_utc"])).timestamp()) * 10**9
+    return start, start + int(float(str(trace["duration_s"])) * 1e9)

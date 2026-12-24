@@ -312,6 +312,11 @@ Bytes aside, no seed has another outcome than under B4.
 Terms: B4 is the planner in which a spacecraft that stops observing hands its tasks to another by a fixed rule. B0 is a schedule fixed before the run. B4 + re-sync is B4 with task lists in the status reports, so that the spacecraft can settle who owns a task. sc00 – sc03 are the four simulated spacecraft. A "plan version" is a counter that rises when a spacecraft's plan changes. The "prototype" is an earlier, unrecorded build of the variant.
 
 1. **The variant repairs the loss of DL-155 and scores below B4 in no run of this batch.** On the May 2024 replay with one tolerance it reaches 795 – 1 122 points where B4 keeps 366 – 382. On the 20 km development storms it is higher in 23 of 43 storm pairs, by 3 – 572 points; the largest gain is 7 Oct 2024 without look-ahead (347 → 919), the next 72. It changes nothing in the fault scenarios, where B4 already keeps what S00 does or loses it for other reasons.
+
+   ![F11. B4 on the May 2024 storm, with and without its experimental repair](../figures/f11_b4_repair.png)
+
+   *May 2024, P-B, 100 pfu, seed 1 (F11). The trace is a repeat of the two recorded runs and equals them ([`b4_repair_trace.json`](b4_repair_trace.json)).*
+
 2. **On May 2024 its utility equals that of B0 and of B4 + re-sync; it does not beat them.** Its utility is the same as B0's in all 33 storm runs and as the re-sync's in all 11. The re-sync sends 9 – 10 % more bytes. So the variant restores what the static schedule keeps; it adds nothing to it on this storm.
 3. **The added duplicates came where they were not expected.** None of the five pairs named in DL-162 has one. The two 20 km pairs that do, 23 Mar 2024 baseline (43) and 9 Nov 2025 without look-ahead (2), are not on that list, because it was made from the order of the mode changes and their cause is a lost message (finding 4). The repeated work changes no utility, completion, hazard, message count or byte count. It costs one spacecraft 2 580 s and 120 s of extra payload time *(from the traces of finding 4, unrecorded)*.
 4. **Both failures have one cause: the code departs from the written rule when one exit report is lost** *(traced in repeated, unrecorded runs, 2026-12-24)*.
