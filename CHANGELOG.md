@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **3D storm animation redrawn** (DL-168): coastlines and day side, spacecraft symbols, a cap coloured by the measured flux, and the flux and modes on a time axis. It now runs past the highest flux and reads the current trace. `make_globe.py --mp4` also writes a video.
 - **README rewritten** to about a third of its length: overview, key results, design, setup, scope, data credits and licences. Details it repeated are in the report, the specification and `docs/`.
 - **CI time limit** raised from 15 to 25 minutes (DL-167): on a slow GitHub runner the tests alone took 13 – 15 minutes, so two runs were cancelled after every test had passed.
 

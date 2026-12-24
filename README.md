@@ -12,9 +12,9 @@ AstraMesh is a research simulator. Four spacecraft in low Earth orbit share out 
 
 **[Technical report](docs/REPORT.md)** · [Results](docs/results/) · [Figures](docs/figures/README.md) · [Video](docs/media/README.md) · [Changelog](CHANGELOG.md)
 
-![Animated globe: four simulated spacecraft cross the northern polar cap as the 23 March 2024 solar storm begins and switch from nominal to protective mode](docs/media/astramesh_3d_storm.gif)
+![Animation of the 23 March 2024 solar storm. Left, a globe with four simulated spacecraft whose polar cap turns from yellow to red as the measured proton flux rises. Right, the flux and the mode of each spacecraft: by the end all four are in protective mode](docs/media/astramesh_3d_storm.gif)
 
-*Onset of the 23 March 2024 solar storm: simulated spacecraft, measured GOES-18 proton flux. Spacing is drawn 50 times wider than the real 20 km.*
+*The 23 March 2024 solar storm: simulated spacecraft, measured GOES-18 proton flux. Each spacecraft protects itself according to its own radiation limit. Spacing is drawn 50 times wider than the simulated 20 km.*
 
 ## Research question
 

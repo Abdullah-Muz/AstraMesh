@@ -363,6 +363,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`figures/`](figures/README.md) F1, F9, F11; [`media/`](media/README.md) MP4, PNG and GIF | DS-07 – DS-09 | plots, video and animation of measured flux and SYM-H | `scripts/figures/make_figures.py`, `scripts/figures/make_demo.py` (design DL-125, code DL-126, recorded DL-127), `scripts/figures/make_globe.py` | not hashed (not byte-reproducible) | OMNI, GOES |
 
 **Notes:**
+- **Map outline, not a dataset of the study:** `scripts/figures/ne_110m_land.json` holds the Natural Earth 1:110m land polygons (v5.1.2, public domain, rounded to 0.01°; the SHA-256 of the source is in the file). Only the 3D animation uses it.
 - `negative_results.json` holds no measured values, so it is not listed.
 - **DS-10** (OMNI2 hourly, F10.7 and ap) has no committed derived file. Its citation is the OMNI Hourly Data DOI (doi:10.48322/1shr-ht18), confirmed 2026-11-17 (DL-140); until then its record said "As DS-06", which pointed to the 1-min data DOI.
 - Every row's decision entry and script were checked against `DECISION_LOG.md` and `scripts/` on 2026-11-16 (DL-136).

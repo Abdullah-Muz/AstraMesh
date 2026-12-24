@@ -12,7 +12,7 @@ The [3D animation](#3d-storm-animation) is described at the end of this page.
 - **Flux:** the measured flux against each spacecraft's tolerance (50 / 100 / 200 pfu), with a time cursor.
 - **Modes:** one strip per spacecraft (nominal, storm watch, protective, recovery). The ticks below each strip mark hazard steps, where the spacecraft is in access and the flux is at or above its tolerance. The triangles mark tasks the spacecraft took over from peers (233 in this window, all when the formation entered protection).
 
-**Redrawn for the current code** *(2026-12-24, DL-165)*: the first version showed the run of Phase 6, recorded before the recovery rule of DL-158 ([`demo_trace.json`](../results/demo_trace.json)). The new trace differs from it in one thing: sc02 leaves protection 35 min later, at 372 000 s of simulated time. Utility (969), completed tasks, take-overs, positions and hazard are the same. The 3D animation still reads the first trace; it stops at 227 400 s, before the difference.
+**Redrawn for the current code** *(2026-12-24, DL-165)*: the first version showed the run of Phase 6, recorded before the recovery rule of DL-158 ([`demo_trace.json`](../results/demo_trace.json)). The new trace differs from it in one thing: sc02 leaves protection 35 min later, at 372 000 s of simulated time. Utility (969), completed tasks, take-overs, positions and hazard are the same. The 3D animation reads the new trace too; it stops at 241 740 s, before the difference.
 
 It is not a real mission or flight data. The planner and protection settings are those evaluated in Phase 5 (DL-100); this run's utility is 969 points, as recorded in DL-100 and checked in DL-127.
 
@@ -27,17 +27,20 @@ The `viz` group installs `imageio-ffmpeg`, whose bundled ffmpeg is a GPL v3+ bui
 
 ## 3D storm animation
 
-![Animated globe with four simulated spacecraft crossing the polar cap during the 23 March 2024 solar storm](astramesh_3d_storm.gif)
+![Animation of the 23 March 2024 solar storm: a globe with four simulated spacecraft and a polar cap coloured by the measured proton flux, beside the flux and the mode of each spacecraft](astramesh_3d_storm.gif)
 
-[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (15 s loop, 183 frames, 480 × 590, 2.6 MB) shows the storm onset, 23 Mar 2024 09:15 – 15:20 UTC, from the trace recorded in Phase 6 ([`demo_trace.json`](../results/demo_trace.json)). No simulation is run to draw it.
+[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (20 s loop, 303 frames, 800 × 450, 4.8 MB) shows the storm from its first hours to just after the highest flux, 23 Mar 2024 09:15 – 19:19 UTC. It is drawn from [`demo_trace_current.json`](../results/demo_trace_current.json); no simulation is run. In this window the first trace has the same values.
 
 - **Simulated:** the four spacecraft, their orbit and their modes. **Measured:** the GOES-18 ≥ 10 MeV proton flux, and the SYM-H that moves the cap edge.
-- **Spacing is not to scale:** neighbours are 20 km apart in the simulation and are drawn 50 times wider (1 000 km), all on sc00's track. Each marker shows the mode the spacecraft has at its real position, so a mode can change before or after the drawn marker crosses the cap edge. Earth and the orbit altitude are to scale.
-- **Caps:** the access region for the current cutoff at the orbit's altitude, drawn on the ground below it. They turn red while the flux is at or above 50 pfu, the lowest of the four tolerances (sc02).
+- **Spacing is not to scale:** neighbours are 20 km apart in the simulation and are drawn 50 times wider (1 000 km), all on sc00's track. Each spacecraft shows the mode it has at its simulated position, so a mode can change before or after the drawn one crosses the cap edge. The spacecraft symbols are far larger than life. Earth and the orbit altitude are to scale.
+- **Caps:** the access region for the current cutoff at the orbit's altitude, drawn on the ground below it. The colour follows the flux and turns red at 50 pfu, the lowest of the four tolerances (sc02).
+- **Charts:** the flux so far with the tolerances ("limits"), and the mode of each spacecraft so far, with its tolerance at the right. *Instruments allowed on* counts the spacecraft in nominal or storm-watch mode, where the supervisor lets the payload run.
 - **Rings:** spacecraft behind Earth. The line is about one orbit of sc00's past track.
+- **Earth:** Natural Earth 1:110m land (public domain), rounded to 0.01° in `scripts/figures/ne_110m_land.json`. The day side is computed to about 1°, for shading only.
 
-**Regenerate** (about 1 min; `--still` writes four sample frames instead):
+**Regenerate** (about 2 min; `--still` writes four sample frames instead, and `--mp4` a 1600 × 900 video, which needs the `viz` group):
 
     uv run python scripts/figures/make_globe.py --out <dir>/globe.gif
+    uv run --group viz python scripts/figures/make_globe.py --mp4 <dir>/storm.mp4
 
-It uses NumPy, and Pillow and the fonts that come with Matplotlib. The GIF's bytes depend on the Pillow version, so it is not hashed.
+It uses NumPy, and Pillow and the fonts that come with Matplotlib. The bytes depend on the Pillow and ffmpeg versions, so the files are not hashed.

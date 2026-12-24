@@ -1,23 +1,26 @@
-"""Render the 3D storm animation (GIF) from a recorded trace.
+"""Render the 3D storm animation from a recorded trace, as a GIF or an MP4.
 
-Reads ``docs/results/demo_trace.json`` (written by ``scripts/experiments/demo_trace.py``)
-and nothing else; no simulation is run. It draws the storm onset (about 6 h) on a globe seen
-from a fixed direction in inertial space:
+Reads ``docs/results/demo_trace_current.json`` (written by ``scripts/experiments/demo_trace.py``)
+and the coastlines in ``scripts/figures/ne_110m_land.json``; no simulation is run. It draws the
+storm from its first hours to just after the highest flux.
 
-* Earth and the orbit altitude to scale, with latitude and longitude lines every 30 deg and
-  no coastlines;
-* the access region for the current cutoff as shaded caps, red while the measured flux is at
-  or above the lowest spacecraft tolerance;
-* the four spacecraft, coloured by mode, at ``EXAGGERATION`` times their real along-track
-  spacing. At the real 20 km they would share one pixel. All four are placed on sc00's
-  track, so only the spacing is not to scale;
-* the flux, and one box per spacecraft with its tolerance and mode.
+Left, a globe seen from a fixed direction in inertial space:
 
-The formation and modes are simulated; the flux is measured (GOES-18). Pillow (a matplotlib
-dependency) writes the GIF. Its bytes depend on the Pillow version, so it is not hashed.
+* Earth and the orbit altitude to scale, with Natural Earth coastlines and the real day side;
+* the access region for the current cutoff as glowing caps: the colour follows the measured flux,
+  and is red from the lowest spacecraft tolerance;
+* the four spacecraft, coloured by mode, at ``EXAGGERATION`` times their simulated along-track
+  spacing. At 20 km they would share one pixel. All four are placed on sc00's track, so only the
+  spacing is not to scale.
+
+Right, on one time axis: the flux so far with the tolerances, and the modes so far.
+
+The formation and modes are simulated; the flux is measured (GOES-18). The bytes of the files
+depend on the Pillow and ffmpeg versions, so they are not hashed.
 
     uv run python scripts/figures/make_globe.py
     uv run python scripts/figures/make_globe.py --still <dir>/sheet.png    # four sample frames
+    uv run --group viz python scripts/figures/make_globe.py --mp4 <dir>/storm.mp4    # 1600 x 900
 """
 
 from __future__ import annotations
@@ -27,54 +30,66 @@ import datetime as dt
 import json
 import math
 from collections.abc import Callable
-from itertools import pairwise
+from itertools import groupby, pairwise
 from pathlib import Path
 from typing import Any
 
 import matplotlib as mpl
 import numpy as np
 from numpy.typing import NDArray
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-TRACE = ROOT / "docs/results/demo_trace.json"
+TRACE = ROOT / "docs/results/demo_trace_current.json"
+LAND = Path(__file__).resolve().parent / "ne_110m_land.json"
 GIF = ROOT / "docs/media/astramesh_3d_storm.gif"
 
-START_S, STOP_S = 205500.0, 227400.0  # 23 Mar 2024, 09:15 - 15:20 UTC
+START_S, STOP_S = 205500.0, 241740.0  # 23 Mar 2024, 09:15 - 19:19 UTC
 STEP_S = 120.0  # one drawn frame per trace frame
-FPS = 12
-WIDTH, HEIGHT = 480, 590
-SUPERSAMPLE = 2
-EARTH_PX = 172
-CENTRE_PX = (240, 254)
+FRAME_MS = 60
+HOLD_MS = 2500  # the last frame
+WIDTH, HEIGHT = 800, 450
+EARTH_PX = 160
+CENTRE_PX = (206, 214)
 EXAGGERATION = 50  # drawn spacing / real spacing
 SPACING_KM = 20.0
 R_EARTH_KM = 6378.137
 MU_KM3_S2 = 398600.4418
 EARTH_RATE_RAD_S = 7.2921159e-5
-TRAIL_S = 5500.0  # just under one orbit
-SAMPLES = (0.05, 0.33, 0.45, 0.97)  # positions in the clip shown by --still
+TRAIL_S = 5000.0  # just under one orbit
+PAYLOAD_MODES = ("NOMINAL", "STORM_WATCH")
+PALETTE_FRAMES = 12
+SAMPLES = (0.04, 0.42, 0.62, 1.0)  # positions in the clip shown by --still
 
 Colour = tuple[int, int, int]
 Array = NDArray[np.float64]
 Point = tuple[float, float, float]  # x and y in pixels, depth towards the viewer
-# The hues of make_demo.py, lightened for a dark background
 MODE_COLOURS: dict[str, Colour] = {
-    "NOMINAL": (64, 156, 235),
-    "STORM_WATCH": (240, 180, 40),
-    "PROTECTIVE": (240, 100, 30),
-    "RECOVERY": (220, 140, 185),
+    "NOMINAL": (72, 187, 255),
+    "STORM_WATCH": (255, 196, 61),
+    "PROTECTIVE": (255, 92, 70),
+    "RECOVERY": (200, 150, 235),
     "SAFE": (235, 235, 235),
 }
-SPACE: Colour = (9, 13, 24)
-SEA: Colour = (34, 66, 104)
-CAP: Colour = (70, 104, 140)
-CAP_STORM: Colour = (176, 44, 48)
+SPACE: Colour = (6, 9, 18)
+SEA: Colour = (16, 48, 92)
+GROUND: Colour = (74, 104, 92)
+RIM: Colour = (88, 160, 255)
+TRAIL_NEW: Colour = (170, 196, 235)
+TRAIL_OLD: Colour = (40, 58, 92)
+PANEL: Colour = (28, 38, 60)
+GRID: Colour = (52, 66, 96)
+MUTED: Colour = (150, 163, 188)
+TEXT: Colour = (214, 222, 236)
 WHITE: Colour = (255, 255, 255)
-TEXT: Colour = (205, 213, 226)
-ALERT: Colour = (255, 120, 110)
-BOX: Colour = (22, 29, 46)
-TRAIL_END: Colour = (62, 84, 116)
+# flux [pfu] -> cap colour and opacity; red starts at the lowest tolerance
+CAP_RAMP = ((1.0, (70, 170, 190), 0.22), (10.0, (120, 180, 150), 0.32), (49.0, (240, 180, 70), 0.5),
+            (50.0, (235, 80, 50), 0.6), (1000.0, (255, 48, 62), 0.78))  # fmt: skip
+
+CHART_X = (478, 716)
+CHART_Y = (112, 236)
+FLUX_RANGE = (1.0, 2000.0)
+ROW_Y, ROW_H = 282, 24
 
 
 def load(path: Path = TRACE) -> dict[str, Any]:
@@ -86,11 +101,24 @@ def frame_times() -> Array:
     return np.arange(START_S, STOP_S + 1.0, STEP_S)
 
 
-def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    name = "STIXGeneralBol.ttf" if bold else "STIXGeneral.ttf"  # as in the figures
-    return ImageFont.truetype(
-        str(Path(mpl.get_data_path()) / "fonts/ttf" / name), size * SUPERSAMPLE
-    )
+def land_mask(path: Path = LAND, per_deg: int = 8) -> NDArray[np.float64]:
+    """Share of land (0 - 1) on a latitude x longitude grid that starts at -90 deg, -180 deg."""
+    im = Image.new("L", (360 * per_deg, 180 * per_deg), 0)
+    dr = ImageDraw.Draw(im)
+    for rings in json.loads(path.read_text())["polygons"]:
+        for n, ring in enumerate(rings):  # the first ring is the outline, the others are holes
+            dr.polygon([((x + 180.0) * per_deg, (y + 90.0) * per_deg) for x, y in ring],
+                       fill=0 if n else 255)  # fmt: skip
+    out: NDArray[np.float64] = np.asarray(im.filter(ImageFilter.GaussianBlur(1)), dtype=float) / 255
+    return out
+
+
+def cap_style(flux: float | None) -> tuple[Array, float]:
+    """Colour and opacity of the access region; without a flux value that of the lowest flux."""
+    x = math.log10(max(flux or 0.0, CAP_RAMP[0][0]))
+    levels = [math.log10(f) for f, _, _ in CAP_RAMP]
+    colour = np.array([np.interp(x, levels, [c[i] for _, c, _ in CAP_RAMP]) for i in range(3)])
+    return colour, float(np.interp(x, levels, [a for _, _, a in CAP_RAMP]))
 
 
 def track(trace: dict[str, Any]) -> Callable[[float], Array]:
@@ -111,11 +139,22 @@ def track(trace: dict[str, Any]) -> Callable[[float], Array]:
     return at
 
 
+def sun_direction(when: dt.datetime, t_s: float) -> Array:
+    """Unit vector to the Sun in the inertial axes of ``track`` (about 1 deg: for shading only)."""
+    day = when.timetuple().tm_yday + when.hour / 24
+    b = 2 * math.pi * (day - 81) / 365
+    dec = math.radians(23.44) * math.sin(b)
+    eot_min = 9.87 * math.sin(2 * b) - 7.53 * math.cos(b) - 1.5 * math.sin(b)
+    hours = when.hour + when.minute / 60 + when.second / 3600
+    lon = math.radians(-15.0 * (hours - 12.0 + eot_min / 60)) + EARTH_RATE_RAD_S * t_s
+    return np.array([math.cos(dec) * math.cos(lon), math.cos(dec) * math.sin(lon), math.sin(dec)])
+
+
 def _view(position: Callable[[float], Array]) -> tuple[Array, Array, Array]:
-    """Right, up and towards-the-viewer axes: 26 deg off the orbit normal, 27 deg north."""
+    """Right, up and towards-the-viewer axes: 34 deg off the orbit normal, 30 deg north."""
     n = np.cross(position(START_S), position(START_S + 720.0))
-    az = math.atan2(n[1], n[0]) + math.radians(26.0)
-    el = math.radians(27.0)
+    az = math.atan2(n[1], n[0]) + math.radians(34.0)
+    el = math.radians(30.0)
     towards = np.array(
         [math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)], dtype=float
     )
@@ -123,46 +162,51 @@ def _view(position: Callable[[float], Array]) -> tuple[Array, Array, Array]:
     return right, np.cross(towards, right), towards
 
 
-def build(trace: dict[str, Any]) -> Callable[[float], Image.Image]:
-    """``draw(t_s)``: the picture at one time of the trace, ``WIDTH`` x ``HEIGHT``."""
-    ss = SUPERSAMPLE
+def build(trace: dict[str, Any], scale: int = 1, ss: int = 2) -> Callable[[float], Image.Image]:
+    """``draw(t_s)``: the picture at one time, ``scale`` x (``WIDTH`` x ``HEIGHT``) pixels, drawn
+    ``ss`` times larger and reduced."""
+    z = scale * ss
     fr = trace["frames"]
     t = np.asarray(fr["t_s"], dtype=float)
+    flux_all = np.array([np.nan if f is None else f for f in fr["flux_pfu"]], dtype=float)
     tolerance: list[float] = trace["tolerance_pfu"]
-    lowest = min(tolerance)
     altitude_ratio = 1.0 + trace["altitude_km"] / R_EARTH_KM
     speed_km_s = math.sqrt(MU_KM3_S2 / (R_EARTH_KM + trace["altitude_km"]))
     lag_s = EXAGGERATION * SPACING_KM / speed_km_s  # drawn delay between neighbours
     epoch = dt.datetime.fromisoformat(trace["epoch_utc"])
-    notes = (
-        "Flux measured (GOES-18); spacecraft simulated.",
-        f"Spacing not to scale: {SPACING_KM:g} km, drawn {EXAGGERATION} times wider.",
-        f"Caps: where storm protons reach the orbit; red from {lowest:g} pfu.",
-        "Boxes: flux tolerance and mode. Rings: behind Earth.",
-    )
     position = track(trace)
     right, up, towards = _view(position)
-    radius, cx, cy = EARTH_PX * ss, CENTRE_PX[0] * ss, CENTRE_PX[1] * ss
+    radius, cx, cy = EARTH_PX * z, CENTRE_PX[0] * z, CENTRE_PX[1] * z
+    fonts: dict[tuple[float, bool], ImageFont.FreeTypeFont] = {}
+
+    def font(size: float, bold: bool = False) -> ImageFont.FreeTypeFont:
+        if (size, bold) not in fonts:
+            name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+            path = Path(mpl.get_data_path()) / "fonts/ttf" / name
+            fonts[size, bold] = ImageFont.truetype(str(path), round(size * z))
+        return fonts[size, bold]
 
     def project(v: Array) -> Point:
-        return (
-            float(cx + radius * (v @ right)),
-            float(cy - radius * (v @ up)),
-            float(v @ towards),
-        )
+        return (float(cx + radius * (v @ right)), float(cy - radius * (v @ up)),
+                float(v @ towards))  # fmt: skip
 
     def visible(p: Point) -> bool:
         return p[2] > 0 or (p[0] - cx) ** 2 + (p[1] - cy) ** 2 > radius**2
 
     # Latitude and inertial longitude of every pixel on the visible hemisphere
-    yy, xx = np.mgrid[0 : HEIGHT * ss, 0 : WIDTH * ss]
+    yy, xx = np.mgrid[0 : HEIGHT * z, 0 : WIDTH * z]
     a, b = (xx - cx) / radius, (cy - yy) / radius
-    disc = a * a + b * b <= 1.0
-    depth = np.sqrt(1.0 - (a * a + b * b)[disc])
+    rho = np.sqrt(a * a + b * b)
+    disc = rho <= 1.0
+    depth = np.sqrt(1.0 - rho[disc] ** 2)
     v = a[disc][:, None] * right + b[disc][:, None] * up + depth[:, None] * towards
     lat = np.degrees(np.arcsin(np.clip(v[:, 2], -1.0, 1.0)))
     lon0 = np.degrees(np.arctan2(v[:, 1], v[:, 0]))
-    shade = (0.42 + 0.58 * depth)[:, None]
+    rim = ((1.0 - depth) ** 3)[:, None] * 0.55
+    mask = land_mask()
+    per_deg = mask.shape[0] // 180
+    row = np.clip(((lat + 90.0) * per_deg).astype(int), 0, mask.shape[0] - 1)
+    parallels = np.abs((lat + 15.0) % 30.0 - 15.0) < 0.35
 
     grid = trace["invariant_grid"]
     g = np.asarray(grid["invariant_lat_deg"], dtype=float)
@@ -181,79 +225,181 @@ def build(trace: dict[str, Any]) -> Callable[[float], Image.Image]:
         out: Array = (1 - ui) * south + ui * north
         return out
 
-    background = np.zeros((HEIGHT * ss, WIDTH * ss, 3), dtype=np.uint8)
+    background = np.zeros((HEIGHT * z, WIDTH * z, 3), dtype=float)
     background[:] = SPACE
     rng = np.random.default_rng(3)  # decorative stars
-    for x, y, grey in zip(
-        rng.integers(0, WIDTH * ss, 90),
-        rng.integers(50 * ss, 450 * ss, 90),
-        rng.integers(60, 150, 90),
-        strict=True,
-    ):
-        background[y : y + ss, x : x + ss] = grey
+    for x, y, grey in zip(rng.integers(4, 420, 110), rng.integers(4, 404, 110),
+                          rng.integers(45, 150, 110), strict=True):  # fmt: skip
+        background[y * z : (y + 1) * z - z // 3, x * z : (x + 1) * z - z // 3] = grey
+    air = np.where(rho > 1.0, np.exp(-(rho - 1.0) / 0.035), 0.0)[..., None] * 0.6
+    background = background * (1 - air) + np.array(RIM, dtype=float) * air
 
     def globe(k: int, x: float) -> Image.Image:
         lon = lon0 - math.degrees(EARTH_RATE_RAD_S * x)
-        colour = np.tile(np.array(SEA, dtype=float), (len(lat), 1))
-        inside = invariant_lat(lon) >= fr["cutoff_deg"][k]
-        flux = fr["flux_pfu"][k]
-        colour[inside] = CAP_STORM if flux is not None and flux >= lowest else CAP
-        off_lat = np.abs((lat + 15.0) % 30.0 - 15.0)
-        off_lon = np.abs((lon + 15.0) % 30.0 - 15.0) * np.cos(np.radians(lat))
-        lines = (off_lat < 0.5) | ((off_lon < 0.5) & (np.abs(lat) < 88.0))
-        colour[lines] = colour[lines] * 0.72 + 60.0
+        col = (((lon + 180.0) % 360.0) * per_deg).astype(int) % mask.shape[1]
+        land = mask[row, col][:, None]
+        colour = np.array(SEA, dtype=float) * (1 - land) + np.array(GROUND, dtype=float) * land
+        meridians = np.abs((lon + 15.0) % 30.0 - 15.0) * np.cos(np.radians(lat)) < 0.35
+        lines = parallels | (meridians & (np.abs(lat) < 88.0))
+        colour[lines] = colour[lines] * 0.88 + 16.0
+        sun = v @ sun_direction(epoch + dt.timedelta(seconds=float(x)), x)
+        light = 0.50 + 0.75 * np.clip(sun * 2.5 + 0.35, 0.0, 1.0)
+        colour *= light[:, None]
+        beyond = invariant_lat(lon) - fr["cutoff_deg"][k]
+        hue, opacity = cap_style(fr["flux_pfu"][k])
+        edge = np.exp(-(((beyond - 0.8) / 0.9) ** 2)) * 0.35
+        alpha = np.clip(np.clip(beyond / 1.5 + 0.5, 0, 1) * opacity + edge * opacity, 0, 0.95)
+        colour = colour * (1 - alpha[:, None]) + hue * alpha[:, None]
+        colour = colour * (1 - rim) + np.array(RIM, dtype=float) * rim
         pixels = background.copy()
-        pixels[disc] = np.clip(colour * shade, 0, 255).astype(np.uint8)
-        return Image.fromarray(pixels)
+        pixels[disc] = colour
+        return Image.fromarray(np.clip(pixels, 0, 255).astype(np.uint8))
+
+    def spacecraft(dr: ImageDraw.ImageDraw, p: Point, ahead: Point, colour: Colour) -> None:
+        """A body and two solar panels, the panels across the track."""
+        ux, uy = ahead[0] - p[0], ahead[1] - p[1]
+        length = math.hypot(ux, uy) or 1.0
+        ux, uy = ux / length, uy / length
+
+        def quad(along: float, across: float, half_a: float, half_c: float) -> list[Any]:
+            c = (p[0] + (along * ux - across * uy) * z, p[1] + (along * uy + across * ux) * z)
+            return [(c[0] + (s * half_a * ux - q * half_c * uy) * z,
+                     c[1] + (s * half_a * uy + q * half_c * ux) * z)
+                    for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]  # fmt: skip
+
+        for side in (-1, 1):
+            dr.polygon(quad(0, side * 9.5, 3.6, 5.4), fill=colour)
+        dr.line([*quad(0, 0, 0, 4)[1:3]], fill=WHITE, width=z)
+        dr.polygon(quad(0, 0, 4.2, 3.6), fill=WHITE)
+
+    def time_x(x: float) -> float:
+        return (CHART_X[0] + (CHART_X[1] - CHART_X[0]) * (x - START_S) / (STOP_S - START_S)) * z
+
+    def flux_y(f: float) -> float:
+        lo, hi = (math.log10(q) for q in FLUX_RANGE)
+        u = (math.log10(min(max(f, FLUX_RANGE[0]), FLUX_RANGE[1])) - lo) / (hi - lo)
+        return (CHART_Y[1] - (CHART_Y[1] - CHART_Y[0]) * u) * z
+
+    lowest_first = sorted({tol: 0 for tol in tolerance})
+    hours = [h for h in np.arange(math.ceil(START_S / 600) * 600.0, STOP_S + 1, 600.0)
+             if (epoch + dt.timedelta(seconds=float(h))).strftime("%H:%M")
+             in ("10:00", "12:00", "14:00", "16:00", "18:00")]  # fmt: skip
+
+    def chart(im: Image.Image, dr: ImageDraw.ImageDraw, k: int, k0: int) -> None:
+        left, end, bottom = CHART_X[0] * z, CHART_X[1] * z, CHART_Y[1] * z
+        for f in (1, 10, 100, 1000):
+            dr.line([(left, flux_y(f)), (end, flux_y(f))], fill=PANEL, width=z)
+            dr.text((left - 6 * z, flux_y(f)), f"{f:,}", font=font(10.5), fill=MUTED, anchor="rm")
+        for h in hours:
+            dr.line([(time_x(h), CHART_Y[0] * z), (time_x(h), (ROW_Y + 4 * ROW_H - 6) * z)],
+                    fill=PANEL, width=z)  # fmt: skip
+        pts = [(time_x(t[q]), flux_y(flux_all[q])) for q in range(k0, k + 1)
+               if not np.isnan(flux_all[q])]  # fmt: skip
+        if len(pts) > 1:
+            hue = cap_style(fr["flux_pfu"][k])[0]
+            fill = tuple(round(0.32 * c + 0.68 * s) for c, s in zip(hue, SPACE, strict=True))
+            dr.polygon([(pts[0][0], bottom), *pts, (pts[-1][0], bottom)], fill=fill)
+        for tol in lowest_first:
+            y = flux_y(tol)
+            for x0 in np.arange(left, end, 7 * z):
+                dr.line([(x0, y), (min(x0 + 4 * z, end), y)], fill=GRID, width=z)
+            dr.text((end + 6 * z, y), f"{tol:g}", font=font(10.5), fill=TEXT, anchor="lm")
+        if len(pts) > 1:
+            dr.line(pts, fill=WHITE, width=2 * z, joint="curve")
+        if pts:
+            x, y = pts[-1]
+            dr.ellipse([x - 3.5 * z, y - 3.5 * z, x + 3.5 * z, y + 3.5 * z], fill=WHITE)
 
     def draw(x: float) -> Image.Image:
         k = int(np.searchsorted(t, x, side="right") - 1)
+        k0 = max(int(np.searchsorted(t, START_S)), 0)
         flux = fr["flux_pfu"][k]
         im = globe(k, x)
         dr = ImageDraw.Draw(im)
 
-        trail = [project(position(x - u) * altitude_ratio) for u in np.arange(0.0, TRAIL_S, 50.0)]
+        trail = [project(position(x - u) * altitude_ratio) for u in np.arange(0.0, TRAIL_S, 40.0)]
         for q, (p0, p1) in enumerate(pairwise(trail)):
             if visible(p0) and visible(p1):
-                w = q / len(trail)
+                w = (q / len(trail)) ** 0.7
                 fade = tuple(round((1 - w) * c0 + w * c1)
-                             for c0, c1 in zip(TEXT, TRAIL_END, strict=True))  # fmt: skip
-                dr.line([p0[:2], p1[:2]], fill=fade, width=2 * ss)
-        for s in reversed(range(len(tolerance))):
-            px, py, _ = p = project(position(x - s * lag_s) * altitude_ratio)
-            mode = MODE_COLOURS[fr["mode"][s][k]]
-            r = (6 if visible(p) else 4) * ss
+                             for c0, c1 in zip(TRAIL_NEW, TRAIL_OLD, strict=True))  # fmt: skip
+                dr.line([p0[:2], p1[:2]], fill=fade, width=round(1.5 * z))
+        craft = []
+        for s in range(len(tolerance)):
+            at = x - s * lag_s
+            craft.append((project(position(at) * altitude_ratio),
+                          project(position(at + 60.0) * altitude_ratio),
+                          MODE_COLOURS[fr["mode"][s][k]]))  # fmt: skip
+        glow = Image.new("RGB", im.size)
+        gd = ImageDraw.Draw(glow)
+        for p, _, colour in craft:
             if visible(p):
-                dr.ellipse([px - r, py - r, px + r, py + r], fill=mode, outline=WHITE, width=ss)
-            else:
-                dr.ellipse([px - r, py - r, px + r, py + r], outline=mode, width=2 * ss)
+                gd.ellipse([p[0] - 13 * z, p[1] - 13 * z, p[0] + 13 * z, p[1] + 13 * z],
+                           fill=tuple(round(0.75 * c) for c in colour))  # fmt: skip
+        left_half = (0, 0, 430 * z, HEIGHT * z)
+        blur = np.asarray(glow.crop(left_half).filter(ImageFilter.GaussianBlur(6 * z)), dtype=float)
+        lit = np.asarray(im.crop(left_half), dtype=float)
+        lit = 255.0 - (255.0 - lit) * (255.0 - blur) / 255.0
+        im.paste(Image.fromarray(lit.astype(np.uint8)), (0, 0))
+        dr = ImageDraw.Draw(im)
+        for p, ahead, colour in reversed(craft):
+            if visible(p):
+                spacecraft(dr, p, ahead, colour)
+            else:  # behind Earth
+                r = 3 * z
+                dim = tuple(round(0.6 * c) for c in colour)
+                dr.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], outline=dim, width=z)
 
-        left, end = 14 * ss, (WIDTH - 14) * ss
-        dr.text((left, 8 * ss), "AstraMesh: simulated spacecraft in the March 2024 storm",
-                font=_font(18, True), fill=WHITE)  # fmt: skip
         when = epoch + dt.timedelta(seconds=float(x))
-        dr.text((left, 32 * ss), f"{when:%d %b %Y  %H:%M} UTC", font=_font(16), fill=TEXT)
-        label = "Proton flux n/a" if flux is None else f"Proton flux {flux:.0f} pfu"
-        high = flux is not None and flux >= lowest
-        dr.text((end, 32 * ss), label, font=_font(16, True), fill=ALERT if high else TEXT,
-                anchor="ra")  # fmt: skip
-        for s, (name, tol) in enumerate(zip(trace["spacecraft"], tolerance, strict=True)):
+        x0 = 440 * z
+        dr.text((x0, 20 * z), "Riding out a solar storm", font=font(18, True), fill=WHITE)
+        dr.text((x0, 47 * z), "AstraMesh: simulated spacecraft, measured radiation",
+                font=font(11.5), fill=MUTED)  # fmt: skip
+        dr.text((x0, 80 * z), "Proton flux (pfu)", font=font(11, True), fill=TEXT)
+        label = "no data" if flux is None else f"{flux:,.0f}"
+        dr.text((CHART_X[1] * z, 76 * z), label, font=font(16, True), fill=WHITE, anchor="ra")
+        dr.text(((CHART_X[1] + 6) * z, 95 * z), "Limits", font=font(10.5), fill=MUTED)
+        chart(im, dr, k, k0)
+        for h in hours:
+            text = (epoch + dt.timedelta(seconds=float(h))).strftime("%H:%M")
+            dr.text((time_x(h), 243 * z), text, font=font(10.5), fill=MUTED, anchor="ma")
+
+        dr.text((x0, 261 * z), "Spacecraft mode", font=font(11, True), fill=TEXT)
+        for s, name in enumerate(trace["spacecraft"]):
+            y0, y1 = (ROW_Y + s * ROW_H) * z, (ROW_Y + s * ROW_H + 15) * z
             state = fr["mode"][s][k]
-            x0, y0 = (14 + 114 * s) * ss, 456 * ss
-            dr.rectangle([x0, y0, x0 + 110 * ss, y0 + 46 * ss], fill=BOX,
-                         outline=MODE_COLOURS[state], width=round(1.5 * ss))  # fmt: skip
-            dr.text((x0 + 8 * ss, y0 + 5 * ss), f"{name}: {tol:g} pfu", font=_font(15), fill=TEXT)
-            dr.text((x0 + 8 * ss, y0 + 23 * ss), state.replace("_", " ").capitalize(),
-                    font=_font(16, True), fill=MODE_COLOURS[state])  # fmt: skip
-        for row, note in enumerate(notes):
-            dr.text((left, (508 + 19 * row) * ss), note, font=_font(15), fill=TEXT)
-        return im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+            dr.text((x0, (y0 + y1) / 2), name, font=font(10.5), fill=TEXT, anchor="lm")
+            q = k0
+            for mode, run in groupby(fr["mode"][s][k0 : k + 1]):
+                n = len(list(run))
+                stop = x if q + n > k else t[q + n]
+                dr.rectangle([time_x(t[q]), y0, max(time_x(stop), time_x(t[q]) + z), y1],
+                             fill=MODE_COLOURS[mode])  # fmt: skip
+                q += n
+            dr.text(((CHART_X[1] + 6) * z, (y0 + y1) / 2), f"{tolerance[s]:g}", font=font(10.5),
+                    fill=MODE_COLOURS[state], anchor="lm")  # fmt: skip
+        xk = x0
+        for mode in ("NOMINAL", "STORM_WATCH", "PROTECTIVE", "RECOVERY"):
+            text = mode.replace("_", " ").capitalize()
+            dr.rectangle([xk, 384 * z, xk + 9 * z, 393 * z], fill=MODE_COLOURS[mode])
+            dr.text((xk + 13 * z, 388.5 * z), text, font=font(10.5), fill=MUTED, anchor="lm")
+            xk += 27 * z + round(font(10.5).getlength(text))
+
+        on = sum(fr["mode"][s][k] in PAYLOAD_MODES for s in range(len(tolerance)))
+        dr.text((16 * z, 14 * z), f"{when:%d %b %Y}", font=font(11), fill=MUTED)
+        dr.text((16 * z, 29 * z), f"{when:%H:%M} UTC", font=font(16, True), fill=WHITE)
+        dr.text((x0, 406 * z), f"Instruments allowed on: {on} of {len(tolerance)}",
+                font=font(12, True), fill=WHITE if on else MODE_COLOURS["PROTECTIVE"])  # fmt: skip
+        dr.text((16 * z, 430 * z), "Glowing caps: where storm protons reach the orbit, red from "
+                f"{lowest_first[0]:g} pfu. Spacecraft are drawn {EXAGGERATION} times farther apart "
+                f"than the simulated {SPACING_KM:g} km.", font=font(10.5), fill=MUTED)  # fmt: skip
+        return im.resize((WIDTH * scale, HEIGHT * scale), Image.Resampling.LANCZOS)
 
     return draw
 
 
 def still(trace: dict[str, Any], out: Path | None = None) -> Image.Image:
-    """Four sample frames on one sheet, for a check by eye and as the source of the palette."""
+    """Four sample frames on one sheet, for a check by eye."""
     draw = build(trace)
     times = frame_times()
     sheet = Image.new("RGB", (WIDTH * 2, HEIGHT * 2))
@@ -266,45 +412,78 @@ def still(trace: dict[str, Any], out: Path | None = None) -> Image.Image:
     return sheet
 
 
-def _palette(sheet: Image.Image) -> Image.Image:
-    """One palette for the whole clip, so that colours do not flicker between frames."""
-    base = sheet.quantize(44, method=Image.Quantize.MEDIANCUT).getpalette() or []
-    solid = [*MODE_COLOURS.values(), WHITE, ALERT, TEXT, BOX, SPACE]
-    edge = [tuple((u + w) // 2 for u, w in zip(c, BOX, strict=True))
-            for c in MODE_COLOURS.values()]  # fmt: skip
-    lines: list[Colour] = [(110, 135, 161), (187, 92, 95), (84, 108, 135)]
-    tones = [tuple(int(u * z) for u in c) for c in (CAP, CAP_STORM, SEA, *lines)
-             for z in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0)]  # fmt: skip
-    values = base[: 44 * 3] + [u for c in [*solid, *edge, *tones] for u in c]
+def _palette(draw: Callable[[float], Image.Image]) -> Image.Image:
+    """One palette for the whole clip, so that colours do not flicker between frames.
+
+    Each colour of the sampled frames counts by the square root of its area: the dark
+    background would otherwise take the entries that the shading of the globe needs.
+    """
+    solid = [*MODE_COLOURS.values(), WHITE, TEXT, MUTED, PANEL, GRID, SPACE]
+    times = frame_times()
+    picks = np.unique(np.linspace(0, len(times) - 1, PALETTE_FRAMES).astype(int))
+    pixels = np.concatenate([np.asarray(draw(float(times[q]))).reshape(-1, 3) for q in picks])
+    colours, counts = np.unique(pixels // 3, axis=0, return_counts=True)
+    many = np.repeat(colours * 3 + 1, np.ceil(np.sqrt(counts)).astype(int), axis=0)
+    n = 256 - len(solid)
+    sheet = Image.fromarray(many[None].astype(np.uint8))
+    base = sheet.quantize(n, method=Image.Quantize.MEDIANCUT, kmeans=4).getpalette() or []
+    values = [u for c in solid for u in c] + base[: 3 * n]
     pal = Image.new("P", (1, 1))
-    pal.putpalette(values + values[:3] * (256 - len(values) // 3))
+    pal.putpalette(values + [0] * (768 - len(values)))
     return pal
 
 
-def render(trace: dict[str, Any], out: Path, fps: int = FPS) -> int:
+def render(trace: dict[str, Any], out: Path) -> int:
     """Write the GIF; returns the number of frames."""
     draw = build(trace)
-    pal = _palette(still(trace))
+    pal = _palette(draw)
     frames = [draw(float(x)).quantize(palette=pal, dither=Image.Dither.NONE)
               for x in frame_times()]  # fmt: skip
     out.parent.mkdir(parents=True, exist_ok=True)
-    frames[0].save(out, save_all=True, append_images=frames[1:], duration=round(1000 / fps),
-                   loop=0, optimize=True, disposal=1)  # fmt: skip
+    frames[0].save(out, save_all=True, append_images=frames[1:], loop=0, optimize=True, disposal=1,
+                   duration=[FRAME_MS] * (len(frames) - 1) + [HOLD_MS])  # fmt: skip
     return len(frames)
 
 
+def render_mp4(trace: dict[str, Any], out: Path) -> int:
+    """Write an H.264 video at twice the size, for sites that do not play a GIF."""
+    import imageio_ffmpeg
+
+    draw = build(trace, scale=2, ss=2)
+    times = frame_times()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fps = 1000 / FRAME_MS
+    writer = imageio_ffmpeg.write_frames(
+        str(out), (WIDTH * 2, HEIGHT * 2), fps=fps, codec="libx264", quality=None,
+        output_params=["-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"],
+        macro_block_size=2,
+    )  # fmt: skip
+    writer.send(None)
+    data = b""
+    for x in times:
+        data = draw(float(x)).tobytes()
+        writer.send(data)
+    hold = round(HOLD_MS / FRAME_MS)
+    for _ in range(hold):
+        writer.send(data)
+    writer.close()
+    return len(times) + hold
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--trace", type=Path, default=TRACE)
     ap.add_argument("--out", type=Path, default=GIF)
     ap.add_argument("--still", type=Path, default=None, help="write four sample frames instead")
+    ap.add_argument("--mp4", type=Path, default=None, help="write a video instead (viz group)")
     args = ap.parse_args()
     trace = load(args.trace)
     if args.still is not None:
         still(trace, args.still)
-    else:
-        n = render(trace, args.out)
-        print(f"{n} frames, {args.out.stat().st_size / 1e6:.1f} MB")
+        return
+    out = args.mp4 or args.out
+    n = render_mp4(trace, out) if args.mp4 else render(trace, out)
+    print(f"{n} frames, {out.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

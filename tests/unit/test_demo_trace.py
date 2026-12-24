@@ -5,6 +5,7 @@ recorded hash."""
 
 from __future__ import annotations
 
+import datetime as dt
 import importlib.util
 import json
 import sys
@@ -127,11 +128,34 @@ def test_globe_renders_a_gif_with_one_frame_per_trace_frame(
         assert getattr(im, "n_frames", 1) == len(t)
 
 
+def test_globe_land_mask_and_cap_colour() -> None:
+    g = _globe_mod()
+    mask = g.land_mask()
+    per_deg = mask.shape[0] // 180
+
+    def land(lat: float, lon: float) -> bool:
+        return bool(mask[int((lat + 90) * per_deg), int((lon + 180) * per_deg)] > 0.5)
+
+    assert land(45.0, -100.0) and land(23.0, 10.0) and land(-85.0, 0.0)  # noqa: PT018
+    assert not land(0.0, -30.0) and not land(30.0, -150.0) and not land(42.0, 51.0)  # noqa: PT018
+    below, _ = g.cap_style(49.0)
+    at, _ = g.cap_style(50.0)
+    assert below[1] > 150 > at[1]  # yellow below the lowest tolerance, red from it
+    np.testing.assert_allclose(g.cap_style(None)[0], g.cap_style(0.5)[0])
+
+
+def test_sun_is_over_the_equator_near_noon_at_the_march_equinox() -> None:
+    g = _globe_mod()
+    v = g.sun_direction(dt.datetime(2024, 3, 20, 12, tzinfo=dt.UTC), 0.0)
+    assert abs(np.degrees(np.arcsin(v[2]))) < 1.0
+    assert abs(np.degrees(np.arctan2(v[1], v[0]))) < 3.0  # equation of time: about 2 deg
+
+
 def test_committed_globe_gif_matches_the_script() -> None:
     g = _globe_mod()
     trace = g.load()
     assert set(g.frame_times()) <= set(trace["frames"]["t_s"])  # recorded frames only
-    assert g.GIF.stat().st_size < 4_500_000
+    assert g.GIF.stat().st_size < 6_000_000
     with Image.open(g.GIF) as im:
         assert im.size == (g.WIDTH, g.HEIGHT)
         assert getattr(im, "n_frames", 1) == len(g.frame_times())
