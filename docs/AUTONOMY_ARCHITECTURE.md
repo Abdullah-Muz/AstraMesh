@@ -116,6 +116,14 @@ On COMMUNICATION_LOST or CONFIRMED_FAILED:
 
 Beliefs are compared with truth only after the run, in the summary's `health` section.
 
+**Protection under B4** (DL-094): a spacecraft that leaves the tasking modes gives its tasks to peers by the same rule and drops them; peers do the same when its status arrives. There is no handback. Three options change this, all off by default and for B4 only:
+
+| Option | Effect |
+|---|---|
+| `agents.ownership_sync` | status messages list the sender's tasks, and receivers settle conflicts and orphans (DL-122) |
+| `agents.status_on_mode_change` | an extra status when the mode enters or leaves the tasking modes (DL-146) |
+| `agents.provisional_hand_on` | a task handed on for protection returns to the spacecraft it came from if no new owner confirms it (DL-162; no recorded run yet). Not with the other two or with `agents.handover` |
+
 ### 9. Not yet implemented
 
 Inter-agent re-planning after faults beyond B4 / B3 + timeout, and estimators beyond the latest fix. Health beliefs are in §8; the safety supervisor is in [`PROTECTION_MODES.md`](PROTECTION_MODES.md). *(Updated 2026-11-16, DL-136: this list previously still named both.)*

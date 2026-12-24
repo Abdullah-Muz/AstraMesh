@@ -56,7 +56,7 @@ Shorter protection removes about a fifth of the protected time on this storm, bu
 ## Findings
 
 1. **The tuning gain does not carry over.** On the February tuning storm the frozen setting recovered 35 of 74 lost points (DL-103). On the four evaluation storms it recovers 15 of 73 (B4) and 11 of 66 (B3) on 18 Jul, all 9 on 29 Jul, nothing on 29 Jan (no loss under B4; B3 loses 4 points to re-auction churn) and 0 (B4) or 16 (B3) of 167 on 23 Mar, the storm with the largest loss.
-2. **Protected time falls by 20 – 82 % per spacecraft, science by at most 16 points.** On 23 Mar 2024 the time released does not cover the windows of the lost tasks (diagnostic above).
+2. **Protected time falls by 19 – 83 % per spacecraft, science by at most 16 points.** On 23 Mar 2024 the time released does not cover the windows of the lost tasks (diagnostic above). *(Corrected 2026-12-23: this said 20 – 82 %, as DL-104 does. The recorded file gives 19.3 % (sc03, 23 Mar 2024) to 83.4 % (sc03, 29 Jul 2023), the same under both planners; sc03 has no protected time on 29 Jan 2024. The recorded file and the verdicts are unchanged.)*
 3. **On the strongest storm the limit is that the formation is together.** The spacecraft enter hazard together, so shorter protection cannot leave a peer free for the lost tasks. This is the question a spread constellation would answer; at the 20 km spacing it is not a protection-length question.
 4. **Cycling has a cost under B3:** up to 53 entries per spacecraft a run instead of at most 2 coincide with longer B3 runs (wall time +30 – 40 %) and a 4-point loss on 29 Jan 2024. Cycling still has no modelled physical cost.
 

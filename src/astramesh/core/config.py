@@ -106,6 +106,8 @@ class _ScenarioBase(_Model):
             ag.pop("ownership_sync")  # DL-122: absent = recorded B4
         if isinstance(ag, dict) and ag.get("status_on_mode_change") is False:
             ag.pop("status_on_mode_change")  # DL-146: false = recorded B4
+        if isinstance(ag, dict) and ag.get("provisional_hand_on") is False:
+            ag.pop("provisional_hand_on")  # DL-162: false = recorded B4
         sv = d.get("supervisor")
         if isinstance(sv, dict) and sv.get("enabled") is True:
             sv.pop("enabled")  # DL-146: true = the recorded supervisor
@@ -502,6 +504,12 @@ class AgentsConfig(_Model):
         description="B4 only (DL-146): send a STATUS at once when the mode enters or leaves "
         "the tasking modes, besides the periodic reports; false = B4 as recorded",
     )
+    provisional_hand_on: bool = Field(
+        default=False,
+        description="B4 only (DL-162): a task handed on for protection goes back to its holder "
+        "if no new owner confirms it; not with handover, ownership_sync or "
+        "status_on_mode_change; false = B4 as recorded",
+    )
 
     @model_validator(mode="after")
     def _health_order(self) -> AgentsConfig:
@@ -815,12 +823,37 @@ class NominalOperationsScenario(MissionScenarioBase):
             raise ValueError("agents.ownership_sync applies to rule_b4 only (DL-122)")
         if self.agents.status_on_mode_change and self.operations.algorithm != "rule_b4":
             raise ValueError("agents.status_on_mode_change applies to rule_b4 only (DL-146)")
+        if self.agents.provisional_hand_on:
+            self._check_provisional_hand_on()
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")
         seconds_to_ns(self.network.delay_s, name="network.delay_s")
         seconds_to_ns(self.agents.status_lifetime_s, name="agents.status_lifetime_s")
         return self
+
+    def _check_provisional_hand_on(self) -> None:
+        """What the provisional hand-on (DL-162) was built and tested for."""
+        ag, name = self.agents, "agents.provisional_hand_on"
+        if self.operations.algorithm != "rule_b4":
+            raise ValueError(f"{name} applies to rule_b4 only (DL-162)")
+        if ag.ownership_sync is not None:  # both decide who owns a task after an exit
+            raise ValueError(f"{name} cannot be combined with agents.ownership_sync (DL-162)")
+        if ag.handover is not None:  # an announced window hands tasks on without confirmation
+            raise ValueError(f"{name} cannot be combined with agents.handover (DL-162)")
+        if ag.status_on_mode_change:  # not evaluated together
+            raise ValueError(
+                f"{name} cannot be combined with agents.status_on_mode_change (DL-162)"
+            )
+        if self.network.delay_s >= self.time.time_step_s:
+            # else a STATUS sent one step after the exit report could predate its arrival
+            raise ValueError(f"{name} needs network.delay_s below time.time_step_s (DL-162)")
+        if ag.status_interval_s >= self.supervisor.recovery_min_dwell_s:
+            # else an agent could leave and re-enter science without ever reporting the exit
+            raise ValueError(
+                f"{name} needs agents.status_interval_s below supervisor.recovery_min_dwell_s"
+                " (DL-162)"
+            )
 
 
 AnyScenarioConfig = (

@@ -28,7 +28,7 @@ dynamics-truth, scenario, or network modules (checked by tests).
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from astramesh.agents.auction import AuctionState
@@ -113,7 +113,9 @@ class AgentSettings:
     share_window: bool = True  # announce the window in status (False: ablation)
     ownership_sync: OwnershipSync | None = None  # None = B4 as recorded (DL-122)
     status_on_mode_change: bool = False  # extra STATUS on entering/leaving tasking (DL-146)
+    provisional_hand_on: bool = False  # B4: a hand-on needs confirmation (DL-162)
     supervisor_enabled: bool = True  # False = H4 "without" arm: shadow supervisor (DL-146)
+    forecast_service: bool = False  # True: nothing received yet is invalid input (DL-160)
 
     def __post_init__(self) -> None:
         if self.status_interval_ns <= 0 or self.status_lifetime_ns <= 0:
@@ -122,6 +124,17 @@ class AgentSettings:
             raise ValueError("forecast_max_age_ns must be positive")
         if not 0.0 <= self.battery_reserve_fraction < 1.0:
             raise ValueError("battery_reserve_fraction must be in [0, 1)")
+
+
+@dataclass(frozen=True, slots=True)
+class HandOn:
+    """A task handed on for protection that its new owner has not confirmed yet (DL-162)."""
+
+    holder: str  # the spacecraft it came from; it goes back there if nobody confirms it
+    since_ns: int | None  # only a STATUS of the owner created after this can confirm it;
+    # None until this agent's own exit is reported: peers may still count on this agent
+    planned: bool  # this agent is the holder and had the task in its plan
+    version: int = -1  # the owner's plan version before that; taking tasks over raises it
 
 
 @dataclass(slots=True)
@@ -172,6 +185,10 @@ class SpacecraftAgent:
     _window_end_ns: int | None = None  # own announced window end (DL-094)
     _owner_set_ns: dict[str, int] = field(default_factory=dict)  # re-sync (DL-122)
     _view_since_ns: int = 0  # re-sync: when the plan was accepted
+    _held: dict[str, HandOn] = field(default_factory=dict)  # unconfirmed hand-ons (DL-162)
+    _exit_unreported: bool = False  # no STATUS yet says that this agent takes no tasks (DL-162)
+    _reported_tasking: bool = True  # own latest STATUS names a tasking mode (as peers assume)
+    _reported_version: int | None = None  # plan version in this agent's latest STATUS (DL-162)
 
     def __post_init__(self) -> None:
         if self.agent_id in self.peers:
@@ -230,6 +247,7 @@ class SpacecraftAgent:
             self._plan_algorithm = packet.algorithm
             self.plan_version = packet.version
             self._public = {t.task_id: t for t in packet.public_tasks}
+            self._held.clear()  # they belong to the plan it replaces (DL-162)
             self._view_since_ns = packet.t_ns
             self._log.append(
                 {
@@ -333,7 +351,8 @@ class SpacecraftAgent:
 
     def _risks(self, now_ns: int) -> dict[str, float | None]:
         """Own environment inputs; expired ones (issued more than ``forecast_max_age_ns``
-        ago, DL-090) are invalid, never zero risk."""
+        ago, DL-090) are invalid, never zero risk. Empty before the first packet: the
+        supervisor reads a missing dimension as invalid if there is a forecast service."""
         fc = self._forecast
         if fc is None:
             return {}
@@ -354,7 +373,8 @@ class SpacecraftAgent:
             battery_fraction=frac,
             critical_flags=hk.critical_flags if hk else (),
             risks=self._risks(now_ns),
-            forecast_enabled=self._forecast is not None,
+            # a configured service that has delivered nothing is missing input, not no service
+            forecast_enabled=self.settings.forecast_service or self._forecast is not None,
             recovery_checks_ok=self._recovery_checks_ok(now_ns),
         )
         if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
@@ -375,8 +395,14 @@ class SpacecraftAgent:
             if leaving and isinstance(self._alloc, CbbaState):
                 self._alloc.release_all()  # stop claiming; peers re-auction (DL-054)
                 self._refresh_plan(now_ns)
-            elif leaving and self._plan_algorithm == "B4-rule-redistribution":
-                self._b4_hand_on(now_ns)  # DL-094: hand tasks on, as for a bad payload
+            elif (
+                leaving
+                and self._plan_algorithm == "B4-rule-redistribution"
+                and (self._reported_tasking or not self.settings.provisional_hand_on)
+            ):
+                # DL-094: hand tasks on, as for a bad payload. DL-162: not after a return that
+                # was never reported; the peers did not see it and hand nothing on either
+                self._b4_hand_on(now_ns, provisional=self.settings.provisional_hand_on)
         if (crossed and self.settings.status_on_mode_change
                 and self._plan_algorithm == "B4-rule-redistribution"):  # fmt: skip
             self._outbox.append(self._status(now_ns))  # peers see the new mode now (DL-146)
@@ -505,7 +531,11 @@ class SpacecraftAgent:
                 rec.reported_mode = mode
                 if (mode not in TASKING_MODES and was in (None, *TASKING_MODES)
                         and self._plan_algorithm == "B4-rule-redistribution"):  # fmt: skip
-                    self._respond_to_loss(m.sender, d.delivered_ns)
+                    self._respond_to_loss(
+                        m.sender, d.delivered_ns, provisional=self.settings.provisional_hand_on
+                    )
+                elif mode in TASKING_MODES:
+                    self._confirm(m.sender, m.created_ns, m.plan_version)  # DL-162
             cl = m.payload.get("claims")
             if (self.settings.ownership_sync is not None and isinstance(cl, tuple)
                     and self._plan_algorithm == "B4-rule-redistribution"):  # fmt: skip
@@ -622,7 +652,28 @@ class SpacecraftAgent:
             if belief in UNAVAILABLE_BELIEFS and self._plan_algorithm in REDISTRIBUTING:
                 self._respond_to_loss(peer, now_ns)
 
-    def _respond_to_loss(self, peer: str, now_ns: int, before_ns: int | None = None) -> None:
+    # -- B4 provisional hand-on (DL-162), opt-in, off by default ----------------------------
+    def _confirm(self, owner: str, created_ns: int, version: int) -> None:
+        """``owner`` reported a tasking mode and its plan ``version`` in a STATUS created at
+        ``created_ns``. The tasks it was given before that are now its own, if its plan has
+        changed since: one that missed the exit report has taken nothing over."""
+        for tid, h in list(self._held.items()):
+            if self._public[tid].owner != owner:
+                continue
+            if h.since_ns is None or created_ns < h.since_ns:
+                self._held[tid] = replace(h, version=version)
+            elif created_ns > h.since_ns and version > h.version:
+                del self._held[tid]
+
+    def _may_hold(self, sc: str, beliefs: dict[str, str]) -> bool:
+        """Whether a task may go back to ``sc``: not believed lost, payload not degraded."""
+        if sc == self.agent_id:
+            return not self.payload_degraded
+        rec = self._peer_table[sc]
+        return beliefs.get(sc) not in UNAVAILABLE_BELIEFS and rec.reported_payload != "degraded"
+
+    def _respond_to_loss(self, peer: str, now_ns: int, before_ns: int | None = None,
+                         provisional: bool = False) -> None:  # fmt: skip
         if isinstance(self._alloc, CbbaState):  # B3 + timeout: re-auction the peer's claims
             self._alloc.forget_peer(peer)
             self._log.append({"kind": "claims_forgotten", "peer": peer})
@@ -639,13 +690,36 @@ class SpacecraftAgent:
             if before_ns is not None and (peer not in slots or slots[peer].start_ns >= before_ns):
                 continue  # window hand-on: only tasks the owner would start inside it
             ok = [sc for sc in sorted(slots) if self._can_take(sc, beliefs, slots[sc].start_ns)]
-            if not ok:
+            held = self._held.get(tid)  # always None unless DL-162 is on
+            replan = True
+            if ok:
+                winner = ok[0]
+                if provisional or held is not None:
+                    waits = self._exit_unreported and (  # for this agent's own report
+                        peer == self.agent_id or (held is not None and held.since_ns is None)
+                        or (self.agent_id in slots and self.agent_id < winner)
+                    )  # fmt: skip
+                    seen = self._reported_version if winner == self.agent_id else (
+                        self._peer_table[winner].reported_plan_version)  # fmt: skip
+                    self._held[tid] = HandOn(
+                        holder=peer if held is None else held.holder,
+                        since_ns=None if waits else now_ns,
+                        planned=(peer == self.agent_id and tid in mine) if held is None
+                        else held.planned,
+                        version=-1 if seen is None else seen,
+                    )  # fmt: skip
+            elif held is None:
                 continue
-            winner = ok[0]
+            else:  # nobody confirmed it and no candidate is left: back to the holder
+                del self._held[tid]
+                if held.holder == peer or not self._may_hold(held.holder, beliefs):
+                    continue  # it stays with its present owner
+                winner, replan = held.holder, held.planned and held.holder in slots
+                self._log.append({"kind": "hand_on_returned", "task": tid, "to": winner})
             self._public[tid] = PublicTask(t.task_id, t.priority, winner, t.slots, t.data_mb)
             if self.settings.ownership_sync is not None and winner != t.owner:
                 self._owner_set_ns[tid] = now_ns
-            if winner != self.agent_id or tid in mine:
+            if winner != self.agent_id or tid in mine or not replan:
                 continue
             s = slots[winner]
             obs = PlannedObservation(tid, s.start_ns, s.stop_ns)
@@ -655,12 +729,16 @@ class SpacecraftAgent:
                 continue
             taken.append(obs)
             self._log.append({"kind": "task_taken_over", "task": tid, "from": peer})
-        if taken:
-            self._plan = tuple(sorted(list(self._plan) + taken, key=lambda o: o.start_ns))
-            self.plan_version += 1
-            self._last_plan_change_ns = now_ns
-            self._log.append({"kind": "plan_changed", "version": self.plan_version,
-                              "n_observations": len(self._plan)})  # fmt: skip
+        self._add_to_plan(taken, now_ns)
+
+    def _add_to_plan(self, new: list[PlannedObservation], now_ns: int) -> None:
+        if not new:
+            return
+        self._plan = tuple(sorted(list(self._plan) + new, key=lambda o: o.start_ns))
+        self.plan_version += 1
+        self._last_plan_change_ns = now_ns
+        self._log.append({"kind": "plan_changed", "version": self.plan_version,
+                          "n_observations": len(self._plan)})  # fmt: skip
 
     # -- B4 ownership re-sync ("claims", DL-122), opt-in, off by default --------------------
     def _own_claims(self, now_ns: int) -> list[str]:
@@ -777,6 +855,8 @@ class SpacecraftAgent:
         """B4: believed available for new tasks (health, reported mode, and no announced
         window covering the slot start, DL-094)."""
         if sc == self.agent_id:
+            if self.settings.provisional_hand_on and not self._reported_tasking:
+                return False  # the peers do not know of the return yet (DL-162)
             in_window = (start_ns is not None and self._window_end_ns is not None
                          and start_ns < self._window_end_ns)  # fmt: skip
             return self.mode in TASKING_MODES and not self.payload_degraded and not in_window
@@ -806,11 +886,13 @@ class SpacecraftAgent:
         elif self._plan_algorithm == "B4-rule-redistribution":
             self._b4_hand_on(now_ns)
 
-    def _b4_hand_on(self, now_ns: int, before_ns: int | None = None) -> None:
+    def _b4_hand_on(self, now_ns: int, before_ns: int | None = None,
+                    provisional: bool = False) -> None:  # fmt: skip
         """B4: hand own tasks on by the fixed rule and drop those now owned by a peer
         (degraded payload, DL-066; leaving the tasking modes or an announced window,
         DL-094). ``before_ns``: only tasks whose own slot starts before it."""
-        self._respond_to_loss(self.agent_id, now_ns, before_ns)
+        self._exit_unreported = True
+        self._respond_to_loss(self.agent_id, now_ns, before_ns, provisional)
         kept = tuple(o for o in self._plan if (t := self._public.get(o.task_id)) is None
                      or t.owner == self.agent_id)  # fmt: skip
         if kept != self._plan:
@@ -849,6 +931,15 @@ class SpacecraftAgent:
             }
         payload["health"] = self._self_health()
         payload["mode"] = self.mode
+        self._exit_unreported = False  # this STATUS tells the peers
+        self._reported_version = self.plan_version
+        self._reported_tasking = self.mode in TASKING_MODES
+        if self._held:  # DL-162; empty when off
+            if self.mode in TASKING_MODES:
+                # the peers draw the same conclusion from this report
+                self._confirm(self.agent_id, now_ns, self.plan_version)
+            self._held = {k: h if h.since_ns is not None else replace(h, since_ns=now_ns)
+                          for k, h in self._held.items()}  # fmt: skip
         if self._payload is not None:  # H-C only, so other runs' messages are unchanged
             payload["payload"] = "degraded" if self._payload.degraded else "ok"
         if self.settings.handover is not None and self.settings.share_window:  # DL-094

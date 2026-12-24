@@ -316,6 +316,30 @@ def test_rk05_missing_forecast_stays_invalid_on_a_track_below_the_cutoff(
         assert notes == ["forecast_invalid:radiation"]
 
 
+def test_rk06_outage_from_the_start_is_missing_input_not_no_service() -> None:
+    """DL-160: sc01 never receives a packet; the others receive theirs from t = 0."""
+    raw = _s11(duration_s=1200)
+    raw["faults"] = [{**OUTAGE, "start_s": 0, "end_s": None}]
+    cfg = parse_scenario(raw)
+    assert isinstance(cfg, NominalOperationsScenario)
+    run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
+    modes = {a: [(x["to"], x["t_s"], x["reason"]) for x in tr]
+             for a, tr in run.summary["protection"]["transitions"].items()}  # fmt: skip
+    assert modes == {"sc00": [], "sc01": [("STORM_WATCH", 610.0, "forecast_invalid>600s")],
+                     "sc02": [], "sc03": []}  # fmt: skip
+
+
+@pytest.mark.parametrize("service", [False, True])
+def test_agents_are_told_whether_a_forecast_service_is_configured(service: bool) -> None:
+    raw = _s11(duration_s=600)
+    if not service:
+        del raw["environment"]
+    cfg = parse_scenario(raw)
+    assert isinstance(cfg, NominalOperationsScenario)
+    run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
+    assert {a.settings.forecast_service for a in run.agents.values()} == {service}
+
+
 def test_rk04_each_agent_receives_only_its_own_risk(monkeypatch: pytest.MonkeyPatch) -> None:
     """The forecast service passes each spacecraft the risk for its own index (tolerance)."""
 

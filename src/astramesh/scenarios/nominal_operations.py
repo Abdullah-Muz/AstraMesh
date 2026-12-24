@@ -347,7 +347,9 @@ def run_nominal_operations(
         share_window=config.agents.handover is None or config.agents.handover.share_window,
         ownership_sync=_ownership_sync(config),
         status_on_mode_change=config.agents.status_on_mode_change,
+        provisional_hand_on=config.agents.provisional_hand_on,
         supervisor_enabled=config.supervisor.enabled,
+        forecast_service=config.environment is not None,
     )
     agents = {a: SpacecraftAgent(a, tuple(p for p in ids if p != a), settings) for a in ids}
     for a in ids:

@@ -188,6 +188,41 @@ def test_recovery_waits_for_valid_radiation(lost: str) -> None:
     assert a.mode == "NOMINAL"
 
 
+def _no_forecast_yet(service: bool, first_flags: tuple[str, ...] = ()) -> SpacecraftAgent:
+    """1 h with housekeeping and fixes but no forecast packet, after ``first_flags`` at t = 0."""
+    a = SpacecraftAgent("sc00", (), replace(SET, forecast_service=service))
+    for k in range(360):
+        t = k * STEP
+        a.observe(_hk(t, flags=first_flags if k == 0 else ()))
+        a.observe(NavigationFix(t, (7e6, 0.0, 0.0), (0.0, 7.5e3, 0.0), 10.0, 0.1))
+        a.payload_command(t, STEP, 0.1)
+    return a
+
+
+def test_forecast_never_received_is_invalid_input_when_a_service_is_configured() -> None:
+    """DL-160: missing from the start counts as missing: STORM_WATCH after 10 min."""
+    a = _no_forecast_yet(service=True)
+    assert [(t, new, why) for t, _, new, why in a.mode_history()] == [
+        (610 * S, "STORM_WATCH", "forecast_invalid>600s")]  # fmt: skip
+    notes = [e["note"] for e in a.drain_log() if e["kind"] == "supervisor_note"]
+    assert notes == ["forecast_invalid:radiation,navcomms,orbital"]
+    assert _no_forecast_yet(service=False).mode_history() == []
+
+
+def test_recovery_waits_for_the_first_forecast_when_a_service_is_configured() -> None:
+    """DL-160: the RECOVERY rule of DL-158 also holds before the first packet."""
+    a = _no_forecast_yet(service=True, first_flags=("F1",))
+    assert a.mode == "RECOVERY"
+    for k in range(360, 391):
+        assert a.mode == "RECOVERY"
+        a.observe(_hk(k * STEP))
+        a.observe(NavigationFix(k * STEP, (7e6, 0.0, 0.0), (0.0, 7.5e3, 0.0), 10.0, 0.1))
+        a.observe(RiskForecast(k * STEP, 0.1, 0.1, 0.1))
+        a.payload_command(k * STEP, STEP, 0.1)
+    assert a.mode == "NOMINAL"
+    assert _no_forecast_yet(service=False, first_flags=("F1",)).mode == "NOMINAL"
+
+
 def test_older_own_packets_do_not_undo_protection() -> None:
     a = SpacecraftAgent("sc00", ("sc01",), SET)
     a.observe(PlanUplink(0, "B0-static-greedy", 1, (PlannedObservation("T1", 0, 60 * S),)))

@@ -32,7 +32,7 @@ Arrows are baseline → shorter protection. Utilities are in points. **With dupl
 | 2 000 km | 38.1 | 136.2 → 108.6 | 0 / 0 / 420 / 0 | 410 / 150 / 420 / 0 | 0 |
 | 5 000 km | 37.6 | 136.2 → 108.0 | 0 / 140 / 280 / 150 | 410 / 140 / 280 / 150 | 60 (both arms) |
 
-The baseline's protected time is the same at every spacing, to the second on each spacecraft (116 100 / 116 100 / 158 700 / 99 300 s), and so are its protection entries (2 / 2 / 1 / 1). Shorter protection has 40 / 40 / 53 – 54 / 34 entries at every spacing. No run has payload steps in protected modes.
+The baseline's protected time is the same at every spacing, to the second on each spacecraft (116 100 / 116 100 / 158 700 / 99 300 s), and so are its protection entries (2 / 2 / 1 / 1). Shorter protection has 40 / 40 / 53 – 54 / 34 entries at every spacing. No storm run has payload steps in protected modes; this is not measured for the QUIET runs. *(Corrected 2026-12-23: this said "no run". The recorded file holds the count for 24 of the 36 runs, 0 in each, and none for the 12 QUIET runs. The file is unchanged.)*
 
 ## Findings
 

@@ -27,9 +27,9 @@ class MessageType(StrEnum):
     """Application message types. Agents must reject types they do not handle."""
 
     STATUS = "status"  # periodic own-state / plan-version report (spec §5.3: every 30 s)
-    TASK_BID = "task_bid"  # reserved for the allocation increments; not handled yet
-    TASK_AWARD = "task_award"  # reserved
-    PLAN_SYNC = "plan_sync"  # reserved
+    TASK_BID = "task_bid"  # B2 auction: one bid list per agent at t = 0
+    TASK_AWARD = "task_award"  # reserved, never sent
+    PLAN_SYNC = "plan_sync"  # B3 CBBA: winning bids, winners and timestamps
 
 
 class MessageError(ValueError):
