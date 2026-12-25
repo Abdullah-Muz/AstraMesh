@@ -35,6 +35,12 @@ Guards (values are settings, PROVISIONAL):
 * Invalid inputs never release a protected mode (dwell clocks restart) and never
   trigger PROTECTIVE on their own.
 
+Per-pass protection (option, off by default; DL-170): the machine above runs unchanged as
+the *storm alarm*. While it is in PROTECTIVE or RECOVERY and the agent's current own-track
+input says that the spacecraft is clear of the region protons can reach, the mode acted on
+is STORM_CLEAR, a science mode. Without a current input it stays protected. The alarm is
+never released early by this, and SAFE is never affected.
+
 Standard library only (agent isolation rule).
 """
 
@@ -48,8 +54,9 @@ STORM_WATCH = "STORM_WATCH"
 PROTECTIVE = "PROTECTIVE"
 RECOVERY = "RECOVERY"
 SAFE = "SAFE"
+STORM_CLEAR = "STORM_CLEAR"  # only with per-pass protection (DL-170)
 MODES = (NOMINAL, STORM_WATCH, PROTECTIVE, RECOVERY, SAFE)
-SCIENCE_MODES = frozenset({NOMINAL, STORM_WATCH})  # payload allowed
+SCIENCE_MODES = frozenset({NOMINAL, STORM_WATCH, STORM_CLEAR})  # payload allowed
 TASKING_MODES = SCIENCE_MODES  # available for new tasks (peers and own bidding)
 RISKS = ("radiation", "navcomms", "orbital")
 
@@ -67,6 +74,7 @@ class SupervisorSettings:
     release_dwell_ns: int = 1800 * 10**9
     invalid_to_watch_ns: int = 600 * 10**9
     recovery_min_dwell_ns: int = 300 * 10**9
+    per_pass: bool = False  # DL-170
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.safe_battery_fraction < self.safe_exit_battery_fraction <= 1.0:
@@ -90,6 +98,7 @@ class Supervisor:
     _safe_ok_since: int | None = None
     _release_ok_since: int | None = None
     _invalid_since: int | None = None
+    _alarm: str | None = None  # the alarm's own mode while STORM_CLEAR is acted on (DL-170)
 
     def allows_payload(self) -> bool:
         return self.mode in SCIENCE_MODES
@@ -127,6 +136,41 @@ class Supervisor:
         risks: Mapping[str, float | None],
         forecast_enabled: bool,
         recovery_checks_ok: bool = True,
+        track_clear: bool = False,
+    ) -> None:
+        """One step. ``track_clear`` matters only with ``per_pass`` (DL-170)."""
+        acted, n = self.mode, len(self.history)
+        if self._alarm is not None:
+            self.mode, self._alarm = self._alarm, None
+        self._advance(
+            now_ns,
+            battery_fraction=battery_fraction,
+            critical_flags=critical_flags,
+            risks=risks,
+            forecast_enabled=forecast_enabled,
+            recovery_checks_ok=recovery_checks_ok,
+        )
+        if not self.settings.per_pass:
+            return
+        clear = self.mode in (PROTECTIVE, RECOVERY) and track_clear
+        if clear:
+            self._alarm, self.mode = self.mode, STORM_CLEAR
+        if clear or acted == STORM_CLEAR:  # the history names the modes acted on
+            steps = self.history[n:]
+            del self.history[n:]
+            if self.mode != acted:
+                why = steps[-1][3] if steps else "track_near_cutoff"
+                self.history.append((now_ns, acted, self.mode, "track_clear" if clear else why))
+
+    def _advance(
+        self,
+        now_ns: int,
+        *,
+        battery_fraction: float | None,
+        critical_flags: tuple[str, ...],
+        risks: Mapping[str, float | None],
+        forecast_enabled: bool,
+        recovery_checks_ok: bool,
     ) -> None:
         s = self.settings
         # What PROTECTIVE and RECOVERY need for release; SAFE does not look at it.

@@ -111,6 +111,8 @@ class _ScenarioBase(_Model):
         sv = d.get("supervisor")
         if isinstance(sv, dict) and sv.get("enabled") is True:
             sv.pop("enabled")  # DL-146: true = the recorded supervisor
+        if isinstance(sv, dict) and sv.get("per_pass", 0) is None:
+            sv.pop("per_pass")  # DL-170: absent = the recorded supervisor
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
@@ -733,6 +735,18 @@ class EnvironmentConfig(_Model):
         return self
 
 
+class PerPassConfig(_Model):
+    """Per-pass protection (DL-170): during a storm alarm the payload is off only near the
+    region protons can reach, from the own predicted track and the estimated cutoff."""
+
+    margin_deg: NonNegativeFloat = Field(
+        default=5.0, description="Added below the estimated invariant-latitude cutoff [deg]"
+    )
+    guard_s: NonNegativeFloat = Field(
+        default=120.0, description="Also protected this long before and after [s] (step grid)"
+    )
+
+
 class SupervisorConfig(_Model):
     """Protection supervisor guards (DL-054; PROVISIONAL)."""
 
@@ -740,6 +754,9 @@ class SupervisorConfig(_Model):
         default=True,
         description="False = H4 'without' arm (DL-146): the supervisor runs in shadow; its "
         "mode is logged but the payload, tasking and hand-ons see NOMINAL",
+    )
+    per_pass: PerPassConfig | None = Field(
+        default=None, description="Per-pass protection (DL-170); absent = the recorded supervisor"
     )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)
@@ -825,12 +842,26 @@ class NominalOperationsScenario(MissionScenarioBase):
             raise ValueError("agents.status_on_mode_change applies to rule_b4 only (DL-146)")
         if self.agents.provisional_hand_on:
             self._check_provisional_hand_on()
+        if self.supervisor.per_pass is not None:
+            self._check_per_pass(rp)
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")
         seconds_to_ns(self.network.delay_s, name="network.delay_s")
         seconds_to_ns(self.agents.status_lifetime_s, name="agents.status_lifetime_s")
         return self
+
+    def _check_per_pass(self, rp: StormReplayConfig | None) -> None:
+        """What per-pass protection (DL-170) was built and tested for."""
+        name, per_pass = "supervisor.per_pass", self.supervisor.per_pass
+        assert per_pass is not None
+        if rp is None or rp.access is None:
+            raise ValueError(f"{name} needs environment.replay.access (DL-170)")
+        if self.operations.algorithm == "rule_b4":  # it hands every task on at each exit
+            raise ValueError(f"{name} is not available for rule_b4 (DL-170)")
+        if self.agents.handover is not None:
+            raise ValueError(f"{name} cannot be combined with agents.handover (DL-170)")
+        self._require_on_grid(per_pass.guard_s, f"{name}.guard_s")
 
     def _check_provisional_hand_on(self) -> None:
         """What the provisional hand-on (DL-162) was built and tested for."""

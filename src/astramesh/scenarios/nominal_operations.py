@@ -240,6 +240,7 @@ def supervisor_settings(config: NominalOperationsScenario) -> SupervisorSettings
         watch_release_dwell_ns=seconds_to_ns(sv.watch_release_dwell_s),
         invalid_to_watch_ns=seconds_to_ns(sv.invalid_to_watch_s),
         recovery_min_dwell_ns=seconds_to_ns(sv.recovery_min_dwell_s),
+        per_pass=sv.per_pass is not None,
     )
 
 
@@ -403,7 +404,8 @@ def run_nominal_operations(
              ("hazard_s", "exposed_s", "protected_in_hazard_s", "protected_outside_hazard_s",
               "no_truth_s")}  # fmt: skip
     acc = rp.access if rp is not None else None
-    cutoff = track_max = in_access = None
+    cutoff = track_max = in_access = guard_max = None
+    per_pass = config.supervisor.per_pass
     if acc is not None and series is not None:  # DL-090 option A, values DL-091
         cutoff = CutoffModel(acc.quiet_cutoff_deg, acc.storm_slope_deg_per_nt, acc.max_shift_deg)
         lam = invariant_latitude_deg(geo.r_itrs, dipole_axis(decimal_year(config.time.epoch_utc)))
@@ -411,6 +413,12 @@ def run_nominal_operations(
         truth_cut = np.array([cutoff.cutoff_deg(series.sym_h_truth(epoch_unix_ns + int(t)))
                               for t in traj.t_ns])  # fmt: skip
         in_access = lam >= truth_cut[:, None]
+        if per_pass is not None:  # DL-170: own track from guard_s ago to guard_s ahead
+            g = seconds_to_ns(per_pass.guard_s) // step_ns
+            guard_max = forward_window_max(lam, g + 1)
+            guard_max[g:] = np.maximum(guard_max[g:], guard_max[: len(lam) - g])
+            for k in range(min(g, len(lam))):  # no track before the start
+                guard_max[k] = lam[: k + g + 1].max(axis=0)
         storm["in_access_s"] = {a: float(in_access[:, j].sum()) * step_s
                                 for j, a in enumerate(ids)}  # fmt: skip
     # unprotected hazard as intervals, with what the spacecraft saw when each began (DL-106)
@@ -465,10 +473,22 @@ def run_nominal_operations(
                         and track_max[k, j] < cutoff.cutoff_deg(series.indices(tu)[0])
                     ):
                         rad = 0.0  # own track stays below the cutoff over the horizon
+                    clear = bool(
+                        per_pass is not None
+                        and cutoff is not None
+                        and guard_max is not None
+                        and guard_max[k, j]
+                        < cutoff.cutoff_deg(series.indices(tu)[0]) - per_pass.margin_deg
+                    )
                     issued = series.issued_ns(tu)
                     agents[a].observe(
                         RiskForecast(
-                            t, rad, nav, orb, None if issued is None else issued - epoch_unix_ns
+                            t,
+                            rad,
+                            nav,
+                            orb,
+                            None if issued is None else issued - epoch_unix_ns,
+                            clear,
                         )
                     )
                 elif series is None and config.environment is not None:  # scheduled forecasts
@@ -758,7 +778,7 @@ def _shadow_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_ns: 
         modes = [NOMINAL, *[new for _, _, new, _ in hist]]
         acc = dict.fromkeys(MODES, 0.0)
         for (t0, t1), m in zip(itertools.pairwise(bounds), modes, strict=False):
-            acc[m] += (t1 - t0) / 1e9
+            acc[m] = acc.get(m, 0.0) + (t1 - t0) / 1e9
         time_s[a] = acc
     return {
         "shadow_time_in_mode_s": time_s,
@@ -781,7 +801,7 @@ def _protection_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_
         modes = [NOMINAL, *[new for _, _, new, _ in hist]]
         acc = dict.fromkeys(MODES, 0.0)
         for (t0, t1), m in zip(itertools.pairwise(bounds), modes, strict=False):
-            acc[m] += (t1 - t0) / 1e9
+            acc[m] = acc.get(m, 0.0) + (t1 - t0) / 1e9
         time_s[a] = acc
         transitions[a] = [{"t_s": t / 1e9, "from": o, "to": n, "reason": w} for t, o, n, w in hist]
     return {"time_in_mode_s": time_s, "transitions": transitions,

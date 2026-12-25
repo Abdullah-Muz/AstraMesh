@@ -376,6 +376,9 @@ class SpacecraftAgent:
             # a configured service that has delivered nothing is missing input, not no service
             forecast_enabled=self.settings.forecast_service or self._forecast is not None,
             recovery_checks_ok=self._recovery_checks_ok(now_ns),
+            track_clear=self._forecast is not None  # an old packet says nothing about now
+            and self._forecast.t_ns == now_ns
+            and self._forecast.track_clear,
         )
         if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
             for t, old, new, why in sup.history[self._sup_seen :]:

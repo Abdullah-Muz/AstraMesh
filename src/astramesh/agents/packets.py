@@ -161,6 +161,7 @@ class RiskForecast:
     navcomms: float | None
     orbital: float | None
     issued_ns: int | None = None  # when the inputs were issued (DL-090); None = unknown
+    track_clear: bool = False  # own track clear of the reach of protons at t_ns (DL-170)
 
     def __post_init__(self) -> None:
         for r in (self.radiation, self.navcomms, self.orbital):
