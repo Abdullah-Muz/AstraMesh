@@ -57,9 +57,17 @@ The [report](docs/REPORT.md) gives every result with its interval, the negative 
 
 Requires [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the locked dependencies.
 
+**Check a result yourself.** After the installation this takes about two minutes. It repeats six recorded 24 h runs, with and without the loss of a spacecraft, and compares every number with the published file. It downloads no measured data and installs only what the simulator uses (about 320 MB).
+
 ```bash
 git clone https://github.com/Abdullah-Muz/AstraMesh.git
 cd AstraMesh
+uv run --locked --no-default-groups python scripts/experiments/quick_check.py
+```
+
+**Everything else.** The full environment also has the test tools and the machine-learning benchmark, and takes about 1.5 GB.
+
+```bash
 uv sync --locked
 
 # Simulate 24 h of the formation and plot it
@@ -104,6 +112,10 @@ No raw data are stored here. `scripts/data/fetch_data.py` downloads each file an
 - **ESA OPS-SAT-AD** (telemetry): Ruszczak et al., The OPS-SAT benchmark for detecting anomalies in satellite telemetry, *Scientific Data* (2025), [doi:10.1038/s41597-025-05035-3](https://doi.org/10.1038/s41597-025-05035-3); dataset [doi:10.5281/zenodo.15108715](https://doi.org/10.5281/zenodo.15108715) (CC BY 4.0 and MIT).
 - **NASA OMNI** (geomagnetic and solar indices): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, [doi:10.48322/45bb-8792](https://doi.org/10.48322/45bb-8792), accessed 2026-11-04, 2026-11-05 and 2026-11-13; OMNI Hourly Data [Data set], NASA SPDF, [doi:10.48322/1shr-ht18](https://doi.org/10.48322/1shr-ht18), accessed 2026-11-10. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
 - **NOAA GOES-18** (proton flux): we acknowledge NOAA NCEI and the GOES-R SEISS instrument team for the SGPS proton data.
+
+## Citing
+
+To cite the software or its results, use "Cite this repository" on GitHub or [`CITATION.cff`](CITATION.cff). Name the version, because some storm results differ between releases ([changelog](CHANGELOG.md)). Please also cite the data sources above if you use the storm or telemetry results.
 
 ## License
 

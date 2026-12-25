@@ -5,10 +5,13 @@ Release versions of the AstraMesh software and results. The specification has it
 ## Unreleased
 
 - **Live storm watch** (DL-172, DL-173, `scripts/live/storm_watch.py`): a [public page](https://abdullah-muz.github.io/AstraMesh/), rebuilt about twice an hour, or one on your own computer. It runs the recorded protection rules on NOAA's live proton and magnetic data and shows whether the simulated spacecraft would be protecting themselves now. It can also replay a recorded storm. An illustration, not a result.
+- **Two-minute check for readers** (`scripts/experiments/quick_check.py`): repeats six recorded fault runs on your own computer and compares every value with the published file. The README also shows the smaller installation without the machine-learning packages.
 - **Protection only around the dangerous passes** (DL-170, DL-171, [`PASS_PROTECTION.md`](docs/results/PASS_PROTECTION.md); 78 runs on 13 storms): not better than the baseline by the rule fixed before the runs. With B3 + timeout it adds 0.013 of retention on seven new storms, with an interval that includes 0, and no unprotected hazard. New option `supervisor.per_pass`, off by default; existing configuration hashes are unchanged.
 - **Quick check of mixed orbits** (DL-169, [`ORBIT_MIX_CHECK.md`](docs/results/ORBIT_MIX_CHECK.md)): spacecraft at low inclination stay out of a storm, but taking over from the polar ones would add only about 1 point of retention in 100, and at most 4. The study was stopped there.
+- **Storm watch page clearer for first-time visitors:** the headline says that the satellites are simulated, a short explanation opens on request, the chart can be read with a screen reader and without colour, short periods get date labels on a phone, and the terms of the live data are stated. The [dataset registry](docs/DATASET_REGISTRY.md) now lists both live feeds.
 - **3D storm animation redrawn** (DL-168): coastlines and day side, spacecraft symbols, a cap coloured by the measured flux, and the flux and modes on a time axis. It now runs past the highest flux and reads the current trace. `make_globe.py --mp4` also writes a video.
 - **README rewritten** to about a third of its length: overview, key results, design, setup, scope, data credits and licences. Details it repeated are in the report, the specification and `docs/`.
+- **Citation file** (`CITATION.cff`), checked against the version and the changelog by a test. The package metadata no longer says "Pre-Alpha" and links the report, the changelog and the storm watch.
 - **CI time limit** raised from 15 to 25 minutes (DL-167): on a slow GitHub runner the tests alone took 13 – 15 minutes, so two runs were cancelled after every test had passed.
 
 ## v2.1.0 — 2026-12-24

@@ -111,6 +111,12 @@ def test_storm_missing_data_and_quiet() -> None:
     assert d["flux_now"] is None
 
 
+def test_every_headline_says_the_satellites_are_simulated() -> None:
+    html = w.TEMPLATE.read_text(encoding="utf-8")
+    headline = html.split("$('answer').textContent = ")[1].split("$('why')")[0]
+    assert headline.count("satellites") == headline.count("simulated satellites") == 5
+
+
 def test_page_embeds_data_safely() -> None:
     flux, _ = w.parse_protons(_protons([0.3] * 20))
     now = w.unix_ns("2026-12-20T02:00:00Z")

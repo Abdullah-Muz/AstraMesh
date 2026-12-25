@@ -14,18 +14,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23257de0'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23fbb315' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: light;
   --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink2: #666; --grid: #e7e7e7;
-  --axis: #c2c2c2; --border: rgba(11,11,11,.1); --series: #257de0; --good: #0aac23;
+  --axis: #c2c2c2; --border: rgba(11,11,11,.1); --series: #257de0; --link: #1c6fcd; --good: #0aac23;
   --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --land: #dcdcdc; --sea: #f3f5f7;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030;
-    --axis: #474747; --border: rgba(255,255,255,.1); --series: #338ced; --land: #3a3a3a;
+    --axis: #474747; --border: rgba(255,255,255,.1); --series: #338ced; --link: #338ced; --land: #3a3a3a;
     --sea: #121517;
   }
 }
@@ -37,7 +38,7 @@ h2 { font-size: 1.05rem; margin: 0 0 2px; }
 .answer { font-size: clamp(1.6rem, 4.2vw, 2.5rem); line-height: 1.2; font-weight: 650; margin: 6px 0 8px; text-wrap: balance; }
 .sub, .note { color: var(--ink2); margin: 0; }
 .note { font-size: .86rem; }
-a { color: var(--series); }
+a { color: var(--link); }
 .more { margin: 10px 0 0; }
 .banner { border: 1px solid var(--axis); background: var(--surface); padding: 10px 14px; margin: 14px 0 0; border-radius: 6px; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 26px; }
@@ -61,6 +62,11 @@ section { background: var(--surface); border: 1px solid var(--border); border-ra
 .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 8px 10px; font-size: .82rem; display: none; white-space: nowrap; z-index: 2; }
 .tip strong { font-size: .95rem; }
 details { margin-top: 12px; }
+.about { max-width: 62ch; }
+.about ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink2); }
+.about li { margin-bottom: 6px; }
+.scroll:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+.hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 summary { cursor: pointer; color: var(--ink2); font-size: .9rem; }
 .scroll { max-height: 300px; overflow: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
@@ -71,10 +77,17 @@ th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var
 <main>
 <h1>AstraMesh storm watch</h1>
 <p class="answer" id="answer"></p>
+<noscript><p class="banner">This page needs JavaScript to show the current state.</p></noscript>
 <p class="sub" id="why"></p>
 <p class="sub" id="made"></p>
 <div id="banners"></div>
 <p class="more" id="more"></p>
+<details class="about"><summary>New here? What this page shows</summary><ul>
+<li>Storms on the Sun can throw fast protons at Earth. They can disturb or damage satellite electronics.</li>
+<li>Earth’s magnetic field keeps most of them out, but not near the poles. The four simulated satellites cross the polar regions on every orbit.</li>
+<li>A satellite shuts down its instruments when the measured radiation reaches its limit and its path enters a polar region within the next hour. It starts again only after the danger has stayed away for a while, so it does not switch on and off all the time.</li>
+<li>Most days are quiet, and all four keep working. NOAA explains <a href="https://www.spaceweather.gov/noaa-scales-explanation">what storms of each level can do</a>.</li>
+</ul></details>
 <dl class="facts" id="facts"></dl>
 <section>
 <h2>The four simulated satellites</h2>
@@ -84,16 +97,17 @@ th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var
 <section>
 <h2>Radiation and shutdowns over time</h2>
 <p class="note">Solar protons above 10 MeV, in particles/(cm² s sr). Each gridline is ten times the one below. Times are UTC.</p>
-<div class="chart" id="chart" tabindex="0" role="img" aria-label="Measured radiation against each satellite's limit, with the state of each satellite below. Use the left and right arrow keys to read values."></div>
+<div class="chart" id="chart" tabindex="0" role="group" aria-label="Chart: measured radiation against each satellite's limit, with the state of each satellite below. Use the left and right arrow keys to read values."></div>
+<div class="hear" id="hear" role="status"></div>
 <div class="legend" id="legend"></div>
-<details><summary>Show the numbers, hour by hour</summary><div class="scroll"><table id="table"></table></div></details>
+<details><summary>Show the numbers, hour by hour</summary><div class="scroll" tabindex="0" role="region" aria-label="Radiation and state of each satellite, hour by hour"><table id="table"></table></div></details>
 </section>
 <section>
 <h2>Where storm radiation can reach</h2>
 <p class="note" id="mapnote"></p>
 <div class="chart" id="map"></div>
 </section>
-<p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the Kyoto Dst index, or NASA OMNI in a replay. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see NOAA. The limits are modelling choices, not those of a real instrument. <a href="https://github.com/Abdullah-Muz/AstraMesh">About the project</a></p>
+<p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the real-time Dst index of the <a href="https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/index.html">WDC for Geomagnetism, Kyoto</a>, which is for non-commercial use only. A replay uses GOES data and NASA OMNI. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see <a href="https://www.spaceweather.gov/">NOAA</a>. The limits are modelling choices, not those of a real instrument. <a href="https://github.com/Abdullah-Muz/AstraMesh">About the project</a></p>
 </main>
 <script>
 const D = /*DATA*/null;
@@ -138,10 +152,10 @@ function icon(m) {
 
 // Headline
 $('answer').textContent = nOff === 0
-  ? (cur.includes('STORM_WATCH') ? 'All four satellites are working, but on alert.' : 'All four satellites are working normally.')
-  : nOff === 4 ? 'All four satellites have shut down their instruments.'
-  : nOff === 1 ? 'One of the four satellites has shut down its instruments.'
-  : `${['', '', 'Two', 'Three'][nOff]} of the four satellites have shut down their instruments.`;
+  ? (cur.includes('STORM_WATCH') ? 'All four simulated satellites are working, but on alert.' : 'All four simulated satellites are working normally.')
+  : nOff === 4 ? 'All four simulated satellites have shut down their instruments.'
+  : nOff === 1 ? 'One of the four simulated satellites has shut down its instruments.'
+  : `${['', '', 'Two', 'Three'][nOff]} of the four simulated satellites have shut down their instruments.`;
 $('why').textContent = f == null
   ? 'There is no recent radiation measurement, so the satellites treat the risk as unknown.'
   : `Measured radiation is ${fmt(f)}. The satellites’ limits run from ${Math.min(...D.limits)} to ${Math.max(...D.limits)}.`;
@@ -192,6 +206,7 @@ D.limits.forEach((limit, j) => {
 for (const m in ST) {
   const s = h('span'), b = h('i');
   b.style.background = color(m);
+  if (!isOff(m)) b.style.height = '6px';
   s.append(b, document.createTextNode(ST[m][0]));
   $('legend').append(s);
 }
@@ -203,15 +218,16 @@ function drawChart() {
   const X = s => l + (s - t0) / (now - t0) * w;
   const lo = -1, hi = Math.max(3, Math.ceil(Math.log10(Math.max(D.peak || 1, 1))));
   const Y = v => top + H - (Math.log10(Math.max(v, .1)) - lo) / (hi - lo) * H;
-  const svg = el('svg', {viewBox: `0 0 ${W} ${T + row * 4}`});
+  const svg = el('svg', {viewBox: `0 0 ${W} ${T + row * 4}`, 'aria-hidden': 'true'});
   for (let e = lo; e <= hi; e++) {
     const v = 10 ** e;
     svg.append(el('line', {x1: l, x2: l + w, y1: Y(v), y2: Y(v), stroke: e === lo ? 'var(--axis)' : 'var(--grid)'}),
       el('text', {x: l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, v.toLocaleString('en')));
   }
+  const every = Math.ceil(46 / (day / (now - t0) * w));
   let n = 0;
   for (let s = Math.ceil(t0 / day) * day; s < now; s += day, n++) {
-    if (n % (small ? 2 : 1) || X(s) > l + w - 16) continue;
+    if (n % every || X(s) > l + w - 16) continue;
     svg.append(el('line', {x1: X(s), x2: X(s), y1: top + H, y2: top + H + 5, stroke: 'var(--axis)'}),
       el('text', {x: X(s), y: top + H + 19, 'text-anchor': 'middle'}, new Date(s * 1000).toLocaleDateString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'short'})));
   }
@@ -232,7 +248,8 @@ function drawChart() {
     svg.append(el('text', {x: l - 8, y: y + 12, 'text-anchor': 'end'}, 'Sat ' + (j + 1)));
     m.forEach(([s, k], i) => {
       const e = i + 1 < m.length ? m[i + 1][0] : now;
-      svg.append(el('rect', {x: X(s), y, width: Math.max(.5, X(e) - X(s)), height: row - 6, fill: color(k)}));
+      const thin = isOff(k) ? 0 : 4;  // full height only when shut down, so the strips do not rely on colour
+      svg.append(el('rect', {x: X(s), y: y + thin, width: Math.max(.5, X(e) - X(s)), height: row - 6 - 2 * thin, fill: color(k)}));
     });
   });
   const cross = el('line', {y1: top, y2: T + row * 4 - 6, stroke: 'var(--ink)', visibility: 'hidden'}), tip = h('div', 'tip');
@@ -261,10 +278,11 @@ function drawChart() {
     show(s - pts[a][0] <= pts[b][0] - s ? a : b);
   };
   box.onpointerleave = box.onblur = hide;
-  box.onfocus = () => show(at);
+  const say = i => { show(i); $('hear').textContent = 'Radiation ' + [...tip.children].map(c => c.textContent).join(', '); };
+  box.onfocus = () => say(at);
   box.onkeydown = e => {
     const k = {ArrowLeft: -12, ArrowRight: 12}[e.key];
-    if (k) { e.preventDefault(); show(at + k); }
+    if (k) { e.preventDefault(); say(at + k); }
   };
 }
 

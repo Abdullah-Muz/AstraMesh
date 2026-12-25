@@ -1,0 +1,31 @@
+# GitHub shows this as "Cite this repository". Checked by tests/unit/test_citation.py.
+cff-version: 1.2.0
+message: "If you use AstraMesh, its results or its figures, please cite it as below."
+type: software
+title: "AstraMesh: decentralized science operations and storm protection for a simulated four-spacecraft formation"
+abstract: >-
+  AstraMesh is a research simulator. Four simulated spacecraft in low Earth orbit share out
+  ionospheric observations over an imperfect radio network without a central controller, detect
+  faults in each other, and protect their instruments during solar storms replayed from measured
+  GOES proton flux and OMNI geomagnetic data. It compares static, centralized, auction, consensus
+  (CBBA) and rule-based planners. Everything about the spacecraft is simulated; it is not flight
+  software and claims no novel algorithm.
+authors:
+  - given-names: Abdullah
+    family-names: Muzher
+    # orcid: "https://orcid.org/...."  # OWNER: add if you have one
+    # affiliation: "...."              # OWNER: add if you want one shown
+version: 2.1.0
+date-released: 2026-12-24
+# doi: "10.5281/zenodo...."            # OWNER: after the first archived release
+license: MIT
+repository-code: "https://github.com/Abdullah-Muz/AstraMesh"
+keywords:
+  - spacecraft autonomy
+  - satellite formation
+  - multi-agent systems
+  - decentralized task allocation
+  - CBBA
+  - space weather
+  - solar proton event
+  - simulation

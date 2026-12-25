@@ -1,6 +1,6 @@
 # Literature verification pack
 
-> **Status:** prepared 2026-11-16 for owner verification (DL-132, approved 2026-11-16). **Verified 2026-11-16 (DL-133):** the owner approved every check, V1 – V29 and M1 – M20 ("all approved"); V29 was accepted as worded, without a repeat search. Before that, every literature row in [`LITERATURE_REVIEW.md`](../LITERATURE_REVIEW.md) was an assistant draft that the owner had not verified, carried since DL-049. This pack lists the claims that AstraMesh actually relies on, each with the place in the source to check, so they can be verified without re-reading every paper. It adds no new readings. **Part 4 (added 2026-12-22)** adds checks V30 – V50 and M21 – M43 from new readings (R07, Priorities B–D, and rechecks of P01 and P21). Part 4 is an assistant draft and has not been verified.
+> **Status:** prepared 2026-11-16 for owner verification (DL-132, approved 2026-11-16). **Verified 2026-11-16 (DL-133):** the owner approved every check, V1 – V29 and M1 – M20 ("all approved"); V29 was accepted as worded, without a repeat search. Before that, every literature row in [`LITERATURE_REVIEW.md`](../LITERATURE_REVIEW.md) was an assistant draft that the owner had not verified, carried since DL-049. This pack lists the claims that AstraMesh actually relies on, each with the place in the source to check, so they can be verified without re-reading every paper. It adds no new readings. **Part 4 (added 2026-12-22)** adds checks V30 – V50 and M21 – M43 from new readings (R07, Priorities B–D, and rechecks of P01 and P21). Part 4 is an assistant draft and has not been verified. **Part 5 (added 2026-12-25)** adds checks V51 – V53 and M44 – M45 (R10 and R11), also an unverified draft.
 
 ## How to use it
 
@@ -19,6 +19,7 @@
 - **Part 2** covers claims made in the released report (§7).
 - **Part 3** is the bibliographic metadata, which the spec requires before any row enters `references.bib`.
 - **Part 4** (2026-12-22, pending) adds claims and metadata for the items read after v2.0.x.
+- **Part 5** (2026-12-25, pending) adds two papers on onboard radiation detection (MEDOS).
 
 The remaining analysis cells in `LITERATURE_REVIEW.md` are not listed here. They stay drafts unless you read the full per-item reports.
 
@@ -219,3 +220,18 @@ What follows from the outcomes is proposed in DL-132:
 8. **P02 vs P19 label clash (V49):** "NSS-Random" means different things in the two papers.
 9. **D03 F0.5 (V43):** the printed F0.5 values do not follow from the printed precision and recall.
 10. **R07 (V31):** read in full; it is not a G3 method, so the G3 gap statement (V29) stands. This is one more paper read, not a new search.
+
+## Part 5, added 2026-12-25 (MEDOS: R10, R11)
+
+> **Status:** draft, 2026-12-25. **Owner verification pending for every check in this part.** Both sources are open; no local copy is stored.
+
+| Check | Source, location | Claim as drafted | Where it bears | Outcome |
+|---|---|---|---|---|
+| V51 | R10 (NTRS preprint), pp. 3, 9–11 | MEDOS decides on board, from the spacecraft's own particle counts, that it is in a radiation belt, with a conservative and a risk-tolerant trigger. Use in "a fleet of satellites" is named as a possibility; no coordination method or result is given. | `LITERATURE_REVIEW.md` Finding 10; REPORT §7 if added | |
+| V52 | R11, pp. 1, 4 | It ran in flight on one spacecraft, MMS2, in March 2025 for "Three successive orbits" and detected the peak of the radiation belts on all three. Detection sent a notification. | Finding 10; REPORT §7 if added | |
+| V53 | R10 and R11, whole papers | Neither treats solar proton events, coordination between spacecraft, or the science lost to protection. The G3 gap statement (V29) therefore stands. | V29; REPORT §7 Gap | |
+
+| Check | ID | Title as recorded | Authors | Venue, year | Outcome |
+|---|---|---|---|---|---|
+| M44 | R10 | Module for Event-Driven Operations on Spacecraft (MEDOS) | Barrie, Bengtson, Greenlee, Patton, Kinney, Wood, Klar, Bjella, Stone, Yu | *J. Spacecraft Rockets* 63(6):1937–1946, November 2026; doi:10.2514/1.a36420 | |
+| M45 | R11 | The Module for Event Driven Operations on Spacecraft (MEDOS) – Initial Flight Results | Barrie, Bengtson, Wood, Bjella, Greenlee, Kinney, Patton, Stone, Piquette, Klar | SpaceOps 2025, Montreal, 26–30 May 2025, ID 602 | |

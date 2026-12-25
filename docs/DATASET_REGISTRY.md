@@ -364,6 +364,17 @@ intended_experiment: "Cutoff shift and disturbance inputs for the test storms of
 partitions: "Test only"
 ```
 
+### Live feeds of the storm watch (added 2026-12-25)
+
+`scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. The public page shows their values. Terms read on 2026-12-25:
+
+| Feed | Provider | Terms |
+|---|---|---|
+| `json/goes/primary/integral-protons-7-day.json`: GOES protons ≥ 10 MeV, 5 min | NOAA SWPC, part of the National Weather Service | NWS [disclaimer](https://www.weather.gov/disclaimer): "in the public domain, unless specifically noted otherwise"; do not claim it as your own, imply an endorsement, or change its content and present it as official |
+| `products/kyoto-dst.json`: real-time (quicklook) Dst, 1 h | World Data Center for Geomagnetism, Kyoto, passed on by NOAA SWPC | WDC Kyoto [real-time page](https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/index.html): "These data are only for non-commercial purpose", for monitoring, diagnostics and forecasting. [General rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html): acknowledge the data suppliers and the WDC; for real-time data, "please contact our staff" "before using those in publications and presentations". Index: doi:10.17593/14515-74000 |
+
+**Open for the owner:** whether the public page or a talk that shows it counts as a "presentation" is not settled here. One e-mail to the WDC would settle it. The March 2024 replay uses OMNI's SYM-H and not this feed.
+
 ### DS-03, DS-04, DS-05
 
 Not yet started. GloTEC and COSMIC-2 are left out of Phase 4 (DL-071, approved 2026-11-09): GloTEC cannot cover May 2024 and the COSMIC-2 licence is unverified. Source URLs are listed in spec §8.1. Specific cautions recorded there:
@@ -409,7 +420,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`figures/`](figures/README.md) F1, F9, F11; [`media/`](media/README.md) MP4, PNG and GIF | DS-07 – DS-09 | plots, video and animation of measured flux and SYM-H | `scripts/figures/make_figures.py`, `scripts/figures/make_demo.py` (design DL-125, code DL-126, recorded DL-127), `scripts/figures/make_globe.py` | not hashed (not byte-reproducible) | OMNI, GOES |
 
 **Notes:**
-- **Map outline, not a dataset of the study:** `scripts/figures/ne_110m_land.json` holds the Natural Earth 1:110m land polygons (v5.1.2, public domain, rounded to 0.01°; the SHA-256 of the source is in the file). Only the 3D animation uses it.
+- **Map outline, not a dataset of the study:** `scripts/figures/ne_110m_land.json` holds the Natural Earth 1:110m land polygons (v5.1.2, public domain, rounded to 0.01°; the SHA-256 of the source is in the file). The 3D animation and the storm watch page use it.
 - `negative_results.json` holds no measured values, so it is not listed.
 - **DS-10** (OMNI2 hourly, F10.7 and ap) has no committed derived file. Its citation is the OMNI Hourly Data DOI (doi:10.48322/1shr-ht18), confirmed 2026-11-17 (DL-140); until then its record said "As DS-06", which pointed to the 1-min data DOI.
 - Every row's decision entry and script were checked against `DECISION_LOG.md` and `scripts/` on 2026-11-16 (DL-136).
