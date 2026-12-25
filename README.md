@@ -70,6 +70,9 @@ uv run astramesh run configs/experiments/nominal_ops_b3_24h.yaml --out results/o
 # Run the tests, and redraw the report figures from the committed results
 uv run pytest
 uv run python scripts/figures/make_figures.py
+
+# Would the satellites be protecting themselves now? Live NOAA data, at http://localhost:8765
+uv run python scripts/live/storm_watch.py --serve
 ```
 
 Every run writes its events, summary and resolved configuration, with a manifest of the commit, seeds and file hashes. Each [results page](docs/results/) names the script that reproduces it; see the [experiment protocol](docs/EXPERIMENT_PROTOCOL.md).
@@ -80,7 +83,7 @@ Every run writes its events, summary and resolved configuration, with a manifest
 |---|---|
 | [`src/astramesh/`](src/astramesh/) | Simulator: dynamics, agents, planners, network, faults and protection |
 | [`configs/`](configs/) | Scenario files and the derived storm series |
-| [`scripts/`](scripts/) | Experiments, data download and figures |
+| [`scripts/`](scripts/) | Experiments, data download, figures and the live storm watch |
 | [`tests/`](tests/) | Unit, integration, regression and physics-validation tests |
 | [`docs/`](docs/) | Report, results, [decision log](docs/DECISION_LOG.md), [roadmap](docs/ROADMAP.md) and [dataset registry](docs/DATASET_REGISTRY.md) |
 | [`tools/basilisk/`](tools/basilisk/) | Separate environment for the Basilisk cross-check |

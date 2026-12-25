@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--REFRESH-->
+<title>AstraMesh storm watch</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink2: #666; --grid: #e7e7e7;
+  --axis: #c2c2c2; --border: rgba(11,11,11,.1); --series: #257de0; --good: #0aac23;
+  --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --land: #dcdcdc; --sea: #f3f5f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030;
+    --axis: #474747; --border: rgba(255,255,255,.1); --series: #338ced; --land: #3a3a3a;
+    --sea: #121517;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 1rem; font-weight: 600; margin: 0; color: var(--ink2); }
+h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.answer { font-size: clamp(1.6rem, 4.2vw, 2.5rem); line-height: 1.2; font-weight: 650; margin: 6px 0 8px; text-wrap: balance; }
+.sub, .note { color: var(--ink2); margin: 0; }
+.note { font-size: .86rem; }
+.banner { border: 1px solid var(--axis); background: var(--surface); padding: 10px 14px; margin: 14px 0 0; border-radius: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 26px; }
+.facts dt { color: var(--ink2); font-size: .86rem; }
+.facts dd { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.facts small { display: block; font-size: .82rem; font-weight: 400; color: var(--ink2); }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 16px; }
+.sats { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 18px; margin-top: 14px; }
+.sat b { display: block; }
+.state { display: flex; gap: 8px; align-items: center; font-weight: 600; margin: 2px 0 8px; }
+.ico { width: 18px; height: 18px; flex: none; }
+.meter { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-bottom: 4px; }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--series); }
+.chart { position: relative; margin-top: 10px; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart svg text { fill: var(--ink2); font-size: 12px; }
+.chart:focus-visible { outline: 2px solid var(--series); outline-offset: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .86rem; color: var(--ink2); margin-top: 8px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 8px 10px; font-size: .82rem; display: none; white-space: nowrap; z-index: 2; }
+.tip strong { font-size: .95rem; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--ink2); font-size: .9rem; }
+.scroll { max-height: 300px; overflow: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>AstraMesh storm watch</h1>
+<p class="answer" id="answer"></p>
+<p class="sub" id="why"></p>
+<div id="banners"></div>
+<dl class="facts" id="facts"></dl>
+<section>
+<h2>The four simulated satellites</h2>
+<p class="note">Each has its own radiation limit. The bar shows how close the measured radiation is to it.</p>
+<div class="sats" id="sats"></div>
+</section>
+<section>
+<h2>Radiation and shutdowns over time</h2>
+<p class="note">Solar protons above 10 MeV, in particles/(cm² s sr). Each gridline is ten times the one below. Times are UTC.</p>
+<div class="chart" id="chart" tabindex="0" role="img" aria-label="Measured radiation against each satellite's limit, with the state of each satellite below. Use the left and right arrow keys to read values."></div>
+<div class="legend" id="legend"></div>
+<details><summary>Show the numbers, hour by hour</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+<section>
+<h2>Where storm radiation can reach</h2>
+<p class="note" id="mapnote"></p>
+<div class="chart" id="map"></div>
+</section>
+<p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the Kyoto Dst index, or NASA OMNI in a replay. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see NOAA. The limits are modelling choices, not those of a real instrument.</p>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (n, a = {}, t) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', n);
+  for (const k in a) e.setAttribute(k, a[k]);
+  if (t != null) e.textContent = t;
+  return e;
+};
+const h = (n, c, t) => {
+  const e = document.createElement(n);
+  if (c) e.className = c;
+  if (t != null) e.textContent = t;
+  return e;
+};
+const ST = {
+  NOMINAL: ['Working', 'good'], STORM_WATCH: ['Working, on alert', 'warning'],
+  RECOVERY: ['Checking before restart', 'serious'], PROTECTIVE: ['Shut down', 'critical'],
+};
+const color = m => `var(--${ST[m][1]})`;
+const isOff = m => m === 'PROTECTIVE' || m === 'RECOVERY';
+const fmt = x => x == null ? 'no data' : x >= 10 ? Math.round(x).toLocaleString('en') : x.toFixed(1);
+const when = s => new Date(s * 1000).toLocaleString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' UTC';
+const now = Date.parse(D.now) / 1000, f = D.flux_now;
+const cur = D.modes.map(m => m[m.length - 1][1]);
+const nOff = cur.filter(isOff).length;
+const modeAt = (j, s) => {
+  let r = D.modes[j][0][1];
+  for (const [t, m] of D.modes[j]) { if (t <= s) r = m; else break; }
+  return r;
+};
+function icon(m) {
+  const s = el('svg', {viewBox: '0 0 18 18', class: 'ico', 'aria-hidden': 'true'}), c = color(m);
+  const stroke = (d, col, w) => el('path', {d, fill: 'none', stroke: col, 'stroke-width': w});
+  if (m === 'NOMINAL') s.append(el('circle', {cx: 9, cy: 9, r: 9, fill: c}), stroke('M5 9.5l2.8 2.8L13 6.5', '#fff', 2));
+  else if (m === 'STORM_WATCH') s.append(el('path', {d: 'M9 1l8.5 15.5H.5z', fill: c}), stroke('M9 6.5v5M9 13v1.6', '#0b0b0b', 1.8));
+  else if (m === 'RECOVERY') s.append(el('circle', {cx: 9, cy: 9, r: 9, fill: c}), stroke('M9 4.5V9l3 2', '#0b0b0b', 1.8));
+  else s.append(el('rect', {width: 18, height: 18, rx: 4, fill: c}), stroke('M6 5v8M12 5v8', '#fff', 2.6));
+  return s;
+}
+
+// Headline
+$('answer').textContent = nOff === 0
+  ? (cur.includes('STORM_WATCH') ? 'All four satellites are working, but on alert.' : 'All four satellites are working normally.')
+  : nOff === 4 ? 'All four satellites have shut down their instruments.'
+  : nOff === 1 ? 'One of the four satellites has shut down its instruments.'
+  : `${['', '', 'Two', 'Three'][nOff]} of the four satellites have shut down their instruments.`;
+$('why').textContent = f == null
+  ? 'There is no recent radiation measurement, so the satellites treat the risk as unknown.'
+  : `Measured radiation is ${fmt(f)}. The satellites’ limits run from ${Math.min(...D.limits)} to ${Math.max(...D.limits)}.`;
+const banner = t => $('banners').append(h('p', 'banner', t));
+if (D.replay) banner(`Replay of a past storm, as it stood on ${when(now).replace(',', ` ${new Date(now * 1000).getUTCFullYear()},`)}. This is not live.`);
+else {
+  const age = Math.round((Date.now() / 1000 - now) / 60);
+  if (age > 15) banner(`This page was made ${age < 120 ? age + ' minutes' : Math.round(age / 60) + ' hours'} ago and no longer shows the current state.`);
+  if (D.candidate) banner(`Radiation reached ${fmt(D.peak)} in this period. That is strong enough to be a possible new test storm for AstraMesh.`);
+}
+
+// Key facts
+const scale = [[1e5, 'S5, extreme'], [1e4, 'S4, severe'], [1e3, 'S3, strong'], [100, 'S2, moderate'], [10, 'S1, minor']];
+const level = f == null ? 'Unknown' : (scale.find(s => f >= s[0]) || [0, 'None'])[1];
+for (const [name, value, more] of [
+  ['Radiation now', fmt(f), 'particles/(cm² s sr)'],
+  ['NOAA radiation storm level', level, 'S1 starts at 10'],
+  ['Magnetic disturbance', D.dst_now == null ? 'no data' : D.dst_now.toFixed(0).replace('-', '−') + ' nT', 'a storm is below −50 nT'],
+  ['Highest in this period', fmt(D.peak), 'particles/(cm² s sr)'],
+  ['Latest measurement', D.last_record ? when(Date.parse(D.last_record) / 1000) : 'none', D.source],
+]) {
+  const d = h('div'), v = h('dd', null, value);
+  v.append(h('small', null, more));
+  d.append(h('dt', null, name), v);
+  $('facts').append(d);
+}
+
+// Satellites
+D.limits.forEach((limit, j) => {
+  const d = h('div', 'sat'), s = h('div', 'state'), m = h('div', 'meter'), i = h('i'), p = f == null ? 0 : f / limit;
+  s.append(icon(cur[j]), document.createTextNode(ST[cur[j]][0]));
+  i.style.width = Math.min(100, p * 100) + '%';
+  m.append(i);
+  const share = f == null ? 'no current value' : p < .01 ? 'now under 1% of it' : `now ${Math.round(p * 100).toLocaleString('en')}% of it`;
+  d.append(h('b', null, 'Satellite ' + (j + 1)), s, m, h('p', 'note', `Limit ${limit}, ${share}`));
+  $('sats').append(d);
+});
+
+// Radiation chart with the state of each satellite on the same time axis
+for (const m in ST) {
+  const s = h('span'), b = h('i');
+  b.style.background = color(m);
+  s.append(b, document.createTextNode(ST[m][0]));
+  $('legend').append(s);
+}
+function drawChart() {
+  const box = $('chart');
+  box.replaceChildren();
+  const W = Math.max(300, box.clientWidth), small = W < 560, l = 50, r = small ? 34 : 128, H = 260, row = 20, top = 10;
+  const T = top + H + 34, w = W - l - r, t0 = D.modes[0][0][0], day = 86400;
+  const X = s => l + (s - t0) / (now - t0) * w;
+  const lo = -1, hi = Math.max(3, Math.ceil(Math.log10(Math.max(D.peak || 1, 1))));
+  const Y = v => top + H - (Math.log10(Math.max(v, .1)) - lo) / (hi - lo) * H;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${T + row * 4}`});
+  for (let e = lo; e <= hi; e++) {
+    const v = 10 ** e;
+    svg.append(el('line', {x1: l, x2: l + w, y1: Y(v), y2: Y(v), stroke: e === lo ? 'var(--axis)' : 'var(--grid)'}),
+      el('text', {x: l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, v.toLocaleString('en')));
+  }
+  let n = 0;
+  for (let s = Math.ceil(t0 / day) * day; s < now; s += day, n++) {
+    if (n % (small ? 2 : 1) || X(s) > l + w - 16) continue;
+    svg.append(el('line', {x1: X(s), x2: X(s), y1: top + H, y2: top + H + 5, stroke: 'var(--axis)'}),
+      el('text', {x: X(s), y: top + H + 19, 'text-anchor': 'middle'}, new Date(s * 1000).toLocaleDateString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'short'})));
+  }
+  for (const L of new Set(D.limits)) {
+    const who = D.limits.map((x, i) => x === L ? i + 1 : 0).filter(Boolean).join(', ');
+    svg.append(el('line', {x1: l, x2: l + w, y1: Y(L), y2: Y(L), stroke: 'var(--ink2)', 'stroke-dasharray': '5 4'}),
+      el('text', {x: l + w + 6, y: Y(L) + 4}, small ? L : `Limit ${L} (sat ${who})`));
+  }
+  let p = '', pen = false;
+  for (const [s, v] of D.flux) {
+    if (v == null || s < t0) { pen = false; continue; }
+    p += (pen ? 'L' : 'M') + X(s).toFixed(1) + ' ' + Y(v).toFixed(1);
+    pen = true;
+  }
+  svg.append(el('path', {d: p, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-linejoin': 'round'}));
+  D.modes.forEach((m, j) => {
+    const y = T + j * row;
+    svg.append(el('text', {x: l - 8, y: y + 12, 'text-anchor': 'end'}, 'Sat ' + (j + 1)));
+    m.forEach(([s, k], i) => {
+      const e = i + 1 < m.length ? m[i + 1][0] : now;
+      svg.append(el('rect', {x: X(s), y, width: Math.max(.5, X(e) - X(s)), height: row - 6, fill: color(k)}));
+    });
+  });
+  const cross = el('line', {y1: top, y2: T + row * 4 - 6, stroke: 'var(--ink)', visibility: 'hidden'}), tip = h('div', 'tip');
+  svg.append(cross);
+  box.append(svg, tip);
+  const pts = D.flux.filter(q => q[0] >= t0);
+  if (!pts.length) return;
+  let at = pts.length - 1;
+  const show = i => {
+    at = Math.max(0, Math.min(pts.length - 1, i));
+    const [s, v] = pts[at], x = X(s);
+    cross.setAttribute('x1', x);
+    cross.setAttribute('x2', x);
+    cross.setAttribute('visibility', 'visible');
+    tip.replaceChildren(h('strong', null, fmt(v)), h('div', null, when(s)));
+    D.limits.forEach((_, j) => tip.append(h('div', null, `Satellite ${j + 1}: ${ST[modeAt(j, s)][0].toLowerCase()}`)));
+    tip.style.display = 'block';
+    tip.style.left = Math.max(0, x + tip.offsetWidth + 14 > W ? x - tip.offsetWidth - 10 : x + 10) + 'px';
+    tip.style.top = '14px';
+  };
+  const hide = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); };
+  box.onpointermove = e => {
+    const s = t0 + (e.clientX - box.getBoundingClientRect().left - l) / w * (now - t0);
+    let a = 0, b = pts.length - 1;
+    while (b - a > 1) { const c = (a + b) >> 1; if (pts[c][0] <= s) a = c; else b = c; }
+    show(s - pts[a][0] <= pts[b][0] - s ? a : b);
+  };
+  box.onpointerleave = box.onblur = hide;
+  box.onfocus = () => show(at);
+  box.onkeydown = e => {
+    const k = {ArrowLeft: -12, ArrowRight: 12}[e.key];
+    if (k) { e.preventDefault(); show(at + k); }
+  };
+}
+
+// The same numbers as a table
+{
+  const t = $('table'), add = (cells, tag) => { const r = h('tr'); cells.forEach(c => r.append(h(tag, null, c))); t.append(r); };
+  add(['Time', 'Radiation', ...D.limits.map((_, j) => 'Satellite ' + (j + 1))], 'th');
+  for (let i = D.flux.length - 1; i >= 0; i -= 12) {
+    const [s, v] = D.flux[i];
+    add([when(s), fmt(v), ...D.limits.map((_, j) => ST[modeAt(j, s)][0])], 'td');
+  }
+}
+
+// Map
+{
+  const active = f != null && f >= Math.min(...D.limits), c = active ? 'var(--critical)' : 'var(--ink2)';
+  const x = a => (a + 180) * 2, y = a => (90 - a) * 2;
+  const path = q => q.map((k, i) => (i ? 'L' : 'M') + x(k[0]).toFixed(1) + ' ' + y(k[1]).toFixed(1)).join('');
+  const svg = el('svg', {viewBox: '0 0 720 360', role: 'img', 'aria-label': 'World map with the two polar regions storm protons can reach and the path of the satellites over the next hour'});
+  svg.append(el('rect', {width: 720, height: 360, fill: 'var(--sea)'}), el('path', {d: D.land.map(q => path(q) + 'Z').join(''), fill: 'var(--land)'}));
+  for (const [k, pole] of [['north', 90], ['south', -90]]) {
+    svg.append(el('path', {d: path(D.zone[k]) + `L720 ${y(pole)}L0 ${y(pole)}Z`, fill: c, 'fill-opacity': active ? .3 : .14}),
+      el('path', {d: path(D.zone[k]), fill: 'none', stroke: c, 'stroke-width': 1.5}));
+  }
+  let d = '';
+  D.track.forEach((q, i) => {
+    d += (i === 0 || Math.abs(q[0] - D.track[i - 1][0]) > 180 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1);
+  });
+  const q = D.track[0];
+  svg.append(el('path', {d, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round'}),
+    el('circle', {cx: x(q[0]), cy: y(q[1]), r: 7, fill: 'var(--series)', stroke: 'var(--surface)', 'stroke-width': 2}));
+  $('map').append(svg);
+  $('mapnote').textContent = (active
+    ? 'In the red regions, storm protons can reach the satellites’ height.'
+    : 'Radiation is below every limit. In a storm, protons could reach the satellites’ height in the grey regions.')
+    + ' The blue dot is the group of four, flying 20 km apart. The dotted line is their path over the next hour.';
+}
+drawChart();
+let timer;
+addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(drawChart, 120); });
+</script>
+</body>
+</html>
