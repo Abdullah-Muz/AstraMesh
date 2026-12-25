@@ -115,7 +115,10 @@ def fetch() -> None:
 
 
 def read(path: Path) -> dict[str, Floats]:
-    """One day of one satellite: Unix time [s], position [deg] and count rates [1/s]."""
+    """One day of one satellite: Unix time [s], position [deg] and count rates [1/s]. A few files
+    of the archive are empty; they give no samples."""
+    if path.stat().st_size == 0:
+        return {k: np.zeros(0) for k in ("t", "lat", "lon", "p6", "p7", "p8")}
     with path.open() as f:
         names = f.readline().split()
         a = np.loadtxt(f, ndmin=2)

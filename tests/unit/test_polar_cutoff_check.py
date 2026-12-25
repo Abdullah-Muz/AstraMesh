@@ -86,3 +86,8 @@ def test_cleared_is_the_rule_as_flown() -> None:
     assert lam[last + 8] < 60.2 <= lam[last + 9]  # 8 samples cover the 120 s guard
     t[100:] += 600
     assert not p.cleared(t, lam, np.full(200, 65.2), 5.0)[95:105].any()  # a gap in the track
+
+
+def test_an_empty_file_gives_no_samples(tmp_path: Path) -> None:
+    (tmp_path / "poes_n18_20061216.txt").touch()
+    assert all(len(v) == 0 for v in p.read(tmp_path / "poes_n18_20061216.txt").values())
