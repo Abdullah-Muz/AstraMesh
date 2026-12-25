@@ -110,7 +110,9 @@ th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var
 <p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the real-time Dst index of the <a href="https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/index.html">WDC for Geomagnetism, Kyoto</a>, which is for non-commercial use only. A replay uses GOES data and NASA OMNI. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see <a href="https://www.spaceweather.gov/">NOAA</a>. The limits are modelling choices, not those of a real instrument. <a href="https://github.com/Abdullah-Muz/AstraMesh">About the project</a></p>
 </main>
 <script>
-const D = /*DATA*/null;
+/*RULES*/
+const FIRST = /*DATA*/null, MODEL = /*MODEL*/null;
+let D = FIRST, now, f, cur, nOff;
 const $ = id => document.getElementById(id);
 const el = (n, a = {}, t) => {
   const e = document.createElementNS('http://www.w3.org/2000/svg', n);
@@ -132,9 +134,6 @@ const color = m => `var(--${ST[m][1]})`;
 const isOff = m => m === 'PROTECTIVE' || m === 'RECOVERY';
 const fmt = x => x == null ? 'no data' : x >= 10 ? Math.round(x).toLocaleString('en') : x.toFixed(1);
 const when = s => new Date(s * 1000).toLocaleString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' UTC';
-const now = Date.parse(D.now) / 1000, f = D.flux_now;
-const cur = D.modes.map(m => m[m.length - 1][1]);
-const nOff = cur.filter(isOff).length;
 const modeAt = (j, s) => {
   let r = D.modes[j][0][1];
   for (const [t, m] of D.modes[j]) { if (t <= s) r = m; else break; }
@@ -150,6 +149,13 @@ function icon(m) {
   return s;
 }
 
+function render(failed) {
+now = Date.parse(D.now) / 1000;
+f = D.flux_now;
+cur = D.modes.map(m => m[m.length - 1][1]);
+nOff = cur.filter(isOff).length;
+for (const id of ['banners', 'made', 'more', 'facts', 'sats', 'legend', 'table', 'map']) $(id).replaceChildren();
+
 // Headline
 $('answer').textContent = nOff === 0
   ? (cur.includes('STORM_WATCH') ? 'All four simulated satellites are working, but on alert.' : 'All four simulated satellites are working normally.')
@@ -164,8 +170,12 @@ if (D.replay) banner(`Replay of a past storm, as it stood on ${when(now).replace
 else {
   const age = Math.round((Date.now() / 1000 - now) / 60);
   const ago = age < 2 ? 'just now' : age < 120 ? age + ' minutes ago' : Math.round(age / 60) + ' hours ago';
-  if (age > D.stale_min) banner(`This page was last updated ${ago} and may no longer show the current state.`);
-  else $('made').textContent = `Updated ${ago}.`;
+  if (failed) {
+    if (age > D.stale_min) $('answer').textContent = 'The current state is unknown.';
+    banner(`NOAA’s data could not be loaded just now. What you see is the state from ${ago}.`);
+  }
+  else if (age > D.stale_min) banner(`This page was last updated ${ago} and may no longer show the current state.`);
+  else $('made').textContent = MODEL ? `Updated ${ago}, directly from NOAA.` : `Updated ${ago}.`;
   if (D.candidate) banner(`Radiation reached ${fmt(D.peak)} in this period. That is strong enough to be a possible new test storm for AstraMesh.`);
 }
 
@@ -210,6 +220,44 @@ for (const m in ST) {
   s.append(b, document.createTextNode(ST[m][0]));
   $('legend').append(s);
 }
+
+// The same numbers as a table
+{
+  const t = $('table'), add = (cells, tag) => { const r = h('tr'); cells.forEach(c => r.append(h(tag, null, c))); t.append(r); };
+  add(['Time', 'Radiation', ...D.limits.map((_, j) => 'Satellite ' + (j + 1))], 'th');
+  for (let i = D.flux.length - 1; i >= 0; i -= 12) {
+    const [s, v] = D.flux[i];
+    add([when(s), fmt(v), ...D.limits.map((_, j) => ST[modeAt(j, s)][0])], 'td');
+  }
+}
+
+// Map
+{
+  const active = f != null && f >= Math.min(...D.limits), c = active ? 'var(--critical)' : 'var(--ink2)';
+  const x = a => (a + 180) * 2, y = a => (90 - a) * 2;
+  const path = q => q.map((k, i) => (i ? 'L' : 'M') + x(k[0]).toFixed(1) + ' ' + y(k[1]).toFixed(1)).join('');
+  const svg = el('svg', {viewBox: '0 0 720 360', role: 'img', 'aria-label': 'World map with the two polar regions storm protons can reach and the path of the satellites over the next hour'});
+  svg.append(el('rect', {width: 720, height: 360, fill: 'var(--sea)'}), el('path', {d: D.land.map(q => path(q) + 'Z').join(''), fill: 'var(--land)'}));
+  for (const [k, pole] of [['north', 90], ['south', -90]]) {
+    svg.append(el('path', {d: path(D.zone[k]) + `L720 ${y(pole)}L0 ${y(pole)}Z`, fill: c, 'fill-opacity': active ? .3 : .14}),
+      el('path', {d: path(D.zone[k]), fill: 'none', stroke: c, 'stroke-width': 1.5}));
+  }
+  let d = '';
+  D.track.forEach((q, i) => {
+    d += (i === 0 || Math.abs(q[0] - D.track[i - 1][0]) > 180 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1);
+  });
+  const q = D.track[0];
+  svg.append(el('path', {d, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round'}),
+    el('circle', {cx: x(q[0]), cy: y(q[1]), r: 7, fill: 'var(--series)', stroke: 'var(--surface)', 'stroke-width': 2}));
+  $('map').append(svg);
+  $('mapnote').textContent = (active
+    ? 'In the red regions, storm protons can reach the satellites’ height.'
+    : 'Radiation is below every limit. In a storm, protons could reach the satellites’ height in the grey regions.')
+    + ' The blue dot is the group of four, flying 20 km apart. The dotted line is their path over the next hour.';
+}
+drawChart();
+}
+
 function drawChart() {
   const box = $('chart');
   box.replaceChildren();
@@ -286,43 +334,35 @@ function drawChart() {
   };
 }
 
-// The same numbers as a table
-{
-  const t = $('table'), add = (cells, tag) => { const r = h('tr'); cells.forEach(c => r.append(h(tag, null, c))); t.append(r); };
-  add(['Time', 'Radiation', ...D.limits.map((_, j) => 'Satellite ' + (j + 1))], 'th');
-  for (let i = D.flux.length - 1; i >= 0; i -= 12) {
-    const [s, v] = D.flux[i];
-    add([when(s), fmt(v), ...D.limits.map((_, j) => ST[modeAt(j, s)][0])], 'td');
-  }
-}
-
-// Map
-{
-  const active = f != null && f >= Math.min(...D.limits), c = active ? 'var(--critical)' : 'var(--ink2)';
-  const x = a => (a + 180) * 2, y = a => (90 - a) * 2;
-  const path = q => q.map((k, i) => (i ? 'L' : 'M') + x(k[0]).toFixed(1) + ' ' + y(k[1]).toFixed(1)).join('');
-  const svg = el('svg', {viewBox: '0 0 720 360', role: 'img', 'aria-label': 'World map with the two polar regions storm protons can reach and the path of the satellites over the next hour'});
-  svg.append(el('rect', {width: 720, height: 360, fill: 'var(--sea)'}), el('path', {d: D.land.map(q => path(q) + 'Z').join(''), fill: 'var(--land)'}));
-  for (const [k, pole] of [['north', 90], ['south', -90]]) {
-    svg.append(el('path', {d: path(D.zone[k]) + `L720 ${y(pole)}L0 ${y(pole)}Z`, fill: c, 'fill-opacity': active ? .3 : .14}),
-      el('path', {d: path(D.zone[k]), fill: 'none', stroke: c, 'stroke-width': 1.5}));
-  }
-  let d = '';
-  D.track.forEach((q, i) => {
-    d += (i === 0 || Math.abs(q[0] - D.track[i - 1][0]) > 180 ? 'M' : 'L') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1);
-  });
-  const q = D.track[0];
-  svg.append(el('path', {d, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round'}),
-    el('circle', {cx: x(q[0]), cy: y(q[1]), r: 7, fill: 'var(--series)', stroke: 'var(--surface)', 'stroke-width': 2}));
-  $('map').append(svg);
-  $('mapnote').textContent = (active
-    ? 'In the red regions, storm protons can reach the satellites’ height.'
-    : 'Radiation is below every limit. In a storm, protons could reach the satellites’ height in the grey regions.')
-    + ' The blue dot is the group of four, flying 20 km apart. The dotted line is their path over the next hour.';
-}
-drawChart();
 let timer;
-addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(drawChart, 120); });
+addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => now && drawChart(), 120); });
+
+// The public page: NOAA's data straight from NOAA, on opening and every five minutes. If that
+// fails, the last state stays, and at first the one stored when the page was built.
+let asked = 0;
+async function update() {
+  asked = Date.now();
+  let failed = false;
+  try {
+    const [protons, dst] = await Promise.all(MODEL.feeds.map(async u => {
+      const r = await fetch(u, {signal: AbortSignal.timeout(30000)});
+      if (!r.ok) throw new Error(`${r.status} from ${u}`);
+      return r.json();
+    }));
+    D = {...stormState(MODEL, protons, dst, Math.floor(Date.now() / 1000)), land: FIRST.land, link: FIRST.link, stale_min: MODEL.stale_min};
+  } catch (e) {
+    console.warn('Storm watch:', e);
+    failed = true;
+  }
+  render(failed);
+}
+if (MODEL) {
+  $('answer').textContent = 'Loading NOAA’s latest measurements…';
+  update();
+  const again = () => { if (!document.hidden && Date.now() - asked > 290000) update(); };
+  setInterval(again, 300000);
+  document.addEventListener('visibilitychange', again);
+} else render(false);
 </script>
 </body>
 </html>

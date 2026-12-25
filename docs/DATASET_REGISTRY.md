@@ -366,7 +366,7 @@ partitions: "Test only"
 
 ### Live feeds of the storm watch (added 2026-12-25)
 
-`scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. The public page shows their values. Terms read on 2026-12-25:
+`scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. On the public page the visitor's browser requests both directly from NOAA (DL-178). They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. The public page shows their values. Terms read on 2026-12-25:
 
 | Feed | Provider | Terms |
 |---|---|---|

@@ -1,12 +1,12 @@
 name: Storm watch page
 
-# Builds the public storm watch (DL-173) from NOAA's live data and publishes it on GitHub Pages.
-# GitHub may start scheduled runs late, and stops them after 60 days without repository activity;
-# the page shows its own age. If NOAA does not answer, the last page stays.
+# Builds the public storm watch (DL-173) and publishes it on GitHub Pages. The page loads NOAA's data
+# itself when it is opened (DL-178). The scheduled runs only renew the state it falls back to; GitHub
+# may start them late, and stops them after 60 days without repository activity.
 
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "17 */6 * * *"
   push:
     branches: [main]
     paths:

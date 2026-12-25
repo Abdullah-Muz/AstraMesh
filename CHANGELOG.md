@@ -4,7 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
-Nothing yet.
+- **The public storm watch loads NOAA's data itself** (DL-178), each time it is opened and every five minutes after that, instead of waiting for GitHub's schedule, which ran far less often than asked. `scripts/live/storm_rules.js` applies the protection rules in the browser; a test runs it and the Python code on the same inputs and requires the same mode changes. If NOAA cannot be reached, the page says that the current state is unknown and shows the last stored one.
 
 ## v2.2.0 — 2026-12-25
 

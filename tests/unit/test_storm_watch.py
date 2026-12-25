@@ -6,6 +6,9 @@ import csv
 import importlib.util
 import json
 import math
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -139,7 +142,11 @@ def test_site_links_both_pages_and_writes_nothing_without_data(
     index = (tmp_path / "a/index.html").read_text(encoding="utf-8")
     past = (tmp_path / "a/march-2024.html").read_text(encoding="utf-8")
     assert '"link":["march-2024.html"' in index
-    assert '"stale_min":90' in index
+    assert "function stormState" in index  # loads the feeds itself
+    assert "/*MODEL*/null" not in index
+    assert "http-equiv" not in index
+    assert "stormState(model" not in past  # a replay does not
+    assert "MODEL = /*MODEL*/null" in past
     assert '"replay":true' in past
     assert '"link":["./"' in past
     assert (tmp_path / "a/preview.png").stat().st_size > 0
@@ -158,3 +165,76 @@ def test_zone_is_poleward_and_grows_with_disturbance() -> None:
         assert 40 < b[1] < a[1] < 90
     for a, b in zip(quiet["south"], storm["south"], strict=True):
         assert -90 < a[1] < b[1] < -40
+
+
+# -- the same rules in the browser (storm_rules.js, DL-178) ------------------------------------
+def _records(name: str, start: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """A measured storm as if NOAA had sent it from ``start`` on, with SYM-H once an hour."""
+    d = json.loads((ROOT / "configs/data" / name).read_text())
+    t0 = w.unix_ns(start)
+    dst = [{"time_tag": w.iso(t0 + i * 300 * S).rstrip("Z"), "dst": x}
+           for i, x in enumerate(d["sym_h_nt"]) if i % 12 == 0]  # fmt: skip
+    return _protons(d["truth_flux_pfu"], start), dst
+
+
+def _both(cases: list[tuple[Any, Any, str]], tmp_path: Path) -> list[tuple[Any, Any]]:
+    want = []
+    for protons, dst, now in cases:
+        flux, sat = w.parse_protons(protons)
+        want.append(w.build(flux, w.parse_dst(dst), w.unix_ns(now), f"GOES-{sat}", False))
+    data = tmp_path / "cases.json"
+    data.write_text(
+        json.dumps([w.browser_model(), [[p, d, w.unix_ns(t) // S] for p, d, t in cases]])
+    )
+    code = (
+        "const {stormState} = require(process.argv[1]);"
+        "const [m, cases] = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));"
+        "console.log(JSON.stringify(cases.map(c => stormState(m, ...c))));"
+    )
+    done = subprocess.run(["node", "-e", code, str(w.RULES), str(data)],
+                          capture_output=True, text=True, check=True, timeout=120)  # fmt: skip
+    return list(zip(want, json.loads(done.stdout), strict=True))
+
+
+@pytest.mark.skipif(
+    shutil.which("node") is None and not os.environ.get("CI"), reason="needs Node.js"
+)
+def test_browser_rules_equal_the_python_rules(tmp_path: Path) -> None:
+    start = "2026-12-10T00:00:00Z"
+    cases = []
+    for name in ("past_storms/20031024_series.json", "past_storms/20000712_series.json",
+                 "past_storms/20170903_series.json", "fold_mar23_2024_series.json"):  # fmt: skip
+        protons, dst = _records(name, start)
+        for now in ("2026-12-13T07:11:13Z", "2026-12-15T00:00:00Z", "2026-12-17T23:59:59Z"):
+            cases.append((protons, dst, now))
+    protons, dst = _records("past_storms/20031024_series.json", start)
+    for r in protons[2200:2300]:  # 4 h of bad values, then 5 h without any record
+        r["flux"] = None
+    gaps = protons[:2700] + protons[2820:]
+    cases.append((gaps, dst[:70] + dst[80:], "2026-12-17T20:00:07Z"))
+    cases.append((_protons([0.3] * 200), _dst(60), "2026-12-21T00:00:00Z"))  # flux stopped
+    modes = set()
+    for want, got in _both(cases, tmp_path):
+        assert got["modes"] == want["modes"]
+        modes |= {m for sat in want["modes"] for _, m in sat}
+        for key in ("now", "source", "replay", "last_record", "candidate", "limits"):
+            assert got[key] == want[key]
+        for key in ("flux_now", "dst_now", "peak"):
+            assert got[key] == pytest.approx(want[key])
+        assert [q[0] for q in got["flux"]] == [q[0] for q in want["flux"]]
+        for a, b in zip(got["flux"], want["flux"], strict=True):
+            assert a[1] == b[1] or a[1] == pytest.approx(b[1], abs=6e-4)
+        np.testing.assert_allclose(got["track"], want["track"], atol=0.051)
+        for side in ("north", "south"):
+            np.testing.assert_allclose(got["zone"][side], want["zone"][side], atol=0.01)
+    assert modes == {"NOMINAL", "STORM_WATCH", "PROTECTIVE", "RECOVERY"}  # all were compared
+
+
+def test_browser_page_has_every_placeholder_filled() -> None:
+    flux, _ = w.parse_protons(_protons([0.3] * 20))
+    d = w.build(flux, w.parse_dst(_dst(60)), w.unix_ns("2026-12-20T02:00:00Z"), "GOES-18", False)
+    for in_browser in (False, True):
+        html = w.page(d, None, in_browser)
+        assert "/*RULES*/" not in html
+        assert ("/*MODEL*/null" in html) is not in_browser
+        assert html.count("<script>") == html.count("</script>") == 1

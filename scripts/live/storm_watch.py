@@ -20,10 +20,12 @@ It is an illustration, not a study, and differs from the recorded runs:
 * no battery, fault or peer is simulated: these inputs are always healthy;
 * a value is used until it is ``MAX_AGE`` old; after that it counts as missing.
 
-``--site`` writes the live page and one fixed replay, for ``.github/workflows/storm-watch.yml``
-(DL-173). It exits with 75 if NOAA cannot be reached or sends no usable data.
+``--site`` writes the public page and one fixed replay, for ``.github/workflows/storm-watch.yml``
+(DL-173). The public page loads both feeds itself, in the visitor's browser, and applies the same
+rules with ``storm_rules.js`` (DL-178); the state computed here is only its fallback. ``--site``
+exits with 75 if NOAA cannot be reached or sends no usable data.
 
-Nothing is sent to NOAA but the request. The page needs no network connection to be read.
+Nothing is sent to NOAA but the request. Every other page needs no network connection to be read.
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ import shutil
 import sys
 import time
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -47,11 +49,19 @@ import yaml
 
 from astramesh.agents.supervisor import NOMINAL, Supervisor, SupervisorSettings
 from astramesh.dynamics.constants import GM_EARTH_M3PS2, J2_EARTH, R_EARTH_EQ_M
-from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis, invariant_latitude_deg
+from astramesh.dynamics.geomagnetic import (
+    IGRF14_DIPOLE_NT,
+    IGRF14_SV_2025_NTPYR,
+    R_REF_M,
+    decimal_year,
+    dipole_axis,
+    invariant_latitude_deg,
+)
 from astramesh.forecast.access import CutoffModel, forward_window_max
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = Path(__file__).with_name("storm_watch.html")
+RULES = Path(__file__).with_name("storm_rules.js")
 PREVIEW = Path(__file__).with_name("preview.png")
 LAND = ROOT / "scripts/figures/ne_110m_land.json"
 ORBIT = ROOT / "configs/experiments/nominal_ops_b3_24h.yaml"
@@ -67,7 +77,7 @@ MAX_AGE = {"flux": 3600 * S, "dst": 3 * 3600 * S}
 FLUX_LATENCY = 600 * S  # record start -> available (as in the study)
 DST_LATENCY = 3600 * S  # the hour must be over
 CANDIDATE_PFU = 100.0  # DL-113
-STALE_MIN = {"local": 15, "site": 90}  # the page warns when it is older than this
+STALE_MIN = 15  # the page warns when it is older than this
 SITE_REPLAY = ("mar23_2024", "2024-03-23T18:00:00Z", "march-2024.html")
 NO_DATA = 75  # exit status: try again later
 EPOCH = "2026-12-01T00:00:00Z"  # fixed, so that positions do not depend on when it runs
@@ -277,7 +287,7 @@ def build(flux: Feed, dst: Feed, now_ns: int, source: str, replayed: bool) -> di
     return {
         "now": iso(now_ns),
         "source": source,
-        "stale_min": STALE_MIN["local"],
+        "stale_min": STALE_MIN,
         "replay": replayed,
         "last_record": last,
         "flux_now": None if math.isnan(f[-1]) else float(f[-1]),
@@ -296,11 +306,58 @@ def build(flux: Feed, dst: Feed, now_ns: int, source: str, replayed: bool) -> di
     }
 
 
-def page(data: dict[str, Any], refresh_s: int | None) -> str:
-    js = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+def browser_model() -> dict[str, Any]:
+    """Every constant that ``storm_rules.js`` needs, from the code that ``build`` uses."""
+    o, cut = orbit(), CutoffModel()
+    seconds = {
+        k.removesuffix("_ns"): v // S if k.endswith("_ns") else v
+        for k, v in asdict(SupervisorSettings()).items()
+    }
+    return {
+        "feeds": [BASE + PROTONS, BASE + DST],
+        "stale_min": STALE_MIN,
+        "step": STEP_S,
+        "horizon": HORIZON_S,
+        "limits": list(LIMITS_PFU),
+        "latency": {"flux": FLUX_LATENCY // S, "dst": DST_LATENCY // S},
+        "max_age": {k: v // S for k, v in MAX_AGE.items()},
+        "candidate_pfu": CANDIDATE_PFU,
+        "orbital_tolerance_nt": ORBITAL_TOLERANCE_NT,
+        "supervisor": seconds,
+        "cutoff": {
+            "quiet": cut.quiet_deg,
+            "slope": cut.slope_deg_per_nt,
+            "max_shift": cut.max_shift_deg,
+        },
+        "igrf": {"nt": IGRF14_DIPOLE_NT[2025.0], "per_year": IGRF14_SV_2025_NTPYR},
+        "epoch": unix_ns(EPOCH) // S,
+        "spacing_m": SPACING_M,
+        "orbit": {
+            "altitude_km": o["mean_altitude_km"],
+            "inclination_deg": o["mean_inclination_deg"],
+            "raan_deg": o["raan_deg"],
+            "arg_latitude_deg": o["start_argument_of_latitude_deg"],
+        },
+        "gm": GM_EARTH_M3PS2,
+        "j2": J2_EARTH,
+        "r_earth": R_EARTH_EQ_M,
+        "r_ref": R_REF_M,
+    }
+
+
+def _script(value: Any) -> str:
+    """JSON that is safe inside a script element."""
+    return json.dumps(value, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+
+
+def page(data: dict[str, Any], refresh_s: int | None, in_browser: bool = False) -> str:
+    """The page. With ``in_browser`` it loads the feeds itself and ``data`` is the fallback."""
     meta = f'<meta http-equiv="refresh" content="{refresh_s}">' if refresh_s else ""
     html = TEMPLATE.read_text(encoding="utf-8")
-    return html.replace("<!--REFRESH-->", meta).replace("/*DATA*/null", js)
+    html = html.replace("<!--REFRESH-->", meta).replace("/*DATA*/null", _script(data))
+    if in_browser:
+        html = html.replace("/*MODEL*/null", _script(browser_model()))
+    return html.replace("/*RULES*/", RULES.read_text(encoding="utf-8") if in_browser else "")
 
 
 def live() -> dict[str, Any]:
@@ -318,11 +375,10 @@ def site(out: Path) -> None:
     name, at, file = SITE_REPLAY
     now = live()  # first: without it nothing is written
     past = build(*replay(name), unix_ns(at), "GOES-18", True)
-    now |= {"stale_min": STALE_MIN["site"],
-            "link": [file, "See how the satellites reacted to the March 2024 storm"]}  # fmt: skip
+    now["link"] = [file, "See how the satellites reacted to the March 2024 storm"]
     past["link"] = ["./", "See the conditions now"]
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(page(now, 600), encoding="utf-8")
+    (out / "index.html").write_text(page(now, None, True), encoding="utf-8")
     (out / file).write_text(page(past, None), encoding="utf-8")
     shutil.copyfile(PREVIEW, out / PREVIEW.name)
 
