@@ -46,6 +46,7 @@ def _row(storm: str, old: dict[Any, Any], **bounds: int) -> dict[str, Any]:
     return {
         "storm": storm, "none": old[(storm, "quiet")]["utility"], "no_truth_h": 0.0,
         "same_baseline": b["utility"], "same": p["utility"], "warned": p["utility"],
+        "guard_only": p["utility"],
         "ceiling": p["utility"], "ceiling_free": p["utility"],
         "hazard_s": json.loads(b["hazard_s"]),
         "protected_s": {"same_baseline": json.loads(b["protected_s"]),

@@ -13,8 +13,10 @@ messages are left out, so each value is an upper bound.
 * ``ceiling``: off only in danger (flux over the limit and the spacecraft poleward of the modelled
   edge). No rule that never leaves a payload unprotected in danger can keep more. The distance to
   ``warned`` is the margin's.
-* ``ceiling_free``: the same, with the observation at any time in the window instead of its fixed
-  slot, and without the no-overlap condition. This would be a change of schedule, not of shutdown.
+* ``guard_only``: as ``warned`` with no margin, so that only the guard is left. Added after the
+  first run, to split its largest step; not part of the reading below.
+* ``ceiling_free``: as ``ceiling``, with the observation at any time in the window instead of its
+  fixed slot, and without the no-overlap condition. A change of schedule, not of shutdown.
 
 *Checks before the bounds are read* (``--check`` stops after them): with no storm the best
 assignment equals the recorded quiet utility; the replayed supervisors have the recorded protected
@@ -45,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import past_storms_comparison as ps
 from switching_cost import recorded
 
-BOUNDS = ("same_baseline", "same", "warned", "ceiling", "ceiling_free")
+BOUNDS = ("same_baseline", "same", "warned", "guard_only", "ceiling", "ceiling_free")
 STEPS = {"planner": ("same", "achieved"), "warning": ("warned", "same"),
          "margin": ("ceiling", "warned")}  # fmt: skip
 Slot = tuple[int, int, int]  # (task, first tick, stop tick)
@@ -159,8 +161,10 @@ def one(storm: str) -> dict[str, Any]:
             protected[name][sc] = float((~ok).sum()) * step_s
             unprotected[name][sc] = float((ok & danger[:steps]).sum()) * step_s
         masks["warned"][:, j] = ~hot | clear
+        masks["guard_only"][:, j] = ~hot | (guard[:, j] < seen)
         masks["ceiling"][:, j] = ~danger
-    masks["warned"] &= masks["ceiling"]
+    for name in ("warned", "guard_only"):
+        masks[name] &= masks["ceiling"]
     n_obs = int(cfg.operations.min_observation_s) // step_s
     tasks = catalog_from_opportunities(geo.opportunities)
     prio = [x.priority for x in tasks]
