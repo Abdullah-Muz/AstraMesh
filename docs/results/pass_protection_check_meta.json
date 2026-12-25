@@ -1,0 +1,16 @@
+{
+  "experiment": "Per-pass protection quick check (DL-170)",
+  "git_commit": "11435bef747ebca971d4d1da79b9d1558bc6c5fc",
+  "git_dirty": false,
+  "single_spacecraft_runs_commit": "f0f423f93c3929ca8194bedda7d57ac32ad776a8",
+  "primary": {
+    "margin_deg": 5.0,
+    "guard_s": 120,
+    "stress_deg": 3.0
+  },
+  "rule": "mean shared gain >= 0.05 and 0 s extra unprotected hazard",
+  "go": true,
+  "mean_gain": 0.050749,
+  "worst_extra_s": 0.0,
+  "worst_extra_stress_s": 0.0
+}

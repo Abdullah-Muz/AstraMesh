@@ -1,0 +1,135 @@
+{
+  "experiment": "Per-pass protection against the recorded protection (DL-170)",
+  "git_commit": "11435bef747ebca971d4d1da79b9d1558bc6c5fc",
+  "git_dirty": false,
+  "lockfile_sha256": "23a76dec3e0d37634b806bc646a206a7b4735b7b370e6482b17a703e28a879fd",
+  "per_pass": {
+    "margin_deg": 5.0,
+    "guard_s": 120.0
+  },
+  "stress_deg": 3.0,
+  "storms": {
+    "jul18_2023": "new",
+    "jul29_2023": "new",
+    "jan29_2024": "new",
+    "mar23_2024": "new",
+    "may_2024": "new",
+    "20241119": "new",
+    "20250530": "new",
+    "20240606": "seen",
+    "20241007": "seen",
+    "20241025": "seen",
+    "20250330": "seen",
+    "20251109": "seen",
+    "20260117": "seen"
+  },
+  "n_runs": 78,
+  "n_runs_kept_from_interrupted_attempts": 0,
+  "pooled": {
+    "cbba_b3_timeout/new": {
+      "change": {
+        "n": 7,
+        "mean": 0.013218,
+        "ci_lo": -0.007892,
+        "ci_hi": 0.034329,
+        "wilcoxon_p": 0.15625
+      },
+      "change_dup_charged": {
+        "n": 7,
+        "mean": 0.013218,
+        "ci_lo": -0.007892,
+        "ci_hi": 0.034329,
+        "wilcoxon_p": 0.15625
+      }
+    },
+    "cbba_b3_timeout/seen": {
+      "change": {
+        "n": 6,
+        "mean": 0.048461,
+        "ci_lo": 0.011781,
+        "ci_hi": 0.085142,
+        "wilcoxon_p": 0.0625
+      },
+      "change_dup_charged": {
+        "n": 6,
+        "mean": 0.048461,
+        "ci_lo": 0.011781,
+        "ci_hi": 0.085142,
+        "wilcoxon_p": 0.0625
+      }
+    },
+    "cbba_b3_timeout/all": {
+      "change": {
+        "n": 13,
+        "mean": 0.029484,
+        "ci_lo": 0.009406,
+        "ci_hi": 0.049562,
+        "wilcoxon_p": 0.004883
+      },
+      "change_dup_charged": {
+        "n": 13,
+        "mean": 0.029484,
+        "ci_lo": 0.009406,
+        "ci_hi": 0.049562,
+        "wilcoxon_p": 0.004883
+      }
+    },
+    "static_b0/new": {
+      "change": {
+        "n": 7,
+        "mean": 0.035968,
+        "ci_lo": 0.015837,
+        "ci_hi": 0.0561,
+        "wilcoxon_p": 0.015625
+      },
+      "change_dup_charged": {
+        "n": 7,
+        "mean": 0.035968,
+        "ci_lo": 0.015837,
+        "ci_hi": 0.0561,
+        "wilcoxon_p": 0.015625
+      }
+    },
+    "static_b0/seen": {
+      "change": {
+        "n": 6,
+        "mean": 0.075461,
+        "ci_lo": 0.031939,
+        "ci_hi": 0.118983,
+        "wilcoxon_p": 0.03125
+      },
+      "change_dup_charged": {
+        "n": 6,
+        "mean": 0.075461,
+        "ci_lo": 0.031939,
+        "ci_hi": 0.118983,
+        "wilcoxon_p": 0.03125
+      }
+    },
+    "static_b0/all": {
+      "change": {
+        "n": 13,
+        "mean": 0.054196,
+        "ci_lo": 0.031801,
+        "ci_hi": 0.076591,
+        "wilcoxon_p": 0.000244
+      },
+      "change_dup_charged": {
+        "n": 13,
+        "mean": 0.054196,
+        "ci_lo": 0.031801,
+        "ci_hi": 0.076591,
+        "wilcoxon_p": 0.000244
+      }
+    }
+  },
+  "verdict": {
+    "R1_interval_above_0_on_new_storms": false,
+    "R2_no_extra_unprotected_hazard": true,
+    "E1_alarm_time_equal": true,
+    "E2_no_protected_payload_steps": true,
+    "E3_b0_gains_on_new_storms": true,
+    "better_than_baseline": false
+  },
+  "total_wall_s": 6236.1
+}

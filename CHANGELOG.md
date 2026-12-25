@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **Protection only around the dangerous passes** (DL-170, DL-171, [`PASS_PROTECTION.md`](docs/results/PASS_PROTECTION.md); 78 runs on 13 storms): not better than the baseline by the rule fixed before the runs. With B3 + timeout it adds 0.013 of retention on seven new storms, with an interval that includes 0, and no unprotected hazard. New option `supervisor.per_pass`, off by default; existing configuration hashes are unchanged.
 - **Quick check of mixed orbits** (DL-169, [`ORBIT_MIX_CHECK.md`](docs/results/ORBIT_MIX_CHECK.md)): spacecraft at low inclination stay out of a storm, but taking over from the polar ones would add only about 1 point of retention in 100, and at most 4. The study was stopped there.
 - **3D storm animation redrawn** (DL-168): coastlines and day side, spacecraft symbols, a cap coloured by the measured flux, and the flux and modes on a time axis. It now runs past the highest flux and reads the current trace. `make_globe.py --mp4` also writes a video.
 - **README rewritten** to about a third of its length: overview, key results, design, setup, scope, data credits and licences. Details it repeated are in the report, the specification and `docs/`.

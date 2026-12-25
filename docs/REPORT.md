@@ -176,6 +176,7 @@ The Phase 5 main result holds on unseen storms. Shorter protection gains on five
 
 - **A free peer is rare.** Retention falls to 0.853 on 23 – 24 Mar 2024 and 0.93 on 18 Jul 2023. On 23 Mar, 49 of the 50 lost tasks had no spacecraft with access in a tasking mode for any part of the window (recorded diagnostic, B4, seed 1). In a 20 km formation the four spacecraft cross each hazard region together.
 - **Spreading the formation does not help under the baseline protection.** The baseline protects identically at 20 and 5 000 km spacing (one storm, B4). Shorter protection gains at the larger spacings, but only with extra unprotected hazard, and with 108 duplicates at 2 000 km.
+- **Protecting only around the dangerous passes is not shown to be better** *(added 2026-12-24, DL-171, [`PASS_PROTECTION.md`](results/PASS_PROTECTION.md))*. With B3 + timeout it adds +0.013 [−0.008, +0.034] on seven storms it had not been tried on, with no extra unprotected hazard on any of 13 storms. The static schedule gains more (+0.036 [+0.016, +0.056]), but still keeps less than B3 + timeout without the option.
 - **Position alone does not separate the spacecraft; tolerances do** ([`PER_SPACECRAFT_RISK.md`](results/PER_SPACECRAFT_RISK.md)). Under storm-time density, ±20 % differential drag brings two spacecraft within 47 – 60 m in one storm week; formation keeping holds every spacing within about 0.7 km of 20 km for 0.03 – 0.05 m/s ([`DRAG_DRIFT.md`](results/DRAG_DRIFT.md), [`FORMATION_KEEPING.md`](results/FORMATION_KEEPING.md)).
 
 ### 5.8 Demonstration
