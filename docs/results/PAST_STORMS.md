@@ -49,7 +49,7 @@
 ## Limits
 
 - **Simulation.** The spacecraft, tasks and limits are synthetic. Only the storms are measured.
-- **R2 depends on the access model.** The true region and the believed one come from the same dipole cutoff with a sharp edge. The option keeps 5° clear of that edge, so passing a 3° shift is partly by design. A larger error, a gradual edge, or protons that reach lower latitudes would add hazard that this test cannot see. The cutoff's shift with SYM-H is measured only to about −150 nT; 18 storms go beyond it.
+- **R2 depends on the access model.** The true region and the believed one come from the same dipole cutoff with a sharp edge. The option keeps 5° clear of that edge, so passing a 3° shift is partly by design. A larger error, a gradual edge, or protons that reach lower latitudes would add hazard that this test cannot see. *(Added 2026-12-25: polar satellites that flew through 42 of these storms and the two of April 2001 measured almost no danger in the region that the rule clears, 176 s in 1 150 h, although the edge itself varies by more than 3°: [`POLAR_CHECK.md`](POLAR_CHECK.md), DL-181.)* The cutoff's shift with SYM-H is measured only to about −150 nT; 18 storms go beyond it.
 - **Switching is free in the model.** A real payload may not tolerate a hundred power cycles in a week, or may need time to settle after each.
 - **Older instruments.** The flux is not the integral used for GOES-18 (DL-068), and the two were not compared.
 - **Which storms:** a storm that NOAA's list puts below 100 pfu was not looked for.

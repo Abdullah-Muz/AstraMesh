@@ -36,7 +36,7 @@ def _mod(name: str = "make_figures") -> ModuleType:
 
 def test_sources_exist_and_are_committed_result_or_series_files() -> None:
     m = _mod()
-    assert len(m.FIGURES) == 11
+    assert len(m.FIGURES) == 12
     for f in m.FIGURES:
         assert f.sources
         for s in f.sources:

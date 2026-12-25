@@ -11,7 +11,8 @@ from astramesh.forecast.replay import StormSeries
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/experiments/polar_cutoff_check.py"
 spec = importlib.util.spec_from_file_location("polar_cutoff_check", SCRIPT)
-assert spec is not None and spec.loader is not None
+assert spec is not None
+assert spec.loader is not None
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
 

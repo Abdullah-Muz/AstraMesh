@@ -6,7 +6,7 @@ Drawn by `scripts/figures/make_figures.py` from committed files only (`docs/resu
 
 The style is set in `scripts/figures/paper_style.py`. `--pdf <folder>` also writes vector PDFs, which are not committed. A planner has the same colour and symbol in every figure.
 
-**Two sets.** This folder holds every figure as first recorded; the dated results and gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from the rerun at the current code (DL-159); the project README and the report use those. F1 and F8 - F12 have one version: the rerun replaced none of their data.
+**Two sets.** This folder holds every figure as first recorded; the dated results and gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from the rerun at the current code (DL-159); the project README and the report use those. F1 and F8 - F13 have one version: the rerun replaced none of their data.
 
 Simulated: the formation, utility, hazard and protection. Measured: GOES proton flux and OMNI SYM-H. No figure shows a real mission.
 
@@ -99,6 +99,14 @@ Sources: `docs/results/fault_comparison_summary.csv`
 Simulated: retention of B3 + timeout on each of 47 storms of 1997 - 2017 with the baseline protection and with protection only around the dangerous passes, joined by a line, against the peak of the measured GOES ≥ 10 MeV proton flux (PAST_STORMS.md, DL-176). One seed. No spacecraft has more unprotected hazard with the option, within the model of where protons reach. The retention axis does not start at 0.
 
 Sources: `docs/results/past_storms_summary.csv`
+
+## F13. The edge of the storm danger zone, measured by polar satellites
+
+![F13. The edge of the storm danger zone, measured by polar satellites](f13_polar_check.png)
+
+Measured: the invariant latitude at which NOAA POES and MetOp satellites saw the rate of protons above 16 MeV fall to half its polar value, for 15 888 crossings in 44 storms of 1998 - 2014 (points), with the median and the 5 - 95 % range in seven ranges of SYM-H, against the edge that the access model uses and the line 5° below it, under which per-pass protection lets a payload work (POLAR_CHECK.md, DL-181). The upper tail was not analysed.
+
+Sources: `docs/results/polar_check_crossings.csv`
 
 ## F11. B4 on the May 2024 storm, with and without its experimental repair
 

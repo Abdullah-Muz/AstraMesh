@@ -1,4 +1,4 @@
-"""Report figures F1 - F10 and F12 from committed results only (DL-125).
+"""Report figures F1 - F10, F12 and F13 from committed results only (DL-125).
 
 Every figure reads committed files under ``docs/results/`` and the pinned storm series in
 ``configs/data/``. Nothing is simulated or re-estimated here: each draw function reads,
@@ -30,6 +30,7 @@ import sys
 import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -581,6 +582,37 @@ def draw_f12(root: Path) -> Figure:
     return fig
 
 
+# -- F13 the cleared region against polar satellites -------------------------------------------
+F13_SRC = "docs/results/polar_check_crossings.csv"
+F13_BINS = (-500.0, -300.0, -200.0, -150.0, -100.0, -50.0, -20.0, 100.0)
+
+
+@ps.styled()
+def draw_f13(root: Path) -> Figure:
+    rows = read_csv(root, F13_SRC)
+    sym = np.array([_f(r["sym_h_nt"]) for r in rows])
+    model = 65.2 - np.minimum(np.maximum(-sym, 0) / 19.11, 15)  # DL-091
+    edge = model + np.array([_f(r["edge_minus_model_deg"]) for r in rows])
+    fig, (ax,) = ps.new(3.3)
+    ax.plot(sym, edge, ls="none", marker=".", ms=1.2, color=ps.GREY, alpha=0.35, rasterized=True)
+    x = np.array([sym.min(), -286.65, 0.0, sym.max()])
+    line = 65.2 - np.minimum(np.maximum(-x, 0) / 19.11, 15)
+    handles = [
+        ax.plot(x, line, color="black", lw=1.2, label="Model's edge")[0],
+        ax.plot(x, line - 5, color="black", lw=1.0, ls="--", label="5° below it")[0],
+    ]
+    for lo, hi in pairwise(F13_BINS):
+        q = (sym >= lo) & (sym < hi)
+        a, b, c = np.percentile(edge[q], [5, 50, 95])
+        bar = ax.errorbar(np.median(sym[q]), b, [[b - a], [c - b]], fmt="o", ms=4, lw=1.2,
+                          capsize=2, color=ps.PLANNERS["cbba_b3_timeout"].colour, zorder=4,
+                          label="Measured, median and 5 - 95 %")  # fmt: skip
+    ax.set_xlabel("SYM-H (nT)")
+    ax.set_ylabel("Invariant latitude of the edge (°)")
+    ps.legend_above(fig, [bar, *handles], ncols=3)
+    return fig
+
+
 SIM = "Simulated"
 FIGURES: tuple[FigureSpec, ...] = (
     FigureSpec(
@@ -720,6 +752,18 @@ FIGURES: tuple[FigureSpec, ...] = (
         (F12_SRC,),
         draw_f12,
     ),
+    FigureSpec(
+        "f13_polar_check.png",
+        "F13. The edge of the storm danger zone, measured by polar satellites",
+        "Measured: the invariant latitude at which NOAA POES and MetOp satellites saw the rate of "
+        "protons above 16 MeV fall to half its polar value, for 15 888 crossings in 44 storms of "
+        "1998 - 2014 (points), with the median and the 5 - 95 % range in seven ranges of SYM-H, "
+        "against the edge that the access model uses and the line 5° below it, under which "
+        "per-pass protection lets a payload work (POLAR_CHECK.md, DL-181). The upper tail was not "
+        "analysed.",
+        (F13_SRC,),
+        draw_f13,
+    ),
 )
 
 
@@ -755,7 +799,7 @@ def readme(figures: tuple[FigureSpec, ...]) -> str:
         "**Two sets.** This folder holds every figure as first recorded; the dated results and "
         "gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from "
         "the rerun at the current code (DL-159); the project README and the report use those. "
-        "F1 and F8 - F12 have one version: the rerun replaced none of their data.",
+        "F1 and F8 - F13 have one version: the rerun replaced none of their data.",
         "",
         "Simulated: the formation, utility, hazard and protection. Measured: GOES proton flux and "
         "OMNI SYM-H. No figure shows a real mission.",
@@ -898,7 +942,7 @@ def make_current(out: Path, root: Path = ROOT, pdf: Path | None = None) -> list[
             "`docs/results/rerun_current/`, described in "
             "[`RERUN_CURRENT.md`](../../results/RERUN_CURRENT.md). They show the current values "
             "that the project README and the report quote. The same figures as first recorded are "
-            "in the [folder above](../README.md), which also holds F1 and F8 - F11.", "",
+            "in the [folder above](../README.md), which also holds F1 and F8 - F13.", "",
             "Regenerate with `uv run python scripts/figures/make_figures.py --current`. The rerun "
             "replaced only runs that the changed code affects; the other points are the recorded "
             "ones. The captions were checked against these data.", ""]  # fmt: skip

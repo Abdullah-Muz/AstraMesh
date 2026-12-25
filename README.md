@@ -41,7 +41,7 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 
 ![Scatter plot of 47 storms by peak proton flux. Each storm has two joined points: the science kept with the baseline protection, and with shutdowns only around the dangerous passes. The second is higher for most storms, by up to 0.18 in the severe ones](docs/figures/f12_past_storms.png)
 
-*Science kept in 47 measured storms with the baseline protection and with shutdowns only around the dangerous passes. The gain is largest in severe storms ([details and limits](docs/results/PAST_STORMS.md)).*
+*Science kept in 47 measured storms with the baseline protection and with shutdowns only around the dangerous passes. The gain is largest in severe storms ([details and limits](docs/results/PAST_STORMS.md)). NOAA and MetOp satellites that flew through 42 of these storms and two others measured almost no danger where that rule lets a payload work: 176 s in 1,150 h ([check](docs/results/POLAR_CHECK.md)).*
 
 The [report](docs/REPORT.md) gives every result with its interval, the negative results and the limitations.
 
@@ -117,6 +117,7 @@ No raw data are stored here. `scripts/data/fetch_data.py` downloads each file an
 - **ESA OPS-SAT-AD** (telemetry): Ruszczak et al., The OPS-SAT benchmark for detecting anomalies in satellite telemetry, *Scientific Data* (2025), [doi:10.1038/s41597-025-05035-3](https://doi.org/10.1038/s41597-025-05035-3); dataset [doi:10.5281/zenodo.15108715](https://doi.org/10.5281/zenodo.15108715) (CC BY 4.0 and MIT).
 - **NASA OMNI** (geomagnetic and solar indices): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, [doi:10.48322/45bb-8792](https://doi.org/10.48322/45bb-8792), accessed 2026-11-04, 2026-11-05, 2026-11-13 and 2026-12-25; OMNI Hourly Data [Data set], NASA SPDF, [doi:10.48322/1shr-ht18](https://doi.org/10.48322/1shr-ht18), accessed 2026-11-10. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
 - **NOAA GOES** (proton flux): we acknowledge NOAA NCEI for the data of GOES-8 to GOES-15, and NOAA NCEI and the GOES-R SEISS instrument team for the SGPS data of GOES-18.
+- **NOAA POES and MetOp** (protons in polar orbit): we acknowledge NOAA NCEI for the SEM-2 data.
 
 ## Citing
 

@@ -193,6 +193,16 @@ All 47 qualifying storm windows of 1997 – 2017 were run once, with B3 + timeou
 - **Protection only around the dangerous passes is better than the baseline by its rule.** Under B3 + timeout it adds +0.060 [+0.043, +0.078] and no unprotected hazard on any spacecraft, also with a cutoff 3° off. The gain is +0.107 on the 22 storms that peak at 1 000 pfu or more and +0.019 on the others.
 - **What limits this.** The supervisor and the hazard use the same access model, so an error of that model larger than the 5° margin would not show. Each payload is switched off 55 times per storm on average, which costs nothing in the model. The option stays off by default.
 
+### 5.10 The danger zone against polar satellites *(added 2026-12-25)*
+
+([`POLAR_CHECK.md`](results/POLAR_CHECK.md), DL-180 and DL-181; [F13](figures/README.md#f13-the-edge-of-the-storm-danger-zone-measured-by-polar-satellites))
+
+The per-pass rule was applied to the tracks of six NOAA and MetOp satellites that measured protons above 16 MeV during 44 of the past storms. Both pass marks were published before the analysis.
+
+- **The region that the rule clears was safe.** Of 1 150 satellite-hours measured at or above 50 pfu, 176 s lay in it (mark: at most 1 %).
+- **The model's edge missed its mark.** It is right in the median (+0.28°), but 5 % of the crossings lie more than 5.12° nearer the equator (mark: 5°). The 5° margin and the 120 s guard are what makes the rule safe. Below −150 nT the model errs on the safe side by 3.2° in the median.
+- **What limits this.** Satellites at about 840 km, 16-s averages, no South Atlantic Anomaly. On 29 October 2003 protons reached 15° below the edge for 80 s as the storm struck, which a rule based on SYM-H cannot see.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
@@ -235,7 +245,7 @@ git clone https://github.com/Abdullah-Muz/AstraMesh.git && cd AstraMesh
 uv sync --locked
 uv run python scripts/data/fetch_data.py                 # pinned external data (hash-checked)
 uv run python scripts/experiments/heldout_comparison.py --out <dir>   # e.g. the held-out storms
-uv run python scripts/figures/make_figures.py            # F1 – F10 and F12
+uv run python scripts/figures/make_figures.py            # F1 – F10, F12 and F13
 uv run python scripts/figures/make_figures.py --current  # F2 – F7 at the current code
 uv run --group viz python scripts/figures/make_demo.py   # the MP4 (optional ffmpeg group)
 ```
