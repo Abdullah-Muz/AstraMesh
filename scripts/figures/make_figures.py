@@ -1,4 +1,4 @@
-"""Report figures F1 - F10 from committed results only (DL-125).
+"""Report figures F1 - F10 and F12 from committed results only (DL-125).
 
 Every figure reads committed files under ``docs/results/`` and the pinned storm series in
 ``configs/data/``. Nothing is simulated or re-estimated here: each draw function reads,
@@ -558,6 +558,29 @@ def draw_f10(root: Path) -> Figure:
     return fig
 
 
+# -- F12 twenty years of storms ----------------------------------------------------------------
+F12_SRC = "docs/results/past_storms_summary.csv"
+
+
+@ps.styled()
+def draw_f12(root: Path) -> Figure:
+    rows = [r for r in read_csv(root, F12_SRC) if r["planner"] == "cbba_b3_timeout"]
+    x = [_f(r["peak_pfu"]) for r in rows]
+    fig, (ax,) = ps.new(3.1)
+    ends = [[_f(r[f"{arm}_retention"]) for r in rows] for arm in ("baseline", "per_pass")]
+    ax.vlines(x, *ends, color=ps.GREY, lw=0.6, zorder=1)
+    handles = [
+        ax.plot(x, y, ls="none", label=ps.ARMS[arm].label, **ps.ARMS[arm].points())[0]
+        for arm, y in zip(("baseline", "per_pass"), ends, strict=True)
+    ]
+    ax.set_xscale("log")
+    ax.xaxis.set_major_formatter(ps.number)
+    ax.set_xlabel("Peak of the measured flux (pfu)")
+    ax.set_ylabel("Retention, B3 + timeout")
+    ps.legend_above(fig, handles, ncols=2)
+    return fig
+
+
 SIM = "Simulated"
 FIGURES: tuple[FigureSpec, ...] = (
     FigureSpec(
@@ -686,6 +709,17 @@ FIGURES: tuple[FigureSpec, ...] = (
         (F10_SRC,),
         draw_f10,
     ),
+    FigureSpec(
+        "f12_past_storms.png",
+        "F12. Twenty years of storms: protection only around the dangerous passes",
+        f"{SIM}: retention of B3 + timeout on each of 47 storms of 1997 - 2017 with the baseline "
+        "protection and with protection only around the dangerous passes, joined by a line, "
+        "against the peak of the measured GOES ≥ 10 MeV proton flux (PAST_STORMS.md, DL-176). "
+        "One seed. No spacecraft has more unprotected hazard with the option, within the model "
+        "of where protons reach. The retention axis does not start at 0.",
+        (F12_SRC,),
+        draw_f12,
+    ),
 )
 
 
@@ -721,7 +755,7 @@ def readme(figures: tuple[FigureSpec, ...]) -> str:
         "**Two sets.** This folder holds every figure as first recorded; the dated results and "
         "gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from "
         "the rerun at the current code (DL-159); the project README and the report use those. "
-        "F1 and F8 - F11 have one version: the rerun replaced none of their data.",
+        "F1 and F8 - F12 have one version: the rerun replaced none of their data.",
         "",
         "Simulated: the formation, utility, hazard and protection. Measured: GOES proton flux and "
         "OMNI SYM-H. No figure shows a real mission.",

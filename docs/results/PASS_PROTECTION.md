@@ -1,6 +1,6 @@
 # Protection only around the dangerous passes
 
-> **Status:** recorded 2026-12-24 from clean commit `11435be` (`git_dirty: false`; 78 runs, 1 h 44 min on 4 workers; a first attempt on 8 workers was stopped by low memory before any run had finished). Design DL-170, outcome DL-171. **Verdict: not better than the baseline** by the rule fixed before the runs. The option stays off by default. Owner review pending.
+> **Status:** recorded 2026-12-24 from clean commit `11435be` (`git_dirty: false`; 78 runs, 1 h 44 min on 4 workers; a first attempt on 8 workers was stopped by low memory before any run had finished). Design DL-170, outcome DL-171. **Verdict: not better than the baseline** by the rule fixed before the runs. The option stays off by default. Owner review pending. *(Added 2026-12-25: on 47 other storms, with the same rule and settings, the option is better than the baseline; see [`PAST_STORMS.md`](PAST_STORMS.md), DL-176.)*
 
 ## Question
 

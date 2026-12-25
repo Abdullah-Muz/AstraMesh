@@ -30,13 +30,18 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 |---|---|
 | **Spacecraft loss** | With one or two of four spacecraft lost, a static schedule keeps 0.81 or 0.68 of the science. Consensus bidding with a health timeout and rule-based reassignment keep at least 0.998 on average. |
 | **Storm protection** | On six held-out storms, protection costs those two planners about 12% of the science. Without it they keep all of it, but the instruments run through the storm. |
-| **Candidate methods** | None of the three methods tried (forecast handover, shorter protection, protection only around dangerous passes) was shown to improve on the baseline. |
+| **Twenty years of storms** | On 47 further storms (1997 – 2017), consensus bidding keeps 0.849 of the science and the static schedule 0.777. |
+| **Better protection** | Shutting down only around the dangerous passes raises 0.849 to 0.910 on those storms, with no added unprotected radiation in the model. The pass marks were fixed before the runs. An earlier test on seven storms was inconclusive, and two other methods did not improve on the baseline. |
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
 | **Orbit model** | Agrees with Basilisk, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. |
 
 ![Dot plot of the science kept under nine simulated faults. The static schedule falls to 0.81 with one spacecraft lost and 0.68 with two, while CBBA with a timeout and B4 stay at or close to 1.00. With a degraded payload the three keep 0.88, 0.95 and 0.88](docs/figures/f10_fault_retention.png)
 
 *Science kept under each synthetic fault, with 95% intervals over 10 seeds. Reacting does not always help: no planner notices a degraded payload, and when a spacecraft is only out of contact, reacting repeats observations.*
+
+![Scatter plot of 47 storms by peak proton flux. Each storm has two joined points: the science kept with the baseline protection, and with shutdowns only around the dangerous passes. The second is higher for most storms, by up to 0.18 in the severe ones](docs/figures/f12_past_storms.png)
+
+*Science kept in 47 measured storms with the baseline protection and with shutdowns only around the dangerous passes. The gain is largest in severe storms ([details and limits](docs/results/PAST_STORMS.md)).*
 
 The [report](docs/REPORT.md) gives every result with its interval, the negative results and the limitations.
 
@@ -110,8 +115,8 @@ AstraMesh is an independent simulation project. It is not flight software, a fli
 No raw data are stored here. `scripts/data/fetch_data.py` downloads each file and checks its SHA-256 hash. Terms and access dates are in the [dataset registry](docs/DATASET_REGISTRY.md).
 
 - **ESA OPS-SAT-AD** (telemetry): Ruszczak et al., The OPS-SAT benchmark for detecting anomalies in satellite telemetry, *Scientific Data* (2025), [doi:10.1038/s41597-025-05035-3](https://doi.org/10.1038/s41597-025-05035-3); dataset [doi:10.5281/zenodo.15108715](https://doi.org/10.5281/zenodo.15108715) (CC BY 4.0 and MIT).
-- **NASA OMNI** (geomagnetic and solar indices): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, [doi:10.48322/45bb-8792](https://doi.org/10.48322/45bb-8792), accessed 2026-11-04, 2026-11-05 and 2026-11-13; OMNI Hourly Data [Data set], NASA SPDF, [doi:10.48322/1shr-ht18](https://doi.org/10.48322/1shr-ht18), accessed 2026-11-10. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
-- **NOAA GOES-18** (proton flux): we acknowledge NOAA NCEI and the GOES-R SEISS instrument team for the SGPS proton data.
+- **NASA OMNI** (geomagnetic and solar indices): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, [doi:10.48322/45bb-8792](https://doi.org/10.48322/45bb-8792), accessed 2026-11-04, 2026-11-05, 2026-11-13 and 2026-12-25; OMNI Hourly Data [Data set], NASA SPDF, [doi:10.48322/1shr-ht18](https://doi.org/10.48322/1shr-ht18), accessed 2026-11-10. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
+- **NOAA GOES** (proton flux): we acknowledge NOAA NCEI for the data of GOES-8 to GOES-15, and NOAA NCEI and the GOES-R SEISS instrument team for the SGPS data of GOES-18.
 
 ## Citing
 

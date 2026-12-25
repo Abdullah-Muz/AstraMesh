@@ -6,7 +6,7 @@ Drawn by `scripts/figures/make_figures.py` from committed files only (`docs/resu
 
 The style is set in `scripts/figures/paper_style.py`. `--pdf <folder>` also writes vector PDFs, which are not committed. A planner has the same colour and symbol in every figure.
 
-**Two sets.** This folder holds every figure as first recorded; the dated results and gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from the rerun at the current code (DL-159); the project README and the report use those. F1 and F8 - F11 have one version: the rerun replaced none of their data.
+**Two sets.** This folder holds every figure as first recorded; the dated results and gate pages use it. [`rerun_current/`](rerun_current/README.md) holds F2 - F7 drawn from the rerun at the current code (DL-159); the project README and the report use those. F1 and F8 - F12 have one version: the rerun replaced none of their data.
 
 Simulated: the formation, utility, hazard and protection. Measured: GOES proton flux and OMNI SYM-H. No figure shows a real mission.
 
@@ -91,6 +91,14 @@ Sources: `docs/results/storm_forecast.csv`
 Simulated: retention, the utility under each synthetic fault divided by the same planner's utility without it (mean and 95 % t-interval over 10 seeds; no bar where all ten runs are equal), for all nine scenarios of the recorded comparison (FAULT_COMPARISON.md, DL-058). Means below 0.985 are printed. No run can keep more than 1.00 (vertical line). The intervals are symmetric about the mean and are drawn as recorded, so three of them cross that line. Reacting to a fault does not always help. In S03 no planner notices the bad payload: B4 keeps as little as the static schedule, and B3 + timeout has a higher mean only because it gives all tasks to one spacecraft, which was the faulty one in one seed of ten. In S04 and S05 nothing is lost to begin with, and the reacting planners add 6 to 33 duplicate observations a run, which utility does not charge. Recorded at commit 311477a. The later changes to protection and to B4 (DL-095, DL-158) do not change the values shown, only B4's duplicates in S07 - S10. B1, B2 and B3 without a timeout are on the results page.
 
 Sources: `docs/results/fault_comparison_summary.csv`
+
+## F12. Twenty years of storms: protection only around the dangerous passes
+
+![F12. Twenty years of storms: protection only around the dangerous passes](f12_past_storms.png)
+
+Simulated: retention of B3 + timeout on each of 47 storms of 1997 - 2017 with the baseline protection and with protection only around the dangerous passes, joined by a line, against the peak of the measured GOES ≥ 10 MeV proton flux (PAST_STORMS.md, DL-176). One seed. No spacecraft has more unprotected hazard with the option, within the model of where protons reach. The retention axis does not start at 0.
+
+Sources: `docs/results/past_storms_summary.csv`
 
 ## F11. B4 on the May 2024 storm, with and without its experimental repair
 

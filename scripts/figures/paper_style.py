@@ -105,6 +105,7 @@ ARMS = {
     "shorter": Series("Shorter protection", GREEN, "v", filled=False, line="--"),
     "ratio": Series("Release margin, ratio 0.9", PURPLE, "P", filled=False),
     "q90": Series("Release margin, 0.9 quantile", OLIVE, "X", filled=False),
+    "per_pass": Series("Only around the dangerous passes", GREEN, "o"),
 }
 MODELS = {
     "P-A": Series("P-A, persistence", BLACK, "v"),
