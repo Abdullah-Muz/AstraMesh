@@ -4,10 +4,20 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+Nothing yet.
+
+## v2.2.0 — 2026-12-25
+
+The first change to the protection that is better than the baseline by a rule fixed beforehand, tested on 47 storms of 1997 – 2017, and a public storm watch. Everything about the spacecraft is simulated; the storms are measured.
+
+**If you compare with v2.1.0:** recorded results, defaults and configuration hashes are unchanged. The new protection is an option (`supervisor.per_pass`) and is off by default.
+
+**Changes**
+
 - **Twenty years of storms** (DL-174, DL-176, [`PAST_STORMS.md`](docs/results/PAST_STORMS.md); 282 runs on 47 storms of 1997 – 2017 that nothing here was made with): sharing work keeps 0.072 more of the science than a static schedule. Protection only around the dangerous passes adds 0.060 without extra unprotected hazard, and so passes the rule that it had missed on seven storms. It remains an option, off by default.
 - **Live storm watch** (DL-172, DL-173, `scripts/live/storm_watch.py`): a [public page](https://abdullah-muz.github.io/AstraMesh/), rebuilt when GitHub runs its schedule (asked for twice an hour, in practice less often; the page shows its age), or one on your own computer. It runs the recorded protection rules on NOAA's live proton and magnetic data and shows whether the simulated spacecraft would be protecting themselves now. It can also replay a recorded storm. An illustration, not a result.
 - **Two-minute check for readers** (`scripts/experiments/quick_check.py`): repeats six recorded fault runs on your own computer and compares every value with the published file. The README also shows the smaller installation without the machine-learning packages.
-- **Protection only around the dangerous passes** (DL-170, DL-171, [`PASS_PROTECTION.md`](docs/results/PASS_PROTECTION.md); 78 runs on 13 storms): not better than the baseline by the rule fixed before the runs. With B3 + timeout it adds 0.013 of retention on seven new storms, with an interval that includes 0, and no unprotected hazard. New option `supervisor.per_pass`, off by default; existing configuration hashes are unchanged.
+- **Protection only around the dangerous passes** (DL-170, DL-171, [`PASS_PROTECTION.md`](docs/results/PASS_PROTECTION.md); 78 runs on 13 storms): not better than the baseline on these storms by the rule fixed before the runs; the entry above has the later test. With B3 + timeout it adds 0.013 of retention on seven new storms, with an interval that includes 0, and no unprotected hazard. New option `supervisor.per_pass`, off by default; existing configuration hashes are unchanged.
 - **Quick check of mixed orbits** (DL-169, [`ORBIT_MIX_CHECK.md`](docs/results/ORBIT_MIX_CHECK.md)): spacecraft at low inclination stay out of a storm, but taking over from the polar ones would add only about 1 point of retention in 100, and at most 4. The study was stopped there.
 - **Storm watch page clearer for first-time visitors:** the headline says that the satellites are simulated, a short explanation opens on request, the chart can be read with a screen reader and without colour, short periods get date labels on a phone, and the terms of the live data are stated. The [dataset registry](docs/DATASET_REGISTRY.md) now lists both live feeds.
 - **3D storm animation redrawn** (DL-168): coastlines and day side, spacecraft symbols, a cap coloured by the measured flux, and the flux and modes on a time axis. It now runs past the highest flux and reads the current trace. `make_globe.py --mp4` also writes a video.

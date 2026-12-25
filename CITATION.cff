@@ -15,8 +15,8 @@ authors:
     family-names: Muzher
     # orcid: "https://orcid.org/...."  # OWNER: add if you have one
     # affiliation: "...."              # OWNER: add if you want one shown
-version: 2.1.0
-date-released: 2026-12-24
+version: 2.2.0
+date-released: 2026-12-25
 # doi: "10.5281/zenodo...."            # OWNER: after the first archived release
 license: MIT
 repository-code: "https://github.com/Abdullah-Muz/AstraMesh"

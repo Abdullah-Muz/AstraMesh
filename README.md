@@ -106,7 +106,7 @@ Every run writes its events, summary and resolved configuration, with a manifest
 
 ## Status and scope
 
-All six development phases are complete, and v2.1.0 is the current release.
+All six development phases are complete, and v2.2.0 is the current release.
 
 AstraMesh is an independent simulation project. It is not flight software, a flight-validated system or a NASA or ESA collaboration, and it claims no novel algorithm. Observations are scheduled, not retrieved: there is no ionospheric science product. Two studies use measured data outside the simulation: the telemetry anomaly benchmark and the proton-forecast scores. The literature review is incomplete, and part of it is still a draft awaiting verification.
 
