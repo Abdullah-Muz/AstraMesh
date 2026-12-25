@@ -122,6 +122,30 @@ def test_page_embeds_data_safely() -> None:
     assert "http-equiv" not in w.page(d, None)
 
 
+def test_site_links_both_pages_and_writes_nothing_without_data(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    now = w.unix_ns("2026-12-21T00:00:00Z")
+    feeds = {w.PROTONS: _protons([0.3] * 288), w.DST: _dst(60)}
+    monkeypatch.setattr(w.time, "time", lambda: now / S)
+    monkeypatch.setattr(w, "fetch", lambda path: feeds[path])
+    w.site(tmp_path / "a")
+    index = (tmp_path / "a/index.html").read_text(encoding="utf-8")
+    past = (tmp_path / "a/march-2024.html").read_text(encoding="utf-8")
+    assert '"link":["march-2024.html"' in index
+    assert '"stale_min":90' in index
+    assert '"replay":true' in past
+    assert '"link":["./"' in past
+    assert (tmp_path / "a/preview.png").stat().st_size > 0
+
+    feeds[w.PROTONS] = [{"error": "maintenance"}]
+    monkeypatch.setattr(sys, "argv", ["storm_watch.py", "--site", str(tmp_path / "b")])
+    with pytest.raises(SystemExit) as stop:
+        w.main()
+    assert stop.value.code == w.NO_DATA
+    assert not (tmp_path / "b").exists()
+
+
 def test_zone_is_poleward_and_grows_with_disturbance() -> None:
     quiet, storm = w.zone_boundary(65.2, 2026.9), w.zone_boundary(55.0, 2026.9)
     for a, b in zip(quiet["north"], storm["north"], strict=True):

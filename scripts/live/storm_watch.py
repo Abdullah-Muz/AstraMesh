@@ -4,6 +4,7 @@
     uv run python scripts/live/storm_watch.py --serve                   # http://localhost:8765
     uv run python scripts/live/storm_watch.py --replay mar23_2024 --at 2024-03-23T18:00:00Z \\
         --out replay.html
+    uv run python scripts/live/storm_watch.py --site <dir>              # the public site
 
 Reads two public NOAA SWPC feeds (GOES >= 10 MeV protons, 5 min; Kyoto quick-look Dst, 1 h),
 runs the recorded protection supervisor (``astramesh.agents.supervisor``, default settings) for
@@ -19,6 +20,9 @@ It is an illustration, not a study, and differs from the recorded runs:
 * no battery, fault or peer is simulated: these inputs are always healthy;
 * a value is used until it is ``MAX_AGE`` old; after that it counts as missing.
 
+``--site`` writes the live page and one fixed replay, for ``.github/workflows/storm-watch.yml``
+(DL-173). It exits with 75 if NOAA cannot be reached or sends no usable data.
+
 Nothing is sent to NOAA but the request. The page needs no network connection to be read.
 """
 
@@ -29,6 +33,7 @@ import datetime as dt
 import http.server
 import json
 import math
+import shutil
 import sys
 import time
 import urllib.request
@@ -47,6 +52,7 @@ from astramesh.forecast.access import CutoffModel, forward_window_max
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = Path(__file__).with_name("storm_watch.html")
+PREVIEW = Path(__file__).with_name("preview.png")
 LAND = ROOT / "scripts/figures/ne_110m_land.json"
 ORBIT = ROOT / "configs/experiments/nominal_ops_b3_24h.yaml"
 BASE = "https://services.swpc.noaa.gov/"
@@ -61,9 +67,16 @@ MAX_AGE = {"flux": 3600 * S, "dst": 3 * 3600 * S}
 FLUX_LATENCY = 600 * S  # record start -> available (as in the study)
 DST_LATENCY = 3600 * S  # the hour must be over
 CANDIDATE_PFU = 100.0  # DL-113
+STALE_MIN = {"local": 15, "site": 90}  # the page warns when it is older than this
+SITE_REPLAY = ("mar23_2024", "2024-03-23T18:00:00Z", "march-2024.html")
+NO_DATA = 75  # exit status: try again later
 EPOCH = "2026-12-01T00:00:00Z"  # fixed, so that positions do not depend on when it runs
 FloatArray = npt.NDArray[np.float64]
 Times = npt.NDArray[np.int64]
+
+
+class FeedError(Exception):
+    """NOAA cannot be reached, or sent something this script cannot read."""
 
 
 @dataclass(frozen=True)
@@ -127,10 +140,17 @@ def parse_dst(records: Any) -> Feed:
     return Feed(t + DST_LATENCY, np.array([rows[int(k)] for k in t]), MAX_AGE["dst"])
 
 
-def fetch(path: str) -> Any:
+def fetch(path: str, tries: int = 3) -> Any:
     req = urllib.request.Request(BASE + path, headers={"User-Agent": "storm-watch/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read(20_000_000))
+    for left in range(tries - 1, -1, -1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read(20_000_000))
+        except (OSError, ValueError) as e:  # no connection, an error status or a cut-off answer
+            if not left:
+                raise FeedError(repr(e)) from e
+            time.sleep(5)
+    raise AssertionError("unreachable")
 
 
 def replay(name: str) -> tuple[Feed, Feed]:
@@ -257,6 +277,7 @@ def build(flux: Feed, dst: Feed, now_ns: int, source: str, replayed: bool) -> di
     return {
         "now": iso(now_ns),
         "source": source,
+        "stale_min": STALE_MIN["local"],
         "replay": replayed,
         "last_record": last,
         "flux_now": None if math.isnan(f[-1]) else float(f[-1]),
@@ -283,8 +304,27 @@ def page(data: dict[str, Any], refresh_s: int | None) -> str:
 
 
 def live() -> dict[str, Any]:
-    flux, sat = parse_protons(fetch(PROTONS))
-    return build(flux, parse_dst(fetch(DST)), int(time.time()) * S, f"GOES-{sat}", False)
+    protons, dst = fetch(PROTONS), fetch(DST)
+    try:
+        flux, sat = parse_protons(protons)
+        index = parse_dst(dst)
+    except (ValueError, KeyError, TypeError) as e:
+        raise FeedError(repr(e)) from e
+    return build(flux, index, int(time.time()) * S, f"GOES-{sat}", False)
+
+
+def site(out: Path) -> None:
+    """The public site: the live page and one replay, linked to each other."""
+    name, at, file = SITE_REPLAY
+    now = live()  # first: without it nothing is written
+    past = build(*replay(name), unix_ns(at), "GOES-18", True)
+    now |= {"stale_min": STALE_MIN["site"],
+            "link": [file, "See how the satellites reacted to the March 2024 storm"]}  # fmt: skip
+    past["link"] = ["./", "See the conditions now"]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page(now, 600), encoding="utf-8")
+    (out / file).write_text(page(past, None), encoding="utf-8")
+    shutil.copyfile(PREVIEW, out / PREVIEW.name)
 
 
 def serve(port: int, every_s: int) -> None:
@@ -329,15 +369,23 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     what = ap.add_mutually_exclusive_group(required=True)
     what.add_argument("--out", type=Path, help="write one page here")
+    what.add_argument("--site", type=Path, help="write the public site to this directory")
     what.add_argument("--serve", action="store_true", help="serve the page on this computer")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--replay", help="use a committed storm series, e.g. mar23_2024")
     ap.add_argument("--at", help="with --replay: the time shown as now (UTC, ISO)")
     args = ap.parse_args()
-    if bool(args.replay) != bool(args.at) or (args.replay and args.serve):
+    if bool(args.replay) != bool(args.at) or (args.replay and not args.out):
         ap.error("--replay and --at go together, with --out")
     if args.serve:
         serve(args.port, 300)
+        return
+    if args.site:
+        try:
+            site(args.site)
+        except FeedError as e:
+            print(f"NOAA data not available: {e}", file=sys.stderr)
+            sys.exit(NO_DATA)
         return
     data = build(*replay(args.replay), unix_ns(args.at), "GOES-18", True) if args.replay else live()
     args.out.write_text(page(data, None), encoding="utf-8")

@@ -16,6 +16,8 @@ AstraMesh is a research simulator. Four spacecraft in low Earth orbit share out 
 
 *The 23 March 2024 solar storm: simulated spacecraft, measured GOES-18 proton flux. Each spacecraft protects itself according to its own radiation limit. Spacing is drawn 50 times wider than the simulated 20 km.*
 
+**[Live storm watch](https://abdullah-muz.github.io/AstraMesh/):** would the simulated satellites be protecting themselves right now? It applies the protection rules to live NOAA data.
+
 ## Research question
 
 > Can a decentralized spacecraft constellation preserve useful scientific operations during uncertain spacecraft-health events, communication disruption, and hazardous space-weather conditions while keeping local protection and maneuver constraints satisfied?
@@ -71,7 +73,7 @@ uv run astramesh run configs/experiments/nominal_ops_b3_24h.yaml --out results/o
 uv run pytest
 uv run python scripts/figures/make_figures.py
 
-# Would the satellites be protecting themselves now? Live NOAA data, at http://localhost:8765
+# Run the live storm watch on your own computer, at http://localhost:8765
 uv run python scripts/live/storm_watch.py --serve
 ```
 

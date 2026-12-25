@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--REFRESH-->
 <title>AstraMesh storm watch</title>
+<meta name="description" content="Would four simulated satellites be protecting themselves from solar radiation right now? Live NOAA data, run through the AstraMesh protection rules.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AstraMesh storm watch">
+<meta property="og:description" content="Would four simulated satellites be protecting themselves from solar radiation right now? Based on live NOAA data.">
+<meta property="og:url" content="https://abdullah-muz.github.io/AstraMesh/">
+<meta property="og:image" content="https://abdullah-muz.github.io/AstraMesh/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   color-scheme: light;
@@ -28,6 +37,8 @@ h2 { font-size: 1.05rem; margin: 0 0 2px; }
 .answer { font-size: clamp(1.6rem, 4.2vw, 2.5rem); line-height: 1.2; font-weight: 650; margin: 6px 0 8px; text-wrap: balance; }
 .sub, .note { color: var(--ink2); margin: 0; }
 .note { font-size: .86rem; }
+a { color: var(--series); }
+.more { margin: 10px 0 0; }
 .banner { border: 1px solid var(--axis); background: var(--surface); padding: 10px 14px; margin: 14px 0 0; border-radius: 6px; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 26px; }
 .facts dt { color: var(--ink2); font-size: .86rem; }
@@ -61,7 +72,9 @@ th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var
 <h1>AstraMesh storm watch</h1>
 <p class="answer" id="answer"></p>
 <p class="sub" id="why"></p>
+<p class="sub" id="made"></p>
 <div id="banners"></div>
+<p class="more" id="more"></p>
 <dl class="facts" id="facts"></dl>
 <section>
 <h2>The four simulated satellites</h2>
@@ -80,7 +93,7 @@ th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var
 <p class="note" id="mapnote"></p>
 <div class="chart" id="map"></div>
 </section>
-<p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the Kyoto Dst index, or NASA OMNI in a replay. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see NOAA. The limits are modelling choices, not those of a real instrument.</p>
+<p class="note" style="margin-top:18px">The satellites are simulated and do not exist. The radiation and magnetic data are measurements from the NOAA Space Weather Prediction Center (GOES satellites) and the Kyoto Dst index, or NASA OMNI in a replay. This page is an illustration from the AstraMesh project, not a warning service. For official alerts, see NOAA. The limits are modelling choices, not those of a real instrument. <a href="https://github.com/Abdullah-Muz/AstraMesh">About the project</a></p>
 </main>
 <script>
 const D = /*DATA*/null;
@@ -136,8 +149,16 @@ const banner = t => $('banners').append(h('p', 'banner', t));
 if (D.replay) banner(`Replay of a past storm, as it stood on ${when(now).replace(',', ` ${new Date(now * 1000).getUTCFullYear()},`)}. This is not live.`);
 else {
   const age = Math.round((Date.now() / 1000 - now) / 60);
-  if (age > 15) banner(`This page was made ${age < 120 ? age + ' minutes' : Math.round(age / 60) + ' hours'} ago and no longer shows the current state.`);
+  const ago = age < 2 ? 'just now' : age < 120 ? age + ' minutes ago' : Math.round(age / 60) + ' hours ago';
+  if (age > D.stale_min) banner(`This page was last updated ${ago} and may no longer show the current state.`);
+  else $('made').textContent = `Updated ${ago}.`;
   if (D.candidate) banner(`Radiation reached ${fmt(D.peak)} in this period. That is strong enough to be a possible new test storm for AstraMesh.`);
+}
+
+if (D.link) {
+  const a = h('a', null, D.link[1]);
+  a.href = D.link[0];
+  $('more').append(a);
 }
 
 // Key facts
