@@ -23,6 +23,10 @@ peak of at least 1 000 pfu than on the others; (E2) alarm time equals the baseli
 time; (E3) no payload step in a protected mode. The 13 storms studied before are not pooled in.
 
     uv run python scripts/experiments/past_storms_comparison.py --out <dir>
+    uv run python scripts/experiments/past_storms_comparison.py --out <dir> --added   # DL-179
+
+``--added`` runs the storms of April 2001, which NOAA's list misses, with the same setup, and
+applies the same rules to them and the recorded 47 together.
 """
 
 from __future__ import annotations
@@ -49,6 +53,8 @@ from resumable import progress_line, provenance, run_jobs  # noqa: E402
 from astramesh.evaluation.manifest import git_state  # noqa: E402
 
 SELECTION = ROOT / "configs" / "data" / "past_storms" / "selection.json"
+ADDED = SELECTION.with_name("selection_added.json")
+RECORDED = ROOT / "docs" / "results" / "past_storms_runs.csv"
 B3, B0 = "cbba_b3_timeout", "static_b0"
 PLANNERS = (B3, B0)
 ARMS = ("per_pass", "baseline", "quiet")
@@ -64,7 +70,7 @@ def config(job: Job) -> dict[str, Any]:
     storm, planner, arm = job
     if arm not in ARMS or planner not in PLANNERS:
         raise ValueError(f"unknown job {job!r}")
-    s = storms()[storm]
+    s = {**storms(), **storms(ADDED)}[storm]
     raw = raw_config(ROOT / s["series_file"], s["epoch_utc"], planner,
                      "quiet" if arm == "quiet" else "baseline", 1)  # fmt: skip
     raw["scenario_id"] = f"PAST_{storm}_{arm}"
@@ -162,6 +168,16 @@ def summarize(
     return per, res
 
 
+def recorded_rows() -> list[dict[str, Any]]:
+    """The 282 recorded runs, with the counts that ``summarize`` needs as numbers."""
+    with RECORDED.open(newline="") as f:
+        rows: list[dict[str, Any]] = list(csv.DictReader(f))
+    for r in rows:
+        for k in ("utility", "n_duplicates", "payload_steps_in_protected_modes"):
+            r[k] = int(r[k])
+    return rows
+
+
 def _write(path: Path, rows: list[dict[str, Any]]) -> None:
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
@@ -173,9 +189,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--added", action="store_true", help="April 2001, pooled with the recorded")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     git, prov, facts = git_state(ROOT), provenance(ROOT, Path(__file__)), storms()
+    if args.added:
+        facts = storms(ADDED)
     todo: list[Job] = [(s, pl, arm) for pl in PLANNERS for arm in ARMS for s in facts]
     rows, reused_n, t0 = [], 0, time.perf_counter()
     with (args.out / "progress.jsonl").open("w") as f:
@@ -186,20 +205,27 @@ def main() -> None:
             f.write(progress_line(row, ("storm", "planner", "arm", "wall_s"), reused))
             f.flush()
     rows.sort(key=lambda r: (r["storm"], r["planner"], r["arm"]))
+    n_runs, tag = len(rows), "past_storms"
+    if args.added:
+        tag = "past_storms_all"
+        _write(args.out / "past_storms_added_runs.csv", rows)
+        rows, facts = recorded_rows() + rows, dict(sorted({**storms(), **facts}.items()))
     per, res = summarize(rows, facts)
-    _write(args.out / "past_storms_runs.csv", rows)
-    _write(args.out / "past_storms_summary.csv", per)
+    if not args.added:
+        _write(args.out / f"{tag}_runs.csv", rows)
+    _write(args.out / f"{tag}_summary.csv", per)
     meta = {
-        "experiment": "Twenty years of storms, 1997 - 2017 (DL-174)",
+        "experiment": "Twenty years of storms, 1997 - 2017 (DL-179, with April 2001)"
+        if args.added else "Twenty years of storms, 1997 - 2017 (DL-174)",
         "git_commit": git["commit"], "git_dirty": git["dirty"],
         "lockfile_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest(),
         "selection_sha256": hashlib.sha256(SELECTION.read_bytes()).hexdigest(),
         "per_pass": {"margin_deg": 5.0, "guard_s": 120.0}, "stress_deg": STRESS_DEG,
-        "severe_pfu": SEVERE_PFU, "n_storms": len(facts), "n_runs": len(rows),
+        "severe_pfu": SEVERE_PFU, "n_storms": len(facts), "n_runs": n_runs,
         "n_runs_kept_from_interrupted_attempts": reused_n, **res,
         "total_wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip
-    (args.out / "past_storms_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (args.out / f"{tag}_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps(res, indent=1))
 
 

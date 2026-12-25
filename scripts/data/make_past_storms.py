@@ -2,10 +2,13 @@
 
     uv run python scripts/data/make_past_storms.py --fetch    # download, print the pins
     uv run python scripts/data/make_past_storms.py            # windows and series
+    uv run python scripts/data/make_past_storms.py --scan <dir>   # months the list misses (1 GB)
+    uv run python scripts/data/make_past_storms.py --added    # the storms found that way (DL-179)
 
 *Which months:* NOAA's list of solar proton events names those with a peak of at least 100 pfu
 (``configs/data/past_storms/events.json``). Only the months around them are downloaded, so a
-storm that the list puts below 100 pfu is not looked for.
+storm that the list puts below 100 pfu is not looked for. *(DL-179: the list as served misses
+April 2001. ``--scan`` opens every other month; ``--added`` builds the windows it found.)*
 
 *Flux:* the >= 10 MeV integral flux, corrected by the provider, in the 5-min averages of GOES-8
 to -12 (EPS, ``p3_flux_ic``) and GOES-13 to -15 (EPEAD, ``ZPGT10E`` / ``ZPGT10W``: the larger
@@ -63,10 +66,10 @@ def order(m: Month) -> tuple[int, ...]:
     return (11, 10, 12) if m <= (2010, 12) else (13, 15)
 
 
-def months() -> list[Month]:
+def months(events: str = "events.json") -> list[Month]:
     """Months that hold any day from 3 days before to 11 days after a listed event."""
     out: set[Month] = set()
-    for e in json.loads((OUT / "events.json").read_text())["events"]:
+    for e in json.loads((OUT / events).read_text())["events"]:
         d = dt.date.fromisoformat(e["begin"])
         if e["peak_pfu"] >= rule.THRESHOLD_PFU and YEARS[0] <= d.year <= YEARS[1]:
             out |= {((d + k * DAY).year, (d + k * DAY).month) for k in range(-3, 12)}
@@ -91,9 +94,9 @@ def omni_file(m: Month) -> SourceFile:
     return SourceFile("DS-14", name, OMNI_URL + name, None, None, None)
 
 
-def download() -> None:
+def download(ms: list[Month]) -> None:
     """Fetch what is missing; print one ``name bytes sha256 url`` line per file."""
-    for m in months():
+    for m in ms:
         for f in [*(goes_file(s, m) for s in order(m)), omni_file(m)]:
             try:
                 r = fetch(f)
@@ -160,6 +163,27 @@ def runs(ms: list[Month]) -> list[list[Month]]:
     return out
 
 
+def scan(raw: Path) -> None:
+    """Print every month outside ``months()`` with a record of at least 100 pfu, and why a month
+    could not be read. The files are not pinned: this only says where to look."""
+    listed = set(months())
+    for m in ((y, k) for y in range(YEARS[0], YEARS[1] + 1) for k in range(1, 13)):
+        if m in listed:
+            continue
+        for sat in order(m):
+            try:
+                t, x = read_goes(fetch(goes_file(sat, m), raw).path)
+            except OSError as e:
+                print(m, sat, e, file=sys.stderr, flush=True)
+                continue
+            for a, b in rule.episodes(t, x):
+                print(m, sat, rule.utc(int(t[a])), round(float(np.nanmax(x[a : b + 1])), 1))
+            if np.isfinite(x).sum() >= MIN_VALID * 28 * 288:
+                break
+        else:
+            print(m, "not enough valid records", flush=True)
+
+
 def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB],
            sats: list[int]) -> dict[str, Any]:  # fmt: skip
     """Write one window's series and return its facts."""
@@ -207,8 +231,15 @@ def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB],
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--fetch", action="store_true")
-    if ap.parse_args().fetch:
-        download()
+    ap.add_argument("--scan", type=Path, metavar="FOLDER")
+    ap.add_argument("--added", action="store_true", help="the storms NOAA's list misses (DL-179)")
+    args = ap.parse_args()
+    ms = months("events_added.json" if args.added else "events.json")
+    if args.scan:
+        scan(args.scan)
+        return
+    if args.fetch:
+        download(ms)
         return
     src = load_sources()
     gf, of = ({f.name: f for f in src[k].files} for k in ("DS-13", "DS-14"))
@@ -217,7 +248,7 @@ def main() -> None:
     pb = {tag: PB(q).fit(Xtr, ytr) for q, tag in ((0.5, "q50"), (0.9, "q90"))}
 
     storms, dropped, no_flux = [], [], []
-    for run in runs(months()):
+    for run in runs(ms):
         got = {m: month_flux(m, gf) for m in run}
         no_flux += [f"{m[0]}-{m[1]:02d}" for m, x in got.items() if x is None]
         for part in runs([m for m in run if got[m] is not None]):
@@ -247,12 +278,14 @@ def main() -> None:
                 storms.append(series(w, g, flux, pb, sorted({int(s) for s in sat[i]})))
                 print(json.dumps(storms[-1]), flush=True)
     sel = {
-        "decision": "DL-174", "generated_by": "scripts/data/make_past_storms.py",
+        "decision": "DL-179" if args.added else "DL-174",
+        "generated_by": "scripts/data/make_past_storms.py",
         "years": list(YEARS), "rule": {k: rule.RULE[k] for k in rule.RULE if k != "reserve"},
         "min_valid_fraction": MIN_VALID, "months_without_flux": no_flux,
         "not_qualifying": dropped, "n_storms": len(storms), "test_storms": storms,
     }  # fmt: skip
-    (OUT / "selection.json").write_text(json.dumps(sel, indent=1) + "\n", encoding="ascii")
+    out = OUT / ("selection_added.json" if args.added else "selection.json")
+    out.write_text(json.dumps(sel, indent=1) + "\n", encoding="ascii")
     print(len(storms), "storms;", len(dropped), "dropped;", "no flux:", no_flux, "raw:", RAW)
 
 

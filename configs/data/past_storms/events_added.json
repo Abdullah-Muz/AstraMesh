@@ -1,0 +1,18 @@
+{
+"source": "Own scan of the GOES files of all 197 months of 1997 - 2017 that events.json does not lead to (scripts/data/make_past_storms.py --scan, 2026-12-25)",
+"note": "April 2001 is the only one with a record of at least 100 pfu. NOAA's page, as retrieved on 2026-12-25, has no entry for it between 1 and 17 April. Days of the first record of each stretch, and its peak.",
+"events": [
+{
+"begin": "2001-04-03",
+"peak_pfu": 1110
+},
+{
+"begin": "2001-04-10",
+"peak_pfu": 355
+},
+{
+"begin": "2001-04-15",
+"peak_pfu": 951
+}
+]
+}

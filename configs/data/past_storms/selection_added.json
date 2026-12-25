@@ -1,0 +1,50 @@
+{
+ "decision": "DL-179",
+ "generated_by": "scripts/data/make_past_storms.py",
+ "years": [
+  1997,
+  2017
+ ],
+ "rule": {
+  "threshold_pfu": 100.0,
+  "merge_h": 48.0,
+  "lead_days": 2,
+  "window_days": 8
+ },
+ "min_valid_fraction": 0.95,
+ "months_without_flux": [],
+ "not_qualifying": [],
+ "n_storms": 2,
+ "test_storms": [
+  {
+   "name": "20010401",
+   "window_start_utc": "2001-04-01",
+   "epoch_utc": "2001-04-01T00:10:00Z",
+   "series_file": "configs/data/past_storms/20010401_series.json",
+   "series_sha256": "7f351d1da844cbd7fe9476123ba81c11d9e66ce6c0aeef37f9df5963d7929182",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 1110.0,
+   "hours_ge100": 46.0,
+   "sym_h_min_nt": -242.6,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20010408",
+   "window_start_utc": "2001-04-08",
+   "epoch_utc": "2001-04-08T00:10:00Z",
+   "series_file": "configs/data/past_storms/20010408_series.json",
+   "series_sha256": "0fb81daaeb86d6154d35360ab349218aaa5f3099a0161e0c7d1692132ca0d6e0",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 951.0,
+   "hours_ge100": 36.08,
+   "sym_h_min_nt": -275.4,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  }
+ ]
+}

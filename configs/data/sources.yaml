@@ -4565,6 +4565,26 @@ datasets:
         bytes: 3006582
         md5: null
         sha256: "f9e52c508443e758ba14635fcbd5102fcc9fdc97ee6d1df600b8c51f160610db"
+      - name: g08_eps_5m_20010301_20010331.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/03/goes08/csv/g08_eps_5m_20010301_20010331.csv"
+        bytes: 3038452
+        md5: null
+        sha256: "fa0b69fe9d00f8471cc7f5f75ee3c581cc33f1ef213df673fd91db6c7d731769"
+      - name: g10_eps_5m_20010301_20010331.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/03/goes10/csv/g10_eps_5m_20010301_20010331.csv"
+        bytes: 3029448
+        md5: null
+        sha256: "32a2e78c2cd3c4fd0656880cb1eb95d83a7b7852e6d5b4c8cb76aabfdccd1633"
+      - name: g08_eps_5m_20010401_20010430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/04/goes08/csv/g08_eps_5m_20010401_20010430.csv"
+        bytes: 3029236
+        md5: null
+        sha256: "6bbf9ec057f99c7304562176cb90bdcde10353c7f8ae7054b2b0bdc3af9cf02a"
+      - name: g10_eps_5m_20010401_20010430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/04/goes10/csv/g10_eps_5m_20010401_20010430.csv"
+        bytes: 3003976
+        md5: null
+        sha256: "8d057e1c543b2d30db7d6f34c158476a0d8ea294af351f1c73d6faf6e8489624"
       - name: g08_eps_5m_20010801_20010831.csv
         url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/08/goes08/csv/g08_eps_5m_20010801_20010831.csv"
         bytes: 3086091
@@ -5132,6 +5152,16 @@ datasets:
         bytes: 13392000
         md5: null
         sha256: "b3917461bcc0c58afddae818160c99097ce2866ec288450eaa3211fb201261ad"
+      - name: omni_min200103.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200103.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "928bc36ac2ea1fc32ad664f64277eedc48762619d4978af4edf1fd3224941cf7"
+      - name: omni_min200104.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200104.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "406d53597ff00fc376eaf4bc1b930b7050bd215a46e9b29b3890472666f76fa5"
       - name: omni_min200108.asc
         url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200108.asc"
         bytes: 13392000
