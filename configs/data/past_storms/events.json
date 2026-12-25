@@ -1,0 +1,537 @@
+{
+"source": "NOAA Space Weather Prediction Center, 'Solar Proton Events Affecting the Earth Environment', page served by NOAA NCEI",
+"url": "https://www.ngdc.noaa.gov/stp/space-weather/interplanetary-data/solar-proton-events/SEP%20page%20code.html",
+"retrieved_utc": "2026-12-25",
+"page_sha256": "b3022589d1e3616035d157d0d9a1d1c73bfb3a8f4183e54ccd22d21a8125f01a",
+"note": "Begin date and maximum >= 10 MeV flux of every event listed for 1997 - 2017.",
+"events": [
+{
+"begin": "1997-11-04",
+"peak_pfu": 67
+},
+{
+"begin": "1997-11-06",
+"peak_pfu": 490
+},
+{
+"begin": "1998-04-20",
+"peak_pfu": 161
+},
+{
+"begin": "1998-05-02",
+"peak_pfu": 149
+},
+{
+"begin": "1998-05-06",
+"peak_pfu": 239
+},
+{
+"begin": "1998-05-09",
+"peak_pfu": 12
+},
+{
+"begin": "1998-08-24",
+"peak_pfu": 665
+},
+{
+"begin": "1998-09-24",
+"peak_pfu": 44
+},
+{
+"begin": "1998-09-30",
+"peak_pfu": 1160
+},
+{
+"begin": "1998-11-14",
+"peak_pfu": 314
+},
+{
+"begin": "1999-01-23",
+"peak_pfu": 14
+},
+{
+"begin": "1999-04-24",
+"peak_pfu": 31
+},
+{
+"begin": "1999-05-05",
+"peak_pfu": 14
+},
+{
+"begin": "1999-06-02",
+"peak_pfu": 48
+},
+{
+"begin": "1999-06-04",
+"peak_pfu": 64
+},
+{
+"begin": "2000-02-18",
+"peak_pfu": 13
+},
+{
+"begin": "2000-04-04",
+"peak_pfu": 55
+},
+{
+"begin": "2000-06-07",
+"peak_pfu": 84
+},
+{
+"begin": "2000-06-10",
+"peak_pfu": 46
+},
+{
+"begin": "2000-07-14",
+"peak_pfu": 24000
+},
+{
+"begin": "2000-07-22",
+"peak_pfu": 17
+},
+{
+"begin": "2000-07-28",
+"peak_pfu": 21
+},
+{
+"begin": "2000-08-11",
+"peak_pfu": 17
+},
+{
+"begin": "2000-09-12",
+"peak_pfu": 321
+},
+{
+"begin": "2000-10-16",
+"peak_pfu": 15
+},
+{
+"begin": "2000-10-26",
+"peak_pfu": 15
+},
+{
+"begin": "2000-11-08",
+"peak_pfu": 14800
+},
+{
+"begin": "2000-11-24",
+"peak_pfu": 93
+},
+{
+"begin": "2000-11-25",
+"peak_pfu": 591
+},
+{
+"begin": "2000-11-26",
+"peak_pfu": 942
+},
+{
+"begin": "2001-04-18",
+"peak_pfu": 32
+},
+{
+"begin": "2001-04-28",
+"peak_pfu": 57
+},
+{
+"begin": "2001-06-15",
+"peak_pfu": 26
+},
+{
+"begin": "2001-08-16",
+"peak_pfu": 493
+},
+{
+"begin": "2001-09-24",
+"peak_pfu": 12900
+},
+{
+"begin": "2001-10-01",
+"peak_pfu": 2360
+},
+{
+"begin": "2001-10-19",
+"peak_pfu": 11
+},
+{
+"begin": "2001-10-22",
+"peak_pfu": 24
+},
+{
+"begin": "2001-11-04",
+"peak_pfu": 31700
+},
+{
+"begin": "2001-11-19",
+"peak_pfu": 34
+},
+{
+"begin": "2001-11-22",
+"peak_pfu": 18900
+},
+{
+"begin": "2001-12-26",
+"peak_pfu": 779
+},
+{
+"begin": "2001-12-29",
+"peak_pfu": 76
+},
+{
+"begin": "2001-12-30",
+"peak_pfu": 108
+},
+{
+"begin": "2002-01-10",
+"peak_pfu": 91
+},
+{
+"begin": "2002-01-15",
+"peak_pfu": 15
+},
+{
+"begin": "2002-02-20",
+"peak_pfu": 13
+},
+{
+"begin": "2002-03-17",
+"peak_pfu": 13
+},
+{
+"begin": "2002-03-18",
+"peak_pfu": 53
+},
+{
+"begin": "2002-03-20",
+"peak_pfu": 19
+},
+{
+"begin": "2002-03-22",
+"peak_pfu": 16
+},
+{
+"begin": "2002-04-17",
+"peak_pfu": 24
+},
+{
+"begin": "2002-04-21",
+"peak_pfu": 2520
+},
+{
+"begin": "2002-05-22",
+"peak_pfu": 820
+},
+{
+"begin": "2002-07-07",
+"peak_pfu": 22
+},
+{
+"begin": "2002-07-16",
+"peak_pfu": 234
+},
+{
+"begin": "2002-07-22",
+"peak_pfu": 28
+},
+{
+"begin": "2002-08-14",
+"peak_pfu": 26
+},
+{
+"begin": "2002-08-22",
+"peak_pfu": 36
+},
+{
+"begin": "2002-08-24",
+"peak_pfu": 317
+},
+{
+"begin": "2002-09-07",
+"peak_pfu": 20
+},
+{
+"begin": "2002-11-09",
+"peak_pfu": 404
+},
+{
+"begin": "2003-05-28",
+"peak_pfu": 121
+},
+{
+"begin": "2003-05-31",
+"peak_pfu": 27
+},
+{
+"begin": "2003-06-18",
+"peak_pfu": 19
+},
+{
+"begin": "2003-10-26",
+"peak_pfu": 466
+},
+{
+"begin": "2003-10-28",
+"peak_pfu": 29500
+},
+{
+"begin": "2003-10-29",
+"peak_pfu": 3300
+},
+{
+"begin": "2003-11-02",
+"peak_pfu": 1570
+},
+{
+"begin": "2003-11-04",
+"peak_pfu": 353
+},
+{
+"begin": "2003-11-21",
+"peak_pfu": 13
+},
+{
+"begin": "2003-12-02",
+"peak_pfu": 88
+},
+{
+"begin": "2004-04-11",
+"peak_pfu": 35
+},
+{
+"begin": "2004-07-25",
+"peak_pfu": 2090
+},
+{
+"begin": "2004-09-13",
+"peak_pfu": 273
+},
+{
+"begin": "2004-09-19",
+"peak_pfu": 57
+},
+{
+"begin": "2004-11-01",
+"peak_pfu": 63
+},
+{
+"begin": "2004-11-07",
+"peak_pfu": 495
+},
+{
+"begin": "2004-11-09",
+"peak_pfu": 82
+},
+{
+"begin": "2004-11-10",
+"peak_pfu": 424
+},
+{
+"begin": "2005-01-16",
+"peak_pfu": 5040
+},
+{
+"begin": "2005-05-14",
+"peak_pfu": 3140
+},
+{
+"begin": "2005-06-16",
+"peak_pfu": 44
+},
+{
+"begin": "2005-07-14",
+"peak_pfu": 134
+},
+{
+"begin": "2005-07-27",
+"peak_pfu": 41
+},
+{
+"begin": "2005-08-22",
+"peak_pfu": 330
+},
+{
+"begin": "2005-09-08",
+"peak_pfu": 1880
+},
+{
+"begin": "2006-12-06",
+"peak_pfu": 1980
+},
+{
+"begin": "2006-12-13",
+"peak_pfu": 698
+},
+{
+"begin": "2010-08-14",
+"peak_pfu": 14
+},
+{
+"begin": "2011-03-08",
+"peak_pfu": 50
+},
+{
+"begin": "2011-03-21",
+"peak_pfu": 14
+},
+{
+"begin": "2011-06-07",
+"peak_pfu": 73
+},
+{
+"begin": "2011-08-04",
+"peak_pfu": 96
+},
+{
+"begin": "2011-08-09",
+"peak_pfu": 26
+},
+{
+"begin": "2011-09-23",
+"peak_pfu": 35
+},
+{
+"begin": "2011-11-26",
+"peak_pfu": 80
+},
+{
+"begin": "2012-01-23",
+"peak_pfu": 6310
+},
+{
+"begin": "2012-01-27",
+"peak_pfu": 796
+},
+{
+"begin": "2012-03-07",
+"peak_pfu": 6530
+},
+{
+"begin": "2012-03-13",
+"peak_pfu": 469
+},
+{
+"begin": "2012-05-17",
+"peak_pfu": 255
+},
+{
+"begin": "2012-05-27",
+"peak_pfu": 14
+},
+{
+"begin": "2012-06-16",
+"peak_pfu": 14
+},
+{
+"begin": "2012-07-07",
+"peak_pfu": 25
+},
+{
+"begin": "2012-07-09",
+"peak_pfu": 19
+},
+{
+"begin": "2012-07-12",
+"peak_pfu": 96
+},
+{
+"begin": "2012-07-17",
+"peak_pfu": 136
+},
+{
+"begin": "2012-07-23",
+"peak_pfu": 12
+},
+{
+"begin": "2012-09-01",
+"peak_pfu": 60
+},
+{
+"begin": "2012-09-28",
+"peak_pfu": 28
+},
+{
+"begin": "2013-03-16",
+"peak_pfu": 16
+},
+{
+"begin": "2013-04-11",
+"peak_pfu": 114
+},
+{
+"begin": "2013-05-15",
+"peak_pfu": 42
+},
+{
+"begin": "2013-05-22",
+"peak_pfu": 1660
+},
+{
+"begin": "2013-06-23",
+"peak_pfu": 14
+},
+{
+"begin": "2013-09-30",
+"peak_pfu": 182
+},
+{
+"begin": "2013-12-28",
+"peak_pfu": 29
+},
+{
+"begin": "2014-01-06",
+"peak_pfu": 42
+},
+{
+"begin": "2014-01-06",
+"peak_pfu": 1026
+},
+{
+"begin": "2014-02-20",
+"peak_pfu": 22
+},
+{
+"begin": "2014-02-25",
+"peak_pfu": 103
+},
+{
+"begin": "2014-04-18",
+"peak_pfu": 58
+},
+{
+"begin": "2014-09-11",
+"peak_pfu": 126
+},
+{
+"begin": "2015-06-18",
+"peak_pfu": 17
+},
+{
+"begin": "2015-06-21",
+"peak_pfu": 1066
+},
+{
+"begin": "2015-06-26",
+"peak_pfu": 22
+},
+{
+"begin": "2015-10-29",
+"peak_pfu": 23
+},
+{
+"begin": "2016-01-02",
+"peak_pfu": 21
+},
+{
+"begin": "2017-07-14",
+"peak_pfu": 22
+},
+{
+"begin": "2017-09-05",
+"peak_pfu": 844
+},
+{
+"begin": "2017-09-10",
+"peak_pfu": 1494
+}
+]
+}

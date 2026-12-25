@@ -1,0 +1,725 @@
+{
+ "decision": "DL-174",
+ "generated_by": "scripts/data/make_past_storms.py",
+ "years": [
+  1997,
+  2017
+ ],
+ "rule": {
+  "threshold_pfu": 100.0,
+  "merge_h": 48.0,
+  "lead_days": 2,
+  "window_days": 8
+ },
+ "min_valid_fraction": 0.95,
+ "months_without_flux": [],
+ "not_qualifying": [],
+ "n_storms": 47,
+ "test_storms": [
+  {
+   "name": "19971104",
+   "window_start_utc": "1997-11-04",
+   "epoch_utc": "1997-11-04T00:10:00Z",
+   "series_file": "configs/data/past_storms/19971104_series.json",
+   "series_sha256": "feb67265cab9a57af8dc6dfef49ea1e197c075d4d2c0ad288b6fd91cc85a187b",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 532.0,
+   "hours_ge100": 31.25,
+   "sym_h_min_nt": -123.0,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "19980418",
+   "window_start_utc": "1998-04-18",
+   "epoch_utc": "1998-04-18T00:10:00Z",
+   "series_file": "configs/data/past_storms/19980418_series.json",
+   "series_sha256": "0810fbf120712642e9963345a0514d9d9721260ba656124fcfd26567d9d3b4ff",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 1610.0,
+   "hours_ge100": 59.83,
+   "sym_h_min_nt": -70.0,
+   "truth_invalid_fraction": 0.0022,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "19980430",
+   "window_start_utc": "1998-04-30",
+   "epoch_utc": "1998-04-30T00:10:00Z",
+   "series_file": "configs/data/past_storms/19980430_series.json",
+   "series_sha256": "f50ce2a6438012fba0862f67a4627b122ad06b3365f81c6179b094428fd950a9",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 239.0,
+   "hours_ge100": 3.75,
+   "sym_h_min_nt": -268.4,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "19980823",
+   "window_start_utc": "1998-08-23",
+   "epoch_utc": "1998-08-23T00:10:00Z",
+   "series_file": "configs/data/past_storms/19980823_series.json",
+   "series_sha256": "18bd8ae1efd91196075f26764fd5c3396bd95c72607b81feee22cf3e5fa6ddc4",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 665.0,
+   "hours_ge100": 38.25,
+   "sym_h_min_nt": -171.0,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "19980928",
+   "window_start_utc": "1998-09-28",
+   "epoch_utc": "1998-09-28T00:10:00Z",
+   "series_file": "configs/data/past_storms/19980928_series.json",
+   "series_sha256": "ac0e21d549da6ff883acd2ea318549c775d16c462d38012ef791d65eaf3656e9",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 1160.0,
+   "hours_ge100": 23.92,
+   "sym_h_min_nt": -51.4,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "19981112",
+   "window_start_utc": "1998-11-12",
+   "epoch_utc": "1998-11-12T00:10:00Z",
+   "series_file": "configs/data/past_storms/19981112_series.json",
+   "series_sha256": "c2f86194564f206030768968c0b306fefe200371b1cfe1a4c9dd6071b3152a5c",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 314.0,
+   "hours_ge100": 7.17,
+   "sym_h_min_nt": -123.4,
+   "truth_invalid_fraction": 0.0,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20000712",
+   "window_start_utc": "2000-07-12",
+   "epoch_utc": "2000-07-12T00:10:00Z",
+   "series_file": "configs/data/past_storms/20000712_series.json",
+   "series_sha256": "9177c2dd9c594490d0a0be7fb1690cd4422080f3702e42d8567613e8db16e14d",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 24000.0,
+   "hours_ge100": 69.58,
+   "sym_h_min_nt": -334.8,
+   "truth_invalid_fraction": 0.0013,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20000910",
+   "window_start_utc": "2000-09-10",
+   "epoch_utc": "2000-09-10T00:10:00Z",
+   "series_file": "configs/data/past_storms/20000910_series.json",
+   "series_sha256": "8b6d03d89139bb733f59396f1b20a9dee0f28556964b9908a9f32201e67a5525",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 321.0,
+   "hours_ge100": 20.75,
+   "sym_h_min_nt": -193.4,
+   "truth_invalid_fraction": 0.0017,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20001107",
+   "window_start_utc": "2000-11-07",
+   "epoch_utc": "2000-11-07T00:10:00Z",
+   "series_file": "configs/data/past_storms/20001107_series.json",
+   "series_sha256": "f38e2f016344099bb1e76c4fe0ad7212b150ae9f2b6cc32f3cd2a5da6a4bf7ea",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 14800.0,
+   "hours_ge100": 54.75,
+   "sym_h_min_nt": -156.0,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20001124",
+   "window_start_utc": "2000-11-24",
+   "epoch_utc": "2000-11-24T00:10:00Z",
+   "series_file": "configs/data/past_storms/20001124_series.json",
+   "series_sha256": "96ab1fb4a15210f591c01986621a3aff04b348f093345d248585a2811d71909a",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 942.0,
+   "hours_ge100": 26.67,
+   "sym_h_min_nt": -126.2,
+   "truth_invalid_fraction": 0.0013,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20010814",
+   "window_start_utc": "2001-08-14",
+   "epoch_utc": "2001-08-14T00:10:00Z",
+   "series_file": "configs/data/past_storms/20010814_series.json",
+   "series_sha256": "e93449f6df3ef19919cb51bee63c82a080ebf88fd15877ffe4190bf22aebacb5",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 493.0,
+   "hours_ge100": 27.08,
+   "sym_h_min_nt": -130.0,
+   "truth_invalid_fraction": 0.003,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20010922",
+   "window_start_utc": "2001-09-22",
+   "epoch_utc": "2001-09-22T00:10:00Z",
+   "series_file": "configs/data/past_storms/20010922_series.json",
+   "series_sha256": "b4c74c0cdda51b929507790de0d6affe2c2e321f1221865a24861faaa82fe845",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 12900.0,
+   "hours_ge100": 100.17,
+   "sym_h_min_nt": -116.0,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20010929",
+   "window_start_utc": "2001-09-29",
+   "epoch_utc": "2001-09-29T00:10:00Z",
+   "series_file": "configs/data/past_storms/20010929_series.json",
+   "series_sha256": "bd3888907e88a48e87cc30a774a848cdea3c3aeaad4c311fdf64e4bd503c34b3",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 2360.0,
+   "hours_ge100": 39.67,
+   "sym_h_min_nt": -187.4,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20011102",
+   "window_start_utc": "2001-11-02",
+   "epoch_utc": "2001-11-02T00:10:00Z",
+   "series_file": "configs/data/past_storms/20011102_series.json",
+   "series_sha256": "bc0b156599203ff485601f6800d18f3e43f75c4c404587a6e6302a0f4d3b4e39",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 31700.0,
+   "hours_ge100": 86.33,
+   "sym_h_min_nt": -313.2,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20011121",
+   "window_start_utc": "2001-11-21",
+   "epoch_utc": "2001-11-21T00:10:00Z",
+   "series_file": "configs/data/past_storms/20011121_series.json",
+   "series_sha256": "545e15669705cfefc4f61a1adb62830cfa7cc2cbf3d274ea666c1e6df832b104",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 18900.0,
+   "hours_ge100": 57.42,
+   "sym_h_min_nt": -233.0,
+   "truth_invalid_fraction": 0.0013,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20011224",
+   "window_start_utc": "2001-12-24",
+   "epoch_utc": "2001-12-24T00:10:00Z",
+   "series_file": "configs/data/past_storms/20011224_series.json",
+   "series_sha256": "0e9e068a0592fab02925dd954e7b5279307a84d92dd26e8e7769e30e5a9ce7e4",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 780.0,
+   "hours_ge100": 17.42,
+   "sym_h_min_nt": -56.8,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20020419",
+   "window_start_utc": "2002-04-19",
+   "epoch_utc": "2002-04-19T00:10:00Z",
+   "series_file": "configs/data/past_storms/20020419_series.json",
+   "series_sha256": "31ea5f286d712ced4e0b53378641234e4df48bb9ef897e44695611fd1b592f74",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 2520.0,
+   "hours_ge100": 74.17,
+   "sym_h_min_nt": -183.2,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20020521",
+   "window_start_utc": "2002-05-21",
+   "epoch_utc": "2002-05-21T00:10:00Z",
+   "series_file": "configs/data/past_storms/20020521_series.json",
+   "series_sha256": "50c939cd6407a77368268880a446ec3161741086711cc971865af615a96585fa",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 820.0,
+   "hours_ge100": 4.42,
+   "sym_h_min_nt": -113.2,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20020715",
+   "window_start_utc": "2002-07-15",
+   "epoch_utc": "2002-07-15T00:10:00Z",
+   "series_file": "configs/data/past_storms/20020715_series.json",
+   "series_sha256": "0cdfdf1d6b1b98febbb22594b16af75c58e5f1a3aa20a19a868ff06ee48be42b",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 234.0,
+   "hours_ge100": 4.58,
+   "sym_h_min_nt": -56.8,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20020822",
+   "window_start_utc": "2002-08-22",
+   "epoch_utc": "2002-08-22T00:10:00Z",
+   "series_file": "configs/data/past_storms/20020822_series.json",
+   "series_sha256": "c4bf0115efd25633a5cb2fddfef36d5d956de12d702dd78e10f74a83daa5bf94",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 317.0,
+   "hours_ge100": 28.33,
+   "sym_h_min_nt": -52.6,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20020905",
+   "window_start_utc": "2002-09-05",
+   "epoch_utc": "2002-09-05T00:10:00Z",
+   "series_file": "configs/data/past_storms/20020905_series.json",
+   "series_sha256": "2fefe92c98b4f2f71da4615cc8bb14ae3a18c185da4345c80a0bfd881272e1d7",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 208.0,
+   "hours_ge100": 0.67,
+   "sym_h_min_nt": -167.4,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20021107",
+   "window_start_utc": "2002-11-07",
+   "epoch_utc": "2002-11-07T00:10:00Z",
+   "series_file": "configs/data/past_storms/20021107_series.json",
+   "series_sha256": "20168497b34dd6b8810959a27c7b684f0c14958e7ccd1ac1acae4e5c599b54ea",
+   "satellites": [
+    8
+   ],
+   "peak_pfu": 404.0,
+   "hours_ge100": 9.5,
+   "sym_h_min_nt": -36.0,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20031024",
+   "window_start_utc": "2003-10-24",
+   "epoch_utc": "2003-10-24T00:10:00Z",
+   "series_file": "configs/data/past_storms/20031024_series.json",
+   "series_sha256": "e33ae54ba4e22c669422018249b8982c31dbc39d34aa7c883b57fc7357f167db",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 29500.0,
+   "hours_ge100": 77.33,
+   "sym_h_min_nt": -427.2,
+   "truth_invalid_fraction": 0.0017,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20031031",
+   "window_start_utc": "2003-10-31",
+   "epoch_utc": "2003-10-31T00:10:00Z",
+   "series_file": "configs/data/past_storms/20031031_series.json",
+   "series_sha256": "c7827ffde5640019f9a9a23af5edc1b41cc7cff73d64041524935e368eefd62e",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 1570.0,
+   "hours_ge100": 55.17,
+   "sym_h_min_nt": -333.6,
+   "truth_invalid_fraction": 0.0013,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20040724",
+   "window_start_utc": "2004-07-24",
+   "epoch_utc": "2004-07-24T00:10:00Z",
+   "series_file": "configs/data/past_storms/20040724_series.json",
+   "series_sha256": "091234d08c0051b0246ca71449b630e879d0653ce57d79dd949c8cade1376d02",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 2090.0,
+   "hours_ge100": 6.17,
+   "sym_h_min_nt": -207.6,
+   "truth_invalid_fraction": 0.0464,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20040911",
+   "window_start_utc": "2004-09-11",
+   "epoch_utc": "2004-09-11T00:10:00Z",
+   "series_file": "configs/data/past_storms/20040911_series.json",
+   "series_sha256": "5c969ac3b105ed0602888327555c88657a79050d0675e5189c8b5aca397d557a",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 273.0,
+   "hours_ge100": 12.58,
+   "sym_h_min_nt": -58.4,
+   "truth_invalid_fraction": 0.0,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20041105",
+   "window_start_utc": "2004-11-05",
+   "epoch_utc": "2004-11-05T00:10:00Z",
+   "series_file": "configs/data/past_storms/20041105_series.json",
+   "series_sha256": "188926c24e3f823c2b2593d87a7c2afa815261397194929912edcbf1cb59f91c",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 495.0,
+   "hours_ge100": 30.5,
+   "sym_h_min_nt": -393.0,
+   "truth_invalid_fraction": 0.0017,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20050114",
+   "window_start_utc": "2005-01-14",
+   "epoch_utc": "2005-01-14T00:10:00Z",
+   "series_file": "configs/data/past_storms/20050114_series.json",
+   "series_sha256": "937320de28a1ab1ed4f1640c7466af4f9dafdb78bc224c10f7f664721767ea10",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 5040.0,
+   "hours_ge100": 104.83,
+   "sym_h_min_nt": -107.0,
+   "truth_invalid_fraction": 0.0178,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20050512",
+   "window_start_utc": "2005-05-12",
+   "epoch_utc": "2005-05-12T00:10:00Z",
+   "series_file": "configs/data/past_storms/20050512_series.json",
+   "series_sha256": "ba75e7c3e9051abe1620e930ba4a5b23601bc4176b415181d838b66a27af8d38",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 3140.0,
+   "hours_ge100": 15.17,
+   "sym_h_min_nt": -302.2,
+   "truth_invalid_fraction": 0.0109,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20050712",
+   "window_start_utc": "2005-07-12",
+   "epoch_utc": "2005-07-12T00:10:00Z",
+   "series_file": "configs/data/past_storms/20050712_series.json",
+   "series_sha256": "5fe8b610064e98dbcfd2f121982f8a0082449207a7ddb854ebc9226abc9943e4",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 134.0,
+   "hours_ge100": 8.33,
+   "sym_h_min_nt": -95.8,
+   "truth_invalid_fraction": 0.0022,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20050821",
+   "window_start_utc": "2005-08-21",
+   "epoch_utc": "2005-08-21T00:10:00Z",
+   "series_file": "configs/data/past_storms/20050821_series.json",
+   "series_sha256": "3d8f7e41af06442a62f2178f7bf712321fa4c62a8949ffa332b947b3ad3648f8",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 337.0,
+   "hours_ge100": 23.92,
+   "sym_h_min_nt": -174.0,
+   "truth_invalid_fraction": 0.0104,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20050906",
+   "window_start_utc": "2005-09-06",
+   "epoch_utc": "2005-09-06T00:10:00Z",
+   "series_file": "configs/data/past_storms/20050906_series.json",
+   "series_sha256": "5f911c7070bb551581181f4dce1c915888ea24772edc94ab862dbe7c586010a3",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 1880.0,
+   "hours_ge100": 74.92,
+   "sym_h_min_nt": -134.8,
+   "truth_invalid_fraction": 0.0356,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20061205",
+   "window_start_utc": "2006-12-05",
+   "epoch_utc": "2006-12-05T00:10:00Z",
+   "series_file": "configs/data/past_storms/20061205_series.json",
+   "series_sha256": "2437fc27b93974846beb13761f1e77a7a05079e10a898eaccc3262135a6a3ea3",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 1980.0,
+   "hours_ge100": 79.08,
+   "sym_h_min_nt": -66.0,
+   "truth_invalid_fraction": 0.0013,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20061211",
+   "window_start_utc": "2006-12-11",
+   "epoch_utc": "2006-12-11T00:10:00Z",
+   "series_file": "configs/data/past_storms/20061211_series.json",
+   "series_sha256": "b066a46ce7d84ddcf75319e83ba0dd90755855a073451c7d761ed96187e1d36d",
+   "satellites": [
+    11
+   ],
+   "peak_pfu": 698.0,
+   "hours_ge100": 37.0,
+   "sym_h_min_nt": -206.2,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20120121",
+   "window_start_utc": "2012-01-21",
+   "epoch_utc": "2012-01-21T00:10:00Z",
+   "series_file": "configs/data/past_storms/20120121_series.json",
+   "series_sha256": "1defc5060bc82e1f24733a1f613b4c570e264671a244e6990b704f508221316d",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 6314.1,
+   "hours_ge100": 91.92,
+   "sym_h_min_nt": -87.2,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20120305",
+   "window_start_utc": "2012-03-05",
+   "epoch_utc": "2012-03-05T00:10:00Z",
+   "series_file": "configs/data/past_storms/20120305_series.json",
+   "series_sha256": "fbfbc0639a6b527ffa3328f1ed129e201c7b3c36c8c0c4db80012e264c4f04a0",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 6529.8,
+   "hours_ge100": 90.5,
+   "sym_h_min_nt": -149.0,
+   "truth_invalid_fraction": 0.003,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20120311",
+   "window_start_utc": "2012-03-11",
+   "epoch_utc": "2012-03-11T00:10:00Z",
+   "series_file": "configs/data/past_storms/20120311_series.json",
+   "series_sha256": "05e9a96c7768277a41dce3fd80ca22a41a66596a854b7a4320d0360e40ce3d0c",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 468.8,
+   "hours_ge100": 17.75,
+   "sym_h_min_nt": -77.8,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20120515",
+   "window_start_utc": "2012-05-15",
+   "epoch_utc": "2012-05-15T00:10:00Z",
+   "series_file": "configs/data/past_storms/20120515_series.json",
+   "series_sha256": "9aeae69e5a9f0188c5d1c849f0e09ed7d8983c463ce4056a44dbf6efd2836b81",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 255.4,
+   "hours_ge100": 7.0,
+   "sym_h_min_nt": -49.6,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20120715",
+   "window_start_utc": "2012-07-15",
+   "epoch_utc": "2012-07-15T00:10:00Z",
+   "series_file": "configs/data/past_storms/20120715_series.json",
+   "series_sha256": "8c90e016aadbd98d6cc1bed0a9666a07f309b63bc061f1a5a30d0cb5f943d740",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 135.9,
+   "hours_ge100": 2.17,
+   "sym_h_min_nt": -122.0,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20130409",
+   "window_start_utc": "2013-04-09",
+   "epoch_utc": "2013-04-09T00:10:00Z",
+   "series_file": "configs/data/past_storms/20130409_series.json",
+   "series_sha256": "13feef3fdc6f40e8aa55e4a7e95c83eed918d6f36215c7ad9a74f1c39189b721",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 113.5,
+   "hours_ge100": 0.83,
+   "sym_h_min_nt": -18.0,
+   "truth_invalid_fraction": 0.0017,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20130520",
+   "window_start_utc": "2013-05-20",
+   "epoch_utc": "2013-05-20T00:10:00Z",
+   "series_file": "configs/data/past_storms/20130520_series.json",
+   "series_sha256": "64124dd4e27567cfa85a91c14606107544150c308a3bc01248f5ba61d76bf1b8",
+   "satellites": [
+    15
+   ],
+   "peak_pfu": 1655.4,
+   "hours_ge100": 34.58,
+   "sym_h_min_nt": -64.4,
+   "truth_invalid_fraction": 0.0074,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20130928",
+   "window_start_utc": "2013-09-28",
+   "epoch_utc": "2013-09-28T00:10:00Z",
+   "series_file": "configs/data/past_storms/20130928_series.json",
+   "series_sha256": "89105833aea4619d14b7e1ff120c215d7bc8774a4c665bf64a1e3e14afb71dfd",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 181.8,
+   "hours_ge100": 19.25,
+   "sym_h_min_nt": -87.4,
+   "truth_invalid_fraction": 0.0009,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20140105",
+   "window_start_utc": "2014-01-05",
+   "epoch_utc": "2014-01-05T00:10:00Z",
+   "series_file": "configs/data/past_storms/20140105_series.json",
+   "series_sha256": "7947b1c36a023e78b804f536a7224c68d948ce35e3b1ed21ea8d89735e39a404",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 1026.1,
+   "hours_ge100": 53.83,
+   "sym_h_min_nt": -27.6,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20140226",
+   "window_start_utc": "2014-02-26",
+   "epoch_utc": "2014-02-26T00:10:00Z",
+   "series_file": "configs/data/past_storms/20140226_series.json",
+   "series_sha256": "3de20ea259200316d31a92301c5987d0d2c84bfb261f52ada6eeeb6306723162",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 102.6,
+   "hours_ge100": 0.33,
+   "sym_h_min_nt": -100.4,
+   "truth_invalid_fraction": 0.0043,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20140910",
+   "window_start_utc": "2014-09-10",
+   "epoch_utc": "2014-09-10T00:10:00Z",
+   "series_file": "configs/data/past_storms/20140910_series.json",
+   "series_sha256": "a6895bb25add2df54bb6b65b82e9030f91e81fe08cdcfd0ece3bac0e33f84d27",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 183.7,
+   "hours_ge100": 0.25,
+   "sym_h_min_nt": -94.8,
+   "truth_invalid_fraction": 0.0061,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20150620",
+   "window_start_utc": "2015-06-20",
+   "epoch_utc": "2015-06-20T00:10:00Z",
+   "series_file": "configs/data/past_storms/20150620_series.json",
+   "series_sha256": "c2bc23ed45dedc75a853bfab13568ba50b6c5f3547b0cf8bc81ba11c5becc2bd",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 1233.3,
+   "hours_ge100": 18.5,
+   "sym_h_min_nt": -207.2,
+   "truth_invalid_fraction": 0.0052,
+   "ae_missing_fraction": 0.0
+  },
+  {
+   "name": "20170903",
+   "window_start_utc": "2017-09-03",
+   "epoch_utc": "2017-09-03T00:10:00Z",
+   "series_file": "configs/data/past_storms/20170903_series.json",
+   "series_sha256": "c0b344654fd6ea29d8b5cb1beefdc1f56fd113cd2f125a143f073020b02c22ec",
+   "satellites": [
+    13
+   ],
+   "peak_pfu": 1038.9,
+   "hours_ge100": 38.5,
+   "sym_h_min_nt": -144.4,
+   "truth_invalid_fraction": 0.0004,
+   "ae_missing_fraction": 0.0
+  }
+ ]
+}

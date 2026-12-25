@@ -320,6 +320,50 @@ leakage_risks: "As DS-11"
 domain_transfer_caveats: "As DS-06"
 ```
 
+### DS-13 — GOES-8 to GOES-15 5-min proton averages (months around the storms of 1997 – 2017)
+
+```yaml
+id: DS-13
+name: "GOES Space Environment Monitor 5-min averages: EPS (GOES-8 to -12) and EPEAD cpflux (GOES-13 to -15)"
+owner_provider: "NOAA NCEI"
+url: https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/
+doi: null
+version_or_date: "files as served on 2026-12-25"
+retrieved_utc: "2026-12-25"
+retrieved_files: "123 monthly CSV files for 55 months (sha256 pinned in configs/data/sources.yaml); 25 files that would only have been alternatives do not exist"
+license_terms: "No licence statement in the archive directory. Work of the US government; NOAA states for its web pages that information is in the public domain unless noted otherwise"
+license_verified_utc: "not verified for this archive by name (looked 2026-12-25)"
+citation_required: "Acknowledge NOAA NCEI"
+sampling_interval: "5 min"
+units: "pfu, protons/(cm^2 s sr), >= 10 MeV integral, corrected by the provider"
+time_conventions: "UTC start of each average"
+missingness_quality_flags: "Negative values are fill; EPEAD records with a non-zero quality flag are dropped. In the 47 windows at most 4.6 % of records are invalid"
+derived_quantity: "p3_flux_ic (EPS); the larger valid one of ZPGT10E and ZPGT10W (EPEAD)"
+intended_experiment: "Test storms of DL-174"
+partitions: "Test only; no fitting"
+caveats: "Not the DL-068 integral of GOES-18: other instruments and another derivation, and no overlap in time was compared. GOES-13 and GOES-15 differ by a median factor of 1.09 (5 - 95 %: 0.93 - 1.54) where both read at least 10 pfu"
+```
+
+### DS-14 — NASA OMNI 1-min (months around the storms of 1997 – 2017)
+
+```yaml
+id: DS-14
+name: "OMNI high-resolution (HRO) 1-min data, 55 months in 1997 - 2017"
+owner_provider: "NASA/GSFC Space Physics Data Facility (OMNIWeb)"
+url: https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/
+doi: "10.48322/45bb-8792"
+version_or_date: "files as served on 2026-12-25"
+retrieved_utc: "2026-12-25"
+retrieved_files: "55 monthly files (sha256 pinned in configs/data/sources.yaml)"
+license_terms: "As DS-06"
+citation_required: "As DS-06"
+sampling_interval: "1 min"
+units: "as DS-09"
+missingness_quality_flags: "SYM/H and AE complete in all 47 windows"
+intended_experiment: "Cutoff shift and disturbance inputs for the test storms of DL-174"
+partitions: "Test only"
+```
+
 ### DS-03, DS-04, DS-05
 
 Not yet started. GloTEC and COSMIC-2 are left out of Phase 4 (DL-071, approved 2026-11-09): GloTEC cannot cover May 2024 and the COSMIC-2 licence is unverified. Source URLs are listed in spec §8.1. Specific cautions recorded there:
@@ -333,7 +377,8 @@ Not yet started. GloTEC and COSMIC-2 are left out of Phase 4 (DL-071, approved 2
 No raw external file is committed. The files below are derived from registered data and are committed, so each carries its sources' credit lines.
 
 **Credits (registry wording):**
-- **OMNI** (DS-06, DS-09, DS-12; line 134): "Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, doi:10.48322/45bb-8792 (with access date); acknowledge 'NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data'".
+- **OMNI** (DS-06, DS-09, DS-12, DS-14; line 134): "Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, doi:10.48322/45bb-8792 (with access date); acknowledge 'NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data'".
+- **GOES-8 to GOES-15** (DS-13): "acknowledge NOAA NCEI".
 - **GOES-18** (DS-07, DS-08, DS-11; lines 162, 192, 278): "acknowledge NOAA NCEI and GOES-R SEISS".
 - **OPS-SAT-AD** (DS-02; line 106): "Ruszczak et al., The OPS-SAT benchmark for detecting anomalies in satellite telemetry, Scientific Data (2025), doi:10.1038/s41597-025-05035-3; dataset doi:10.5281/zenodo.15108715".
 
@@ -355,6 +400,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`reserved_20250530_series.json`](../configs/data/reserved_20250530_series.json) | as above | as above | as above | `f9afd8f932200d2296655379bf7611b2813422b55c050f520846f3ea29cf35b6` | OMNI, GOES |
 | [`heldout_selection.json`](../configs/data/heldout_selection.json) | DS-11, DS-12 | storm-selection rule and per-storm facts (peak flux, SYM-H min) | `scripts/data/make_heldout_series.py` (DL-114; rule DL-113) | `dea50ab485a4ad2291bbbf09041c3f404adee63e5e50be7c0e4553cda50b91a9` | OMNI, GOES |
 | [`reserved_selection.json`](../configs/data/reserved_selection.json) | DS-11, DS-12 | the two reserved windows | `scripts/data/make_heldout_series.py --reserved` (DL-123) | `dc63b8b635cd1773a4500f09d0dc88c310bd1361229b8dcb217223cddca729ec` | OMNI, GOES |
+| [`past_storms/`](../configs/data/past_storms/) (47 series, `selection.json`, `events.json`) | DS-08, DS-09, DS-13, DS-14; NOAA list of solar proton events | test storms of 1997 – 2017, 8 days each; sha256 of every series in `selection.json` | `scripts/data/make_past_storms.py` (DL-174) | `selection.json`: `3c03db0ee92e2d948ff304ff8de240d57273db3b45fb1ec68be786bca816b5e8` | OMNI, GOES |
 | [`opssat_score_sensor.json`](../configs/data/opssat_score_sensor.json) | DS-02 | calibrated anomaly probabilities of test segments, by true label | `scripts/data/make_score_sensor.py` (DL-066) | `a7a28cbe22e2bd93a651fb4e7f2da5d14849ca2d65c10933c63fc26833d958de` | OPS-SAT-AD |
 | [`demo_trace.json`](results/demo_trace.json) | DS-08, DS-09 (via `fold_mar23_2024_series.json`) | 23 – 24 Mar 2024 trace: measured flux and SYM-H-based cutoff with simulated states | `scripts/experiments/demo_trace.py` (design DL-125; recorded DL-127) | `e813e55323869f0eb15f795378eab0db26641ac71cf9b87bd4cf02b812956ff4` | OMNI, GOES |
 | [`demo_trace_current.json`](results/demo_trace_current.json) | as above | as above, at the current code | `scripts/experiments/demo_trace.py` (recorded DL-165) | `2f0e3b95baec350f417162b9844dcee23d9e28688b423cb0b5c467e19c2a678b` | OMNI, GOES |
