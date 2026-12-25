@@ -113,6 +113,8 @@ class _ScenarioBase(_Model):
             sv.pop("enabled")  # DL-146: true = the recorded supervisor
         if isinstance(sv, dict) and sv.get("per_pass", 0) is None:
             sv.pop("per_pass")  # DL-170: absent = the recorded supervisor
+        if isinstance(sv, dict) and sv.get("payload_warmup_s") == 0:
+            sv.pop("payload_warmup_s")  # DL-183: 0 = the recorded supervisor
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
@@ -757,6 +759,11 @@ class SupervisorConfig(_Model):
     )
     per_pass: PerPassConfig | None = Field(
         default=None, description="Per-pass protection (DL-170); absent = the recorded supervisor"
+    )
+    payload_warmup_s: NonNegativeFloat = Field(
+        default=0.0,
+        description="Time that the payload needs after every switch-on before it can observe [s] "
+        "(DL-183); 0 = the recorded supervisor",
     )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)

@@ -76,3 +76,26 @@ def test_an_old_track_input_does_not_clear(age: int, want: str) -> None:
     a.payload_command(age * STEP, STEP, 0.1)
     assert a.mode == want
     assert (a.mode in SCIENCE_MODES) == (want == STORM_CLEAR)
+
+
+def test_a_warm_up_delays_every_switch_on() -> None:
+    warm = 5
+    p = Supervisor(SupervisorSettings(per_pass=True, payload_warmup_ns=warm * STEP))
+    assert _update(p, 0, 2.0, True) == STORM_CLEAR  # the payload was on: nothing to warm up
+    for k in range(1, 4):
+        assert _update(p, k, 2.0, False) == PROTECTIVE
+    got = [_update(p, k, 2.0, True) for k in range(4, 4 + warm + 2)]
+    assert got == [PROTECTIVE] * warm + [STORM_CLEAR] * 2
+    _update(p, 20, 2.0, False)
+    _update(p, 21, 2.0, True)
+    _update(p, 22, 2.0, False)  # a clear moment that is too short starts again
+    assert [_update(p, k, 2.0, True) for k in range(23, 29)] == [PROTECTIVE] * 5 + [STORM_CLEAR]
+
+
+def test_a_warm_up_follows_the_recovery_of_the_baseline() -> None:
+    def off_steps(warmup: int) -> int:
+        s = Supervisor(SupervisorSettings(payload_warmup_ns=warmup * STEP))
+        _update(s, 0, 2.0, False)
+        return sum(_update(s, k, 0.0, False) != NOMINAL for k in range(1, 600))
+
+    assert off_steps(90) == off_steps(0) + 90

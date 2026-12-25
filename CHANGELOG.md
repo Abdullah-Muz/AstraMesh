@@ -5,6 +5,7 @@ Release versions of the AstraMesh software and results. The specification has it
 ## Unreleased
 
 - **The storm danger zone checked against real satellites** (DL-180, DL-181, [`POLAR_CHECK.md`](docs/results/POLAR_CHECK.md)): six polar satellites flew through 44 of the past storms. Of 1 150 h that they measured at or above 50 pfu, 176 s lay in the region where per-pass protection lets a payload work, so the rule passes its mark. The position of the model's edge missed its own mark, by 0.12°.
+- **A cost for switching** (DL-183): new option `supervisor.payload_warmup_s`, the time that a payload needs after every switch-on. It is 0 by default, and recorded configuration hashes are unchanged. The runs with it follow.
 - **April 2001 added to the past storms** (DL-179): NOAA's list of proton events, as served, misses that month. With its two storms, 49 in all, both results of v2.2.0 hold: sharing work +0.075, protection only around the dangerous passes +0.060.
 - **The public storm watch loads NOAA's data itself** (DL-178), each time it is opened and every five minutes after that, instead of waiting for GitHub's schedule, which ran far less often than asked. `scripts/live/storm_rules.js` applies the protection rules in the browser; a test runs it and the Python code on the same inputs and requires the same mode changes. If NOAA cannot be reached, the page says that the current state is unknown and shows the last stored one.
 

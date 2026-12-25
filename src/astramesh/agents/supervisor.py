@@ -75,6 +75,7 @@ class SupervisorSettings:
     invalid_to_watch_ns: int = 600 * 10**9
     recovery_min_dwell_ns: int = 300 * 10**9
     per_pass: bool = False  # DL-170
+    payload_warmup_ns: int = 0  # DL-183: the payload stays off this much longer at every switch-on
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.safe_battery_fraction < self.safe_exit_battery_fraction <= 1.0:
@@ -84,7 +85,8 @@ class SupervisorSettings:
         if not 0.0 < self.watch_release_ratio < self.watch_ratio <= self.protect_ratio:
             raise ValueError("need 0 < watch_release_ratio < watch_ratio <= protect_ratio")
         dwells = (self.safe_exit_dwell_ns, self.watch_release_dwell_ns, self.release_dwell_ns,
-                  self.invalid_to_watch_ns, self.recovery_min_dwell_ns)  # fmt: skip
+                  self.invalid_to_watch_ns, self.recovery_min_dwell_ns,
+                  self.payload_warmup_ns)  # fmt: skip
         if min(dwells) < 0:
             raise ValueError("dwell times must be >= 0")
 
@@ -98,6 +100,7 @@ class Supervisor:
     _safe_ok_since: int | None = None
     _release_ok_since: int | None = None
     _invalid_since: int | None = None
+    _clear_since: int | None = None  # track clear and not SAFE since then (DL-183)
     _alarm: str | None = None  # the alarm's own mode while STORM_CLEAR is acted on (DL-170)
 
     def allows_payload(self) -> bool:
@@ -152,7 +155,16 @@ class Supervisor:
         )
         if not self.settings.per_pass:
             return
-        clear = self.mode in (PROTECTIVE, RECOVERY) and track_clear
+        if not track_clear or self.mode == SAFE:
+            self._clear_since = None
+        elif self._clear_since is None:
+            self._clear_since = now_ns
+        # a payload that is on stays on; one that is off has to warm up on a clear track first
+        ready = acted in SCIENCE_MODES or (
+            self._clear_since is not None
+            and now_ns - self._clear_since >= self.settings.payload_warmup_ns
+        )
+        clear = self.mode in (PROTECTIVE, RECOVERY) and track_clear and ready
         if clear:
             self._alarm, self.mode = self.mode, STORM_CLEAR
         if clear or acted == STORM_CLEAR:  # the history names the modes acted on
@@ -237,5 +249,8 @@ class Supervisor:
         if self.mode == RECOVERY:
             if rad is not None and rad >= s.protect_ratio:
                 self._go(now_ns, PROTECTIVE, "hazard_returned_during_recovery")
-            elif self._dwell(rad_clear, now_ns, s.recovery_min_dwell_ns) and recovery_checks_ok:
+            elif (
+                self._dwell(rad_clear, now_ns, s.recovery_min_dwell_ns + s.payload_warmup_ns)
+                and recovery_checks_ok
+            ):
                 self._go(now_ns, NOMINAL, "recovery_checks_passed")

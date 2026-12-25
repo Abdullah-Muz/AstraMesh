@@ -241,6 +241,7 @@ def supervisor_settings(config: NominalOperationsScenario) -> SupervisorSettings
         invalid_to_watch_ns=seconds_to_ns(sv.invalid_to_watch_s),
         recovery_min_dwell_ns=seconds_to_ns(sv.recovery_min_dwell_s),
         per_pass=sv.per_pass is not None,
+        payload_warmup_ns=seconds_to_ns(sv.payload_warmup_s),
     )
 
 

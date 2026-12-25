@@ -80,21 +80,26 @@ def config(job: Job) -> dict[str, Any]:
 
 
 def run_one(job: Job) -> dict[str, Any]:
+    storm, planner, arm = job
+    return {"storm": storm, "planner": planner, "arm": arm, **run_config(config(job))}
+
+
+def run_config(raw: dict[str, Any]) -> dict[str, Any]:
+    """One simulation: storm metrics and, with a storm, the time cleared."""
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
     from astramesh.core.rng import RandomStreams
     from astramesh.scenarios.nominal_operations import run_nominal_operations
 
-    cfg = parse_scenario(config(job))
+    cfg = parse_scenario(raw)
     assert isinstance(cfg, NominalOperationsScenario)
     t0 = time.perf_counter()
     run = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog())
-    storm, planner, arm = job
     extra = {k: "{}" for k in ("clear_s", "clear_hazard_s", "clear_stress_s")}
-    if arm != "quiet":
+    if cfg.environment is not None:
         extra = {k: json.dumps(v, sort_keys=True) for k, v in cleared(run, cfg).items()}
     return {
-        "storm": storm, "planner": planner, "arm": arm, "seed": 1, **storm_metrics(run), **extra,
+        "seed": 1, **storm_metrics(run), **extra,
         "bytes_sent": run.summary["network"]["bytes_sent"], "config_hash": cfg.config_hash(),
         "wall_s": round(time.perf_counter() - t0, 1),
     }  # fmt: skip
