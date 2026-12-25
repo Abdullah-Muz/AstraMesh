@@ -330,7 +330,7 @@ url: https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/
 doi: null
 version_or_date: "files as served on 2026-12-25"
 retrieved_utc: "2026-12-25"
-retrieved_files: "123 monthly CSV files for 55 months (sha256 pinned in configs/data/sources.yaml); 25 files that would only have been alternatives do not exist"
+retrieved_files: "127 monthly CSV files for 57 months (sha256 pinned in configs/data/sources.yaml); 25 files that would only have been alternatives do not exist"
 license_terms: "No licence statement in the archive directory. Work of the US government; NOAA states for its web pages that information is in the public domain unless noted otherwise"
 license_verified_utc: "not verified for this archive by name (looked 2026-12-25)"
 citation_required: "Acknowledge NOAA NCEI"
@@ -339,7 +339,7 @@ units: "pfu, protons/(cm^2 s sr), >= 10 MeV integral, corrected by the provider"
 time_conventions: "UTC start of each average"
 missingness_quality_flags: "Negative values are fill; EPEAD records with a non-zero quality flag are dropped. In the 47 windows at most 4.6 % of records are invalid"
 derived_quantity: "p3_flux_ic (EPS); the larger valid one of ZPGT10E and ZPGT10W (EPEAD)"
-intended_experiment: "Test storms of DL-174"
+intended_experiment: "Test storms of DL-174 and DL-179"
 partitions: "Test only; no fitting"
 caveats: "Not the DL-068 integral of GOES-18: other instruments and another derivation, and no overlap in time was compared. GOES-13 and GOES-15 differ by a median factor of 1.09 (5 - 95 %: 0.93 - 1.54) where both read at least 10 pfu"
 ```
@@ -348,13 +348,13 @@ caveats: "Not the DL-068 integral of GOES-18: other instruments and another deri
 
 ```yaml
 id: DS-14
-name: "OMNI high-resolution (HRO) 1-min data, 55 months in 1997 - 2017"
+name: "OMNI high-resolution (HRO) 1-min data, 57 months in 1997 - 2017"
 owner_provider: "NASA/GSFC Space Physics Data Facility (OMNIWeb)"
 url: https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/
 doi: "10.48322/45bb-8792"
 version_or_date: "files as served on 2026-12-25"
 retrieved_utc: "2026-12-25"
-retrieved_files: "55 monthly files (sha256 pinned in configs/data/sources.yaml)"
+retrieved_files: "57 monthly files (sha256 pinned in configs/data/sources.yaml)"
 license_terms: "As DS-06"
 citation_required: "As DS-06"
 sampling_interval: "1 min"
@@ -362,6 +362,27 @@ units: "as DS-09"
 missingness_quality_flags: "SYM/H and AE complete in all 47 windows"
 intended_experiment: "Cutoff shift and disturbance inputs for the test storms of DL-174"
 partitions: "Test only"
+```
+
+### DS-15 — NOAA POES and MetOp SEM-2 16-s averages (test storms of July 1998 – 2014)
+
+```yaml
+id: DS-15
+name: "POES / MetOp Space Environment Monitor 2 (TED, MEPED), 16-s averages, text files"
+owner_provider: "NOAA NCEI"
+url: https://www.ncei.noaa.gov/data/poes-metop-space-environment-monitor/access/l2/v01r00/txt/
+doi: null
+version_or_date: "v01r00, files as served on 2026-12-25"
+retrieved_utc: "2026-12-25"
+retrieved_files: "1079 daily files of metop02, noaa15, noaa16, noaa17, noaa18, noaa19 for 44 storms (sha256 pinned in configs/data/past_storms/polar_files.csv)"
+license_terms: "No licence statement in the archive directory. Work of the US government, as DS-13"
+citation_required: "Acknowledge NOAA NCEI"
+sampling_interval: "16 s"
+units: "counts/s of the MEPED omnidirectional channels P6 (> 16 MeV), P7 (> 36 MeV), P8 (> 70 MeV)"
+missingness_quality_flags: "Negative counts and -999 are fill; calibration pulses of about 264 counts/s in all channels are found and dropped by the script"
+intended_experiment: "Check of the cleared region (DL-180)"
+partitions: "Test only; the method was developed on other days"
+caveats: "P6 and P7 also count electrons of a few MeV (NCEI response functions, Rodriguez and Cayton, 2024). The archive's text files end in 2014"
 ```
 
 ### Live feeds of the storm watch (added 2026-12-25)
@@ -413,6 +434,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`reserved_selection.json`](../configs/data/reserved_selection.json) | DS-11, DS-12 | the two reserved windows | `scripts/data/make_heldout_series.py --reserved` (DL-123) | `dc63b8b635cd1773a4500f09d0dc88c310bd1361229b8dcb217223cddca729ec` | OMNI, GOES |
 | [`past_storms/`](../configs/data/past_storms/) (47 series, `selection.json`, `events.json`) | DS-08, DS-09, DS-13, DS-14; NOAA list of solar proton events | test storms of 1997 – 2017, 8 days each; sha256 of every series in `selection.json` | `scripts/data/make_past_storms.py` (DL-174) | `selection.json`: `3c03db0ee92e2d948ff304ff8de240d57273db3b45fb1ec68be786bca816b5e8` | OMNI, GOES |
 | [`past_storms/`](../configs/data/past_storms/) (2 series, `selection_added.json`, `events_added.json`) | DS-08, DS-09, DS-13, DS-14 | the two storms of April 2001 that NOAA's list misses | `scripts/data/make_past_storms.py --added` (DL-179) | `selection_added.json`: `52b334027caded4d93c9d6c728fe0d75b65b5b8b999c34761da58fe63dc21d7b` | OMNI, GOES |
+| [`past_storms/polar_files.csv`](../configs/data/past_storms/polar_files.csv) | DS-15 | names, sizes and sha256 of the polar satellite files | `scripts/experiments/polar_cutoff_check.py --fetch` (DL-180) | `1c1b861ec5462f98b5e0b0cd4a4e24100c3ecd3ba1e5571902adde54d2d76616` | NOAA NCEI |
 | [`opssat_score_sensor.json`](../configs/data/opssat_score_sensor.json) | DS-02 | calibrated anomaly probabilities of test segments, by true label | `scripts/data/make_score_sensor.py` (DL-066) | `a7a28cbe22e2bd93a651fb4e7f2da5d14849ca2d65c10933c63fc26833d958de` | OPS-SAT-AD |
 | [`demo_trace.json`](results/demo_trace.json) | DS-08, DS-09 (via `fold_mar23_2024_series.json`) | 23 – 24 Mar 2024 trace: measured flux and SYM-H-based cutoff with simulated states | `scripts/experiments/demo_trace.py` (design DL-125; recorded DL-127) | `e813e55323869f0eb15f795378eab0db26641ac71cf9b87bd4cf02b812956ff4` | OMNI, GOES |
 | [`demo_trace_current.json`](results/demo_trace_current.json) | as above | as above, at the current code | `scripts/experiments/demo_trace.py` (recorded DL-165) | `2f0e3b95baec350f417162b9844dcee23d9e28688b423cb0b5c467e19c2a678b` | OMNI, GOES |
