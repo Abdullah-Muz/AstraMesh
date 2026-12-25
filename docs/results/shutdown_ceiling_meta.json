@@ -1,0 +1,47 @@
+{
+  "experiment": "The most science that a shutdown rule could keep (DL-184)",
+  "git_commit": "86cd434c279ff05a42da88d262f7e3df167be0f5",
+  "git_dirty": false,
+  "n_storms": 49,
+  "mean_retention": {
+    "achieved": 0.9104,
+    "same_baseline": 0.851,
+    "same": 0.9133,
+    "warned": 0.9267,
+    "guard_only": 0.9474,
+    "ceiling": 0.9629,
+    "ceiling_free": 0.9812
+  },
+  "room": {
+    "n": 49,
+    "mean": 0.05246,
+    "ci_lo": 0.039586,
+    "ci_hi": 0.065333,
+    "wilcoxon_p": 0.0
+  },
+  "steps": {
+    "planner": {
+      "n": 49,
+      "mean": 0.002857,
+      "ci_lo": 0.002025,
+      "ci_hi": 0.003689,
+      "wilcoxon_p": 3e-06
+    },
+    "warning": {
+      "n": 49,
+      "mean": 0.013417,
+      "ci_lo": 0.009855,
+      "ci_hi": 0.01698,
+      "wilcoxon_p": 0.0
+    },
+    "margin": {
+      "n": 49,
+      "mean": 0.036185,
+      "ci_lo": 0.025726,
+      "ci_hi": 0.046644,
+      "wilcoxon_p": 0.0
+    }
+  },
+  "worth_pursuing": true,
+  "largest_step": "margin"
+}

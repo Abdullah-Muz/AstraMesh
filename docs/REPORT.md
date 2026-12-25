@@ -203,6 +203,17 @@ The per-pass rule was applied to the tracks of six NOAA and MetOp satellites tha
 - **The model's edge missed its mark.** It is right in the median (+0.28°), but 5 % of the crossings lie more than 5.12° nearer the equator (mark: 5°). The 5° margin and the 120 s guard are what makes the rule safe. Below −150 nT the model errs on the safe side by 3.2° in the median.
 - **What limits this.** Satellites at about 840 km, 16-s averages, no South Atlantic Anomaly. On 29 October 2003 protons reached 15° below the edge for 80 s as the storm struck, which a rule based on SYM-H cannot see.
 
+### 5.11 How much a better rule could keep *(added 2026-12-25)*
+
+([`SHUTDOWN_CEILING.md`](results/SHUTDOWN_CEILING.md), DL-184 and DL-185)
+
+The best possible assignment of observations was computed for the 49 past storms under four levels of knowledge. The replayed protection equals the recorded runs to the second.
+
+- **The ceiling is 0.963.** No rule that never leaves a payload unprotected in modelled danger can keep more. Per-pass protection keeps 0.910.
+- **Sharing is nearly perfect:** given the shutdowns, B3 + timeout loses 0.003 against the best assignment with full knowledge.
+- **Most of the room is the price of safety:** 0.036 for the 5° margin and the 120 s guard, 0.013 for late or long alarms. The spread of the measured edge (§5.10) is the reason for the margin.
+- **What limits this.** The ceiling takes the access model as truth and cannot be reached in practice.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

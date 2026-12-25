@@ -1,0 +1,467 @@
+{
+ "experiment": "The cleared region against polar satellites, two later storms",
+ "git_commit": "86cd434c279ff05a42da88d262f7e3df167be0f5",
+ "git_dirty": false,
+ "validation": {
+  "days": {
+   "poes_m02_20130523": {
+    "text_samples": 5400,
+    "found": 0.9998148148148148,
+    "position": 1.0,
+    "position_max_deg": 0.0070010375976607975,
+    "p6": 1.0,
+    "p6_max_cps": 5.000000000165983e-05,
+    "p7": 1.0,
+    "p7_max_cps": 5.000000000165983e-05,
+    "p8": 1.0,
+    "p8_max_cps": 0.0050048828125,
+    "agree": true
+   },
+   "poes_n15_20130523": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.005999450683596308,
+    "p6": 0.9981474620229714,
+    "p6_max_cps": 112.96875,
+    "p7": 0.9981474620229714,
+    "p7_max_cps": 9.71875,
+    "p8": 0.9988884772137829,
+    "p8_max_cps": 1.5625,
+    "agree": true
+   },
+   "poes_n16_20130523": {
+    "text_samples": 5400,
+    "found": 0.9998148148148148,
+    "position": 1.0,
+    "position_max_deg": 0.0050109757893143595,
+    "p6": 0.9985182441192814,
+    "p6_max_cps": 53.46875,
+    "p7": 0.9983330246341915,
+    "p7_max_cps": 8.21875,
+    "p8": 0.998888683089461,
+    "p8_max_cps": 1.4375,
+    "agree": true
+   },
+   "poes_n18_20130523": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.005011470248761225,
+    "p6": 0.9955539088551315,
+    "p6_max_cps": 139.96875,
+    "p7": 0.9959244164505372,
+    "p7_max_cps": 13.714199999999892,
+    "p8": 0.9994442386068915,
+    "p8_max_cps": 2.1563,
+    "agree": true
+   },
+   "poes_n19_20130523": {
+    "text_samples": 5400,
+    "found": 0.9998148148148148,
+    "position": 1.0,
+    "position_max_deg": 0.005006073016701962,
+    "p6": 0.9992591220596406,
+    "p6_max_cps": 62.46875,
+    "p7": 0.9990739025745509,
+    "p7_max_cps": 9.71875,
+    "p8": 0.9994443415447305,
+    "p8_max_cps": 1.5638000286102294,
+    "agree": true
+   },
+   "poes_m02_20140108": {
+    "text_samples": 5400,
+    "found": 0.9981481481481481,
+    "position": 1.0,
+    "position_max_deg": 0.005008424311843402,
+    "p6": 0.9964749536178108,
+    "p6_max_cps": 1.7142999999999802,
+    "p7": 0.9964749536178108,
+    "p7_max_cps": 0.125,
+    "p8": 0.9961038961038962,
+    "p8_max_cps": 0.1875,
+    "agree": true
+   },
+   "poes_n15_20140108": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.0050071896862909065,
+    "p6": 0.99870322341608,
+    "p6_max_cps": 89.96875,
+    "p7": 0.9988884772137829,
+    "p7_max_cps": 18.46875,
+    "p8": 0.9998147462022972,
+    "p8_max_cps": 0.4858006294250501,
+    "agree": true
+   },
+   "poes_n16_20140108": {
+    "text_samples": 5400,
+    "found": 0.9998148148148148,
+    "position": 1.0,
+    "position_max_deg": 0.005005615812058787,
+    "p6": 0.998888683089461,
+    "p6_max_cps": 50.82585,
+    "p7": 0.998888683089461,
+    "p7_max_cps": 3.3125500000000017,
+    "p8": 0.9994443415447305,
+    "p8_max_cps": 0.125,
+    "agree": true
+   },
+   "poes_n18_20140108": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.005008489310494428,
+    "p6": 0.9996294924045943,
+    "p6_max_cps": 89.96875,
+    "p7": 0.9996294924045943,
+    "p7_max_cps": 21.46875,
+    "p8": 0.9998147462022972,
+    "p8_max_cps": 0.041700000000000015,
+    "agree": true
+   },
+   "poes_n19_20140108": {
+    "text_samples": 5400,
+    "found": 0.9998148148148148,
+    "position": 1.0,
+    "position_max_deg": 0.005013673205290459,
+    "p6": 0.9996295610298204,
+    "p6_max_cps": 1.133899999999997,
+    "p7": 0.9994443415447305,
+    "p7_max_cps": 0.2857000000000056,
+    "p8": 0.9996295610298204,
+    "p8_max_cps": 3.620001792907715,
+    "agree": true
+   },
+   "poes_m02_20140912": {
+    "text_samples": 5400,
+    "found": 1.0,
+    "position": 1.0,
+    "position_max_deg": 0.005005468462950493,
+    "p6": 1.0,
+    "p6_max_cps": 0.008928571428571425,
+    "p7": 1.0,
+    "p7_max_cps": 0.01785714285714285,
+    "p8": 1.0,
+    "p8_max_cps": 0.0050048828125,
+    "agree": true
+   },
+   "poes_n15_20140912": {
+    "text_samples": 5286,
+    "found": 0.9998108210367007,
+    "position": 1.0,
+    "position_max_deg": 0.005011116070846075,
+    "p6": 0.9986754966887417,
+    "p6_max_cps": 999.25,
+    "p7": 0.9984862819299906,
+    "p7_max_cps": 999.25,
+    "p8": 0.9990539262062441,
+    "p8_max_cps": 999.5833333333334,
+    "agree": true
+   },
+   "poes_n18_20140912": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.005008645721030082,
+    "p6": 0.9992589848091886,
+    "p6_max_cps": 1.8124500000000001,
+    "p7": 0.9994442386068915,
+    "p7_max_cps": 0.1875,
+    "p8": 0.9996294924045943,
+    "p8_max_cps": 0.3125,
+    "agree": true
+   },
+   "poes_n19_20140912": {
+    "text_samples": 5400,
+    "found": 0.9996296296296296,
+    "position": 1.0,
+    "position_max_deg": 0.005003662109373863,
+    "p6": 0.9996294924045943,
+    "p6_max_cps": 0.08329999999999993,
+    "p7": 0.9996294924045943,
+    "p7_max_cps": 0.25,
+    "p8": 0.9998147462022972,
+    "p8_max_cps": 0.14580000000000004,
+    "agree": true
+   }
+  },
+  "storms": {
+   "20130520": {
+    "danger_50": {
+     "from_2s": 103712.0,
+     "recorded": 103728.0
+    },
+    "cleared_m5_50": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "danger_100": {
+     "from_2s": 61840.0,
+     "recorded": 61840.0
+    },
+    "cleared_m5_100": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "danger_200": {
+     "from_2s": 37664.0,
+     "recorded": 37680.0
+    },
+    "cleared_m5_200": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "crossings": {
+     "from_2s": 442,
+     "recorded": 442.0
+    }
+   },
+   "20140105": {
+    "danger_50": {
+     "from_2s": 117824.0,
+     "recorded": 117840.0
+    },
+    "cleared_m5_50": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "danger_100": {
+     "from_2s": 107104.0,
+     "recorded": 107120.0
+    },
+    "cleared_m5_100": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "danger_200": {
+     "from_2s": 96944.0,
+     "recorded": 96960.0
+    },
+    "cleared_m5_200": {
+     "from_2s": 0.0,
+     "recorded": 0.0
+    },
+    "crossings": {
+     "from_2s": 511,
+     "recorded": 512.0
+    }
+   }
+  },
+  "storms_agree": true,
+  "passed": true
+ },
+ "20150620": {
+  "validated_satellites": {
+   "satellites": [
+    "m02",
+    "n15",
+    "n18",
+    "n19"
+   ],
+   "satellite_hours": 604.4,
+   "hours_cleared": 277.1,
+   "edge_minus_model_deg": {
+    "all": {
+     "n": 0
+    },
+    "sym_h -50 to inf": {
+     "n": 0
+    },
+    "sym_h -150 to -50": {
+     "n": 0
+    },
+    "sym_h -inf to -150": {
+     "n": 0
+    }
+   },
+   "limits": {
+    "50": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    },
+    "100": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    },
+    "200": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    }
+   }
+  },
+  "all_satellites": {
+   "satellites": [
+    "m01",
+    "m02",
+    "n15",
+    "n18",
+    "n19"
+   ],
+   "satellite_hours": 756.5,
+   "hours_cleared": 346.7,
+   "edge_minus_model_deg": {
+    "all": {
+     "n": 0
+    },
+    "sym_h -50 to inf": {
+     "n": 0
+    },
+    "sym_h -150 to -50": {
+     "n": 0
+    },
+    "sym_h -inf to -150": {
+     "n": 0
+    }
+   },
+   "limits": {
+    "50": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    },
+    "100": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    },
+    "200": {
+     "danger_h": 0.0,
+     "share_inside_model_edge": null,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 16.0
+    }
+   }
+  }
+ },
+ "20170903": {
+  "validated_satellites": {
+   "satellites": [
+    "m02",
+    "n15",
+    "n18",
+    "n19"
+   ],
+   "satellite_hours": 609.6,
+   "hours_cleared": 290.3,
+   "edge_minus_model_deg": {
+    "all": {
+     "n": 92,
+     "p5": -4.7,
+     "median": 0.11,
+     "p95": 16.27
+    },
+    "sym_h -50 to inf": {
+     "n": 86,
+     "p5": -4.71,
+     "median": -0.1,
+     "p95": 12.45
+    },
+    "sym_h -150 to -50": {
+     "n": 6,
+     "p5": 13.76,
+     "median": 16.91,
+     "p95": 24.51
+    },
+    "sym_h -inf to -150": {
+     "n": 0
+    }
+   },
+   "limits": {
+    "50": {
+     "danger_h": 9.6,
+     "share_inside_model_edge": 0.87413,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    },
+    "100": {
+     "danger_h": 8.63,
+     "share_inside_model_edge": 0.89078,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    },
+    "200": {
+     "danger_h": 7.55,
+     "share_inside_model_edge": 0.90936,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    }
+   }
+  },
+  "all_satellites": {
+   "satellites": [
+    "m01",
+    "m02",
+    "n15",
+    "n18",
+    "n19"
+   ],
+   "satellite_hours": 762.5,
+   "hours_cleared": 362.7,
+   "edge_minus_model_deg": {
+    "all": {
+     "n": 116,
+     "p5": -4.7,
+     "median": 0.26,
+     "p95": 16.24
+    },
+    "sym_h -50 to inf": {
+     "n": 108,
+     "p5": -4.7,
+     "median": -0.02,
+     "p95": 12.44
+    },
+    "sym_h -150 to -50": {
+     "n": 8,
+     "p5": 12.13,
+     "median": 15.11,
+     "p95": 24.48
+    },
+    "sym_h -inf to -150": {
+     "n": 0
+    }
+   },
+   "limits": {
+    "50": {
+     "danger_h": 12.15,
+     "share_inside_model_edge": 0.88035,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    },
+    "100": {
+     "danger_h": 11.0,
+     "share_inside_model_edge": 0.89612,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    },
+    "200": {
+     "danger_h": 9.6,
+     "share_inside_model_edge": 0.91485,
+     "cleared_s": 0.0,
+     "share_cleared": 0.0,
+     "cleared_with_electrons_s": 0.0
+    }
+   }
+  }
+ }
+}

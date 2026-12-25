@@ -43,14 +43,29 @@ Negative means nearer the equator than the model, which is the dangerous directi
 
 - **It supports the access rule, not the whole gain.** The science kept is still simulated, and so is the cost of switching (none).
 - **Mark A compares with all the time in danger,** most of which is near the poles, where the rule never clears. The absolute time, 176 s, is the stricter number.
-- **The upper tail of the edge** (5 % of crossings more than 19° nearer the pole) was not analysed. It may come from uneven flux over the polar cap, which the half-rate definition does not handle. It plays no part in mark B.
+- **The upper tail of the edge** (5 % of crossings more than 19° nearer the pole) is mostly an artefact, see below. It plays no part in mark B.
 - **Another height and energy:** 840 km instead of 525 km, and above 16 MeV instead of 10 MeV. The edge for 16 MeV is expected about 1.7° nearer the equator than for 10 MeV, so part of the negative side is not an error of the model.
 - **The South Atlantic Anomaly is outside this check.** A real spacecraft would have to handle it separately.
 - **16-s averages** along the track of a few satellites: short or narrow events between them are not seen.
+
+## Added after the result
+
+*(2026-12-25, DL-186. Both parts were done with the result known. No rule, mark or number above changes.)*
+
+**The upper tail comes from the electron filter.** The check treats counts as electrons where P7 is below 10 % of P6. Where the proton spectrum is soft, P7 / P6 is close to 10 % over the whole polar cap, so single samples are dropped, and the search for the edge stops there. This explains 783 of the 790 crossings more than 19° nearer the pole. If such samples more than 3° inside the edge are skipped, the 5 %, 50 % and 95 % values become −5.13°, +0.05° and +4.20°, and mark B still fails. The filter also makes the measured time in danger too low: 1 150 h, against 1 355 h if every dropped sample were protons. Cleared time is given both ways above (176 s and 192 s).
+
+**Two later storms.** The archive's text files end in 2014. Its 2-second files, averaged to the same 16-s samples, were first compared with the text files on 14 satellite-days: at least 99.6 % of the rates agree within 0.02 counts/s. The first version of the reader failed that comparison, because it ignored the calibration flag. The storms were read only after it passed (`scripts/experiments/polar_later_storms.py`).
+
+| Window | Measured time in danger, 50 / 100 / 200 pfu | of it cleared by the rule | Edge minus model, 5 / 50 / 95 % |
+|---|---|---|---|
+| 3 Sep 2017 | 9.6 / 8.6 / 7.6 h | 0 s | −4.70° / +0.11° / +16.27° (92 crossings) |
+| 20 Jun 2015 | 0 h | 0 s | no crossings |
+
+June 2015 is no test: the filter dropped all of its 4.0 h at or above 50 pfu. In September 2017, 9.0 of the 9.6 h fell on 10 September, after the magnetic storm of 7 – 8 September. These storms agree with the result and add little evidence for strong magnetic storms. MetOp-01, which has no text files to compare with, is left out here and reported in the file; it changes no conclusion.
 
 ## Reproduce
 
     uv run python scripts/experiments/polar_cutoff_check.py --fetch      # 2.3 GB
     uv run python scripts/experiments/polar_cutoff_check.py --out <dir>
 
-Files: [`polar_check_storms.csv`](polar_check_storms.csv) (time [s] by storm, limit and margin), [`polar_check_crossings.csv`](polar_check_crossings.csv) (every crossing), [`polar_check_meta.json`](polar_check_meta.json).
+Files: [`polar_check_storms.csv`](polar_check_storms.csv) (time [s] by storm, limit and margin), [`polar_check_crossings.csv`](polar_check_crossings.csv) (every crossing), [`polar_check_meta.json`](polar_check_meta.json). Later storms: [`polar_later_storms.csv`](polar_later_storms.csv), [`polar_later_crossings.csv`](polar_later_crossings.csv), [`polar_later_meta.json`](polar_later_meta.json).
