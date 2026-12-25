@@ -34,6 +34,25 @@
 
 ![Retention of the 47 storms with the baseline protection and with protection only around the dangerous passes, against the peak flux of the storm](../figures/f12_past_storms.png)
 
+### With April 2001 *(added 2026-12-25, DL-179 and DL-182)*
+
+NOAA's list of proton events, as served, has no entry between 1 and 17 April 2001, so the search above missed that month. A scan of the GOES files of all other months found no further one. Its two windows were run with the same setup, and the same rules were applied to all 49 storms:
+
+| 49 storms | Mean [95 % interval] | Rule met? |
+|---|---|---|
+| **Q1** B3 + timeout minus B0 | **+0.075 [+0.062, +0.087]** | yes; higher on 49 of 49 |
+| **Q2, R1** per pass minus baseline, B3 + timeout | **+0.060 [+0.043, +0.076]** | yes |
+| **Q2, R2** largest extra unprotected hazard | **0 s**, also with the 3° shift | yes |
+
+Mean retention: B0 0.776 and per pass 0.870; B3 + timeout 0.851 and per pass 0.910. The two added storms, with B3 + timeout:
+
+| Window from | Peak | SYM-H | Baseline | Per pass | Change |
+|---|---|---|---|---|---|
+| 1 Apr 2001 | 1 110 | −242.6 | 0.838 | 0.899 | +0.062 |
+| 8 Apr 2001 | 951 | −275.4 | 0.932 | 0.958 | +0.026 |
+
+Files: [`past_storms_added_runs.csv`](past_storms_added_runs.csv), [`past_storms_all_summary.csv`](past_storms_all_summary.csv), [`past_storms_all_meta.json`](past_storms_all_meta.json). Everything else on this page is the 47-storm result as first recorded.
+
 **Other expectations stated beforehand:** alarm time equals the baseline's protected time on every spacecraft, and no payload step falls in a protected mode. Both hold.
 
 **Checks chosen after seeing the result** (no verdict rests on them):

@@ -1,0 +1,71 @@
+{
+  "experiment": "Twenty years of storms, 1997 - 2017 (DL-179, with April 2001)",
+  "git_commit": "7387823f6f9feb7e9caaf782904d1b9ba5953375",
+  "git_dirty": false,
+  "lockfile_sha256": "a00998d9d859aedbb6ef3a641ac63a4af99bd15783d7590bf7cb87a7c69a38a3",
+  "selection_sha256": "3c03db0ee92e2d948ff304ff8de240d57273db3b45fb1ec68be786bca816b5e8",
+  "per_pass": {
+    "margin_deg": 5.0,
+    "guard_s": 120.0
+  },
+  "stress_deg": 3.0,
+  "severe_pfu": 1000.0,
+  "n_storms": 49,
+  "n_runs": 12,
+  "n_runs_kept_from_interrupted_attempts": 0,
+  "sharing_minus_fixed": {
+    "n": 49,
+    "mean": 0.074758,
+    "ci_lo": 0.062463,
+    "ci_hi": 0.087052,
+    "wilcoxon_p": 0.0
+  },
+  "per_pass_change": {
+    "cbba_b3_timeout": {
+      "n": 49,
+      "mean": 0.059557,
+      "ci_lo": 0.042721,
+      "ci_hi": 0.076393,
+      "wilcoxon_p": 0.0
+    },
+    "static_b0": {
+      "n": 49,
+      "mean": 0.093998,
+      "ci_lo": 0.075103,
+      "ci_hi": 0.112893,
+      "wilcoxon_p": 0.0
+    }
+  },
+  "per_pass_change_severe": {
+    "n": 23,
+    "mean": 0.104842,
+    "ci_lo": 0.081473,
+    "ci_hi": 0.12821,
+    "wilcoxon_p": 0.0
+  },
+  "per_pass_change_other": {
+    "n": 26,
+    "mean": 0.019498,
+    "ci_lo": 0.01073,
+    "ci_hi": 0.028265,
+    "wilcoxon_p": 0.000292
+  },
+  "welch_p_severe_vs_other": 0.0,
+  "mean_retention": {
+    "cbba_b3_timeout/baseline": 0.850886,
+    "cbba_b3_timeout/per_pass": 0.910443,
+    "static_b0/baseline": 0.776128,
+    "static_b0/per_pass": 0.870126
+  },
+  "storms_failing_R2": [],
+  "verdict": {
+    "Q1_sharing_work_holds": true,
+    "Q2_R1_interval_above_0": true,
+    "Q2_R2_no_extra_unprotected_hazard": true,
+    "Q2_per_pass_better_than_baseline": true,
+    "E1_larger_gain_in_severe_storms": true,
+    "E2_alarm_time_equal": true,
+    "E3_no_protected_payload_steps": true
+  },
+  "total_wall_s": 3218.5
+}

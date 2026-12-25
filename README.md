@@ -30,7 +30,7 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 |---|---|
 | **Spacecraft loss** | With one or two of four spacecraft lost, a static schedule keeps 0.81 or 0.68 of the science. Consensus bidding with a health timeout and rule-based reassignment keep at least 0.998 on average. |
 | **Storm protection** | On six held-out storms, protection costs those two planners about 12% of the science. Without it they keep all of it, but the instruments run through the storm. |
-| **Twenty years of storms** | On 47 further storms (1997 – 2017), consensus bidding keeps 0.849 of the science and the static schedule 0.777. |
+| **Twenty years of storms** | On 49 further storms (1997 – 2017), consensus bidding keeps 0.851 of the science and the static schedule 0.776. |
 | **Better protection** | Shutting down only around the dangerous passes raises 0.849 to 0.910 on those storms, with no added unprotected radiation in the model. The pass marks were fixed before the runs. An earlier test on seven storms was inconclusive, and two other methods did not improve on the baseline. |
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
 | **Orbit model** | Agrees with Basilisk, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. |

@@ -187,7 +187,7 @@ A 52 s video, [`astramesh_demo_mar2024.mp4`](media/astramesh_demo_mar2024.mp4), 
 
 ([`PAST_STORMS.md`](results/PAST_STORMS.md), DL-174 and DL-176; [F12](figures/README.md#f12-twenty-years-of-storms-protection-only-around-the-dangerous-passes))
 
-All 47 qualifying storm windows of 1997 – 2017 were run once, with B3 + timeout and the static schedule. No method, setting or forecast was made with them, and both rules were published before the runs.
+All 47 qualifying storm windows of 1997 – 2017 were run once, with B3 + timeout and the static schedule. No method, setting or forecast was made with them, and both rules were published before the runs. *(Added 2026-12-25, DL-182: NOAA's list had missed April 2001. With its two storms the differences below are +0.075 [+0.062, +0.087] and +0.060 [+0.043, +0.076] on 49 storms, and both rules still hold.)*
 
 - **Sharing work holds.** B3 + timeout retains 0.849 and B0 0.777: +0.072 [+0.060, +0.085], higher on every storm.
 - **Protection only around the dangerous passes is better than the baseline by its rule.** Under B3 + timeout it adds +0.060 [+0.043, +0.078] and no unprotected hazard on any spacecraft, also with a cutoff 3° off. The gain is +0.107 on the 22 storms that peak at 1 000 pfu or more and +0.019 on the others.
