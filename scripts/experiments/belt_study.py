@@ -27,7 +27,8 @@ import csv
 import datetime as dt
 import json
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -195,6 +196,26 @@ def summarize(rows: list[dict[str, Any]], sat: list[dict[str, Any]], quiet: dict
     return res
 
 
+def resumed(ex: ProcessPoolExecutor, work: Any, jobs: dict[str, Any], folder: Path, commit: str
+            ) -> Iterator[Any]:  # fmt: skip
+    """Results by name; each is saved when done, and reused if this commit made it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    todo = {}
+    for name, job in jobs.items():
+        f = folder / f"{work.__name__}_{name}.json"
+        saved = json.loads(f.read_text()) if f.exists() else {}
+        if saved.get("commit") == commit:
+            yield saved["result"]
+        else:
+            todo[ex.submit(work, job)] = f
+    for done in as_completed(todo):
+        r = json.loads(json.dumps(done.result()))
+        tmp = todo[done].with_suffix(".tmp")
+        tmp.write_text(json.dumps({"commit": commit, "result": r}))
+        tmp.replace(todo[done])
+        yield r
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
@@ -209,19 +230,22 @@ def main() -> None:
     with polar.PINS.open(newline="") as f:
         for p in csv.DictReader(f):
             files.setdefault(p["storm"], []).append(p["file"].rsplit("/", 1)[1])
-    jobs = [(s, files[s["name"]]) for s in polar.test_storms()
-            if s["name"] in files and s["name"] in names]  # fmt: skip
+    jobs = {s["name"]: (s, files[s["name"]]) for s in polar.test_storms()
+            if s["name"] in files and s["name"] in names}  # fmt: skip
+    saved = (args.out / "partial", git["commit"] + ("-dirty" if git["dirty"] else ""))
     rows, sat, bad = [], [], []
     with ProcessPoolExecutor(args.workers) as ex:
-        for r in ex.map(one, names):
+        for r in resumed(ex, one, {s: s for s in names}, *saved):
             new = problems(r, old)
             bad += new
             rows += r["rows"]
             print(r["storm"], new or "agrees", flush=True)
         if bad:
             raise SystemExit(f"{len(bad)} differences from the recorded runs")
-        for part in ex.map(measured, jobs):
+        for part in resumed(ex, measured, jobs, *saved):
             sat += part
+    rows.sort(key=lambda r: r["storm"])  # stable: the order within a storm stays
+    sat.sort(key=lambda r: r["storm"])
     if args.check:
         print(len(rows), "rows;", len(sat), "polar rows; no result shown")
         return

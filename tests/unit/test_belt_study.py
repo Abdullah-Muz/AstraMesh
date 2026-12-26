@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -64,3 +65,17 @@ def test_marks(m: Any) -> None:
     assert r["science"]["map"]["kept"] == {"quiet": 0.95, "baseline": 0.75, "per_pass": 0.85}
     sat[-1]["allowed_s"] = 400.0  # more than 5 % of that storm
     assert not m.summarize(rows, sat, dict.fromkeys("abc", 100))["A"]
+
+
+def test_finished_work_is_reused_only_for_the_same_commit(m: Any, tmp_path: Path) -> None:
+    calls = []
+
+    def work(x: int) -> dict[str, int]:
+        calls.append(x)
+        return {"value": 2 * x}
+
+    with ThreadPoolExecutor(1) as ex:
+        for commit, n in (("a", 2), ("a", 2), ("b", 4)):
+            got = list(m.resumed(ex, work, {"p": 1, "q": 2}, tmp_path, commit))
+            assert sorted(r["value"] for r in got) == [2, 4]
+            assert len(calls) == n
