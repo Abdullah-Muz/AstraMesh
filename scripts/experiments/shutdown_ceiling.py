@@ -121,7 +121,8 @@ class Scene:
     step_s: int
 
 
-def scene(storm: str) -> Scene:
+def scene(storm: str, raw: dict[str, Any] | None = None) -> Scene:
+    """``raw``: another configuration of this storm (default: the recorded per-pass run)."""
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
     from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis, invariant_latitude_deg
@@ -130,7 +131,7 @@ def scene(storm: str) -> Scene:
     from astramesh.scenarios.formation_dynamics import run_formation_dynamics
     from astramesh.scenarios.mission_geometry import geometry_products
 
-    cfg = parse_scenario(ps.config((storm, ps.B3, "per_pass")))
+    cfg = parse_scenario(raw or ps.config((storm, ps.B3, "per_pass")))
     assert isinstance(cfg, NominalOperationsScenario)
     assert cfg.environment is not None
     rp, pp = cfg.environment.replay, cfg.supervisor.per_pass
