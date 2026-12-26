@@ -225,6 +225,16 @@ Per-pass protection was replayed on the 49 past storms with its magnetic reading
 - **An old reading taken for a current one is the failure to guard against.** Stuck for 6 h, it added danger in 67 of 17 356 outages, at most 490 s. A margin that grows with the reading's age removes this.
 - **What limits this.** The small science cost depends on where the targets lie, and the proton flux is assumed to arrive.
 
+### 5.13 The radiation belt over the South Atlantic *(added 2026-12-26)*
+
+([`RADIATION_BELT.md`](results/RADIATION_BELT.md), DL-190 and DL-191)
+
+A map of the inner belt was made from two polar satellites on days outside the test storms and carried down to 525 km along the magnetic field. SAMPEX, which flew near that height, puts the belt in the same place at about 0.3 of the strength, so the map is an upper value. Every arm switches off in the belt.
+
+- **Per-pass protection still beats the baseline:** +0.055 [+0.040, +0.070] on the 49 past storms. The belt itself costs up to 0.050, in quiet weeks too, because one of the 16 targets lies in it.
+- **One of the two marks failed.** At 50 pfu, 5.3 – 8.4 % of the danger measured near the belt on three storms lies where work is allowed (mark: 5 %). A check added afterwards shows trapped particles, most likely electrons, on shells just outside the closed zone after large storms.
+- **What limits this.** The model has no trapped electrons, and its map does not change with storms.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
@@ -249,7 +259,7 @@ From [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md). Each row was drafted by the
 
 ## 8. Limitations
 
-- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding, local time or South Atlantic Anomaly). Nothing here is a radiation or flight-safety result.
+- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13). Nothing here is a radiation or flight-safety result.
 - **One formation design:** four spacecraft in one plane, mostly 20 km apart; spreads tested on one storm. No other fleet size. A count without a planner suggests that sharing work across different orbits would add little in storms *(added 2026-12-24; [`ORBIT_MIX_CHECK.md`](results/ORBIT_MIX_CHECK.md))*.
 - **Small storm samples** (except §5.9, 47 storms): n = 1 – 6 storms per comparison (one for May 2024, the spread runs and the S11 replay; two for the re-sync test), one under GOES v3-0-3; seeds change neither utility nor hazard. Intervals are wide, and modest gains are not excluded.
 - **Untested or unrun:** H4's with / without supervisor comparison on manoeuvres; health uncertainty and manoeuvre feasibility in storm scenarios; the tight-schedule scenario (density could not create one, DL-096); RL (dropped, DL-105); low-thrust optimisation (deferred, DL-077). *(Updated 2026-12-22: S06, and the supervisor comparison on three fault scenarios, were listed here and have since been run, §5.2. Updated 2026-12-23: so have B1 and B2 on storms and the supervisor comparison on storms, §5.6. Reports that are wrong in the other direction, unhealthy when healthy, are untested.)*

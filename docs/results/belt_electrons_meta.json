@@ -1,0 +1,121 @@
+{
+  "experiment": "Electrons where the belt study allows work (DL-191)",
+  "git_commit": "faa9457514baaa99276e23ff44a92af6f56b87c2",
+  "git_dirty": false,
+  "n_storms_measured": 44,
+  "added_after_the_result_of": "DL-190",
+  "limits": {
+    "50": {
+      "filter_none": {
+        "danger_s": 5854176.0,
+        "allowed_s": 44368.0,
+        "share_allowed": 0.00758,
+        "worst_storm_share": 0.08444,
+        "storms_above_5_percent": [
+          "20031031",
+          "20040911",
+          "20050114"
+        ],
+        "mark_A": false
+      },
+      "filter_dl180": {
+        "danger_s": 5750976.0,
+        "allowed_s": 20560.0,
+        "share_allowed": 0.00358,
+        "worst_storm_share": 0.04841,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "filter_twice": {
+        "danger_s": 5731328.0,
+        "allowed_s": 14384.0,
+        "share_allowed": 0.00251,
+        "worst_storm_share": 0.02518,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "ring_box": {
+        "seen_h": 603.1,
+        "hot_s": 25648.0,
+        "share": 0.011812
+      },
+      "ring_elsewhere": {
+        "seen_h": 614.0,
+        "hot_s": 32.0,
+        "share": 1.4e-05
+      }
+    },
+    "100": {
+      "filter_none": {
+        "danger_s": 4821376.0,
+        "allowed_s": 26016.0,
+        "share_allowed": 0.0054,
+        "worst_storm_share": 0.03738,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "filter_dl180": {
+        "danger_s": 4770864.0,
+        "allowed_s": 19216.0,
+        "share_allowed": 0.00403,
+        "worst_storm_share": 0.03832,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "filter_twice": {
+        "danger_s": 4760480.0,
+        "allowed_s": 17408.0,
+        "share_allowed": 0.00366,
+        "worst_storm_share": 0.0384,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "ring_box": {
+        "seen_h": 623.4,
+        "hot_s": 8608.0,
+        "share": 0.003836
+      },
+      "ring_elsewhere": {
+        "seen_h": 614.0,
+        "hot_s": 16.0,
+        "share": 7e-06
+      }
+    },
+    "200": {
+      "filter_none": {
+        "danger_s": 3810080.0,
+        "allowed_s": 25120.0,
+        "share_allowed": 0.00659,
+        "worst_storm_share": 0.04092,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "filter_dl180": {
+        "danger_s": 3784352.0,
+        "allowed_s": 24016.0,
+        "share_allowed": 0.00635,
+        "worst_storm_share": 0.04092,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "filter_twice": {
+        "danger_s": 3778656.0,
+        "allowed_s": 24000.0,
+        "share_allowed": 0.00635,
+        "worst_storm_share": 0.04092,
+        "storms_above_5_percent": [],
+        "mark_A": true
+      },
+      "ring_box": {
+        "seen_h": 626.8,
+        "hot_s": 1152.0,
+        "share": 0.000511
+      },
+      "ring_elsewhere": {
+        "seen_h": 614.0,
+        "hot_s": 16.0,
+        "share": 7e-06
+      }
+    }
+  }
+}

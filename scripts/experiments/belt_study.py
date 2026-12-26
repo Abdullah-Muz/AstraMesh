@@ -43,21 +43,12 @@ import shutdown_ceiling as ceiling
 from switching_cost import recorded
 
 from astramesh.dynamics.geomagnetic import decimal_year
-from astramesh.dynamics.radiation_belt import BeltAtHeight, BeltMap, Field, track_flux
+from astramesh.dynamics.radiation_belt import BeltAtHeight, BeltMap, Field, track_flux, widened
 
 GUARD_S = 120.0
 STRENGTHS = {"none": 0.0, "map": 1.0, "map_x0.3": 0.3}
 ARMS = ("quiet", "baseline", "per_pass")
 Array = np.ndarray
-
-
-def near(hot: Array, n: int) -> Array:
-    """True where ``hot`` holds within ``n`` samples, along the first axis."""
-    out = hot.copy()
-    for k in range(1, n + 1):
-        out[k:] |= hot[:-k]
-        out[:-k] |= hot[k:]
-    return out
 
 
 def one(storm: str) -> dict[str, Any]:
@@ -89,7 +80,7 @@ def one(storm: str) -> dict[str, Any]:
     rows = []
     for name, x in STRENGTHS.items():
         hot = belt * x >= limits
-        off = near(hot, int(GUARD_S) // s.step_s)
+        off = widened(hot, int(GUARD_S) // s.step_s)
         for a in ARMS:
             ok = on[a] & ~off
             rows.append({
@@ -152,7 +143,7 @@ def measured(job: tuple[dict[str, Any], list[str]]) -> list[dict[str, Any]]:
         ok, pfu = mk.belt_samples(d), mk.upper_flux(d)
         for lim in polar.LIMITS_PFU:
             hot = ok & (pfu >= lim)
-            zone = near(told >= lim, int(GUARD_S // polar.SAMPLE_S) + 1)
+            zone = widened(told >= lim, int(GUARD_S // polar.SAMPLE_S) + 1)
             for k, v in zip(keys, (hot, hot & free & ~zone, hot & ~zone, ok & (told >= lim),
                                    ok & (told >= lim) & (pfu < lim)), strict=True):  # fmt: skip
                 tot[lim, k] += float(v.sum()) * polar.SAMPLE_S

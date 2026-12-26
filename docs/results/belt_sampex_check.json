@@ -1,0 +1,93 @@
+{
+  "experiment": "Belt map against SAMPEX (DL-190)",
+  "git_commit": "a5e9878cbc4d6c6eaa69245cf780a426ce36b07b",
+  "git_dirty": false,
+  "n_samples": 37316,
+  "sampex_height_km": [
+    467.4,
+    636.2
+  ],
+  "largest_field_interpolation_error": 0.00057,
+  "peak_pfu": {
+    "map": 366.0,
+    "sampex": 114.8
+  },
+  "ratio_sampex_over_map": {
+    "20-50": {
+      "p10": 0.19,
+      "median": 0.35,
+      "p90": 0.64,
+      "n": 548
+    },
+    "50-100": {
+      "p10": 0.15,
+      "median": 0.34,
+      "p90": 0.49,
+      "n": 453
+    },
+    "100-200": {
+      "p10": 0.15,
+      "median": 0.32,
+      "p90": 0.41,
+      "n": 440
+    },
+    "200-1000": {
+      "p10": 0.17,
+      "median": 0.28,
+      "p90": 0.32,
+      "n": 350
+    }
+  },
+  "area_at_or_above": {
+    "10": {
+      "sampex_over_map": 0.732,
+      "share_of_sampex_outside_map": 0.0277
+    },
+    "20": {
+      "sampex_over_map": 0.611,
+      "share_of_sampex_outside_map": 0.0
+    },
+    "50": {
+      "sampex_over_map": 0.352,
+      "share_of_sampex_outside_map": 0.0
+    },
+    "100": {
+      "sampex_over_map": 0.036,
+      "share_of_sampex_outside_map": 0.0
+    }
+  },
+  "files_sha256": {
+    "sampex_pet_proton-alpha-flux-6s_20000404_v01.cdf": "eee8927658f52d6659533f06d245c81903f471c418c4bba0aadb355686426deb",
+    "sampex_orbit-attitude_6s_20000404_v01.cdf": "2699f5e481be6c745a4ceed035e0c9f3e0c46e2a6cd641b17c1e200b9e55e74d",
+    "sampex_pet_proton-alpha-flux-6s_20000405_v01.cdf": "4ded918a42b4e0c925a20eb7c3e535ae9c06b6624a03f4f26dda736e558132f1",
+    "sampex_orbit-attitude_6s_20000405_v01.cdf": "708d876615bb7c4e51bd31fc1dac27a5eeec98ac413e117e142773a30e0fb5fa",
+    "sampex_pet_proton-alpha-flux-6s_20000406_v01.cdf": "0cb72778a89219baf9a46549887b29c169b9a360b1ba8c70f2c10c70c310098c",
+    "sampex_orbit-attitude_6s_20000406_v01.cdf": "ab0aba2fcebefdaba744fae0dea9f5a1084d0113cf948477392944eba6f1dff8",
+    "sampex_pet_proton-alpha-flux-6s_20000407_v01.cdf": "71451b789cec930c5bfe3972fe055ad654a781a6be40bd02b2cdad6d25408a85",
+    "sampex_orbit-attitude_6s_20000407_v01.cdf": "21231b733504c2838aacc60d4cc77ee61b04dce17d14f8ad7bed938429fdaa93",
+    "sampex_pet_proton-alpha-flux-6s_20000408_v01.cdf": "14f5a0376ea05c40c3c0a43f9d0787af6ba9f598cab6c55119544fb37aceb2d5",
+    "sampex_orbit-attitude_6s_20000408_v01.cdf": "2d8dbd68de5ad001c51be9cdd38619bde53eeceda54ca44359d9bd5662b525ba",
+    "sampex_pet_proton-alpha-flux-6s_20020316_v01.cdf": "2dbe793f15e2bc973e96f9766d53c2ecc9825740a6bf8fd039f244261d61be08",
+    "sampex_orbit-attitude_6s_20020316_v01.cdf": "8bd566e438c013445d02fc0d87451a5bc67cb6179e98df290490f8542e548e20",
+    "sampex_pet_proton-alpha-flux-6s_20020317_v01.cdf": "887cea2a2441ce00ec1e2db1643fc8287f7999d6321a92a9392eafd086f889b6",
+    "sampex_orbit-attitude_6s_20020317_v01.cdf": "cbe667b37ed63c7d951134f38403a126509d4d431cc852ef89b09c8070098eb2",
+    "sampex_pet_proton-alpha-flux-6s_20020318_v01.cdf": "1fe47b168839bdc2236bb986f9c36ecde3b25a2007b74dfcd2569c0912a0fcdc",
+    "sampex_orbit-attitude_6s_20020318_v01.cdf": "1a7591932edf59ffe9a67ae0fedf6ce210b6fc844fd3e01b2316f0da2a6f6655",
+    "sampex_pet_proton-alpha-flux-6s_20020319_v01.cdf": "f59a6c04b6eab478150c32c889c3654d314100218c2796ba9aa8780a7f99a998",
+    "sampex_orbit-attitude_6s_20020319_v01.cdf": "941b3ae6dcd26706d0eda7ada5dffcee5b7b7ee4f57a6cbd408678a4934793e4",
+    "sampex_pet_proton-alpha-flux-6s_20020320_v01.cdf": "09462bb83894fd373e1b1c6b7b8ba4de56a82d3454cfe1f4fd193a3b2120885d",
+    "sampex_orbit-attitude_6s_20020320_v01.cdf": "7ca5e981e2837bc1d19fc43f7c28d1645e8577f9179c5e445af5e60eb3b57e73",
+    "sampex_pet_proton-alpha-flux-6s_20020321_v01.cdf": "4d55b287531ca7b2ffadb0c59e43d9e4064b4be7536cd198873b14a9e64d04f2",
+    "sampex_orbit-attitude_6s_20020321_v01.cdf": "d072e24a84baebfbc4a65087f9385101a88bb38714d35981118b9ae63508ec28",
+    "sampex_pet_proton-alpha-flux-6s_20031208_v01.cdf": "35b01ceaeae189df9e5cce662a58c17834441d4040bf864068010b2fdda871a6",
+    "sampex_orbit-attitude_6s_20031208_v01.cdf": "e73ac5dbaa27b9041fcda129e33f093e2d7c5d412ff7a2b424bb00729590d077",
+    "sampex_pet_proton-alpha-flux-6s_20031209_v01.cdf": "282c0a1aeb48a9235c2a2fe301e149c2b879e4fdce490871cf8e9387499d4e63",
+    "sampex_orbit-attitude_6s_20031209_v01.cdf": "40435a14dfc9f4e05149479144d3aa8b7682b2e09cc9f6c3955707ea03e00e5e",
+    "sampex_pet_proton-alpha-flux-6s_20031210_v01.cdf": "407b0dde46fb33e74d6d4dc2b527f9cdc8f06f543f4cfb3a10fda8b989bea45b",
+    "sampex_orbit-attitude_6s_20031210_v01.cdf": "c1c6d054d29b61547a24606f0ca0bfabc62832c174ab22d18aff8880c6017fd6",
+    "sampex_pet_proton-alpha-flux-6s_20031211_v01.cdf": "cac1f7279997ca0e5729ce0211e068e532460ead06d50fd13caf7bfe025a0c43",
+    "sampex_orbit-attitude_6s_20031211_v01.cdf": "ac5f6dbae6dc020abc6cf35a5bca5227f4c7476a944f01aa2aba1c7353fa5c64",
+    "sampex_pet_proton-alpha-flux-6s_20031212_v01.cdf": "9b4ab0bf39cf9f5b7fc90ae934be7a2095c6fed0e3f7c3b90a2ac89c16e7536f",
+    "sampex_orbit-attitude_6s_20031212_v01.cdf": "bb24baeb50070094f71a29bf78011604cb4a7f4819ff5eb2806a917bf94ee804"
+  }
+}

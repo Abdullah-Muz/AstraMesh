@@ -118,6 +118,8 @@ class _ScenarioBase(_Model):
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
+        if isinstance(env, dict) and env.get("radiation_belt", 0) is None:
+            env.pop("radiation_belt")  # DL-191: absent = no belt, as recorded before
         dyn = d.get("dynamics")
         if isinstance(dyn, dict) and dyn.get("drag") is None:
             dyn.pop("drag", None)  # DL-081
@@ -719,8 +721,38 @@ class StormReplayConfig(_Model):
         return tol[index] if isinstance(tol, list) else tol
 
 
+class RadiationBeltConfig(_Model):
+    """Inner radiation belt over the South Atlantic (DL-190, DL-191): a static measured map. Its
+    crossings are known beforehand, so observations that touch them are not scheduled."""
+
+    map_file: str = Field(
+        default="configs/data/belt_map.json", description="Repo-relative flux by L and B"
+    )
+    map_sha256: str = Field(
+        default="451069481b4cee4240c33b5d1b3f3bcf22abb9d86f505d1cd7ee91b0a0f8f9cd",
+        pattern=r"^[0-9a-f]{64}$",
+    )
+    field_file: str = Field(
+        default="configs/data/igrf14_1995_2030.json", description="Repo-relative IGRF table"
+    )
+    field_sha256: str = Field(
+        default="840e6a92d8bb0f40fd810e3c216d58f2eb00ca69c869a5dd8d739a31ade56e3e",
+        pattern=r"^[0-9a-f]{64}$",
+    )
+    strength_ratio: PositiveFloat = Field(
+        default=1.0, description="Factor on the map, which is an upper value"
+    )
+    guard_s: NonNegativeFloat = Field(
+        default=120.0, description="Also closed this long before and after a crossing [s]"
+    )
+
+
 class EnvironmentConfig(_Model):
     """Environmental hazard inputs: synthetic scheduled forecasts, or a real-data replay."""
+
+    radiation_belt: RadiationBeltConfig | None = Field(
+        default=None, description="Inner radiation belt (DL-191); absent = none"
+    )
 
     background_exposure_ratio: float = Field(
         ge=0.0, allow_inf_nan=False, description="Exposure ratio outside scheduled intervals"
@@ -732,6 +764,8 @@ class EnvironmentConfig(_Model):
 
     @model_validator(mode="after")
     def _one_source(self) -> EnvironmentConfig:
+        if self.radiation_belt is not None and self.replay is None:
+            raise ValueError("environment.radiation_belt needs environment.replay for the limits")
         if self.replay is not None and self.forecasts:
             raise ValueError("environment.replay and environment.forecasts are exclusive")
         return self
@@ -851,6 +885,9 @@ class NominalOperationsScenario(MissionScenarioBase):
             self._check_provisional_hand_on()
         if self.supervisor.per_pass is not None:
             self._check_per_pass(rp)
+        if self.environment is not None and self.environment.radiation_belt is not None:
+            self._require_on_grid(self.environment.radiation_belt.guard_s,
+                                  "environment.radiation_belt.guard_s")  # fmt: skip
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")

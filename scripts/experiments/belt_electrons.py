@@ -40,6 +40,7 @@ from astramesh.dynamics.radiation_belt import (
     BeltAtHeight,
     BeltMap,
     Field,
+    widened,
 )
 
 RATIOS = {"none": 0.0, "dl180": 0.1, "twice": 0.2}
@@ -84,7 +85,7 @@ def one(job: tuple[dict[str, Any], list[str]]) -> list[dict[str, Any]]:
         valid &= ~((d["p6"] > 50) & (d["p9"] > 0.95 * d["p6"]))
         near = (d["lon"] > BOX_LON[0]) & (d["lon"] < BOX_LON[1]) & (d["lat"] > BOX_LAT[0])
         for lim in polar.LIMITS_PFU:
-            work = free & ~study.near(told >= lim, int(study.GUARD_S // polar.SAMPLE_S) + 1)
+            work = free & ~widened(told >= lim, int(study.GUARD_S // polar.SAMPLE_S) + 1)
             for name, ratio in RATIOS.items():
                 hot = box & (pfu >= lim) & ~electrons(d, lam, ratio)
                 add(lim, f"danger_s_{name}", hot)

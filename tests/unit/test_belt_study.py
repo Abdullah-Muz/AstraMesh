@@ -11,6 +11,8 @@ from typing import Any
 import numpy as np
 import pytest
 
+from astramesh.dynamics.radiation_belt import widened
+
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
 
@@ -29,10 +31,10 @@ def m() -> Any:
         del sys.path[:2]
 
 
-def test_near_widens_both_ways(m: Any) -> None:
+def test_widened_both_ways() -> None:
     hot = np.zeros((9, 2), dtype=bool)
     hot[4, 0] = hot[0, 1] = True
-    got = m.near(hot, 2)
+    got = widened(hot, 2)
     assert np.flatnonzero(got[:, 0]).tolist() == [2, 3, 4, 5, 6]
     assert np.flatnonzero(got[:, 1]).tolist() == [0, 1, 2]
 

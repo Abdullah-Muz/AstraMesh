@@ -12,6 +12,7 @@ measurements, not a radiation dose.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +30,24 @@ WGS84_A_KM, WGS84_E2 = 6378.137, 0.00669437999014
 #: where the map is looked up: outside this box it is 0 (geodetic latitude, east longitude [deg])
 BOX_LAT, BOX_LON = (-62.0, 20.0), (-120.0, 60.0)
 GRID_DEG = 2.0
+
+
+def pinned(name: str, sha256: str) -> Path:
+    """The repo-relative data file, if it is the one the configuration names."""
+    path = Path(__file__).resolve().parents[3] / name
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    if got != sha256:
+        raise ValueError(f"{name}: sha256 {got} != pinned {sha256}")
+    return path
+
+
+def widened(hot: npt.NDArray[np.bool_], n: int) -> npt.NDArray[np.bool_]:
+    """True where ``hot`` holds within ``n`` samples, along the first axis."""
+    out = hot.copy()
+    for k in range(1, n + 1):
+        out[k:] |= hot[:-k]
+        out[:-k] |= hot[k:]
+    return out
 
 
 @dataclass(frozen=True)

@@ -20,7 +20,8 @@ a task is completed by the first valid observation, later ones are duplicates.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 
 from astramesh.science.opportunities import Opportunity
 
@@ -79,3 +80,17 @@ def observation_slot(window: TaskWindow, n_steps: int, n_ticks: int) -> tuple[in
 
 def slots_overlap(a: tuple[int, int], b: tuple[int, int]) -> bool:
     return a[0] < b[1] and b[0] < a[1]
+
+
+def without_closed_slots(
+    catalog: tuple[Task, ...], n_steps: int, n_ticks: int, closed: Callable[[str, int, int], bool]
+) -> tuple[Task, ...]:
+    """The catalogue without the windows whose observation slot is ``closed(spacecraft, start,
+    stop)``, and without the tasks that have no window left (DL-191)."""
+
+    def keep(w: TaskWindow) -> bool:
+        slot = observation_slot(w, n_steps, n_ticks)
+        return slot is None or not closed(w.spacecraft, *slot)
+
+    open_ = (replace(t, windows=tuple(w for w in t.windows if keep(w))) for t in catalog)
+    return tuple(t for t in open_ if t.windows)

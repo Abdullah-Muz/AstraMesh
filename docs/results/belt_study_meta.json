@@ -1,0 +1,110 @@
+{
+  "experiment": "The inner radiation belt over the South Atlantic (DL-190)",
+  "git_commit": "02b7c5c21955105a45dab2a9f00e4206a05b48de",
+  "git_dirty": false,
+  "n_storms": 49,
+  "n_storms_measured": 44,
+  "guard_s": 120.0,
+  "science": {
+    "none": {
+      "kept": {
+        "quiet": 1.0,
+        "baseline": 0.851,
+        "per_pass": 0.9133
+      },
+      "off_h": {
+        "quiet": 0.0,
+        "baseline": 171.94,
+        "per_pass": 75.65
+      },
+      "belt_hot_h": 0.0,
+      "per_pass_minus_baseline": {
+        "n": 49,
+        "mean": 0.062343,
+        "ci_lo": 0.045325,
+        "ci_hi": 0.079361,
+        "wilcoxon_p": 0.0
+      },
+      "W": true
+    },
+    "map": {
+      "kept": {
+        "quiet": 0.9505,
+        "baseline": 0.8086,
+        "per_pass": 0.8638
+      },
+      "off_h": {
+        "quiet": 19.2,
+        "baseline": 186.61,
+        "per_pass": 94.85
+      },
+      "belt_hot_h": 10.81,
+      "per_pass_minus_baseline": {
+        "n": 49,
+        "mean": 0.055157,
+        "ci_lo": 0.040169,
+        "ci_hi": 0.070145,
+        "wilcoxon_p": 0.0
+      },
+      "W": true
+    },
+    "map_x0.3": {
+      "kept": {
+        "quiet": 0.9999,
+        "baseline": 0.8509,
+        "per_pass": 0.9132
+      },
+      "off_h": {
+        "quiet": 5.84,
+        "baseline": 176.25,
+        "per_pass": 81.49
+      },
+      "belt_hot_h": 2.58,
+      "per_pass_minus_baseline": {
+        "n": 49,
+        "mean": 0.062271,
+        "ci_lo": 0.045247,
+        "ci_hi": 0.079296,
+        "wilcoxon_p": 0.0
+      },
+      "W": true
+    }
+  },
+  "polar": {
+    "50": {
+      "danger_s": 5854176.0,
+      "allowed_s": 44368.0,
+      "allowed_by_map_alone_s": 180096.0,
+      "map_hot_s": 5754384.0,
+      "map_hot_cold_s": 244640.0,
+      "share_allowed": 0.00758,
+      "worst_storm": "20031031",
+      "worst_storm_share": 0.08444,
+      "A": false
+    },
+    "100": {
+      "danger_s": 4821376.0,
+      "allowed_s": 26016.0,
+      "allowed_by_map_alone_s": 109408.0,
+      "map_hot_s": 4739920.0,
+      "map_hot_cold_s": 178096.0,
+      "share_allowed": 0.0054,
+      "worst_storm": "19980823",
+      "worst_storm_share": 0.03738,
+      "A": true
+    },
+    "200": {
+      "danger_s": 3810080.0,
+      "allowed_s": 25120.0,
+      "allowed_by_map_alone_s": 77504.0,
+      "map_hot_s": 3664192.0,
+      "map_hot_cold_s": 102576.0,
+      "share_allowed": 0.00659,
+      "worst_storm": "19981112",
+      "worst_storm_share": 0.04092,
+      "A": true
+    }
+  },
+  "W": true,
+  "A": false
+}

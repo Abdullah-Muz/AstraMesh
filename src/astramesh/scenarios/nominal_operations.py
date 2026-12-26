@@ -63,6 +63,13 @@ from astramesh.core.config import NominalOperationsScenario
 from astramesh.core.events import EventLog
 from astramesh.core.rng import RandomStreams
 from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis, invariant_latitude_deg
+from astramesh.dynamics.radiation_belt import (
+    BeltMap,
+    Field,
+    pinned,
+    track_flux,
+    widened,
+)
 from astramesh.faults.schedule import Fault, FaultSchedule
 from astramesh.forecast.access import CutoffModel, forward_window_max
 from astramesh.forecast.replay import StormSeries
@@ -78,7 +85,12 @@ from astramesh.scenarios.formation_dynamics import (
     spacecraft_ids,
 )
 from astramesh.scenarios.mission_geometry import geometry_products
-from astramesh.science.tasks import Task, catalog_from_opportunities, observation_slot
+from astramesh.science.tasks import (
+    Task,
+    catalog_from_opportunities,
+    observation_slot,
+    without_closed_slots,
+)
 
 DECENTRALIZED = {"auction_b2": "B2-auction", "cbba_b3": "B3-cbba",
                  "cbba_b3_timeout": "B3-cbba+timeout"}  # fmt: skip
@@ -220,6 +232,27 @@ def _ownership_sync(config: NominalOperationsScenario) -> OwnershipSync | None:
     return OwnershipSync(seconds_to_ns(o.horizon_s), o.grace_status_intervals)
 
 
+@dataclass(frozen=True)
+class _Belt:
+    hot: NDArray[np.bool_]  # flux at or above the spacecraft's limit, [tick, spacecraft]
+    closed: NDArray[np.bool_]  # the same within the guard time
+
+
+def _radiation_belt(
+    config: NominalOperationsScenario, r_itrs_m: NDArray[np.float64]
+) -> _Belt | None:
+    env = config.environment
+    if env is None or env.radiation_belt is None or env.replay is None:
+        return None
+    b, rp = env.radiation_belt, env.replay
+    igrf = Field.load(pinned(b.field_file, b.field_sha256), decimal_year(config.time.epoch_utc))
+    flux = track_flux(BeltMap.load(pinned(b.map_file, b.map_sha256)), igrf, r_itrs_m)
+    limits = np.array([rp.tolerance_pfu(j) for j in range(flux.shape[1])])
+    hot = np.asarray(flux * b.strength_ratio >= limits)
+    n = seconds_to_ns(b.guard_s) // config.time.clock_spec().step_ns
+    return _Belt(hot, widened(hot, n))
+
+
 def _forecast_max_age_ns(config: NominalOperationsScenario) -> int | None:
     rp = config.environment.replay if config.environment is not None else None
     age = rp.forecast_max_age_s if rp is not None else None
@@ -292,6 +325,12 @@ def run_nominal_operations(
     n_steps = seconds_to_ns(config.operations.min_observation_s) // step_ns
     mb_per_step = data_volume_mb(1, step_s, sc.payload_data_rate_kbps)
     catalog = catalog_from_opportunities(geo.opportunities)
+    belt, n_all = _radiation_belt(config, geo.r_itrs), len(catalog)
+    if belt is not None:  # DL-191: known beforehand, so closed for every planner
+        shut = {a: belt.closed[:, j] for j, a in enumerate(ids)}
+        catalog = without_closed_slots(
+            catalog, n_steps, n_ticks, lambda a, i, k: bool(shut[a][i:k].any())
+        )
     by_id = {t.task_id: t for t in catalog}
 
     algo = config.operations.algorithm
@@ -597,6 +636,16 @@ def run_nominal_operations(
         health["payload_check"] = pc is not None
         health["payload"] = _payload_metrics(agents, ids, faults, spec.duration_ns, step_ns)
     extra: dict[str, Any] = {}  # DL-146 blocks, present only in runs that use them
+    if belt is not None:
+        in_belt = {a: sum(float(belt.hot[s.start_tick:s.stop_tick, j].sum()) * step_s
+                          for s in segments if s.spacecraft == a)
+                   for j, a in enumerate(ids)}  # fmt: skip
+        extra["radiation_belt"] = {
+            "closed_s": {a: float(belt.closed[:-1, j].sum()) * step_s for j, a in enumerate(ids)},
+            "over_limit_s": {a: float(belt.hot[:-1, j].sum()) * step_s for j, a in enumerate(ids)},
+            "observed_over_limit_s": in_belt,
+            "tasks_dropped": n_all - len(catalog),
+        }
     if shadow_on:
         extra["supervisor_shadow"] = _shadow_summary(agents, ids, spec.duration_ns, unsafe,
                                                      unsafe_why)  # fmt: skip
