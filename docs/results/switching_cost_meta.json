@@ -1,0 +1,80 @@
+{
+  "experiment": "A warm-up after every switch-on (DL-183)",
+  "git_commit": "2a457b618bfea8b9d26cdc1b96857271ccb022c8",
+  "git_dirty": false,
+  "n_storms": 49,
+  "n_runs": 294,
+  "n_runs_kept_from_interrupted_attempts": 205,
+  "planner": "cbba_b3_timeout",
+  "by_warmup_s": {
+    "0": {
+      "change": {
+        "n": 49,
+        "mean": 0.059557,
+        "ci_lo": 0.042721,
+        "ci_hi": 0.076393,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 40,
+      "storms_worse": 2,
+      "storms_with_more_hazard": [],
+      "mean_baseline_retention": 0.8509,
+      "mean_per_pass_retention": 0.9104,
+      "mean_protected_h_baseline": 171.9416,
+      "mean_protected_h_per_pass": 75.6484,
+      "still_better": true
+    },
+    "300": {
+      "change": {
+        "n": 49,
+        "mean": 0.055444,
+        "ci_lo": 0.039964,
+        "ci_hi": 0.070924,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 40,
+      "storms_worse": 2,
+      "storms_with_more_hazard": [],
+      "mean_baseline_retention": 0.8506,
+      "mean_per_pass_retention": 0.906,
+      "mean_protected_h_baseline": 172.5694,
+      "mean_protected_h_per_pass": 94.0012,
+      "still_better": true
+    },
+    "900": {
+      "change": {
+        "n": 49,
+        "mean": 0.028861,
+        "ci_lo": 0.020692,
+        "ci_hi": 0.03703,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 40,
+      "storms_worse": 2,
+      "storms_with_more_hazard": [],
+      "mean_baseline_retention": 0.8494,
+      "mean_per_pass_retention": 0.8783,
+      "mean_protected_h_baseline": 173.7278,
+      "mean_protected_h_per_pass": 130.8494,
+      "still_better": true
+    },
+    "1800": {
+      "change": {
+        "n": 49,
+        "mean": 0.000717,
+        "ci_lo": 6.8e-05,
+        "ci_hi": 0.001366,
+        "wilcoxon_p": 0.016519
+      },
+      "storms_better": 9,
+      "storms_worse": 3,
+      "storms_with_more_hazard": [],
+      "mean_baseline_retention": 0.8471,
+      "mean_per_pass_retention": 0.8478,
+      "mean_protected_h_baseline": 175.8465,
+      "mean_protected_h_per_pass": 175.0802,
+      "still_better": true
+    }
+  },
+  "total_wall_s": 15290.7
+}
