@@ -8,7 +8,12 @@ flux and AE still arrive.
 over, as the live storm watch gets it (DL-173); ``hourly_late_60``: one hour later still.
 ``missing``: none at all. ``weak_X``: X nT too high, so the storm looks weaker; ``half``: half the
 true value; ``strong_50``: 50 nT too low. ``frozen`` and ``gap``: for 6 h the last value is
-repeated, or nothing arrives, from each of 12 start times 2 h apart.
+repeated, or nothing arrives, starting at every 10 min of the 8 days.
+
+*Corrected after the first run:* it placed the outages in the first day only, before the storms,
+so they showed nothing. The other cases, the marks and the expectations did not change. An outage
+is not replayed: the reading never changes when the alarm is up, only which passes are cleared
+(checked for every other case), so its danger time follows directly. Its science is not computed.
 
 *Responses.* As recorded, a reading is trusted however old it is, and a missing one counts as the
 largest shift of the edge. ``+widen`` is the proposed repair: the margin grows with the age of the
@@ -59,7 +64,7 @@ MARGIN_DEG = 5.0
 # on the fold, tuning, held-out and May 2024 series; a running maximum
 MOTION_DEG = {15: 5.0, 20: 6.2, 30: 8.3, 45: 9.2, 60: 10.6, 90: 11.6, 120: 11.9, 180: 12.3}
 OUTAGE_S = 6 * HOUR
-STARTS_H = tuple(range(0, 24, 2))
+START_EVERY_S = 600.0
 Array = np.ndarray
 
 
@@ -71,7 +76,7 @@ class Case:
     add_nt: float = 0.0
     scale: float = 1.0
     missing: bool = False
-    outage: str = ""  # "frozen" or "gap", for OUTAGE_S from each of STARTS_H
+    outage: str = ""  # "frozen" or "gap", for OUTAGE_S
     widen: bool = False
 
 
@@ -79,12 +84,14 @@ def cases() -> list[Case]:
     slow = [*(Case(f"late_{m}", late_s=m * MIN) for m in (15, 30, 60, 120)),
             Case("hourly", hourly=True),
             Case("hourly_late_60", hourly=True, late_s=HOUR)]  # fmt: skip
-    frozen = Case("frozen", outage="frozen")
-    out = [Case("right"), *slow, frozen, Case("gap", outage="gap"), Case("missing", missing=True),
+    out = [Case("right"), *slow, Case("missing", missing=True),
            *(Case(f"weak_{x}", add_nt=float(x)) for x in (25, 50, 75, 100, 150)),
            Case("half", scale=0.5), Case("strong_50", add_nt=-50.0)]  # fmt: skip
-    return out + [Case(**{**c.__dict__, "name": c.name + "+widen", "widen": True})
-                  for c in (*slow, frozen)]  # fmt: skip
+    return out + [Case(**{**c.__dict__, "name": c.name + "+widen", "widen": True}) for c in slow]
+
+
+OUTAGES = (Case("frozen", outage="frozen"), Case("gap", outage="gap"),
+           Case("frozen+widen", outage="frozen", widen=True))  # fmt: skip
 
 
 def extra_margin(age_s: Array) -> Array:
@@ -151,8 +158,8 @@ def one(storm: str) -> dict[str, Any]:
            and x - made > s.rp.forecast_max_age_s * 1e9
            for x, made in zip(s.t[:steps], issued, strict=True)]  # fmt: skip
 
-    def run(c: Case, per_pass: bool, outage_from_s: float | None) -> dict[str, Any]:
-        sym, extra = reading(s.ser, t_s, c, outage_from_s)
+    def run(c: Case, per_pass: bool) -> tuple[dict[str, Any], Array]:
+        sym, extra = reading(s.ser, t_s, c)
         seen = edge(s.cut, sym, extra)
         orb = [_ratio(None if np.isnan(v) else -float(v), s.rp.orbital_tolerance_nt)
                for v in sym[:steps]]  # fmt: skip
@@ -171,22 +178,43 @@ def one(storm: str) -> dict[str, Any]:
         return {"utility": ceiling.best_utility(slots, ok, prio),
                 "protected_s": [int((~on[:, j]).sum()) * s.step_s for j in range(n_sc)],
                 "unprotected_s": [int((on & danger)[:, j].sum()) * s.step_s
-                                  for j in range(n_sc)]}  # fmt: skip
+                                  for j in range(n_sc)]}, on  # fmt: skip
 
-    rows = []
+    def cleared(c: Case, a: int, b: int, outage_from_s: float | None = None) -> Array:
+        seen = edge(s.cut, *reading(s.ser, t_s[a:b], c, outage_from_s))
+        return np.asarray(s.guard[a:b] < (seen - s.pp.margin_deg)[:, None])
+
+    rows, on = [], {}
     for c in cases():
-        for arm in ("per_pass", "baseline"):
-            for h in STARTS_H if c.outage else (None,):
-                r = run(c, arm == "per_pass", None if h is None else t_s[0] + h * HOUR)
-                rows.append({"storm": storm, "case": c.name, "arm": arm,
-                             "outage_from_h": "" if h is None else h, **r})  # fmt: skip
+        for arm in ("baseline", "per_pass"):
+            r, on[c.name, arm] = run(c, arm == "per_pass")
+            rows.append({"storm": storm, "case": c.name, "arm": arm, **r})
+    no_alarm, right = on["right", "baseline"], on["right", "per_pass"]
+    direct = all((on[c.name, "baseline"] == no_alarm).all()
+                 and (on[c.name, "per_pass"] == (no_alarm | cleared(c, 0, steps))).all()
+                 for c in cases())  # fmt: skip
+    outages = []
+    length, every = int(OUTAGE_S) // s.step_s, int(START_EVERY_S) // s.step_s
+    for c in OUTAGES:
+        more, touched = [], 0
+        for a in range(0, steps - length + 1, every):
+            b = a + length
+            if not danger[a:b].any():
+                continue
+            touched += 1
+            new = no_alarm[a:b] | cleared(c, a, b, float(t_s[a]))
+            diff = (new & danger[a:b]).sum(axis=0) - (right[a:b] & danger[a:b]).sum(axis=0)
+            more.append(int(diff.max()) * s.step_s)
+        outages.append({"storm": storm, "case": c.name, "outages_with_danger": touched,
+                        "with_more_danger": sum(x > 0 for x in more),
+                        "worst_extra_unprotected_s": max(0, *more, 0)})  # fmt: skip
     return {"storm": storm, "hazard_s": [int(danger[:, j].sum()) * s.step_s for j in range(n_sc)],
-            "rows": rows}  # fmt: skip
+            "direct": direct, "rows": rows, "outages": outages}  # fmt: skip
 
 
 def problems(r: dict[str, Any], old: dict[tuple[str, str], dict[str, Any]]) -> list[str]:
     """Differences between the replay with the right reading and the recorded runs."""
-    bad = []
+    bad = [] if r["direct"] else [f"{r['storm']}: the reading changed the alarm"]
     for arm in ("per_pass", "baseline"):
         o = old[(r["storm"], arm)]
         mine = next(x for x in r["rows"] if (x["case"], x["arm"]) == ("right", arm))
@@ -202,7 +230,7 @@ def problems(r: dict[str, Any], old: dict[tuple[str, str], dict[str, Any]]) -> l
 
 # -- the polar satellites -------------------------------------------------------------------------
 def measured(job: tuple[dict[str, Any], list[str]]) -> list[dict[str, Any]]:
-    """Measured danger time and the part of it in cleared samples [s], for every whole-day case."""
+    """Measured danger time and the part of it in cleared samples [s], for every case."""
     from astramesh.forecast.access import CutoffModel
     from astramesh.forecast.replay import StormSeries
 
@@ -211,7 +239,7 @@ def measured(job: tuple[dict[str, Any], list[str]]) -> list[dict[str, Any]]:
     days: dict[str, list[dict[str, Array]]] = {}
     for f in sorted(names):
         days.setdefault(f.split("_")[1], []).append(polar.read(polar.RAW / f))
-    todo = [c for c in cases() if not c.outage]
+    todo = cases()
     danger = dict.fromkeys(polar.LIMITS_PFU, 0.0)
     clear_s = {(c.name, lim): 0.0 for c in todo for lim in polar.LIMITS_PFU}
     for parts in days.values():
@@ -251,45 +279,54 @@ def mark_m(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 # -- result -------------------------------------------------------------------------------------
-def summarize(rows: list[dict[str, Any]], sat: list[dict[str, Any]],
-              quiet: dict[str, int]) -> tuple[list[dict[str, Any]], dict[str, Any]]:  # fmt: skip
+def summarize(rows: list[dict[str, Any]], sat: list[dict[str, Any]], quiet: dict[str, int]
+              ) -> tuple[list[dict[str, Any]], dict[str, Any]]:  # fmt: skip
     storms = sorted({r["storm"] for r in rows})
-    by: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
-    for r in rows:
-        by.setdefault((r["storm"], r["case"], r["arm"]), []).append(r)
+    by = {(r["storm"], r["case"], r["arm"]): r for r in rows}
     per: list[dict[str, Any]] = []
     res: dict[str, Any] = {}
     for c in cases():
         for arm in ("per_pass", "baseline"):
             mine = []
             for s in storms:
-                right, ref = by[(s, "right", arm)][0], by[(s, "right", "baseline")][0]
-                runs, q = by[(s, c.name, arm)], quiet[s]
-                more = [max(a - b for a, b in zip(r["unprotected_s"], right["unprotected_s"],
-                                                  strict=True)) for r in runs]  # fmt: skip
-                kept = float(np.mean([r["utility"] for r in runs])) / q
+                r, right, ref = (by[(s, c.name, arm)], by[(s, "right", arm)],
+                                 by[(s, "right", "baseline")])  # fmt: skip
+                q = quiet[s]
+                more = [a - b for a, b in zip(r["unprotected_s"], right["unprotected_s"],
+                                              strict=True)]  # fmt: skip
                 mine.append({
-                    "storm": s, "case": c.name, "arm": arm, "kept": round(kept, 6),
-                    "minus_right": round(kept - right["utility"] / q, 6),
-                    "minus_baseline": round(kept - ref["utility"] / q, 6),
-                    "extra_unprotected_s": max(0, *more),  # worst spacecraft, worst start
-                    "starts_with_more": sum(x > 0 for x in more),
-                    "protected_h": round(float(np.mean([sum(r["protected_s"]) for r in runs]))
-                                         / 3600, 2),
+                    "storm": s, "case": c.name, "arm": arm, "kept": round(r["utility"] / q, 6),
+                    "minus_right": round((r["utility"] - right["utility"]) / q, 6),
+                    "minus_baseline": round((r["utility"] - ref["utility"]) / q, 6),
+                    "extra_unprotected_s": max(0, *more),  # the worst spacecraft
+                    "protected_h": round(sum(r["protected_s"]) / 3600, 2),
                 })  # fmt: skip
             per += mine
             bad = [r["storm"] for r in mine if r["extra_unprotected_s"] > 0]
             gain = ps.interval([r["minus_baseline"] for r in mine])
             res[f"{c.name}/{arm}"] = {
-                "kept": round(float(np.mean([r["kept"] for r in mine])), 4),
-                "minus_right": round(float(np.mean([r["minus_right"] for r in mine])), 4),
+                **{k: round(float(np.mean([r[k] for r in mine])), 4)
+                   for k in ("kept", "minus_right", "protected_h")},
                 "minus_baseline": gain, "storms_with_more_danger": bad,
                 "worst_extra_unprotected_s": max(r["extra_unprotected_s"] for r in mine),
                 "S": not bad, "W": gain["ci_lo"] is not None and gain["ci_lo"] > 0,
-                **(mark_m([r for r in sat if r["case"] == c.name])
-                   if arm == "per_pass" and not c.outage else {}),
+                **(mark_m([r for r in sat if r["case"] == c.name]) if arm == "per_pass" else {}),
             }  # fmt: skip
     return per, res
+
+
+def summarize_outages(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    out = {}
+    for c in OUTAGES:
+        mine = [r for r in rows if r["case"] == c.name]
+        bad = [r["storm"] for r in mine if r["with_more_danger"]]
+        out[c.name] = {
+            "outages_with_danger": sum(r["outages_with_danger"] for r in mine),
+            "with_more_danger": sum(r["with_more_danger"] for r in mine),
+            "worst_extra_unprotected_s": max(r["worst_extra_unprotected_s"] for r in mine),
+            "storms_with_more_danger": bad, "S": not bad,
+        }  # fmt: skip
+    return out
 
 
 def main() -> None:
@@ -307,12 +344,13 @@ def main() -> None:
             files.setdefault(p["storm"], []).append(p["file"].rsplit("/", 1)[1])
     jobs = [(s, files[s["name"]]) for s in polar.test_storms()
             if s["name"] in files and s["name"] in names]  # fmt: skip
-    rows, sat, bad = [], [], []
+    rows, sat, bad, outages = [], [], [], []
     with ProcessPoolExecutor(args.workers) as ex:
         for r in ex.map(one, names):
             new = problems(r, old)
             bad += new
             rows += r["rows"]
+            outages += r["outages"]
             print(r["storm"], new or "agrees", flush=True)  # no result before all are done
         if bad:
             raise SystemExit(f"{len(bad)} differences from the recorded runs")
@@ -321,11 +359,13 @@ def main() -> None:
     per, res = summarize(rows, sat, {s: old[(s, "quiet")]["utility"] for s in names})
     args.out.mkdir(parents=True, exist_ok=True)
     ps._write(args.out / "magnetic_reading.csv", per)
+    ps._write(args.out / "magnetic_reading_outages.csv", outages)
     ps._write(args.out / "magnetic_reading_measured.csv", sat)
     meta = {"experiment": "The magnetic reading late, frozen, missing or wrong (DL-187)",
             "git_commit": git["commit"], "git_dirty": git["dirty"], "n_storms": len(names),
             "n_storms_measured": len(jobs), "margin_deg": MARGIN_DEG, "motion_deg": MOTION_DEG,
-            "outage_h": OUTAGE_S / HOUR, "cases": res}  # fmt: skip
+            "outage_h": OUTAGE_S / HOUR, "cases": res,
+            "outages": summarize_outages(outages)}  # fmt: skip
     (args.out / "magnetic_reading_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps(meta, indent=2))
 

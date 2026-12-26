@@ -37,7 +37,7 @@ def m() -> Any:
 
 
 def _at(m: Any, name: str, t: list[float], start: float | None = None) -> tuple[Any, Any]:
-    case = next(c for c in m.cases() if c.name == name)
+    case = next(c for c in (*m.cases(), *m.OUTAGES) if c.name == name)
     return m.reading(SER, np.array(t, dtype=float), case, start)  # type: ignore[no-any-return]
 
 
@@ -85,23 +85,35 @@ def test_marks(m: Any) -> None:
     for s in quiet:
         for c in m.cases():
             for arm in ("per_pass", "baseline"):
-                for h in m.STARTS_H if c.outage else (None,):
-                    worse = c.name == "frozen" and arm == "per_pass" and s == "b" and h == 4
-                    rows.append({
-                        "storm": s, "case": c.name, "arm": arm, "outage_from_h": h,
-                        "utility": (90 if s == "a" else 91) if arm == "per_pass" else 80,
-                        "protected_s": [0, 0], "unprotected_s": [60, 70 if worse else 0],
-                    })  # fmt: skip
+                worse = c.name == "late_60" and arm == "per_pass" and s == "b"
+                rows.append({
+                    "storm": s, "case": c.name, "arm": arm,
+                    "utility": (90 if s == "a" else 91) if arm == "per_pass" else 80,
+                    "protected_s": [0, 0], "unprotected_s": [60, 70 if worse else 0],
+                })  # fmt: skip
     sat = [{"storm": "a", "case": c.name, "limit_pfu": lim, "danger_s": 7200.0,
             "cleared_s": 500.0 if c.name == "half" else 0.0}
            for c in m.cases() for lim in (50.0, 100.0, 200.0)]  # fmt: skip
     per, res = m.summarize(rows, sat, quiet)
     assert len(per) == 2 * 2 * len(m.cases())
-    assert res["frozen/per_pass"]["storms_with_more_danger"] == ["b"]
-    assert res["frozen/per_pass"]["worst_extra_unprotected_s"] == 70
-    assert not res["frozen/per_pass"]["S"]
+    assert res["late_60/per_pass"]["storms_with_more_danger"] == ["b"]
+    assert res["late_60/per_pass"]["worst_extra_unprotected_s"] == 70
+    assert not res["late_60/per_pass"]["S"]
     assert res["missing/per_pass"]["S"]
     assert res["missing/per_pass"]["W"]
     assert res["missing/per_pass"]["M"]
     assert not res["half/per_pass"]["M"]
     assert not res["missing/baseline"]["W"]
+
+
+def test_outage_marks(m: Any) -> None:
+    rows = [{"storm": s, "case": c.name, "outages_with_danger": 40,
+             "with_more_danger": n, "worst_extra_unprotected_s": 10 * n}
+            for s in ("a", "b") for c in m.OUTAGES
+            for n in [3 if (s, c.name) == ("b", "frozen") else 0]]  # fmt: skip
+    out = m.summarize_outages(rows)
+    assert out["frozen"]["with_more_danger"] == 3
+    assert out["frozen"]["storms_with_more_danger"] == ["b"]
+    assert not out["frozen"]["S"]
+    assert out["gap"]["S"]
+    assert out["gap"]["outages_with_danger"] == 80
