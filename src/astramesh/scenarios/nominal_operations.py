@@ -310,8 +310,10 @@ def replay_risks(config: NominalOperationsScenario, series: StormSeries,
 
 
 def run_nominal_operations(
-    config: NominalOperationsScenario, streams: RandomStreams, log: EventLog
-) -> OperationsRun:
+    config: NominalOperationsScenario, streams: RandomStreams, log: EventLog, *,
+    keep_trace: bool = True,
+) -> OperationsRun:  # fmt: skip
+    """``keep_trace=False`` leaves the message trace empty (memory); nothing else changes."""
     ids = spacecraft_ids(config.formation.n_spacecraft)
     faults = fault_schedule(config, ids)  # truth; also gates formation-keeping burns (DL-087)
     formation = run_formation_dynamics(config, log, end_event=False, faults=faults)
@@ -466,7 +468,7 @@ def run_nominal_operations(
     active: dict[str, Segment] = {}
     segments: list[Segment] = []
     transitions = faults.transitions(spec.duration_ns)
-    kernel = make_kernel(config, formation, agents, streams, log, faults)
+    kernel = make_kernel(config, formation, agents, streams, log, faults, keep_trace)
 
     def close(a: str, k: int) -> None:
         seg = active.pop(a)

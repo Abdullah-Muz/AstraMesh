@@ -90,6 +90,7 @@ def make_kernel(
     streams: RandomStreams,
     log: EventLog,
     faults: FaultSchedule | None = None,
+    keep_trace: bool = True,
 ) -> AgentKernel:
     spec = config.time.clock_spec()
     ag = config.agents
@@ -107,6 +108,7 @@ def make_kernel(
         nav_sigma_r_m=ag.nav_position_sigma_m,
         nav_sigma_v_mps=ag.nav_velocity_sigma_mps,
         faults=faults,
+        keep_trace=keep_trace,
     )
 
 

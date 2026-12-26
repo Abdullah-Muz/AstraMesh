@@ -50,6 +50,7 @@ class AgentKernel:
         nav_sigma_r_m: float,
         nav_sigma_v_mps: float,
         faults: FaultSchedule | None = None,
+        keep_trace: bool = True,
     ) -> None:
         self.y = positions_m
         self.ids = ids
@@ -61,7 +62,9 @@ class AgentKernel:
         self.nav_interval_ns = nav_interval_ns
         self.nav_sigma_r_m, self.nav_sigma_v_mps = nav_sigma_r_m, nav_sigma_v_mps
         self.env = simpy.Environment(initial_time=0)
-        self.trace: list[dict[str, Any]] = []
+        self.trace: list[dict[str, Any]] = []  # stays empty with keep_trace=False (DL-195)
+        self._gaps = None if keep_trace else StatusGaps(end_ns)
+        self._epoch: tuple[int, nx.DiGraph, int, bool] | None = None
         self.counts = dict.fromkeys(
             ("sent", "linked", "lost", "unreachable", "delivered", "duplicates_injected",
              "bytes_sent", "in_flight_at_end"),
@@ -94,7 +97,23 @@ class AgentKernel:
             self.record(t_ns, a, kind, data)
         return entries
 
+    def _note(self, e: dict[str, Any]) -> None:
+        if self._gaps is None:
+            self.trace.append(e)
+        else:  # millions of records in a long run of a large fleet: keep what the summary needs
+            self._gaps.add(e)
+
     # -- network ------------------------------------------------------------------
+    def _links_at(self, t_ns: int) -> tuple[nx.DiGraph, int, bool]:
+        """G(t), its number of edges, and whether it is strongly connected. Without faults it
+        depends on the tick only, so all messages of a tick share it (DL-195)."""
+        k = t_ns // self.step_ns
+        if self.faults is None and self._epoch is not None and self._epoch[0] == k:
+            return self._epoch[1:]
+        g = self._graph_at(t_ns)
+        self._epoch = (k, g, g.number_of_edges(), bool(nx.is_strongly_connected(g)))
+        return self._epoch[1:]
+
     def _graph_at(self, t_ns: int) -> nx.DiGraph:
         g = connectivity_graph(self.ids, self.y[t_ns // self.step_ns, :, :3], self.links)
         if self.faults is not None:  # partitions and radios that are off (truth)
@@ -116,7 +135,7 @@ class AgentKernel:
         yield self.env.timeout(d.delivered_ns - int(self.env.now))
         if self.faults is not None and not self.faults.radio_up(d.receiver, d.delivered_ns):
             self.counts["dropped_receiver_down"] += 1
-            self.trace.append({"t_ns": d.delivered_ns, "event": "deliver",
+            self._note({"t_ns": d.delivered_ns, "event": "deliver",
                                "sender": d.message.sender, "seq": d.message.seq,
                                "receiver": d.receiver, "result": "receiver_down"})  # fmt: skip
             return
@@ -125,23 +144,22 @@ class AgentKernel:
         rejected = [e for e in entries if e["kind"] == "message_rejected"]
         self.counts["delivered"] += 1
         result = rejected[0]["reason"] if rejected else "accepted"
-        self.trace.append({"t_ns": d.delivered_ns, "event": "deliver", "sender": d.message.sender,
+        self._note({"t_ns": d.delivered_ns, "event": "deliver", "sender": d.message.sender,
                            "seq": d.message.seq, "receiver": d.receiver,
                            "result": result})  # fmt: skip
 
     def send(self, msg: Message, now: int) -> None:
         if self.faults is not None and not self.faults.radio_up(msg.sender, now):
             self.counts["suppressed_radio_off"] += 1
-            self.trace.append({"t_ns": now, "event": "send_suppressed", "sender": msg.sender,
+            self._note({"t_ns": now, "event": "send_suppressed", "sender": msg.sender,
                                "seq": msg.seq, "type": str(msg.msg_type)})  # fmt: skip
             return
         if self._stale_fields is not None and msg.msg_type is MessageType.STATUS:
             msg = self._stale_status(msg, now)
-        g = self._graph_at(now)
+        g, n_edges, connected = self._links_at(now)
         gs, c = self.graph_stats, self.counts
         gs["epochs"] += 1
-        n_edges = g.number_of_edges()
-        gs["fully_connected"] += int(nx.is_strongly_connected(g))
+        gs["fully_connected"] += int(connected)
         gs["max_edges"] = max(gs["max_edges"], n_edges)
         gs["min_edges"] = min(gs["min_edges"], n_edges)
         out = transmit(msg, now_ns=now, graph=g, peers=self.ids, links=self.links, rng=self.comms)
@@ -160,7 +178,7 @@ class AgentKernel:
             if d.delivered_ns > self.end_ns:
                 c["in_flight_at_end"] += 1
             self.env.process(self._deliver(d))
-        self.trace.append({"t_ns": now, "event": "send", "sender": msg.sender, "seq": msg.seq,
+        self._note({"t_ns": now, "event": "send", "sender": msg.sender, "seq": msg.seq,
                            "type": str(msg.msg_type), "bytes": size,
                            "lost_to": list(out.lost_to),
                            "unreachable": list(out.out_of_range)})  # fmt: skip
@@ -179,7 +197,7 @@ class AgentKernel:
         if old is None:  # nothing reported before the fault: nothing to repeat
             return msg
         stale = replace(msg, payload={**msg.payload, **old})
-        self.trace.append({"t_ns": now, "event": "status_stale", "sender": msg.sender,
+        self._note({"t_ns": now, "event": "status_stale", "sender": msg.sender,
                            "seq": msg.seq, "true": {k: msg.payload.get(k) for k in old},
                            "sent": old})  # fmt: skip
         return stale
@@ -247,26 +265,40 @@ class AgentKernel:
                 for a in self.ids
             },
             "rejected_total": {r: sum(rejected[a][r] for a in self.ids) for r in REJECT_REASONS},
-            "max_status_gap_s": max_status_gaps(self.trace, self.ids, self.end_ns),
+            "max_status_gap_s": (
+                max_status_gaps(self.trace, self.ids, self.end_ns)
+                if self._gaps is None
+                else self._gaps.result(self.ids)
+            ),
         }
 
 
-def max_status_gaps(trace: list[dict[str, Any]], ids: list[str], end_ns: int) -> dict[str, float]:
+class StatusGaps:
     """Longest interval [s] between accepted status deliveries, per receiver<-sender pair."""
-    last: dict[tuple[str, str], int] = {}
-    gap: dict[tuple[str, str], int] = {}
-    for e in trace:
-        if e["event"] == "deliver" and e["result"] == "accepted" and e["t_ns"] <= end_ns:
+
+    def __init__(self, end_ns: int) -> None:
+        self.end_ns = end_ns
+        self._last: dict[tuple[str, str], int] = {}
+        self._gap: dict[tuple[str, str], int] = {}
+
+    def add(self, e: dict[str, Any]) -> None:
+        if e["event"] == "deliver" and e["result"] == "accepted" and e["t_ns"] <= self.end_ns:
             key = (e["receiver"], e["sender"])
-            prev = last.get(key, 0)
-            gap[key] = max(gap.get(key, 0), e["t_ns"] - prev)
-            last[key] = e["t_ns"]
-    out = {}
-    for r in ids:
-        for s in ids:
-            if r == s:
-                continue
-            key = (r, s)
-            g = max(gap.get(key, end_ns), end_ns - last.get(key, 0))
-            out[f"{r}<-{s}"] = g / 1e9
-    return out
+            prev = self._last.get(key, 0)
+            self._gap[key] = max(self._gap.get(key, 0), e["t_ns"] - prev)
+            self._last[key] = e["t_ns"]
+
+    def result(self, ids: list[str]) -> dict[str, float]:
+        end = self.end_ns
+        return {
+            f"{r}<-{s}": max(self._gap.get((r, s), end), end - self._last.get((r, s), 0)) / 1e9
+            for r in ids for s in ids if r != s
+        }  # fmt: skip
+
+
+def max_status_gaps(trace: list[dict[str, Any]], ids: list[str], end_ns: int) -> dict[str, float]:
+    """``StatusGaps`` of a whole trace."""
+    gaps = StatusGaps(end_ns)
+    for e in trace:
+        gaps.add(e)
+    return gaps.result(ids)

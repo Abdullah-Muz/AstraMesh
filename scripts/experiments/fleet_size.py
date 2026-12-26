@@ -205,7 +205,8 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def full_one(job: tuple[str, int, str]) -> dict[str, Any]:
     storm, n, arm = job
-    return {"storm": storm, "n": n, "arm": arm, **ps.run_config(config(storm, n, arm))}
+    run = ps.run_config(config(storm, n, arm), keep_trace=False)
+    return {"storm": storm, "n": n, "arm": arm, **run}
 
 
 def main() -> None:
