@@ -214,6 +214,17 @@ The best possible assignment of observations was computed for the 49 past storms
 - **Most of the room is the price of safety:** 0.036 for the 5° margin and the 120 s guard, 0.013 for late or long alarms. The spread of the measured edge (§5.10) is the reason for the margin.
 - **What limits this.** The ceiling takes the access model as truth and cannot be reached in practice.
 
+### 5.12 When the magnetic reading fails *(added 2026-12-25)*
+
+([`MAGNETIC_READING.md`](results/MAGNETIC_READING.md), DL-187 – DL-189)
+
+Per-pass protection was replayed on the 49 past storms with its magnetic reading late, stuck, missing or wrong. The three marks were published before the run.
+
+- **It stays better than the baseline in every case,** and within the polar satellites' mark of §5.10.
+- **Without any reading it adds no unprotected danger** in the model. It protects for 36 % longer and loses 0.003 of the science.
+- **An old reading taken for a current one is the failure to guard against.** Stuck for 6 h, it added danger in 67 of 17 356 outages, at most 490 s. A margin that grows with the reading's age removes this.
+- **What limits this.** The small science cost depends on where the targets lie, and the proton flux is assumed to arrive.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
