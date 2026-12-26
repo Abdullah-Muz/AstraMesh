@@ -1,0 +1,7 @@
+{
+  "experiment": "Full simulations with the radiation belt (DL-191)",
+  "git_commit": "82a8040a0eaf115150e5d8aa9b5ed4ef96c20e2a",
+  "git_dirty": false,
+  "n_runs": 10,
+  "all_as_expected": true
+}

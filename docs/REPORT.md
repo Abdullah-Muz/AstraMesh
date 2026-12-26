@@ -227,12 +227,13 @@ Per-pass protection was replayed on the 49 past storms with its magnetic reading
 
 ### 5.13 The radiation belt over the South Atlantic *(added 2026-12-26)*
 
-([`RADIATION_BELT.md`](results/RADIATION_BELT.md), DL-190 and DL-191)
+([`RADIATION_BELT.md`](results/RADIATION_BELT.md), DL-190, DL-191 and DL-193)
 
 A map of the inner belt was made from two polar satellites on days outside the test storms and carried down to 525 km along the magnetic field. SAMPEX, which flew near that height, puts the belt in the same place at about 0.3 of the strength, so the map is an upper value. Every arm switches off in the belt.
 
 - **Per-pass protection still beats the baseline:** +0.055 [+0.040, +0.070] on the 49 past storms. The belt itself costs up to 0.050, in quiet weeks too, because one of the 16 targets lies in it.
 - **One of the two marks failed.** At 50 pfu, 5.3 – 8.4 % of the danger measured near the belt on three storms lies where work is allowed (mark: 5 %). A check added afterwards shows trapped particles, most likely electrons, on shells just outside the closed zone after large storms.
+- **Ten full simulations on five of the storms agree** with the computed values: no observation inside the belt, and at most 0.008 less science than the best assignment.
 - **What limits this.** The model has no trapped electrons, and its map does not change with storms.
 
 ### 5.14 A warm-up after every switch-on *(added 2026-12-26)*
