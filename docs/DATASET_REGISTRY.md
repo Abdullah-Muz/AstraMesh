@@ -385,6 +385,33 @@ partitions: "Test only; the method was developed on other days"
 caveats: "P6 and P7 also count electrons of a few MeV (NCEI response functions, Rodriguez and Cayton, 2024). The archive's text files end in 2014. For June 2015, September 2017 and the days used to compare the two forms, the 2-s files of access/l1a/v01r00/ are used, pinned in configs/data/past_storms/polar_files_later.csv (DL-186)"
 ```
 
+The belt map (DL-190) uses 54 more daily files of noaa15 and noaa16, on days of 2000 – 2005 outside every test window, pinned in `configs/data/belt_map_files.csv`. For it, the 264 counts/s calibration pulses are told from the belt by P9.
+
+### DS-16 — SAMPEX PET protons and orbit, 6 s (16 days of 2000 – 2003)
+
+```yaml
+id: DS-16
+name: "SAMPEX Proton-Electron Telescope, proton fluxes 19 - 500 MeV, and orbit-attitude data, 6 s"
+owner_provider: "NASA SPDF; instrument data from Caltech"
+url: https://spdf.gsfc.nasa.gov/pub/data/sampex/combined_cdaweb/
+doi: null
+version_or_date: "v01 CDF files, as served on 2026-12-25"
+retrieved_utc: "2026-12-25"
+retrieved_files: "32 daily files: 2000-04-04 to 08, 2002-03-16 to 21, 2003-12-08 to 12 (sha256 in docs/results/belt_sampex_check.json)"
+license_terms: "No licence statement in the directory. NASA data, open"
+citation_required: "Acknowledge NASA SPDF and the SAMPEX PET team"
+sampling_interval: "6 s"
+units: "protons / (cm2 s sr MeV) in 15 energy bands; pitch angle, L shell and field"
+missingness_quality_flags: "-1e31 is fill; samples with a quality flag are dropped"
+intended_experiment: "Check of the belt map at the simulated height (DL-190)"
+partitions: "Check only; nothing is fitted to it"
+caveats: "One directional telescope; its field of view (about 58 deg) smears the pitch angle"
+```
+
+### Magnetic field coefficients
+
+[`igrf14_1995_2030.json`](../configs/data/igrf14_1995_2030.json) holds the IGRF-14 coefficients of 1995 – 2030 from the IAGA V-MOD table `igrf14coeffs.txt` (https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt, sha256 `8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c`), written by `scripts/data/make_belt_map.py --igrf` (DL-190).
+
 ### Live feeds of the storm watch (added 2026-12-25)
 
 `scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. On the public page the visitor's browser requests both directly from NOAA (DL-178). They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. The public page shows their values. Terms read on 2026-12-25:
@@ -438,6 +465,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`past_storms_added_runs.csv`](results/past_storms_added_runs.csv), [`past_storms_all_summary.csv`](results/past_storms_all_summary.csv) | as `past_storms/` | the 12 runs of April 2001; summary of all 49 storms | `scripts/experiments/past_storms_comparison.py --added` (DL-182) | `ce03de958b67668717886270878fc185b0ced8fdf786ab844f7ab51d089d1f0a`, `5d44f2501bf09191a33e4c702c903aedd03d0ce17d720af487746f5c1801e9db` | OMNI, GOES |
 | [`polar_check_storms.csv`](results/polar_check_storms.csv), [`polar_check_crossings.csv`](results/polar_check_crossings.csv) | DS-13, DS-14, DS-15 | measured danger time by storm, limit and margin; every crossing of the measured edge | `scripts/experiments/polar_cutoff_check.py --out` (DL-181) | `f659305212e06ba263080ec4a72e391204a6f13ba05b63183702ffab2ca9fb34`, `dc83598710a3457c879ce20e2c29a2509d6e831d71b2cdbdab7f4b88ccf182d2` | OMNI, NOAA NCEI |
 | [`past_storms/polar_files_later.csv`](../configs/data/past_storms/polar_files_later.csv) | DS-15 | names, sizes and sha256 of the 2-s files | `scripts/experiments/polar_later_storms.py --fetch` (DL-186) | `661508d910971a92fcc51ad492ae9192da2e7d6148017ed39fd056124d296663` | NOAA NCEI |
+| [`belt_map_files.csv`](../configs/data/belt_map_files.csv), [`belt_map.json`](../configs/data/belt_map.json) | DS-15 | names, sizes and sha256 of the files; mean flux by L and B | `scripts/data/make_belt_map.py` (DL-190) | `43228d5f37f4a5a51236f1269ead99a72414ed5db9b3c5873790d66b2b6c69e4`, `451069481b4cee4240c33b5d1b3f3bcf22abb9d86f505d1cd7ee91b0a0f8f9cd` | NOAA NCEI |
 | [`polar_later_storms.csv`](results/polar_later_storms.csv), [`polar_later_crossings.csv`](results/polar_later_crossings.csv) | DS-13, DS-14, DS-15 | as `polar_check_*`, for June 2015 and September 2017 | `scripts/experiments/polar_later_storms.py --out` (DL-186) | `3f3f729c9191a0dcf3ad334781c260828bfb3f550bcff51eb3c3b6a79610c563`, `e84874226d61f618e905f125dea8f01239c3c381cef8b6a97bedebc5dafd8444` | OMNI, NOAA NCEI |
 | [`opssat_score_sensor.json`](../configs/data/opssat_score_sensor.json) | DS-02 | calibrated anomaly probabilities of test segments, by true label | `scripts/data/make_score_sensor.py` (DL-066) | `a7a28cbe22e2bd93a651fb4e7f2da5d14849ca2d65c10933c63fc26833d958de` | OPS-SAT-AD |
 | [`demo_trace.json`](results/demo_trace.json) | DS-08, DS-09 (via `fold_mar23_2024_series.json`) | 23 – 24 Mar 2024 trace: measured flux and SYM-H-based cutoff with simulated states | `scripts/experiments/demo_trace.py` (design DL-125; recorded DL-127) | `e813e55323869f0eb15f795378eab0db26641ac71cf9b87bd4cf02b812956ff4` | OMNI, GOES |
