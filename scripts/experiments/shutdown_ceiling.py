@@ -36,6 +36,7 @@ import csv
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -100,7 +101,27 @@ def replay(cfg: Any, per_pass: bool, risks: list[dict[str, float | None]],
     return out
 
 
-def one(storm: str) -> dict[str, Any]:
+@dataclass(frozen=True)
+class Scene:
+    """What the simulator computes for one storm before any agent acts, on its time grid."""
+
+    cfg: Any
+    rp: Any
+    pp: Any
+    geo: Any
+    ser: Any
+    cut: Any
+    t: list[int]  # Unix ns
+    lam: np.ndarray  # invariant latitude [deg], by spacecraft
+    ahead: np.ndarray  # its maximum over the horizon of the risk input
+    guard: np.ndarray  # its maximum within the guard time
+    seen: np.ndarray  # cutoff from the reading available then
+    true: np.ndarray  # cutoff from the reading of that time
+    flux: np.ndarray
+    step_s: int
+
+
+def scene(storm: str) -> Scene:
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
     from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis, invariant_latitude_deg
@@ -108,8 +129,6 @@ def one(storm: str) -> dict[str, Any]:
     from astramesh.forecast.replay import StormSeries
     from astramesh.scenarios.formation_dynamics import run_formation_dynamics
     from astramesh.scenarios.mission_geometry import geometry_products
-    from astramesh.scenarios.nominal_operations import replay_risks
-    from astramesh.science.tasks import catalog_from_opportunities, observation_slot
 
     cfg = parse_scenario(ps.config((storm, ps.B3, "per_pass")))
     assert isinstance(cfg, NominalOperationsScenario)
@@ -125,15 +144,40 @@ def one(storm: str) -> dict[str, Any]:
     cut = CutoffModel(acc.quiet_cutoff_deg, acc.storm_slope_deg_per_nt, acc.max_shift_deg)
     t0 = int(cfg.time.epoch_utc.timestamp()) * 10**9
     t = [t0 + int(x) for x in run.trajectory.t_ns]
-    n_t, n_sc = len(t), geo.r_itrs.shape[1]
-    steps = n_t - 1  # no step after the final tick
     lam = invariant_latitude_deg(geo.r_itrs, dipole_axis(decimal_year(cfg.time.epoch_utc)))
     seen = np.array([cut.cutoff_deg(ser.indices(x)[0]) for x in t])
     true = np.array([cut.cutoff_deg(ser.sym_h_truth(x)) for x in t])
     flux = np.array([np.nan if (f := ser.truth(x)) is None else f for x in t])
     ahead = forward_window_max(lam, int(acc.horizon_s) // step_s + 1)
     g = int(pp.guard_s) // step_s
-    guard = np.array([lam[max(0, k - g) : k + g + 1].max(axis=0) for k in range(n_t)])
+    guard = np.array([lam[max(0, k - g) : k + g + 1].max(axis=0) for k in range(len(t))])
+    return Scene(cfg, rp, pp, geo, ser, cut, t, lam, ahead, guard, seen, true, flux, step_s)
+
+
+def fixed_slots(sc: Scene) -> tuple[list[Any], list[list[Slot]]]:
+    """The tasks and, by spacecraft, the slot of each of its windows."""
+    from astramesh.science.tasks import catalog_from_opportunities, observation_slot
+
+    n_obs = int(sc.cfg.operations.min_observation_s) // sc.step_s
+    tasks = catalog_from_opportunities(sc.geo.opportunities)
+    slots: list[list[Slot]] = [[] for _ in range(sc.lam.shape[1])]
+    for i, task in enumerate(tasks):
+        for w in task.windows:
+            if (sl := observation_slot(w, n_obs, len(sc.t))) is not None:
+                slots[int(w.spacecraft[2:])].append((i, *sl))
+    return tasks, slots
+
+
+def one(storm: str) -> dict[str, Any]:
+    from astramesh.scenarios.nominal_operations import replay_risks
+    from astramesh.science.tasks import observation_slot
+
+    sc_ = scene(storm)
+    cfg, rp, pp, ser, t, step_s = sc_.cfg, sc_.rp, sc_.pp, sc_.ser, sc_.t, sc_.step_s
+    lam, ahead, guard, seen, true, flux = (
+        sc_.lam, sc_.ahead, sc_.guard, sc_.seen, sc_.true, sc_.flux)  # fmt: skip
+    n_t, n_sc = lam.shape
+    steps = n_t - 1  # no step after the final tick
     max_age_s = rp.forecast_max_age_s
     masks: dict[str, np.ndarray] = {b: np.ones((n_t, n_sc), dtype=bool) for b in BOUNDS}
     protected: dict[str, dict[str, float]] = {"same_baseline": {}, "same": {}}
@@ -166,19 +210,15 @@ def one(storm: str) -> dict[str, Any]:
     for name in ("warned", "guard_only"):
         masks[name] &= masks["ceiling"]
     n_obs = int(cfg.operations.min_observation_s) // step_s
-    tasks = catalog_from_opportunities(geo.opportunities)
+    tasks, slots = fixed_slots(sc_)
     prio = [x.priority for x in tasks]
-    slots: list[list[Slot]] = [[] for _ in range(n_sc)]
     free = set()
     for i, task in enumerate(tasks):
         for w in task.windows:
-            j = int(w.spacecraft[2:])
-            sl = observation_slot(w, n_obs, n_t)
-            if sl is None:
+            if observation_slot(w, n_obs, n_t) is None:
                 continue
-            slots[j].append((i, *sl))
             last = min(w.last_tick, n_t - 2) - n_obs + 1
-            ok = masks["ceiling"][:, j]
+            ok = masks["ceiling"][:, int(w.spacecraft[2:])]
             if any(ok[a : a + n_obs].all() for a in range(w.first_tick, last + 1)):
                 free.add(i)
     out = {b: best_utility(slots, masks[b], prio) for b in BOUNDS[:-1]}

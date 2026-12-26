@@ -24,6 +24,7 @@ def m() -> Any:
         assert spec is not None
         assert spec.loader is not None
         module = importlib.util.module_from_spec(spec)
+        sys.modules["ceiling"] = module  # dataclasses look their module up
         spec.loader.exec_module(module)
         return module
     finally:
