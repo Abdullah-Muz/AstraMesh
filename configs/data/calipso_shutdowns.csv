@@ -1,0 +1,33 @@
+start_utc,end_utc,mode,reason,flare,restart_utc,lost_from_utc,lost_to_utc,source_page,note
+2006-12-06T14:24:23Z,2006-12-19T13:56:48Z,SAFE,increase in 10 and 100 MeV proton flux,,,2006-12-05T23:25:58Z,,2006,
+2010-08-03T21:01:26Z,2010-08-05T14:21:01Z,SAFE,increase in 10 and 100 MeV proton flux,,,2010-08-03T00:22:39Z,2010-08-05T22:30:00Z,2010,lost data laid to a pointer error caused by the transition
+2010-08-14T13:17:03Z,2010-08-16T15:20:52Z,SAFE,increase in 10 and 100 MeV proton flux,,,,,2010,
+2011-03-08T04:13:39Z,2011-03-14T15:20:54Z,SAFE,increase in 10 and 100 MeV proton flux,,,,,2011,
+2011-06-07T09:56:00Z,2011-06-15T13:05:53Z,OFF,increase in 10 and 100 MeV proton flux,,,2011-06-06T23:50:15Z,,2011,
+2011-08-04T08:58:56Z,2011-08-10T15:20:52Z,OFF,increase in 10 and 100 MeV proton flux,,,2011-08-04T00:11:26Z,,2011,
+2011-09-23T22:34:37Z,2011-09-29T15:01:15Z,SAFE,increase in 10 MeV proton flux,,,2011-09-23T00:14:37Z,2011-09-29T21:12:21Z,2011,lost data after the restart laid to a pointer error caused by the transition
+2011-11-27T09:28:47Z,2011-11-29T15:37:45Z,SAFE,increase in 10 MeV proton flux,,,,,2011,
+2012-01-23T10:57:16Z,2012-02-03T13:54:39Z,OFF,increase in 10 and 100 MeV proton flux,M class,2012-01-31T11:49:14Z,2012-01-22T23:14:24Z,,2012,OFF again on 27 Jan at 22:25:00 (100 MeV; X class flare) during the first restart; drag makeup maneuver on 31 Jan; restart of 1 Feb failed (IIR under-temperature)
+2012-03-07T08:11:24Z,2012-03-20T16:39:52Z,OFF,increase in 10 and 100 MeV proton flux,X class,2012-03-19T11:47:00Z,2012-03-06T23:38:54Z,,2012,OFF again on 13 Mar at 22:56:14 (100 MeV; M class flare) during the first restart
+2012-05-17T06:43:49Z,2012-05-22T15:52:00Z,OFF,increase in 10 and 100 MeV proton flux,M class,2012-05-21T12:43:00Z,2012-05-16T23:44:55Z,,2012,
+2012-07-13T16:07:21Z,2012-07-17T13:33:53Z,SAFE,increase in 10 MeV proton flux,,,,,2012,
+2012-07-18T10:05:32Z,2012-07-23T14:35:50Z,SAFE,increase in 10 MeV proton flux,,,,,2012,
+2012-09-03T12:39:45Z,2012-09-05T14:56:50Z,SAFE,increase in 10 MeV proton flux,,,,,2012,
+2013-04-11T12:58:17Z,2013-04-16T10:58:08Z,OFF,increase in 10 and 100 MeV proton flux,M class,2013-04-15T09:21:13Z,2013-04-10T23:39:23Z,,2013,
+2013-05-15T14:26:34Z,2013-05-21T16:27:48Z,SAFE,increase in 10 MeV proton flux,,,,,2013,
+2013-05-22T12:58:00Z,2013-05-28T14:56:00Z,OFF,increase in 10 and 100 MeV proton flux,M7.3 class,2013-05-27T10:03:27Z,2013-05-21T23:33:06Z,,2013,
+2013-09-30T10:12:29Z,2013-10-03T16:26:57Z,SAFE,increase in 10 MeV proton flux,,,,,2013,
+2014-01-06T09:59:48Z,2014-01-14T16:25:55Z,OFF,increase in 10 and 100 MeV proton flux,,2014-01-13T13:19:03Z,2014-01-05T23:50:29Z,,2014,
+2014-02-20T14:18:34Z,2014-02-24T16:24:32Z,SAFE,increase in 10 MeV proton flux,,,,,2014,
+2014-02-25T16:10:20Z,2014-03-03T19:50:31Z,OFF,increase in 10 and 100 MeV proton flux,,2014-03-03T13:01:01Z,,,2014,background measurements with the laser off from 27 Feb at 21:52:59
+2014-04-19T08:29:42Z,2014-04-22T16:26:07Z,SAFE,increase in 10 MeV proton flux,,,,,2014,
+2014-09-11T10:47:56Z,2014-09-15T14:31:30Z,SAFE,increase in 10 MeV proton flux,,,,,2014,
+2015-06-18T13:10:14Z,2015-06-29T18:51:23Z,SAFE,increase in 10 MeV proton flux,,2015-06-29T13:31:23Z,,,2015,background measurements with the laser off from 23 Jun at 16:10:12
+2015-10-29T08:45:06Z,2015-11-03T16:17:14Z,OFF,increase in 10 and 100 MeV proton flux,,2015-11-02T11:27:40Z,2015-10-29T00:09:05Z,,2015,
+2017-07-14T13:08:31Z,2017-07-19T09:51:45Z,SAFE,increase in 10 and 100 MeV proton flux,,,,,2017,BITS measurement on 18 Jul; drag makeup maneuver on 19 Jul before the restart
+2017-09-05T09:09:06Z,2017-09-15T18:38:28Z,SAFE,increase in 10 and 100 MeV proton flux,,2017-09-14T11:36:24Z,,,2017,OFF from 10 Sep at 19:10:14 (10 and 100 MeV)
+2021-10-28T21:22:40Z,2021-11-03T18:37:00Z,SAFE,high solar flare,,2021-11-02T12:16:21Z,,,2021,
+2022-01-20T14:07:42Z,2022-01-26T18:45:29Z,OFF,high solar flare,,2022-01-25T12:26:48Z,,,2022,SAFE then OFF
+2022-03-28T13:24:33Z,2022-03-31T17:55:02Z,OFF,high solar flare,,2022-03-30T13:02:10Z,,,2022,SAFE then OFF
+2022-08-27T19:15:12Z,2022-08-30T19:02:19Z,SAFE,high solar flux activity,,,,,2022,
+2023-05-10T14:15:09Z,2023-05-15T18:22:51Z,SAFE,high solar flux,,,,,2023,
