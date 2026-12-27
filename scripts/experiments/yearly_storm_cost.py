@@ -46,15 +46,17 @@ def seconds(utc: str) -> int:
     return int(np.datetime64(utc.rstrip("Z"), "s").astype(np.int64))
 
 
-def shared_part(t: np.ndarray, flux: np.ndarray, end_before: int) -> tuple[list[float], float]:
+def shared_part(t: np.ndarray, flux: np.ndarray, end_before: int,
+                limits: tuple[float, ...] = LIMITS_PFU) -> tuple[list[float], float]:  # fmt: skip
     """Share of the danger of a window before ``end_before``: per satellite and for all four."""
-    hot = np.nan_to_num(flux, nan=-1.0)[:, None] >= np.array(LIMITS_PFU)
+    hot = np.nan_to_num(flux, nan=-1.0)[:, None] >= np.array(limits)
     both, whole = hot[t < end_before].sum(axis=0), hot.sum(axis=0)
     each = [float(b / w) if w else 0.0 for b, w in zip(both, whole, strict=True)]
     return each, float(both.sum() / whole.sum()) if whole.sum() else 0.0
 
 
-def windows(facts: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+def windows(facts: dict[str, dict[str, Any]], limits: tuple[float, ...] = LIMITS_PFU
+            ) -> list[dict[str, Any]]:  # fmt: skip
     """Every window by date, with the hours it shares with the one before."""
     out: list[dict[str, Any]] = []
     end = 0
@@ -63,7 +65,7 @@ def windows(facts: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
         flux = np.array(doc["truth_flux_pfu"], dtype=float)
         t = seconds(doc["record_start_utc"]) + doc["step_s"] * np.arange(len(flux))
         start = seconds(s["window_start_utc"])
-        each, total = shared_part(t, flux, end)
+        each, total = shared_part(t, flux, end, limits)
         out.append({
             "storm": name, "storm_start": s["window_start_utc"], "year": int(name[:4]),
             "shared_days": max(0, end - start) / DAY_S,

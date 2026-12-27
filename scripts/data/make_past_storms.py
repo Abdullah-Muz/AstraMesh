@@ -184,8 +184,9 @@ def scan(raw: Path) -> None:
             print(m, "not enough valid records", flush=True)
 
 
-def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB],
-           sats: list[int]) -> dict[str, Any]:  # fmt: skip
+def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB], sats: list[int],
+           out: Path = OUT, decision: str = "DL-174", script: str = "make_past_storms.py",
+           ) -> dict[str, Any]:  # fmt: skip
     """Write one window's series and return its facts."""
     i = np.flatnonzero((g.t_ns >= w["start_ns"]) & (g.t_ns < w["end_ns"]))
     X = features(g)
@@ -195,11 +196,11 @@ def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB],
     f = flux[i]
     none: list[float | None] = [None] * len(i)
     doc = {
-        "description": f"Test storm {name} (DL-174): >= 10 MeV flux of GOES-"
+        "description": f"Test storm {name} ({decision}): >= 10 MeV flux of GOES-"
         f"{'/'.join(map(str, sats))} (provider's corrected integral), 1 h forecasts P-A and P-B, "
         f"OMNI SYM-H and AE, 8 days from {day[:10]}; P-B fitted on Jan 2023 - Apr 2024 only. "
         "P-C is not available.",
-        "generated_by": "scripts/data/make_past_storms.py",
+        "generated_by": f"scripts/data/{script}",
         "sources": ["DS-08", "DS-09", "DS-13", "DS-14"],
         "record_start_utc": rule.utc(int(g.t_ns[i[0]])),
         "step_s": STEP_NS // 10**9,
@@ -212,7 +213,7 @@ def series(w: dict[str, Any], g: Any, flux: FloatArray, pb: dict[str, PB],
         "ae_nt": rule._round(g.omni["ae_nt"][i]),
     }  # fmt: skip
     text = json.dumps(doc, indent=0, separators=(",", ":")) + "\n"
-    path = OUT / f"{name}_series.json"
+    path = out / f"{name}_series.json"
     path.write_text(text, encoding="ascii")
     ge = np.nan_to_num(f, nan=-np.inf) >= rule.THRESHOLD_PFU
     return {

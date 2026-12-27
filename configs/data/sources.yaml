@@ -5090,6 +5090,251 @@ datasets:
         bytes: 3167942
         md5: null
         sha256: "1f719c567d82f50269db09b8d6ad5c93b349c87b7f0b9b148a37390d80d2b3d4"
+      - name: g08_eps_5m_19990101_19990131.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/1999/01/goes08/csv/g08_eps_5m_19990101_19990131.csv"
+        bytes: 3079606
+        md5: null
+        sha256: "04f547aedb4b6f0a98f4056b0d24b9e8158cfa46b9b6254a4872800ea60506ed"
+      - name: g08_eps_5m_19990201_19990228.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/1999/02/goes08/csv/g08_eps_5m_19990201_19990228.csv"
+        bytes: 2767168
+        md5: null
+        sha256: "8d45907258fce775f98840ce78d3d3e7d11d1e6a435fb6988e99b6f7b206b7c7"
+      - name: g08_eps_5m_19990401_19990430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/1999/04/goes08/csv/g08_eps_5m_19990401_19990430.csv"
+        bytes: 2966823
+        md5: null
+        sha256: "a7072167fc2f382d55c597d2278cdc6217e90cba8f94c4d5428fff92230550a7"
+      - name: g08_eps_5m_19990501_19990531.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/1999/05/goes08/csv/g08_eps_5m_19990501_19990531.csv"
+        bytes: 3078031
+        md5: null
+        sha256: "dd47a46f71459f8ec907429f065dd8c77bc51db2aa992306f9461ac068c93dae"
+      - name: g08_eps_5m_19990601_19990630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/1999/06/goes08/csv/g08_eps_5m_19990601_19990630.csv"
+        bytes: 3002381
+        md5: null
+        sha256: "22800204aad1f938575450071c9b603142d6f67c59a2396f5b91c427a7f90c44"
+      - name: g08_eps_5m_20000201_20000229.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2000/02/goes08/csv/g08_eps_5m_20000201_20000229.csv"
+        bytes: 2855796
+        md5: null
+        sha256: "c5d6a8530898cb4c40c88e024a913c7a23119f8194a09c9c45f81fc87779c321"
+      - name: g08_eps_5m_20000401_20000430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2000/04/goes08/csv/g08_eps_5m_20000401_20000430.csv"
+        bytes: 2945258
+        md5: null
+        sha256: "a2257a4f5f6e02feca9feaab5ea4120516e6f4c722946f5ff2154b309839726d"
+      - name: g08_eps_5m_20000601_20000630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2000/06/goes08/csv/g08_eps_5m_20000601_20000630.csv"
+        bytes: 2974655
+        md5: null
+        sha256: "16d1f8e08a33c5cc0f11394d512c86f8c48a79578a2ab12f40eccc88549ec2cc"
+      - name: g08_eps_5m_20000801_20000831.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2000/08/goes08/csv/g08_eps_5m_20000801_20000831.csv"
+        bytes: 3021092
+        md5: null
+        sha256: "46fec88d6133c56f9c8f1ba8b95330a14d1b2d36df666958cc23a65d19fdc65f"
+      - name: g08_eps_5m_20001001_20001031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2000/10/goes08/csv/g08_eps_5m_20001001_20001031.csv"
+        bytes: 3047254
+        md5: null
+        sha256: "31a5b82255869b784e848549c02be6ea2e5f87391f6f746efb97b7b8ad86073e"
+      - name: g08_eps_5m_20010101_20010131.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/01/goes08/csv/g08_eps_5m_20010101_20010131.csv"
+        bytes: 3045968
+        md5: null
+        sha256: "377e0bf6c1fad46416f156820fe913e3c83d104b17c288d4d21e86165a402c6c"
+      - name: g08_eps_5m_20010201_20010228.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/02/goes08/csv/g08_eps_5m_20010201_20010228.csv"
+        bytes: 2721052
+        md5: null
+        sha256: "3c04788b9b6ae4f38c42d27e79c86f6f5312356d8d3cd22155eece8831e090e8"
+      - name: g08_eps_5m_20010501_20010531.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/05/goes08/csv/g08_eps_5m_20010501_20010531.csv"
+        bytes: 3034109
+        md5: null
+        sha256: "86dedee928b0c7a5c9ade7d6543dfb80ec1b9eba85c447c55ea3d9d82845e540"
+      - name: g08_eps_5m_20010601_20010630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2001/06/goes08/csv/g08_eps_5m_20010601_20010630.csv"
+        bytes: 2954043
+        md5: null
+        sha256: "06f5695b64bca8a968f1b1ee08edb778eea767049c33c97b4da66a764e71ff4d"
+      - name: g08_eps_5m_20020201_20020228.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2002/02/goes08/csv/g08_eps_5m_20020201_20020228.csv"
+        bytes: 2742917
+        md5: null
+        sha256: "54d6c546e7177d47cb923fd16a0a86bd1c805ab2d79dabdc97a7fc382fb5b9f5"
+      - name: g08_eps_5m_20020301_20020331.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2002/03/goes08/csv/g08_eps_5m_20020301_20020331.csv"
+        bytes: 3071434
+        md5: null
+        sha256: "cb4916f5a42aa951a7e01e3c3b76d1f932f33706390c0e86ebf1f1f6e3167f4f"
+      - name: g11_eps_5m_20031201_20031231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2003/12/goes11/csv/g11_eps_5m_20031201_20031231.csv"
+        bytes: 3007705
+        md5: null
+        sha256: "271a13276f4f8b8e2c5e05728db9ed3005e1a2317bdbbe58cfb5912ed2bfa1f9"
+      - name: g11_eps_5m_20040401_20040430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2004/04/goes11/csv/g11_eps_5m_20040401_20040430.csv"
+        bytes: 2928826
+        md5: null
+        sha256: "9b548480fae72cb3eeb034d16aeeda2668616748287b09aab4b5cf0442250b23"
+      - name: g11_eps_5m_20041001_20041031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2004/10/goes11/csv/g11_eps_5m_20041001_20041031.csv"
+        bytes: 3033292
+        md5: null
+        sha256: "53a028939ac9cd3672aa899074e984bd43153dca6b06bb7162458cd9a2b33316"
+      - name: g11_eps_5m_20050601_20050630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2005/06/goes11/csv/g11_eps_5m_20050601_20050630.csv"
+        bytes: 2935026
+        md5: null
+        sha256: "51fce9988a484be5202a4b07a63d2916e4d9dc5d3cc8d4327aa9a6a0f92ec42c"
+      - name: g11_eps_5m_20051201_20051231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2005/12/goes11/csv/g11_eps_5m_20051201_20051231.csv"
+        bytes: 3039031
+        md5: null
+        sha256: "0c8ced6a8af2b4c5b1133a1c72fd9ed0d8abc4df4006d324509d8356d1722d8f"
+      - name: g11_eps_5m_20060101_20060131.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2006/01/goes11/csv/g11_eps_5m_20060101_20060131.csv"
+        bytes: 3041021
+        md5: null
+        sha256: "d0a7d7551be9e1bb9c8351ce40a6327d80d9dbb60669e9d667825fd321e99d28"
+      - name: g11_eps_5m_20100801_20100831.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2010/08/goes11/csv/g11_eps_5m_20100801_20100831.csv"
+        bytes: 3109743
+        md5: null
+        sha256: "79e644a27ac7bb094b13890ec9941f3f0ac2c46f52e298cfed15ddb1370e055d"
+      - name: g13_epead_cpflux_5m_20110301_20110331.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/03/goes13/csv/g13_epead_cpflux_5m_20110301_20110331.csv"
+        bytes: 3273564
+        md5: null
+        sha256: "e7c416f0efa949df5856c6969542b64b8f6a97c9523ddd673ba99e9239a3d2ee"
+      - name: g13_epead_cpflux_5m_20110401_20110430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/04/goes13/csv/g13_epead_cpflux_5m_20110401_20110430.csv"
+        bytes: 3169192
+        md5: null
+        sha256: "f7717a754cc824f3da1243cd836ff0708ef9e08ad9f2d57b1b3d472c48a578d4"
+      - name: g13_epead_cpflux_5m_20110601_20110630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/06/goes13/csv/g13_epead_cpflux_5m_20110601_20110630.csv"
+        bytes: 3168308
+        md5: null
+        sha256: "66d7c3fa653abd69e804c9da368b2a761eb87cc37c5da5d5ff6a5f276ad78a57"
+      - name: g13_epead_cpflux_5m_20110801_20110831.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/08/goes13/csv/g13_epead_cpflux_5m_20110801_20110831.csv"
+        bytes: 3272837
+        md5: null
+        sha256: "6c87444fde785bfedc975f9e7a64bc7370ef820b7b37a64dab60f242373da776"
+      - name: g13_epead_cpflux_5m_20110901_20110930.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/09/goes13/csv/g13_epead_cpflux_5m_20110901_20110930.csv"
+        bytes: 3168048
+        md5: null
+        sha256: "3245d048d73943dfa49e34dcc2c61cfa135646ee6fd1fd0dd1f98af18b99cadd"
+      - name: g13_epead_cpflux_5m_20111001_20111031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/10/goes13/csv/g13_epead_cpflux_5m_20111001_20111031.csv"
+        bytes: 3273304
+        md5: null
+        sha256: "2827584b5e0606932c643fbabd0b6b8cf4c9bcd7c274fd4b8dfefe68834a438a"
+      - name: g13_epead_cpflux_5m_20111101_20111130.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/11/goes13/csv/g13_epead_cpflux_5m_20111101_20111130.csv"
+        bytes: 3167947
+        md5: null
+        sha256: "f2b8506c55026f4740cd3c4d85024d37901357c33871a56e022b3c7b8eff4329"
+      - name: g13_epead_cpflux_5m_20111201_20111231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2011/12/goes13/csv/g13_epead_cpflux_5m_20111201_20111231.csv"
+        bytes: 3272836
+        md5: null
+        sha256: "a9d2a2f0ddfa5973a58511e22b5d86f037f92f4c294a7c0952f6b24db8a9ba6a"
+      - name: g13_epead_cpflux_5m_20120401_20120430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2012/04/goes13/csv/g13_epead_cpflux_5m_20120401_20120430.csv"
+        bytes: 3167996
+        md5: null
+        sha256: "acba418b8144de08410a1df2ed4cad40e8562af434cf0baec6c646ce68545f07"
+      - name: g13_epead_cpflux_5m_20120601_20120630.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2012/06/goes13/csv/g13_epead_cpflux_5m_20120601_20120630.csv"
+        bytes: 3168494
+        md5: null
+        sha256: "dc2c526c57eb74e7923c70654b5a8a5d72ec94e7be17fb423ce054f3a632e712"
+      - name: g13_epead_cpflux_5m_20120801_20120831.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2012/08/goes13/csv/g13_epead_cpflux_5m_20120801_20120831.csv"
+        bytes: 3272837
+        md5: null
+        sha256: "2212b38db9e3acd3301eb663e05c2e5387cbc98caaffb1286aad6011deaa9062"
+      - name: g13_epead_cpflux_5m_20120901_20120930.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2012/09/goes13/csv/g13_epead_cpflux_5m_20120901_20120930.csv"
+        bytes: 3168050
+        md5: null
+        sha256: "b1ddc7879c6f16db146e2ff7da979a39554e495cb930034caf1c0bc73b0c3b44"
+      - name: g13_epead_cpflux_5m_20121001_20121031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2012/10/goes13/csv/g13_epead_cpflux_5m_20121001_20121031.csv"
+        bytes: 3273253
+        md5: null
+        sha256: "1360774bcbfc278fc14940e4206851f4b59e1e2038f4826dd3a0833f2556e99e"
+      - name: g13_epead_cpflux_5m_20130301_20130331.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2013/03/goes13/csv/g13_epead_cpflux_5m_20130301_20130331.csv"
+        bytes: 3272993
+        md5: null
+        sha256: "41ee2b8bbfe6af56ac82378cfd680bfcf5d640447a5650a85005f52006d1d3d6"
+      - name: g13_epead_cpflux_5m_20130701_20130731.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2013/07/goes13/csv/g13_epead_cpflux_5m_20130701_20130731.csv"
+        bytes: 3272628
+        md5: null
+        sha256: "e10d322342f0331d19b74b9e2047ad438882c54bf08d1704728e589f0484dc77"
+      - name: g13_epead_cpflux_5m_20131201_20131231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2013/12/goes13/csv/g13_epead_cpflux_5m_20131201_20131231.csv"
+        bytes: 3272524
+        md5: null
+        sha256: "e82c39975f5d9544772d5d22c96a00cf823da6b67029201f8d613d2f8c37acb7"
+      - name: g13_epead_cpflux_5m_20140401_20140430.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2014/04/goes13/csv/g13_epead_cpflux_5m_20140401_20140430.csv"
+        bytes: 3168100
+        md5: null
+        sha256: "b7b1999f3146113964e910fd377114c0426f68b1c769b72fc754084f0b10d983"
+      - name: g13_epead_cpflux_5m_20141001_20141031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2014/10/goes13/csv/g13_epead_cpflux_5m_20141001_20141031.csv"
+        bytes: 3276062
+        md5: null
+        sha256: "82625509a3d7b00415a4fb80d9a9d557d17300b307a1afdf2a608b2e3945af44"
+      - name: g13_epead_cpflux_5m_20141101_20141130.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2014/11/goes13/csv/g13_epead_cpflux_5m_20141101_20141130.csv"
+        bytes: 3168931
+        md5: null
+        sha256: "93315d30f771058472ffb86879c436cce7bbab39790a50ac07844fcb5b6b0698"
+      - name: g13_epead_cpflux_5m_20141201_20141231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2014/12/goes13/csv/g13_epead_cpflux_5m_20141201_20141231.csv"
+        bytes: 3284895
+        md5: null
+        sha256: "36ad31905ca3d8296fbc444c1a5b40cf22e2eb4c642ac5caa541afed4c39a386"
+      - name: g13_epead_cpflux_5m_20150101_20150131.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2015/01/goes13/csv/g13_epead_cpflux_5m_20150101_20150131.csv"
+        bytes: 3272779
+        md5: null
+        sha256: "eccf30cb167341a92159ef82facf394b7fe8c56c6e5d37a96d464565ad24ab7d"
+      - name: g13_epead_cpflux_5m_20151001_20151031.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2015/10/goes13/csv/g13_epead_cpflux_5m_20151001_20151031.csv"
+        bytes: 3273409
+        md5: null
+        sha256: "45481e48f2dab16c5fcd103966abb5a68d2dd9e0eb5d7daeb024c92d030eba3b"
+      - name: g13_epead_cpflux_5m_20151101_20151130.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2015/11/goes13/csv/g13_epead_cpflux_5m_20151101_20151130.csv"
+        bytes: 3169431
+        md5: null
+        sha256: "e9fc98f76ad3c2f9166a643c1b093602a76e27e60f759f7491f190149d08dca1"
+      - name: g13_epead_cpflux_5m_20151201_20151231.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2015/12/goes13/csv/g13_epead_cpflux_5m_20151201_20151231.csv"
+        bytes: 3273965
+        md5: null
+        sha256: "b9392322a6cc89459b4364465203cb839f640c38daefb45aa6eade250c394a45"
+      - name: g13_epead_cpflux_5m_20160101_20160131.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2016/01/goes13/csv/g13_epead_cpflux_5m_20160101_20160131.csv"
+        bytes: 3273965
+        md5: null
+        sha256: "9486f5c6bae4c3222131fe1151e9bb5b75f25e55d1cd6ea1f198b028c249ab0f"
+      - name: g13_epead_cpflux_5m_20170701_20170731.csv
+        url: "https://www.ncei.noaa.gov/data/goes-space-environment-monitor/access/avg/2017/07/goes13/csv/g13_epead_cpflux_5m_20170701_20170731.csv"
+        bytes: 3291416
+        md5: null
+        sha256: "d4141931ab293bd7b1ffb8ccc14aae811e2810862fae23987143093192d30029"
 
   DS-14:
     name: "NASA OMNI high-resolution 1-min data, months around the storms of 1997 - 2017 (DL-174)"
@@ -5382,3 +5627,248 @@ datasets:
         bytes: 12960000
         md5: null
         sha256: "a575e4cb77ad0c9907fa8d84d3ba2954ee01486f9b6a95fd7094b08d7c313830"
+      - name: omni_min199901.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min199901.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "b1c65dd3bc477101b701bff2e4bfb1c75d4fb3c99076765e9dfd4d4394235c7c"
+      - name: omni_min199902.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min199902.asc"
+        bytes: 12096000
+        md5: null
+        sha256: "72d47288fda09a95e8300766cbcc88ccf9424221e70295680a3b4d9de5ad8b81"
+      - name: omni_min199904.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min199904.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "141e197e271b1adf46598820f419aacd1f07d08393c30ef412bb3c7091a5bb24"
+      - name: omni_min199905.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min199905.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "788c34933d0ed5a9b3a6cb4b1aa39e7eacba5e57e9f5608df15eb895bc85d2fc"
+      - name: omni_min199906.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min199906.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "c8d5e9a2b91c8b54dc6b2da8efa9eba89451f7f64b3ec239bdb1993324cc1907"
+      - name: omni_min200002.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200002.asc"
+        bytes: 12528000
+        md5: null
+        sha256: "263451d9e656330dc93ed533503ca834f590553de911881e5d0c912ba466dee8"
+      - name: omni_min200004.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200004.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "62d687ba15edb2f3d5fa21444c71e7c47c3f1889b38ac687a630c1d4778c9e5c"
+      - name: omni_min200006.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200006.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "015d07aef954c08e19d537574b58345766f7b2ac7a6b2e3f7fc1d20fb36f3de8"
+      - name: omni_min200008.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200008.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "b54da0ab8ca27cce4328095f1fb9ce6e26d15643eba2dfa5a87a334a684b74bf"
+      - name: omni_min200010.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200010.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "845c9538af3cc4fdfef8667bb98c44903808adaf9e5a9e8f57475956a4fa9096"
+      - name: omni_min200101.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200101.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "ed0da5ce0ea4b7bafe141a55fd92857819b62f77ae59ddb8382e38d06d3d933a"
+      - name: omni_min200102.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200102.asc"
+        bytes: 12096000
+        md5: null
+        sha256: "4d8f5185949c774fb35a972a34c3a3d59a7a9c769772d3ccf8bd75a24957ab7e"
+      - name: omni_min200105.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200105.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "ef6ff1daeb9c2607919c42f3c6c0336e69e67ceb66aa37a915343e3709933f03"
+      - name: omni_min200106.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200106.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "c929b02a890b48d0741819058d6e4829182e7cc00341b26cfcda9d34bbf1e039"
+      - name: omni_min200202.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200202.asc"
+        bytes: 12096000
+        md5: null
+        sha256: "dcc95a900c466e90e8ad47cb2f48cede4200ad71305efe561aac9061dabde56d"
+      - name: omni_min200203.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200203.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "568317ece14b8f4d104136d8a493250f7e701346d901a4c8775e8d824b82209d"
+      - name: omni_min200312.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200312.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "6f3fec9026ea0102e21c5e8379427f6f6d8b8751f06942ab07074ee75538d3e4"
+      - name: omni_min200404.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200404.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "7d0a16db3788ce90fd5e65b2c990079b04ad84869ddc13dcbad832e807a01942"
+      - name: omni_min200410.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200410.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "a27131634402235039e59d018244a4d3022f9821adcdeb71938b5686b82310c4"
+      - name: omni_min200506.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200506.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "25e46eb2ad05ca7651f8f8836439e6e660b6e5e96b0ae75ea370004e6ff7bfc2"
+      - name: omni_min200512.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200512.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "6664404fd3dbd80dfeb710fae0ca95b404ab8512bf24f984ff595fb47ce41800"
+      - name: omni_min200601.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min200601.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "63f12f7d48424c3eb0bff0532400c475c2a3d630e77e3b665648c96fcd58fd7b"
+      - name: omni_min201008.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201008.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "80ab8ba08fc5dbd7f4d57adff6f408a8794b4006ccf078f2d3fbd091988e05da"
+      - name: omni_min201103.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201103.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "aa07436fe9440cf5faacad612db6b7bd3578194746b1acd37145fa6499271a24"
+      - name: omni_min201104.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201104.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "5dd76460f8458260426fd7d8c9a21e6c066adb45e1ff89198c300df5b70733e8"
+      - name: omni_min201106.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201106.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "da8f3b4be168c67bfe4d788cb9ea6fee82fca535631777e27ec4d13918a651d6"
+      - name: omni_min201108.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201108.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "531df1c7348ddb924c32974a9b446ec5353eda64f4eb0a75eaeff1e87efbbf66"
+      - name: omni_min201109.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201109.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "b65e1b48ef3e4c5bb2ce6f5656502550d5b2bf72c2102f3afc04dcf9d6786f25"
+      - name: omni_min201110.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201110.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "a77b4121e33703b57ec2f0abc492509015662155b82e8f980f418c24b8145a35"
+      - name: omni_min201111.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201111.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "6df4f2626b6390d15949f08d12689f1797b3518b8e85280a09393ac887b7d987"
+      - name: omni_min201112.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201112.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "58b48fbde8a4181964af65317dd90efd27b50a743a629f926a5a20c5f1856f07"
+      - name: omni_min201204.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201204.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "4d412028846f3fac57b21559b1e41f7afdd20b04466f39ca58858fa04281f6ff"
+      - name: omni_min201206.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201206.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "00be1439d2f8fadc2a238e867ef2265b22ce38401a2560046ced00fb5c558059"
+      - name: omni_min201208.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201208.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "02f8748f370de18fa4bb3bc63ebcdfcb610f8268573d5031af437a1663c47c07"
+      - name: omni_min201209.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201209.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "15bfdfec8bf6a7e6e4fadb224494980ab32d12690665996e56d1853be2b82195"
+      - name: omni_min201210.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201210.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "f9a6a458cc582acaa7641c96c4eddbb47790db99be0cd89bf4e5196ece4f6002"
+      - name: omni_min201303.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201303.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "bcf36d5b4b25cc8c323a0a9ebd5bd7551255464cc7bc5f646873589c1f7b69b8"
+      - name: omni_min201307.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201307.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "24b8a215111360267e45c76cf217718f6d23b2514c9d74a0a95f11a336ca460d"
+      - name: omni_min201312.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201312.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "88694d80f7d317d0594b19fa1dfaed22ab1ee589843414833b56d47992158bab"
+      - name: omni_min201404.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201404.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "d4075b9038ff3276cbe7d1218ff195ab7c63e0101a3124e85aae2e4751f5c911"
+      - name: omni_min201410.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201410.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "a2f93b267fd478ea64a36c74b820b060f020af89de3db9f5b4daffa4cebe7d91"
+      - name: omni_min201411.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201411.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "92bf17a0bfcd2890e718a8afe236982bc96dc462074d034fa5ad63973e233898"
+      - name: omni_min201412.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201412.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "fef8c87394f30e5231659c928fb6fe0b640cbb54ccf35976ab3f2648a6bb9409"
+      - name: omni_min201501.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201501.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "139244b436f60885580494f1604314e1c357d46a6023dd181f00f5be3038e8b1"
+      - name: omni_min201510.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201510.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "b000d762b17861bd7a8e1e8c9d03b8de95c02f247c77918dbcac8b6721d89e94"
+      - name: omni_min201511.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201511.asc"
+        bytes: 12960000
+        md5: null
+        sha256: "491141ec5965abacac2477c23eb11bacfd6c29ca255dc4ff8ad5fd8eec4ad822"
+      - name: omni_min201512.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201512.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "d57a73f94342395c48f54d1d8d55d7bd0c50324c11d4303dc9f212524625ef55"
+      - name: omni_min201601.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201601.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "15298aee9b7ebcfa328699b4ad38014cec6a0c05fe2d7b30c40d9c3790d2f09a"
+      - name: omni_min201707.asc
+        url: "https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201707.asc"
+        bytes: 13392000
+        md5: null
+        sha256: "9ef7e9fca137caeab96f380a799e91abd61c6b310ec188dfebb2b25deee456f5"

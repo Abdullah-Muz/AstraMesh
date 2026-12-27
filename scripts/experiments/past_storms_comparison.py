@@ -54,6 +54,7 @@ from astramesh.evaluation.manifest import git_state  # noqa: E402
 
 SELECTION = ROOT / "configs" / "data" / "past_storms" / "selection.json"
 ADDED = SELECTION.with_name("selection_added.json")
+SMALL = SELECTION.parents[1] / "small_storms" / "selection.json"  # below 100 pfu (DL-207)
 RECORDED = ROOT / "docs" / "results" / "past_storms_runs.csv"
 B3, B0 = "cbba_b3_timeout", "static_b0"
 PLANNERS = (B3, B0)
@@ -70,7 +71,7 @@ def config(job: Job) -> dict[str, Any]:
     storm, planner, arm = job
     if arm not in ARMS or planner not in PLANNERS:
         raise ValueError(f"unknown job {job!r}")
-    s = {**storms(), **storms(ADDED)}[storm]
+    s = {**storms(), **storms(ADDED), **storms(SMALL)}[storm]
     raw = raw_config(ROOT / s["series_file"], s["epoch_utc"], planner,
                      "quiet" if arm == "quiet" else "baseline", 1)  # fmt: skip
     raw["scenario_id"] = f"PAST_{storm}_{arm}"
