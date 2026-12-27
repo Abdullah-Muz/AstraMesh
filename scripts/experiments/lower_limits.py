@@ -57,6 +57,7 @@ from switching_cost import recorded
 
 DIVISORS, MAIN, EVERY = (1, 2, 5, 10), 5, 12
 ARMS = ("baseline", "per_pass")
+EDGE_DEG = 3.0
 KNOWN = ps.RECORDED.with_name("fleet_size.csv")
 
 
@@ -71,14 +72,30 @@ def config(storm: str, divisor: int, arm: str) -> dict[str, Any]:
     return raw
 
 
+def typical_gap(clear: np.ndarray) -> int:
+    """Length of the stretch of clear track that half of all clear time lies in or below [steps]."""
+    edges = np.flatnonzero(np.diff(np.concatenate(([0], clear.astype(int), [0]))))
+    runs = np.sort(edges[1::2] - edges[::2])
+    if not len(runs):
+        return 0
+    return int(runs[np.searchsorted(np.cumsum(runs), runs.sum() / 2)])
+
+
 def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
-        warmups_s: tuple[int, ...] | None = None) -> list[dict[str, Any]]:  # fmt: skip
-    """``warmups_s``: also repeat every case with these warm-ups (``restart_times``, DL-202)."""
+        warmups_s: tuple[int, ...] | None = None,
+        orbit: dict[str, float] | None = None) -> list[dict[str, Any]]:  # fmt: skip
+    """``warmups_s``: also repeat every case with these warm-ups (``restart_times``, DL-202).
+    ``orbit``: changes to the reference orbit (``other_orbits``, DL-204); adds what is left with an
+    edge ``EDGE_DEG`` nearer the equator than the model's, and the time between dangerous passes."""
     from astramesh.planning.static_b0 import plan_static
     from astramesh.resources.ledgers import data_volume_mb
     from astramesh.scenarios.nominal_operations import replay_risks
 
-    sc = scene(storm)
+    raw = None
+    if orbit is not None:
+        raw = ps.config((storm, ps.B3, "per_pass"))
+        raw["reference_orbit"].update(orbit)
+    sc = scene(storm, raw)
     cfg, n_t, n_sc = sc.cfg, *sc.lam.shape
     steps, ids = n_t - 1, [f"sc{j:02d}" for j in range(n_sc)]
     tasks, slots = fixed_slots(sc)
@@ -117,6 +134,7 @@ def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
             base[j].append(dict.fromkeys(("radiation", "navcomms", "orbital")) if old else
                            {"radiation": rad, "navcomms": nav, "orbital": orb})  # fmt: skip
     flux, out = np.nan_to_num(sc.flux, nan=-1.0), []
+    gap_s = typical_gap(sc.guard[:, 0] < sc.seen - sc.pp.margin_deg) * sc.step_s
     for d in divisors:
         danger = np.stack([(flux >= sc.rp.tolerance_pfu(j) / d) & (sc.lam[:, j] >= sc.true)
                            for j in range(n_sc)], axis=1)  # fmt: skip
@@ -138,12 +156,18 @@ def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
                 s = x[:steps].sum(axis=0) * float(sc.step_s)
                 return json.dumps(dict(zip(ids, s.tolist(), strict=True)))
 
+            extra = {}
+            if orbit is not None:
+                wide = np.stack([(flux >= sc.rp.tolerance_pfu(j) / d)
+                                 & (sc.lam[:, j] >= sc.true - EDGE_DEG)
+                                 for j in range(n_sc)], axis=1)  # fmt: skip
+                extra = {"unprotected_edge_s": by_sc(on & wide), "gap_s": gap_s}
             out.append({"storm": storm, "divisor": d,
                         **({} if warmups_s is None else {"warmup_s": w}), "arm": arm,
                         "quiet_best": quiet[0], "quiet_static": quiet[1],
                         "best": best, "static": static,
                         "ceiling": ceiling, "protected_s": by_sc(~on), "hazard_s": by_sc(danger),
-                        "unprotected_hazard_s": by_sc(on & danger)})  # fmt: skip
+                        "unprotected_hazard_s": by_sc(on & danger), **extra})  # fmt: skip
     return out
 
 
