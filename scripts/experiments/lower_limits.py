@@ -42,7 +42,7 @@ import argparse
 import csv
 import json
 import sys
-from itertools import pairwise
+from itertools import pairwise, product
 from pathlib import Path
 from typing import Any
 
@@ -71,7 +71,9 @@ def config(storm: str, divisor: int, arm: str) -> dict[str, Any]:
     return raw
 
 
-def one(storm: str) -> list[dict[str, Any]]:
+def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
+        warmups_s: tuple[int, ...] | None = None) -> list[dict[str, Any]]:  # fmt: skip
+    """``warmups_s``: also repeat every case with these warm-ups (``restart_times``, DL-202)."""
     from astramesh.planning.static_b0 import plan_static
     from astramesh.resources.ledgers import data_volume_mb
     from astramesh.scenarios.nominal_operations import replay_risks
@@ -115,25 +117,31 @@ def one(storm: str) -> list[dict[str, Any]]:
             base[j].append(dict.fromkeys(("radiation", "navcomms", "orbital")) if old else
                            {"radiation": rad, "navcomms": nav, "orbital": orb})  # fmt: skip
     flux, out = np.nan_to_num(sc.flux, nan=-1.0), []
-    for d in DIVISORS:
+    for d in divisors:
         danger = np.stack([(flux >= sc.rp.tolerance_pfu(j) / d) & (sc.lam[:, j] >= sc.true)
                            for j in range(n_sc)], axis=1)  # fmt: skip
         ceiling = science(~danger)[0]
-        for arm in ARMS:
+        for w, arm in product(warmups_s or (0,), ARMS):
+            own_cfg = cfg
+            if w:
+                own = cfg.supervisor.model_copy(update={"payload_warmup_s": float(w)})
+                own_cfg = cfg.model_copy(update={"supervisor": own})
             on = np.ones((n_t, n_sc), dtype=bool)
             for j in range(n_sc):
                 risks = [{**r, "radiation": None if r["radiation"] is None else r["radiation"] * d}
                          for r in base[j]]  # fmt: skip
                 clear = sc.guard[:, j] < sc.seen - sc.pp.margin_deg
-                on[:steps, j] = replay(cfg, arm == "per_pass", risks, clear)
+                on[:steps, j] = replay(own_cfg, arm == "per_pass", risks, clear)
             best, static = science(on)
 
             def by_sc(x: np.ndarray) -> str:
                 s = x[:steps].sum(axis=0) * float(sc.step_s)
                 return json.dumps(dict(zip(ids, s.tolist(), strict=True)))
 
-            out.append({"storm": storm, "divisor": d, "arm": arm, "quiet_best": quiet[0],
-                        "quiet_static": quiet[1], "best": best, "static": static,
+            out.append({"storm": storm, "divisor": d,
+                        **({} if warmups_s is None else {"warmup_s": w}), "arm": arm,
+                        "quiet_best": quiet[0], "quiet_static": quiet[1],
+                        "best": best, "static": static,
                         "ceiling": ceiling, "protected_s": by_sc(~on), "hazard_s": by_sc(danger),
                         "unprotected_hazard_s": by_sc(on & danger)})  # fmt: skip
     return out
