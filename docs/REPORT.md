@@ -246,6 +246,16 @@ The 49 past storms were run again with a payload that cannot observe for 5, 15 o
 - **At 30 min nothing useful is left.** Most gaps between dangerous passes are then too short to use, and per pass becomes the baseline.
 - **What limits this.** Wear, energy and failures at switching are not modelled.
 
+### 5.15 What storms cost in a year *(added 2026-12-26)*
+
+([`YEARLY_STORM_COST.md`](results/YEARLY_STORM_COST.md), DL-196)
+
+The recorded runs of the 49 past storms, summed by calendar year over 1997 – 2017. A lost day is the science that the four spacecraft together make in a quiet day.
+
+- **A typical active year costs 6.4 days with the baseline and 3.8 per pass.** The worst year, 2001, costs 13.3 and 8.1. Per pass wins back 40 % of the loss of all 21 years.
+- **Seven years have no storm of 100 pfu,** and so no cost at that threshold. Active years are those with the most storm hours, so the contrast itself is no finding.
+- **What limits this.** Weaker storms and the ends of long ones are not counted, so the storm time is a lower bound.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

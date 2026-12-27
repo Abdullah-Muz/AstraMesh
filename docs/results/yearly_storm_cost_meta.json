@@ -1,0 +1,138 @@
+{
+  "experiment": "Working days lost to radiation storms by year (DL-196)",
+  "git_commit": "aad031baa2934b83e7d8fb87f047021108ad53be",
+  "git_dirty": false,
+  "planner": "cbba_b3_timeout",
+  "n_windows": 49,
+  "n_years": 21,
+  "run_s": 690600,
+  "windows_into_next_year": [],
+  "years_without_a_window": [
+    1999,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2016
+  ],
+  "partial_years": [],
+  "active_years": [
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2005,
+    2012
+  ],
+  "quiet_years": [
+    1999,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2016
+  ],
+  "lost_baseline": {
+    "total": 57.928,
+    "mean_year": 2.758,
+    "ci_lo": 1.451,
+    "ci_hi": 4.309,
+    "median_year": 1.242,
+    "worst_year": 2001,
+    "worst": 13.324,
+    "median_quiet_year": 0.0,
+    "median_active_year": 6.397
+  },
+  "lost_baseline_low": {
+    "total": 54.358,
+    "mean_year": 2.588,
+    "ci_lo": 1.373,
+    "ci_hi": 4.009,
+    "median_year": 1.242,
+    "worst_year": 2001,
+    "worst": 11.866,
+    "median_quiet_year": 0.0,
+    "median_active_year": 6.397
+  },
+  "lost_baseline_raw": {
+    "total": 58.402,
+    "mean_year": 2.781,
+    "ci_lo": 1.461,
+    "ci_hi": 4.341,
+    "median_year": 1.242,
+    "worst_year": 2001,
+    "worst": 13.409,
+    "median_quiet_year": 0.0,
+    "median_active_year": 6.397
+  },
+  "lost_per_pass": {
+    "total": 34.77,
+    "mean_year": 1.656,
+    "ci_lo": 0.872,
+    "ci_hi": 2.588,
+    "median_year": 0.762,
+    "worst_year": 2001,
+    "worst": 8.1,
+    "median_quiet_year": 0.0,
+    "median_active_year": 3.762
+  },
+  "lost_per_pass_low": {
+    "total": 32.012,
+    "mean_year": 1.524,
+    "ci_lo": 0.807,
+    "ci_hi": 2.368,
+    "median_year": 0.762,
+    "worst_year": 2001,
+    "worst": 7.035,
+    "median_quiet_year": 0.0,
+    "median_active_year": 3.762
+  },
+  "lost_per_pass_raw": {
+    "total": 35.076,
+    "mean_year": 1.67,
+    "ci_lo": 0.879,
+    "ci_hi": 2.608,
+    "median_year": 0.762,
+    "worst_year": 2001,
+    "worst": 8.151,
+    "median_quiet_year": 0.0,
+    "median_active_year": 3.762
+  },
+  "won_back": {
+    "total": 23.158,
+    "mean_year": 1.103,
+    "ci_lo": 0.58,
+    "ci_hi": 1.719,
+    "median_year": 0.483,
+    "worst_year": 2001,
+    "worst": 5.224,
+    "median_quiet_year": 0.0,
+    "median_active_year": 2.635
+  },
+  "off_baseline_mean": {
+    "total": 86.747,
+    "mean_year": 4.131,
+    "ci_lo": 2.276,
+    "ci_hi": 6.315,
+    "median_year": 3.069,
+    "worst_year": 2001,
+    "worst": 19.087,
+    "median_quiet_year": 0.0,
+    "median_active_year": 8.384
+  },
+  "off_per_pass_mean": {
+    "total": 38.17,
+    "mean_year": 1.818,
+    "ci_lo": 0.999,
+    "ci_hi": 2.785,
+    "median_year": 1.276,
+    "worst_year": 2001,
+    "worst": 8.523,
+    "median_quiet_year": 0.0,
+    "median_active_year": 3.743
+  },
+  "share_won_back": 0.3998
+}
