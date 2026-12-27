@@ -271,10 +271,10 @@ The recorded runs of the 49 past storms, summed by calendar year over 1997 – 2
 
 NASA's CALIPSO flew in low polar orbit, and its public log gives the times at which the payload was switched off for solar protons. These are measured shutdowns beside measured flux; the orbit, the danger zone and the rules are modelled.
 
-- **The payload was off for 164.8 days in 27 events of 2006 – 2017.** With an assumed limit of 10 pfu the satellite was in danger for 22.2 of them (13 %).
+- **The payload was off for 164.8 days in 27 events of 2006 – 2017.** With a limit of 10 pfu the satellite was in danger for 22.2 of them (13 %). *(Updated 2026-12-27:)* the limit was assumed then; NASA's final report documents it ([`PUBLISHED_RESTART_TIMES.md`](results/PUBLISHED_RESTART_TIMES.md#calipsos-documented-limits)).
 - **Most of the time that could be kept needs no new idea.** Switching back on when the flux falls keeps 83 days, protection only around the dangerous passes a further 44.
 - **The further part needs a payload that restarts within minutes:** 20 days with a 15 min warm-up, almost none with 30 min. CALIPSO's own restarts took hours.
-- **What limits this.** One satellite, whose rule and limits are not known. Time off includes checks and recovery, so not all of it is avoidable. It was typically switched off near 21 pfu (median), below all the limits of 50 to 200 pfu used here.
+- **What limits this.** One satellite, and only its limit for protons above 10 MeV is modelled. Time off includes checks and recovery, so not all of it is avoidable. It was typically switched off near 21 pfu (median), below all the limits of 50 to 200 pfu used here.
 
 ### 5.17 Sharing work with 8 and 12 spacecraft *(added 2026-12-27)*
 
@@ -322,6 +322,16 @@ The gains of §5.18 assume payloads that restart at once. The replay was repeate
 - **At 51.6°** storms cost 3 % of the science, and the gain is +0.020 without a warm-up and less with one.
 - **No spacecraft had more unprotected hazard** on any orbit, storm or warm-up. Eight full simulations come within 0.0029 of the best assignment.
 - **What limits this.** The radiation belt is left out, and at 70° and below the result depends more on where the edge of the danger zone lies. The other limits of §5.18 and §5.19 apply.
+
+### 5.21 How fast real instruments restart *(added 2026-12-27)*
+
+([`PUBLISHED_RESTART_TIMES.md`](results/PUBLISHED_RESTART_TIMES.md), DL-206; assistant draft, owner verification pending)
+
+A search of published documents, not a survey.
+
+- **Restarts within 5 min have been done in orbit:** two high-voltage X-ray detectors on CubeSats, less than 3 and 3.8 min. A CubeSat radiometer needed several minutes.
+- **The one small infrared camera with a figure needs about 20 min** to cool its detectors. Large missions took days to recover, which is not their shortest possible restart.
+- **Switching off around the poles on every orbit is established practice** for such detectors and not new here. What was not found is its use only during solar proton storms, a comparison with shutting down for the whole storm, or a restart time required for it.
 
 ## 6. Negative results
 

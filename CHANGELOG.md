@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **How fast real instruments restart** (DL-206, [`PUBLISHED_RESTART_TIMES.md`](docs/results/PUBLISHED_RESTART_TIMES.md)): published figures run from less than 3 min for a CubeSat X-ray detector to about 20 min for a small cooled infrared camera and days for large missions. NASA's final report confirms the 10 pfu limit that the CALIPSO study had assumed. Owner verification pending.
 - **Restart times on other orbits** (DL-204, DL-205, [`OTHER_ORBITS.md`](docs/results/OTHER_ORBITS.md)): on seven of eight orbits per-pass protection is worth having for payloads that restart within 15 to 20 min, and from 25 min almost nothing is left. At 51.6° there is little to gain. All marks fixed beforehand are met.
 - **How fast a payload must restart** (DL-202, DL-203, [`RESTART_TIMES.md`](docs/results/RESTART_TIMES.md)): with a fifth of the limits per-pass protection gains 0.127 with a warm-up of 5 min, 0.069 with 15 min and almost nothing from 25 min. Both marks fixed beforehand are met.
 - **The past storms with lower radiation limits** (DL-200, DL-201, [`LOWER_LIMITS.md`](docs/results/LOWER_LIMITS.md)): with a fifth of the limits, near the flux at which CALIPSO was switched off, the baseline keeps 0.683 of the science and per-pass protection 0.817. All marks fixed beforehand are met, also for sharing work.
