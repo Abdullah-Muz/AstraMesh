@@ -56,3 +56,26 @@ def test_the_check_reports_a_difference() -> None:
     row = {**known, "warmup_s": 0}
     assert rt.problems([row]) == []
     assert len(rt.problems([{**row, "best": int(known["best"]) + 1}])) == 1
+
+
+def test_the_recorded_runs_meet_both_marks() -> None:
+    replay = rt._table("restart_times.csv")
+    assert rt.problems(replay) == []
+    res = rt.summarize(replay)
+    main, old = res[str(rt.ll.MAIN)], res["1"]
+    assert main["R"]
+    assert (main["longest_useful_warmup_min"], old["longest_useful_warmup_min"]) == (20, 15)
+    gains = [round(main["by_warmup_min"][m]["gain"]["mean"], 3) for m in ("0", "5", "15", "25")]
+    assert gains == [0.133, 0.127, 0.069, 0.007]
+    at = {(r["storm"], r["arm"]): r for r in replay
+          if (int(r["divisor"]), int(r["warmup_s"])) == (rt.ll.MAIN, 60 * rt.FULL_MIN)}  # fmt: skip
+    runs, gaps = rt._table("restart_times_full.csv"), []
+    assert len(runs) == 10
+    for r in runs:
+        known = at[r["storm"], r["arm"]]
+        gaps.append((int(known["best"]) - int(r["utility_dup_charged"])) / int(known["quiet_best"]))
+        assert int(r["payload_steps_in_protected_modes"]) == int(r["n_duplicates"]) == 0
+        for k in rt.SECONDS:
+            assert json.loads(r[k]) == json.loads(known[k])
+    assert min(gaps) == 0
+    assert max(gaps) == pytest.approx(0.0053, abs=5e-5)  # mark C: at most 0.02

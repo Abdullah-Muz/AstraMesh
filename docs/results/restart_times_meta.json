@@ -1,0 +1,420 @@
+{
+  "experiment": "Restart times with lower radiation limits (DL-202)",
+  "git_commit": "74c0c7f7758844ab646d0e121ee742e6a809a690",
+  "git_dirty": false,
+  "n_storms": 49,
+  "by_divisor": {
+    "1": {
+      "by_warmup_min": {
+        "0": {
+          "kept_baseline": 0.851,
+          "kept_per_pass": 0.9133,
+          "gain": {
+            "n": 49,
+            "mean": 0.062343,
+            "ci_lo": 0.045325,
+            "ci_hi": 0.079361,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 40,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            171.9,
+            75.6
+          ],
+          "better": true,
+          "useful": true
+        },
+        "5": {
+          "kept_baseline": 0.8507,
+          "kept_per_pass": 0.9094,
+          "gain": {
+            "n": 49,
+            "mean": 0.058716,
+            "ci_lo": 0.042843,
+            "ci_hi": 0.074589,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 40,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            172.6,
+            94.0
+          ],
+          "better": true,
+          "useful": true
+        },
+        "10": {
+          "kept_baseline": 0.85,
+          "kept_per_pass": 0.8879,
+          "gain": {
+            "n": 49,
+            "mean": 0.037864,
+            "ci_lo": 0.028074,
+            "ci_hi": 0.047654,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 40,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            173.1,
+            112.4
+          ],
+          "better": true,
+          "useful": true
+        },
+        "15": {
+          "kept_baseline": 0.8495,
+          "kept_per_pass": 0.8813,
+          "gain": {
+            "n": 49,
+            "mean": 0.031826,
+            "ci_lo": 0.023368,
+            "ci_hi": 0.040284,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 40,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            173.7,
+            130.8
+          ],
+          "better": true,
+          "useful": true
+        },
+        "20": {
+          "kept_baseline": 0.8489,
+          "kept_per_pass": 0.8637,
+          "gain": {
+            "n": 49,
+            "mean": 0.014789,
+            "ci_lo": 0.010596,
+            "ci_hi": 0.018983,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 37,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            174.4,
+            149.4
+          ],
+          "better": true,
+          "useful": false
+        },
+        "25": {
+          "kept_baseline": 0.8484,
+          "kept_per_pass": 0.8516,
+          "gain": {
+            "n": 49,
+            "mean": 0.003285,
+            "ci_lo": 0.001978,
+            "ci_hi": 0.004593,
+            "wilcoxon_p": 1.8e-05
+          },
+          "storms_better": 24,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            175.0,
+            167.2
+          ],
+          "better": true,
+          "useful": false
+        },
+        "30": {
+          "kept_baseline": 0.8472,
+          "kept_per_pass": 0.848,
+          "gain": {
+            "n": 49,
+            "mean": 0.000807,
+            "ci_lo": 0.000279,
+            "ci_hi": 0.001334,
+            "wilcoxon_p": 0.007632
+          },
+          "storms_better": 9,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            175.8,
+            175.1
+          ],
+          "better": true,
+          "useful": false
+        },
+        "45": {
+          "kept_baseline": 0.8454,
+          "kept_per_pass": 0.8461,
+          "gain": {
+            "n": 49,
+            "mean": 0.000681,
+            "ci_lo": 0.000203,
+            "ci_hi": 0.001159,
+            "wilcoxon_p": 0.011311
+          },
+          "storms_better": 8,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            177.5,
+            176.7
+          ],
+          "better": true,
+          "useful": false
+        },
+        "60": {
+          "kept_baseline": 0.8439,
+          "kept_per_pass": 0.8446,
+          "gain": {
+            "n": 49,
+            "mean": 0.000681,
+            "ci_lo": 0.000203,
+            "ci_hi": 0.001159,
+            "wilcoxon_p": 0.011616
+          },
+          "storms_better": 8,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            179.0,
+            178.3
+          ],
+          "better": true,
+          "useful": false
+        },
+        "180": {
+          "kept_baseline": 0.8288,
+          "kept_per_pass": 0.8294,
+          "gain": {
+            "n": 49,
+            "mean": 0.000681,
+            "ci_lo": 0.000203,
+            "ci_hi": 0.001159,
+            "wilcoxon_p": 0.011311
+          },
+          "storms_better": 8,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            191.5,
+            190.8
+          ],
+          "better": true,
+          "useful": false
+        }
+      },
+      "longest_useful_warmup_min": 15,
+      "R": true
+    },
+    "5": {
+      "by_warmup_min": {
+        "0": {
+          "kept_baseline": 0.6833,
+          "kept_per_pass": 0.8167,
+          "gain": {
+            "n": 49,
+            "mean": 0.133377,
+            "ci_lo": 0.112352,
+            "ci_hi": 0.154401,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 49,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            312.7,
+            136.9
+          ],
+          "better": true,
+          "useful": true
+        },
+        "5": {
+          "kept_baseline": 0.6825,
+          "kept_per_pass": 0.8093,
+          "gain": {
+            "n": 49,
+            "mean": 0.126751,
+            "ci_lo": 0.107163,
+            "ci_hi": 0.146339,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 49,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            313.4,
+            170.0
+          ],
+          "better": true,
+          "useful": true
+        },
+        "10": {
+          "kept_baseline": 0.6812,
+          "kept_per_pass": 0.7621,
+          "gain": {
+            "n": 49,
+            "mean": 0.080967,
+            "ci_lo": 0.069158,
+            "ci_hi": 0.092777,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 49,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            314.2,
+            203.4
+          ],
+          "better": true,
+          "useful": true
+        },
+        "15": {
+          "kept_baseline": 0.6802,
+          "kept_per_pass": 0.7488,
+          "gain": {
+            "n": 49,
+            "mean": 0.068606,
+            "ci_lo": 0.058222,
+            "ci_hi": 0.078989,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 49,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            315.0,
+            236.9
+          ],
+          "better": true,
+          "useful": true
+        },
+        "20": {
+          "kept_baseline": 0.6788,
+          "kept_per_pass": 0.7102,
+          "gain": {
+            "n": 49,
+            "mean": 0.031381,
+            "ci_lo": 0.026285,
+            "ci_hi": 0.036477,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 49,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            315.7,
+            270.3
+          ],
+          "better": true,
+          "useful": true
+        },
+        "25": {
+          "kept_baseline": 0.6779,
+          "kept_per_pass": 0.6853,
+          "gain": {
+            "n": 49,
+            "mean": 0.007439,
+            "ci_lo": 0.00586,
+            "ci_hi": 0.009018,
+            "wilcoxon_p": 0.0
+          },
+          "storms_better": 45,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            316.5,
+            302.7
+          ],
+          "better": true,
+          "useful": false
+        },
+        "30": {
+          "kept_baseline": 0.6773,
+          "kept_per_pass": 0.6782,
+          "gain": {
+            "n": 49,
+            "mean": 0.000861,
+            "ci_lo": 0.000192,
+            "ci_hi": 0.001529,
+            "wilcoxon_p": 0.017148
+          },
+          "storms_better": 7,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            317.1,
+            316.3
+          ],
+          "better": true,
+          "useful": false
+        },
+        "45": {
+          "kept_baseline": 0.6751,
+          "kept_per_pass": 0.676,
+          "gain": {
+            "n": 49,
+            "mean": 0.000861,
+            "ci_lo": 0.000192,
+            "ci_hi": 0.001529,
+            "wilcoxon_p": 0.017148
+          },
+          "storms_better": 7,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            319.0,
+            318.3
+          ],
+          "better": true,
+          "useful": false
+        },
+        "60": {
+          "kept_baseline": 0.6728,
+          "kept_per_pass": 0.6735,
+          "gain": {
+            "n": 49,
+            "mean": 0.000788,
+            "ci_lo": 0.000129,
+            "ci_hi": 0.001448,
+            "wilcoxon_p": 0.026014
+          },
+          "storms_better": 6,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            320.9,
+            320.1
+          ],
+          "better": true,
+          "useful": false
+        },
+        "180": {
+          "kept_baseline": 0.6542,
+          "kept_per_pass": 0.6548,
+          "gain": {
+            "n": 49,
+            "mean": 0.000645,
+            "ci_lo": 3.8e-05,
+            "ci_hi": 0.001252,
+            "wilcoxon_p": 0.043114
+          },
+          "storms_better": 5,
+          "storms_worse": 0,
+          "more_unprotected": [],
+          "off_h_per_storm": [
+            334.3,
+            333.6
+          ],
+          "better": true,
+          "useful": false
+        }
+      },
+      "longest_useful_warmup_min": 20,
+      "R": true
+    }
+  }
+}

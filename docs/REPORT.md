@@ -298,7 +298,18 @@ CALIPSO's payload was typically switched off near 21 pfu (§5.16), below all the
 - **Per-pass protection gains more:** +0.133 [+0.112, +0.154] instead of +0.062 (both for the best possible sharing), with no more unprotected hazard on any spacecraft. It avoids about 42 % of the loss at every set of limits.
 - **Sharing work still wins,** +0.088 [+0.074, +0.103] over the static schedule in the main case.
 - **Ten full simulations** of the main case on five storms come within 0.0053 of the best assignment.
-- **What limits this.** Restarts are free, the radiation belt is left out, and the danger zone was checked at 50 pfu and more only. The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over.
+- **What limits this.** Restarts are free (§5.19 adds a warm-up), the radiation belt is left out, and the danger zone was checked at 50 pfu and more only. The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over.
+
+### 5.19 How fast a payload must restart *(added 2026-12-27)*
+
+([`RESTART_TIMES.md`](results/RESTART_TIMES.md), DL-202 and DL-203)
+
+The gains of §5.18 assume payloads that restart at once. The replay was repeated with a warm-up of 0 to 180 min after every switch-on, with marks fixed beforehand. Both are met.
+
+- **With a fifth of the limits,** per pass gains +0.127 with a warm-up of 5 min, +0.069 with 15 min, +0.031 with 20 min and +0.007 with 25 min (+0.133 without one), with no more unprotected hazard at any of them.
+- **The longest useful warm-up is 20 min,** where useful means a gain of at least 0.02. With the original limits it is 15 min. The time between dangerous passes sets it, and that belongs to this orbit.
+- **Ten full simulations** at 15 min come within 0.0053 of the best assignment.
+- **What limits this.** Only time is modelled, not wear or failures. The other limits of §5.18 apply.
 
 ## 6. Negative results
 

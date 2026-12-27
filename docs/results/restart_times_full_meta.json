@@ -1,0 +1,6 @@
+{
+  "experiment": "Full simulations, a fifth of the limits, 15 min warm-up (DL-202)",
+  "git_commit": "74c0c7f7758844ab646d0e121ee742e6a809a690",
+  "git_dirty": false,
+  "n_runs": 10
+}

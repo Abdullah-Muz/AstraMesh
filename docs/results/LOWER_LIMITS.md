@@ -45,7 +45,7 @@ Science kept, mean of 49 storms, best assignment (replay):
 
 ## Limits
 
-- **Restarts are free here.** With the present limits the gain halves with a warm-up of 15 min and vanishes at 30 ([`SWITCHING_COST.md`](SWITCHING_COST.md)). That was not repeated with lower limits. CALIPSO's own restarts took hours.
+- **Restarts are free here.** With the present limits the gain halves with a warm-up of 15 min and vanishes at 30 ([`SWITCHING_COST.md`](SWITCHING_COST.md)). *(Updated 2026-12-27:)* with a fifth of the limits it is +0.127 at 5 min, +0.069 at 15 min and +0.007 at 25 min ([`RESTART_TIMES.md`](RESTART_TIMES.md)). CALIPSO's own restarts took hours.
 - **The switch-off flux is not a tolerance.** CALIPSO's operators acted near 21 pfu; what its payload could stand is not known.
 - **The storms were chosen for the present limits:** peaks of 100 pfu or more, in windows of 8 days. At the main case's 20 pfu, 5 of the 49 windows start and 7 end above the limit, so part of a storm is missing. Smaller events, which count at lower limits, are not in the set. A yearly cost at lower limits therefore cannot be read from this page.
 - **The danger zone is the same model** at every limit. Its check against polar satellites used 50 pfu and more ([`POLAR_CHECK.md`](POLAR_CHECK.md)), and the radiation belt over the South Atlantic, which matters most at low limits ([`RADIATION_BELT.md`](RADIATION_BELT.md)), is left out.
