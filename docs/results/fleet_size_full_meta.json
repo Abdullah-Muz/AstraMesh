@@ -1,0 +1,6 @@
+{
+  "experiment": "Full simulations with 8 and 12 spacecraft (DL-194)",
+  "git_commit": "449387b465403791c14af39cad84e82497c2f6f1",
+  "git_dirty": false,
+  "n_runs": 30
+}
