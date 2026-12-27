@@ -1,0 +1,222 @@
+{
+  "experiment": "Sharing work with 4, 8 and 12 spacecraft (DL-194)",
+  "git_commit": "81224836a15f8a6632de9c50b221b2a153bf96f3",
+  "git_dirty": false,
+  "n_storms": 49,
+  "pattern": {
+    "baseline": {
+      "4": {
+        "best": 0.851,
+        "static": 0.7761,
+        "advantage": {
+          "n": 49,
+          "mean": 0.074829,
+          "ci_lo": 0.062551,
+          "ci_hi": 0.087108,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "8": {
+        "best": 0.851,
+        "static": 0.776,
+        "advantage": {
+          "n": 49,
+          "mean": 0.074947,
+          "ci_lo": 0.062532,
+          "ci_hi": 0.087362,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "12": {
+        "best": 0.8508,
+        "static": 0.7756,
+        "advantage": {
+          "n": 49,
+          "mean": 0.075121,
+          "ci_lo": 0.062689,
+          "ci_hi": 0.087554,
+          "wilcoxon_p": 0.0
+        }
+      }
+    },
+    "per_pass": {
+      "4": {
+        "best": 0.9133,
+        "static": 0.8701,
+        "advantage": {
+          "n": 49,
+          "mean": 0.043174,
+          "ci_lo": 0.036121,
+          "ci_hi": 0.050228,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "8": {
+        "best": 0.9132,
+        "static": 0.8699,
+        "advantage": {
+          "n": 49,
+          "mean": 0.043386,
+          "ci_lo": 0.036163,
+          "ci_hi": 0.050608,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "12": {
+        "best": 0.9133,
+        "static": 0.8697,
+        "advantage": {
+          "n": 49,
+          "mean": 0.043601,
+          "ci_lo": 0.036403,
+          "ci_hi": 0.050799,
+          "wilcoxon_p": 0.0
+        }
+      }
+    }
+  },
+  "equal": {
+    "baseline": {
+      "4": {
+        "best": 0.7734,
+        "static": 0.7734,
+        "advantage": {
+          "n": 49,
+          "mean": 5.4e-05,
+          "ci_lo": -5.4e-05,
+          "ci_hi": 0.000162,
+          "wilcoxon_p": 0.317311
+        }
+      },
+      "8": {
+        "best": 0.7733,
+        "static": 0.7732,
+        "advantage": {
+          "n": 49,
+          "mean": 5.4e-05,
+          "ci_lo": -5.4e-05,
+          "ci_hi": 0.000162,
+          "wilcoxon_p": 0.317311
+        }
+      },
+      "12": {
+        "best": 0.7731,
+        "static": 0.7731,
+        "advantage": {
+          "n": 49,
+          "mean": 5.4e-05,
+          "ci_lo": -5.4e-05,
+          "ci_hi": 0.000161,
+          "wilcoxon_p": 0.317311
+        }
+      }
+    },
+    "per_pass": {
+      "4": {
+        "best": 0.8687,
+        "static": 0.868,
+        "advantage": {
+          "n": 49,
+          "mean": 0.000646,
+          "ci_lo": 0.000282,
+          "ci_hi": 0.00101,
+          "wilcoxon_p": 0.003176
+        }
+      },
+      "8": {
+        "best": 0.8686,
+        "static": 0.8679,
+        "advantage": {
+          "n": 49,
+          "mean": 0.000699,
+          "ci_lo": 0.000361,
+          "ci_hi": 0.001037,
+          "wilcoxon_p": 0.001354
+        }
+      },
+      "12": {
+        "best": 0.8686,
+        "static": 0.8678,
+        "advantage": {
+          "n": 49,
+          "mean": 0.000753,
+          "ci_lo": 0.000407,
+          "ci_hi": 0.001098,
+          "wilcoxon_p": 0.00091
+        }
+      }
+    }
+  },
+  "drawn": {
+    "baseline": {
+      "4": {
+        "best": 0.834,
+        "static": 0.7743,
+        "advantage": {
+          "n": 49,
+          "mean": 0.05966,
+          "ci_lo": 0.050278,
+          "ci_hi": 0.069042,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "8": {
+        "best": 0.8463,
+        "static": 0.7737,
+        "advantage": {
+          "n": 49,
+          "mean": 0.07255,
+          "ci_lo": 0.060977,
+          "ci_hi": 0.084122,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "12": {
+        "best": 0.8493,
+        "static": 0.7747,
+        "advantage": {
+          "n": 49,
+          "mean": 0.074636,
+          "ci_lo": 0.062676,
+          "ci_hi": 0.086596,
+          "wilcoxon_p": 0.0
+        }
+      }
+    },
+    "per_pass": {
+      "4": {
+        "best": 0.9035,
+        "static": 0.8687,
+        "advantage": {
+          "n": 49,
+          "mean": 0.034815,
+          "ci_lo": 0.029291,
+          "ci_hi": 0.04034,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "8": {
+        "best": 0.9106,
+        "static": 0.8683,
+        "advantage": {
+          "n": 49,
+          "mean": 0.042264,
+          "ci_lo": 0.035515,
+          "ci_hi": 0.049012,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "12": {
+        "best": 0.9124,
+        "static": 0.8689,
+        "advantage": {
+          "n": 49,
+          "mean": 0.043458,
+          "ci_lo": 0.036512,
+          "ci_hi": 0.050404,
+          "wilcoxon_p": 0.0
+        }
+      }
+    }
+  }
+}

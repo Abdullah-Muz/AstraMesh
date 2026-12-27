@@ -30,10 +30,10 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 |---|---|
 | **Spacecraft loss** | With one or two of four spacecraft lost, a static schedule keeps 0.81 or 0.68 of the science. Consensus bidding with a health timeout and rule-based reassignment keep at least 0.998 on average. |
 | **Storm protection** | On six held-out storms, protection costs those two planners about 12% of the science. Without it they keep all of it, but the instruments run through the storm. |
-| **Twenty years of storms** | On 49 further storms (1997 – 2017), consensus bidding keeps 0.851 of the science and the static schedule 0.776. |
+| **Twenty years of storms** | On 49 further storms (1997 – 2017), consensus bidding keeps 0.851 of the science, a cost of about 15%, and the static schedule 0.776. Sharing helps here because the satellites have different radiation limits and so switch off at different times; with equal limits sharing gains almost nothing in a storm ([data](docs/results/fleet_size.csv)). |
 | **Better protection** | Shutting down only around the dangerous passes raises 0.851 to 0.910 on those storms, with no added unprotected radiation in the model. The pass marks were fixed before the runs. The gain of 0.060 falls to 0.029 if the instruments need 15 minutes to restart, and to almost nothing at 30 ([details](docs/results/SWITCHING_COST.md)). An earlier test on seven storms was inconclusive, and two other methods did not improve on the baseline. |
 | **What is left to gain** | With the same schedule, no safe shutdown rule could keep more than 0.963 on average on those storms. The planner is within 0.003 of the best possible sharing. Most of the rest is the price of the safety margin ([details](docs/results/SHUTDOWN_CEILING.md)). |
-| **With the South Atlantic radiation belt** | The advantage of that protection remains, +0.055 instead of +0.062. One of two safety marks failed: after three large storms, satellites measured trapped particles, most likely electrons, just outside the zone that the model closes ([details](docs/results/RADIATION_BELT.md)). |
+| **With the South Atlantic radiation belt** | The advantage of that protection remains, +0.055 instead of +0.062. Both values are for the best possible sharing of tasks, which is why they differ from the simulated 0.060 above. The safety mark failed at the lowest of the three limits (50 pfu): in three storm weeks, satellites measured trapped particles, most likely electrons, just outside the zone that the model closes ([details](docs/results/RADIATION_BELT.md)). |
 | **Cost in a year** | In a typical active year storms cost the simulated team 6.4 working days of science, or 3.8 with that protection. The worst of 21 years, 2001, cost 13.3 and 8.1. Seven years had no storm of the size studied ([details](docs/results/YEARLY_STORM_COST.md)). |
 | **If the magnetic data fails** | That protection stays better than the baseline when its magnetic reading is late, wrong or missing. Without a reading it adds no unprotected radiation in the model. The failure to guard against is an old reading taken for a current one ([details](docs/results/MAGNETIC_READING.md)). |
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
@@ -45,7 +45,7 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 
 ![Scatter plot of 47 storms by peak proton flux. Each storm has two joined points: the science kept with the baseline protection, and with shutdowns only around the dangerous passes. The second is higher for most storms, by up to 0.18 in the severe ones](docs/figures/f12_past_storms.png)
 
-*Science kept in 47 measured storms with the baseline protection and with shutdowns only around the dangerous passes. The gain is largest in severe storms ([details and limits](docs/results/PAST_STORMS.md)). NOAA and MetOp satellites that flew through 42 of these storms and two others measured almost no danger where that rule lets a payload work: 176 s in 1,150 h ([check](docs/results/POLAR_CHECK.md)).*
+*Science kept in 47 measured storms with the baseline protection and with shutdowns only around the dangerous passes. The gain is largest in severe storms ([details and limits](docs/results/PAST_STORMS.md)). NOAA and MetOp satellites flew through 42 of these storms and two others. Outside the South Atlantic, 176 s of the 1,150 h of danger that they measured fell where that rule lets a payload work ([check](docs/results/POLAR_CHECK.md)). The South Atlantic has [its own check](docs/results/RADIATION_BELT.md).*
 
 The [report](docs/REPORT.md) gives every result with its interval, the negative results and the limitations.
 
@@ -112,7 +112,7 @@ Every run writes its events, summary and resolved configuration, with a manifest
 
 All six development phases are complete, and v2.2.0 is the current release.
 
-AstraMesh is an independent simulation project. It is not flight software, a flight-validated system or a NASA or ESA collaboration, and it claims no novel algorithm. Observations are scheduled, not retrieved: there is no ionospheric science product. Two studies use measured data outside the simulation: the telemetry anomaly benchmark and the proton-forecast scores. The literature review is incomplete, and part of it is still a draft awaiting verification.
+AstraMesh is an independent simulation project. It is not flight software, a flight-validated system or a NASA or ESA collaboration, and it claims no novel algorithm. Observations are scheduled, not retrieved: there is no ionospheric science product. Some studies are scored against or compared with real measurements instead of the simulation: the telemetry anomaly benchmark, the proton-forecast scores, the polar check of the danger zone, and the radiation belt map with its SAMPEX comparison. The literature review is incomplete, and part of it is still a draft awaiting verification.
 
 ## External data
 
@@ -122,6 +122,7 @@ No raw data are stored here. `scripts/data/fetch_data.py` downloads each file an
 - **NASA OMNI** (geomagnetic and solar indices): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, [doi:10.48322/45bb-8792](https://doi.org/10.48322/45bb-8792), accessed 2026-11-04, 2026-11-05, 2026-11-13 and 2026-12-25; OMNI Hourly Data [Data set], NASA SPDF, [doi:10.48322/1shr-ht18](https://doi.org/10.48322/1shr-ht18), accessed 2026-11-10. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
 - **NOAA GOES** (proton flux): we acknowledge NOAA NCEI for the data of GOES-8 to GOES-15, and NOAA NCEI and the GOES-R SEISS instrument team for the SGPS data of GOES-18.
 - **NOAA POES and MetOp** (protons in polar orbit): we acknowledge NOAA NCEI for the SEM-2 data.
+- **NASA SAMPEX** (protons in the radiation belt, Proton-Electron Telescope): we acknowledge NASA SPDF and the SAMPEX PET team.
 
 ## Citing
 
