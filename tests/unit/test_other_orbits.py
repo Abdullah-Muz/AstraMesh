@@ -62,3 +62,28 @@ def test_the_check_reports_a_difference() -> None:
     row = {**known, "orbit": oo.BASE}
     assert oo.problems([row]) == []
     assert len(oo.problems([{**row, "best": int(known["best"]) + 1}])) == 1
+
+
+def test_the_recorded_runs_meet_the_marks() -> None:
+    replay = oo.rt._table("other_orbits.csv")
+    assert oo.problems(replay) == []
+    res = oo.summarize(replay)
+    assert res["marks"] == {"H": True, "N": dict.fromkeys(oo.NEAR_POLAR, True)}
+    longest = {o: r["longest_useful_warmup_min"] for o, r in res["by_orbit"].items()}
+    assert longest == {"525_97.5": 20, "400_97.0": 15, "700_98.2": 20, "525_97.5_node90": 20,
+                       "525_82": 15, "525_70": 20, "525_60": 15, "525_51.6": 0}  # fmt: skip
+    for r in res["by_orbit"].values():
+        gain = {m: w["gain"]["mean"] for m, w in r["by_warmup_min"].items()}
+        assert gain["25"] < 0.105 * gain["0"]
+    at = {(r["orbit"], r["storm"], r["arm"]): r for r in replay
+          if int(r["warmup_s"]) == 60 * oo.rt.FULL_MIN}  # fmt: skip
+    runs, gaps = oo.rt._table("other_orbits_full.csv"), []
+    assert [(r["orbit"], r["storm"], r["arm"]) for r in runs] == sorted(oo.FULL)
+    for r in runs:
+        known = at[r["orbit"], r["storm"], r["arm"]]
+        gaps.append((int(known["best"]) - int(r["utility_dup_charged"])) / int(known["quiet_best"]))
+        assert int(r["n_duplicates"]) == 0
+        for k in oo.rt.SECONDS:
+            assert json.loads(r[k]) == json.loads(known[k])
+    assert gaps.count(0) == 6
+    assert max(gaps) == pytest.approx(0.0029, abs=5e-5)  # mark C: at most 0.02

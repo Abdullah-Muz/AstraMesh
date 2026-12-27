@@ -307,9 +307,21 @@ CALIPSO's payload was typically switched off near 21 pfu (§5.16), below all the
 The gains of §5.18 assume payloads that restart at once. The replay was repeated with a warm-up of 0 to 180 min after every switch-on, with marks fixed beforehand. Both are met.
 
 - **With a fifth of the limits,** per pass gains +0.127 with a warm-up of 5 min, +0.069 with 15 min, +0.031 with 20 min and +0.007 with 25 min (+0.133 without one), with no more unprotected hazard at any of them.
-- **The longest useful warm-up is 20 min,** where useful means a gain of at least 0.02. With the original limits it is 15 min. The time between dangerous passes sets it, and that belongs to this orbit.
+- **The longest useful warm-up is 20 min,** where useful means a gain of at least 0.02. With the original limits it is 15 min. The time between dangerous passes sets it (§5.20 tests other orbits).
 - **Ten full simulations** at 15 min come within 0.0053 of the best assignment.
 - **What limits this.** Only time is modelled, not wear or failures. The other limits of §5.18 apply.
+
+### 5.20 Restart times on other orbits *(added 2026-12-27)*
+
+([`OTHER_ORBITS.md`](results/OTHER_ORBITS.md), DL-204 and DL-205)
+
+§5.19 was repeated on eight orbits, with a fifth of the limits and marks fixed beforehand. All are met.
+
+- **On the near-polar orbits** (400 to 700 km, another node, 82°) per pass gains +0.121 to +0.128 with a warm-up of 5 min and +0.063 to +0.069 with 15 min.
+- **The longest useful warm-up is 15 or 20 min on seven of the eight orbits,** down to 60°. From 25 min at most about a tenth of the gain is left on any orbit. It was expected to grow towards lower inclination and does not.
+- **At 51.6°** storms cost 3 % of the science, and the gain is +0.020 without a warm-up and less with one.
+- **No spacecraft had more unprotected hazard** on any orbit, storm or warm-up. Eight full simulations come within 0.0029 of the best assignment.
+- **What limits this.** The radiation belt is left out, and at 70° and below the result depends more on where the edge of the danger zone lies. The other limits of §5.18 and §5.19 apply.
 
 ## 6. Negative results
 
