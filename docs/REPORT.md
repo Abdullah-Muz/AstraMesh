@@ -2,7 +2,7 @@
 
 **Technical report** · Abdullah Muzher · 2026-11-16, storm results updated 2026-12-24 (DL-163), 47 further storms added 2026-12-25 (DL-176) · Phase 6 increment 5 (DL-128) · licensed CC BY 4.0
 
-> **What this is.** AstraMesh is an independent spacecraft-autonomy research project. Every result about the formation is a **simulation** result: the spacecraft, tasks, links and payload tolerances are synthetic, and the radiation hazard is a model. The storms that drive it are **measured** (proton flux from GOES-18, and from GOES-8 to GOES-15 for the storms of 1997 – 2017, with OMNI geomagnetic data). Some results are scored against or compared with real measurements instead: an anomaly-detection benchmark on **real** OPS-SAT telemetry (§5.3), the skill of proton-flux forecasts scored against **measured** flux (§5.4), the check of the danger zone against polar satellites (§5.10), and the radiation belt map with its SAMPEX comparison (§5.13). Nothing here is flight software, a real constellation or a flight-validated system, and no novelty is claimed.
+> **What this is.** AstraMesh is an independent spacecraft-autonomy research project. Every result about the formation is a **simulation** result: the spacecraft, tasks, links and payload tolerances are synthetic, and the radiation hazard is a model. The storms that drive it are **measured** (proton flux from GOES-18, and from GOES-8 to GOES-15 for the storms of 1997 – 2017, with OMNI geomagnetic data). Some results are scored against or compared with real measurements instead: an anomaly-detection benchmark on **real** OPS-SAT telemetry (§5.3), the skill of proton-flux forecasts scored against **measured** flux (§5.4), the check of the danger zone against polar satellites (§5.10), the radiation belt map with its SAMPEX comparison (§5.13), and the logged shutdowns of a real satellite (§5.16). Nothing here is flight software, a real constellation or a flight-validated system, and no novelty is claimed.
 >
 > **How to read the numbers.** This report computes nothing new. Every number is copied from a committed results page in [`docs/results/`](results/) and cites it, except where it is marked unrecorded. Storm results that later changes of the code affect are quoted at the current code, from [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md) *(2026-12-24, DL-163)*; the study pages keep the values first recorded, with dated notes. Each results page names the clean commit, configuration hashes and data series it came from; [`GATE_P6.md`](results/GATE_P6.md) lists the pages up to v2.0.0. Intervals are 95 % t-intervals unless stated otherwise.
 
@@ -61,6 +61,7 @@ Every external file is pinned by SHA-256 in [`DATASET_REGISTRY.md`](DATASET_REGI
 | DS-14 | OMNI 1-min (the same 57 months) | SYM-H and AE for those storms | as DS-06 |
 | DS-15 | NOAA POES and MetOp SEM-2 16-s protons (44 of those storms; 54 satellite-days of 2000 – 2005) | danger-zone check (§5.10); radiation belt map and its safety mark (§5.13) | as DS-13 |
 | DS-16 | NASA SAMPEX PET protons and orbit, 6 s (16 days, 2000 – 2003) | check of the belt map (§5.13) | no licence statement; open NASA data |
+| DS-17 | CALIPSO instrument status log (32 solar shutdowns, 2006 – 2023) | comparison with real shutdowns (§5.16) | no licence statement found; work of the US government |
 
 **Data credits** (as each provider requests; [`DATASET_REGISTRY.md`](DATASET_REGISTRY.md)):
 
@@ -69,6 +70,7 @@ Every external file is pinned by SHA-256 in [`DATASET_REGISTRY.md`](DATASET_REGI
 - **GOES-18:** we acknowledge NOAA NCEI and the GOES-R SEISS instrument team for the SGPS proton data.
 - **GOES-8 to GOES-15** (DS-13) **and NOAA POES and MetOp** (DS-15): we acknowledge NOAA NCEI.
 - **SAMPEX** (DS-16): we acknowledge NASA SPDF and the SAMPEX PET team.
+- **CALIPSO** (DS-17): instrument status pages of NASA Langley Research Center, read from the Internet Archive. NASA and the CALIPSO team are not involved in this project.
 
 *(Data credits added 2026-11-16, DL-136: the providers' requested citations were in the registry only.)*
 
@@ -262,6 +264,17 @@ The recorded runs of the 49 past storms, summed by calendar year over 1997 – 2
 - **A typical active year costs 6.4 days with the baseline and 3.8 per pass.** The worst year, 2001, costs 13.3 and 8.1. Per pass wins back 40 % of the loss of all 21 years.
 - **Seven years have no storm of 100 pfu,** and so no cost at that threshold. Active years are those with the most storm hours, so the contrast itself is no finding.
 - **What limits this.** Weaker storms and the ends of long ones are not counted, so the storm time is a lower bound.
+
+### 5.16 The storm shutdowns of a real satellite *(added 2026-12-26)*
+
+([`CALIPSO_SHUTDOWNS.md`](results/CALIPSO_SHUTDOWNS.md), DL-198)
+
+NASA's CALIPSO flew in low polar orbit, and its public log gives the times at which the payload was switched off for solar protons. These are measured shutdowns beside measured flux; the orbit, the danger zone and the rules are modelled.
+
+- **The payload was off for 164.8 days in 27 events of 2006 – 2017.** With an assumed limit of 10 pfu the satellite was in danger for 22.2 of them (13 %).
+- **Most of the time that could be kept needs no new idea.** Switching back on when the flux falls keeps 83 days, protection only around the dangerous passes a further 44.
+- **The further part needs a payload that restarts within minutes:** 20 days with a 15 min warm-up, almost none with 30 min. CALIPSO's own restarts took hours.
+- **What limits this.** One satellite, whose rule and limits are not known. Time off includes checks and recovery, so not all of it is avoidable. It was typically switched off near 21 pfu (median), below all the limits of 50 to 200 pfu used here.
 
 ## 6. Negative results
 

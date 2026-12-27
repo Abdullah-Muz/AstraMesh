@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **The storm shutdowns of a real satellite** (DL-198, [`CALIPSO_SHUTDOWNS.md`](docs/results/CALIPSO_SHUTDOWNS.md)): NASA's CALIPSO was switched off for 165 days in 27 solar proton events of 2006 – 2017. With an assumed limit of 10 pfu it was in danger for 13 % of that time. Per-pass protection would have kept 44 days more than switching back on when the flux falls, but only with a payload that restarts within minutes.
 - **Corrections to the README and the report** (DL-197) after a fact-check against the run files. They add missing conditions, sources and data credits. No recorded result or headline number changed.
 - **The storm danger zone checked against real satellites** (DL-180, DL-181, [`POLAR_CHECK.md`](docs/results/POLAR_CHECK.md)): six polar satellites flew through 44 of the past storms. Of 1 150 h that they measured at or above 50 pfu outside the South Atlantic, 176 s lay in the region where per-pass protection lets a payload work, so the rule passes its mark. The position of the model's edge missed its own mark, by 0.12°.
 - **The most that a shutdown rule could keep** (DL-184): 0.963 of the science on the 49 past storms, against 0.910 for per-pass protection ([`SHUTDOWN_CEILING.md`](docs/results/SHUTDOWN_CEILING.md), DL-185). The planner is within 0.003 of the best possible sharing; most of the rest is the price of the margin and the guard.

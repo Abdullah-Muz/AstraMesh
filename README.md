@@ -35,6 +35,7 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 | **What is left to gain** | With the same schedule, no safe shutdown rule could keep more than 0.963 on average on those storms. The planner is within 0.003 of the best possible sharing. Most of the rest is the price of the safety margin ([details](docs/results/SHUTDOWN_CEILING.md)). |
 | **With the South Atlantic radiation belt** | The advantage of that protection remains, +0.055 instead of +0.062. Both values are for the best possible sharing of tasks, which is why they differ from the simulated 0.060 above. The safety mark failed at the lowest of the three limits (50 pfu): in three storm weeks, satellites measured trapped particles, most likely electrons, just outside the zone that the model closes ([details](docs/results/RADIATION_BELT.md)). |
 | **Cost in a year** | In a typical active year storms cost the simulated team 6.4 working days of science, or 3.8 with that protection. The worst of 21 years, 2001, cost 13.3 and 8.1. Seven years had no storm of the size studied ([details](docs/results/YEARLY_STORM_COST.md)). |
+| **Compared with a real satellite** | NASA's CALIPSO logged 27 solar storm shutdowns in 2006 – 2017, 165 days in all. By this model, with an assumed limit of 10 pfu, it was in danger for 13% of that time. Switching back on when the flux fell would have kept 83 days, and shutting down only around the dangerous passes a further 44, but only with instruments that restart within minutes. CALIPSO's took hours ([details](docs/results/CALIPSO_SHUTDOWNS.md)). |
 | **If the magnetic data fails** | That protection stays better than the baseline when its magnetic reading is late, wrong or missing. Without a reading it adds no unprotected radiation in the model. The failure to guard against is an old reading taken for a current one ([details](docs/results/MAGNETIC_READING.md)). |
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
 | **Orbit model** | Agrees with Basilisk, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. |
@@ -112,7 +113,7 @@ Every run writes its events, summary and resolved configuration, with a manifest
 
 All six development phases are complete, and v2.2.0 is the current release.
 
-AstraMesh is an independent simulation project. It is not flight software, a flight-validated system or a NASA or ESA collaboration, and it claims no novel algorithm. Observations are scheduled, not retrieved: there is no ionospheric science product. Some studies are scored against or compared with real measurements instead of the simulation: the telemetry anomaly benchmark, the proton-forecast scores, the polar check of the danger zone, and the radiation belt map with its SAMPEX comparison. The literature review is incomplete, and part of it is still a draft awaiting verification.
+AstraMesh is an independent simulation project. It is not flight software, a flight-validated system or a NASA or ESA collaboration, and it claims no novel algorithm. Observations are scheduled, not retrieved: there is no ionospheric science product. Some studies are scored against or compared with real measurements instead of the simulation: the telemetry anomaly benchmark, the proton-forecast scores, the polar check of the danger zone, the radiation belt map with its SAMPEX comparison, and the logged shutdowns of CALIPSO. The literature review is incomplete, and part of it is still a draft awaiting verification.
 
 ## External data
 
@@ -123,6 +124,7 @@ No raw data are stored here. `scripts/data/fetch_data.py` downloads each file an
 - **NOAA GOES** (proton flux): we acknowledge NOAA NCEI for the data of GOES-8 to GOES-15, and NOAA NCEI and the GOES-R SEISS instrument team for the SGPS data of GOES-18.
 - **NOAA POES and MetOp** (protons in polar orbit): we acknowledge NOAA NCEI for the SEM-2 data.
 - **NASA SAMPEX** (protons in the radiation belt, Proton-Electron Telescope): we acknowledge NASA SPDF and the SAMPEX PET team.
+- **NASA CALIPSO** (instrument status log): NASA Langley Research Center, read from the Internet Archive on 2026-12-26. NASA and the CALIPSO team are not involved in this project.
 
 ## Citing
 

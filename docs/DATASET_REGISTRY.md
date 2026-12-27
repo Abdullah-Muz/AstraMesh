@@ -408,6 +408,45 @@ partitions: "Check only; nothing is fitted to it"
 caveats: "One directional telescope; its field of view (about 58 deg) smears the pitch angle"
 ```
 
+### DS-17 — CALIPSO instrument status log (2006 – 2023)
+
+```yaml
+id: DS-17
+name: "CALIPSO instrument status summaries: modes, shutdowns and data gaps of the payload"
+owner_provider: "NASA Langley Research Center"
+url: https://www-calipso.larc.nasa.gov/tools/instrument_status/inst_status-YYYY.php
+doi: null
+version_or_date: "Internet Archive copies; the original pages returned 404 on 2026-12-26. 2006 - 2016: 2017-04-30; 2017: 20210320190357; 2018: 20210320174905; 2019: 20210320153214; 2020: 20210320030322; 2021: 20220125162144; 2022: 20230802123825; index (2023): 20240521005251"
+retrieved_utc: "2026-12-26"
+retrieved_files: "18 pages, not stored here"
+sha256:
+  2006: "402269856d4492a9299a8a96775f12e61e650954338b77c0871d7e791bee8e64"
+  2007: "8ac1e31fe1854057ddc64b6f3f83adf34bf2f971ec12da2f460b2d6ad9ee005f"
+  2008: "4c515d3ec2f86572c477f9a471aee7d2d50ae3356adafec24900026a106ed1aa"
+  2009: "be9d3d4875eac84a890569ca877f997cafefbbd84ec90fcecff4357da3f35cd9"
+  2010: "08cae1ebd59f4b14ca83d8922ae51f783e7ba0fb866fb6f7e2063a0279156767"
+  2011: "3d38fc34cbf7ac1c335010419a3376a67aff5dc6d8970d1f832ad5f7ea42bad1"
+  2012: "a572b767f4e835639140e3deeca71384d72f9c382c4a4ec98fc917e7a72df3a2"
+  2013: "a98fe5559f9921828aed3e40230691d1057f84fd5b0d53b71c51bdc409d57741"
+  2014: "76f4ceef90527ca2f2a2d9e49afd1f64eedcb240835cd24a2570f0c8ed8888f1"
+  2015: "57df73212f6ffdda63e950df16d569c02b98c239e24f7793caf8c45a33ffd84a"
+  2016: "e6df1a93150ba2ff3cf209ad2210bca988a668fa9f0fbe2423eec96e264b29d5"
+  2017: "6f04ab645d23c7d5d4a5cf198a70ab8d82404ad0618ee0409198711d90ac55b8"
+  2018: "e8e7e900ca4c56ee38f285dba43dbcab626099a54898d003a715a3397cfb3954"
+  2019: "59898dfb33726fb4018df62a5c39c6d365476f42f12ecef27866cdee7b2dabb0"
+  2020: "f88bb003881eb7eb3b23fffdc414618fcb31ca4d5620d916ce5578f3bb3ec062"
+  2021: "7305df7b5ac6b0c42f9c6249ccee9a833eccd1feb006077cca85e411c1da054c"
+  2022: "e58946c694548d146133b65f1565a41ee3de0af08790d733377f77e7e753d405"
+  idx: "4d64f9f05543853d2e8ae2323f1367022b5aec8da4f423206a0c48e9a95b298b"
+license_terms: "No licence statement found (only the 2015 page was searched). Work of the US government"
+citation_required: "None found; name NASA Langley Research Center"
+sampling_interval: "One entry per event, times to the second (UTC)"
+missingness_quality_flags: "None; entries are free text"
+intended_experiment: "Real shutdowns beside per-pass protection (DL-198)"
+partitions: "Description only; nothing is fitted to it"
+caveats: "Written by operators for data users. It gives no limit in pfu and no reason for the length of a shutdown"
+```
+
 ### Magnetic field coefficients
 
 [`igrf14_1995_2030.json`](../configs/data/igrf14_1995_2030.json) holds the IGRF-14 coefficients of 1995 – 2030 from the IAGA V-MOD table `igrf14coeffs.txt` (https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt, sha256 `8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c`), written by `scripts/data/make_belt_map.py --igrf` (DL-190).
@@ -465,6 +504,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`past_storms_added_runs.csv`](results/past_storms_added_runs.csv), [`past_storms_all_summary.csv`](results/past_storms_all_summary.csv) | as `past_storms/` | the 12 runs of April 2001; summary of all 49 storms | `scripts/experiments/past_storms_comparison.py --added` (DL-182) | `ce03de958b67668717886270878fc185b0ced8fdf786ab844f7ab51d089d1f0a`, `5d44f2501bf09191a33e4c702c903aedd03d0ce17d720af487746f5c1801e9db` | OMNI, GOES |
 | [`switching_cost_runs.csv`](results/switching_cost_runs.csv), [`switching_cost_summary.csv`](results/switching_cost_summary.csv) | as `past_storms/` | 294 runs with a warm-up; summary by storm and warm-up | `scripts/experiments/switching_cost.py` (DL-192) | `d9b2df4eb9f255cda93e9d0171c8a4b74e359f8bd370fd8f2055e2ad31ff4d26`, `5739a41199c1dadd5b1ee2fad78fd284eae2cfa1d621fa7731e523881fddacfd` | OMNI, GOES |
 | [`yearly_storm_cost.csv`](results/yearly_storm_cost.csv), [`yearly_storm_cost_windows.csv`](results/yearly_storm_cost_windows.csv), [`yearly_storm_coverage.csv`](results/yearly_storm_coverage.csv) | `past_storms/`, DS-13 and the other months read by `make_past_storms.py --scan` | storm cost by year and by window; valid share and storm hours of the GOES record by year | `scripts/experiments/yearly_storm_cost.py` (DL-196) | `76db88acbaa28b0db030fa44c6430ba32d5e89c14a87c111d6169b4e17416ba3`, `0db7711f43ce5cd230fa12b2686a7d8c90dcffecbc286eb1b80268bc16e4bdc7`, `20f4ebe503cfd784e18ff9a19df401323ef7ae751043625aa3cfe6cad5b80a44` | OMNI, GOES |
+| [`calipso_shutdowns.csv`](../configs/data/calipso_shutdowns.csv) (events), [`calipso_shutdowns.csv`](results/calipso_shutdowns.csv) (results) | DS-17; DS-08, DS-13, DS-14 and the other GOES months read by `make_past_storms.py --scan` | logged solar shutdowns, copied by hand; hours by event and limit | `scripts/experiments/calipso_shutdowns.py` (DL-198) | `d03cc5ae5042c08c9fd5915a398ca0acc3b06ea257e1e0cacce6d66442f99787`, `c18e39008e5e13d5d6ad3476931a89305049d150d69eced21e51e680cecf3a86` | OMNI, GOES, CALIPSO |
 | [`polar_check_storms.csv`](results/polar_check_storms.csv), [`polar_check_crossings.csv`](results/polar_check_crossings.csv) | DS-13, DS-14, DS-15 | measured danger time by storm, limit and margin; every crossing of the measured edge | `scripts/experiments/polar_cutoff_check.py --out` (DL-181) | `f659305212e06ba263080ec4a72e391204a6f13ba05b63183702ffab2ca9fb34`, `dc83598710a3457c879ce20e2c29a2509d6e831d71b2cdbdab7f4b88ccf182d2` | OMNI, NOAA NCEI |
 | [`past_storms/polar_files_later.csv`](../configs/data/past_storms/polar_files_later.csv) | DS-15 | names, sizes and sha256 of the 2-s files | `scripts/experiments/polar_later_storms.py --fetch` (DL-186) | `661508d910971a92fcc51ad492ae9192da2e7d6148017ed39fd056124d296663` | NOAA NCEI |
 | [`belt_map_files.csv`](../configs/data/belt_map_files.csv), [`belt_map.json`](../configs/data/belt_map.json) | DS-15 | names, sizes and sha256 of the files; mean flux by L and B | `scripts/data/make_belt_map.py` (DL-190) | `43228d5f37f4a5a51236f1269ead99a72414ed5db9b3c5873790d66b2b6c69e4`, `451069481b4cee4240c33b5d1b3f3bcf22abb9d86f505d1cd7ee91b0a0f8f9cd` | NOAA NCEI |

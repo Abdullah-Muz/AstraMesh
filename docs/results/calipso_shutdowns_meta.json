@@ -1,0 +1,397 @@
+{
+  "experiment": "CALIPSO's logged storm shutdowns and per-pass protection (DL-198)",
+  "git_commit": "645c6a37d36f7f3c846cda0ceac4798a350f183e",
+  "git_dirty": false,
+  "events_sha256": "d03cc5ae5042c08c9fd5915a398ca0acc3b06ea257e1e0cacce6d66442f99787",
+  "orbit": {
+    "altitude_km": 705.0,
+    "inclination_deg": 98.2,
+    "ascending_node_h": 13.5,
+    "phases": 8,
+    "step_s": 10
+  },
+  "rule": {
+    "margin_deg": 5.0,
+    "guard_s": 120.0,
+    "forecast": "P-B/q50",
+    "latency_s": 600,
+    "stress_deg": 3.0
+  },
+  "restart_h_from_log": [
+    74.09,
+    28.88,
+    27.15,
+    25.62,
+    28.88,
+    27.11,
+    6.83,
+    5.33,
+    28.83,
+    31.03
+  ],
+  "restart_h_median": 27.99,
+  "lost_before_command": {
+    "n": 12,
+    "hours": 149.56
+  },
+  "flux_at_command_pfu": {
+    "min": 0.28,
+    "median": 21.02,
+    "max": 1730.45
+  },
+  "events_later": {
+    "n": 5,
+    "days_off": 23.43
+  },
+  "limits_pfu": {
+    "10": {
+      "off_h": 3954.503,
+      "no_flux_h": 8.333,
+      "flux_h": 1720.3,
+      "in_region_h": 1323.562,
+      "danger_h": 533.578,
+      "alarm_off_h": 1954.306,
+      "pass_off_h": 897.613,
+      "alarm_open_h": 0.271,
+      "pass_open_h": 0.271,
+      "pass_open_extra_h": 0.0,
+      "alarm_off_restart_h": 2775.85,
+      "alarm_off_15min_h": 1963.056,
+      "pass_off_15min_h": 1495.255,
+      "alarm_off_30min_h": 1971.806,
+      "pass_off_30min_h": 1963.213,
+      "quiet_in_region_h": 1101.142,
+      "quiet_danger_h": 480.271,
+      "quiet_pass_off_h": 830.938,
+      "quiet_pass_open_h": 0.253,
+      "kept_a_h": 2000.197,
+      "kept_b_more_h": 1056.693,
+      "kept_a_restart_h": 1178.653,
+      "kept_a_15min_h": 1991.447,
+      "kept_b_more_15min_h": 467.801,
+      "kept_a_30min_h": 1982.697,
+      "kept_b_more_30min_h": 8.592,
+      "share_of_time_off": {
+        "flux_h": 0.435,
+        "in_region_h": 0.3347,
+        "danger_h": 0.1349,
+        "kept_a_h": 0.5058,
+        "kept_b_more_h": 0.2672,
+        "pass_off_h": 0.227
+      },
+      "phase_min_max_h": {
+        "in_region_h": [
+          1321.99,
+          1324.89
+        ],
+        "danger_h": [
+          531.44,
+          535.64
+        ],
+        "pass_off_h": [
+          896.41,
+          898.83
+        ],
+        "pass_open_h": [
+          0.17,
+          0.36
+        ]
+      },
+      "n_events": 27,
+      "peak_below_limit": 2,
+      "switch_offs": 2387.8
+    },
+    "50": {
+      "off_h": 3954.503,
+      "no_flux_h": 8.333,
+      "flux_h": 829.839,
+      "in_region_h": 1323.562,
+      "danger_h": 239.46,
+      "alarm_off_h": 958.781,
+      "pass_off_h": 423.88,
+      "alarm_open_h": 0.411,
+      "pass_open_h": 0.411,
+      "pass_open_extra_h": 0.0,
+      "alarm_off_restart_h": 1692.633,
+      "alarm_off_15min_h": 967.031,
+      "pass_off_15min_h": 718.715,
+      "alarm_off_30min_h": 975.436,
+      "pass_off_30min_h": 966.508,
+      "quiet_in_region_h": 1101.142,
+      "quiet_danger_h": 233.319,
+      "quiet_pass_off_h": 409.174,
+      "quiet_pass_open_h": 0.392,
+      "kept_a_h": 2995.722,
+      "kept_b_more_h": 534.901,
+      "kept_a_restart_h": 2261.869,
+      "kept_a_15min_h": 2987.472,
+      "kept_b_more_15min_h": 248.315,
+      "kept_a_30min_h": 2979.067,
+      "kept_b_more_30min_h": 8.928,
+      "share_of_time_off": {
+        "flux_h": 0.2098,
+        "in_region_h": 0.3347,
+        "danger_h": 0.0606,
+        "kept_a_h": 0.7575,
+        "kept_b_more_h": 0.1353,
+        "pass_off_h": 0.1072
+      },
+      "phase_min_max_h": {
+        "in_region_h": [
+          1321.99,
+          1324.89
+        ],
+        "danger_h": [
+          238.47,
+          240.3
+        ],
+        "pass_off_h": [
+          423.47,
+          424.21
+        ],
+        "pass_open_h": [
+          0.24,
+          0.62
+        ]
+      },
+      "n_events": 27,
+      "peak_below_limit": 8,
+      "switch_offs": 1178.0
+    },
+    "100": {
+      "off_h": 3954.503,
+      "no_flux_h": 8.333,
+      "flux_h": 534.314,
+      "in_region_h": 1323.562,
+      "danger_h": 150.661,
+      "alarm_off_h": 668.078,
+      "pass_off_h": 286.235,
+      "alarm_open_h": 0.226,
+      "pass_open_h": 0.226,
+      "pass_open_extra_h": 0.0,
+      "alarm_off_restart_h": 1209.511,
+      "alarm_off_15min_h": 673.078,
+      "pass_off_15min_h": 491.032,
+      "alarm_off_30min_h": 677.911,
+      "pass_off_30min_h": 671.884,
+      "quiet_in_region_h": 1101.142,
+      "quiet_danger_h": 150.661,
+      "quiet_pass_off_h": 285.978,
+      "quiet_pass_open_h": 0.226,
+      "kept_a_h": 3286.425,
+      "kept_b_more_h": 381.842,
+      "kept_a_restart_h": 2744.992,
+      "kept_a_15min_h": 3281.425,
+      "kept_b_more_15min_h": 182.046,
+      "kept_a_30min_h": 3276.592,
+      "kept_b_more_30min_h": 6.027,
+      "share_of_time_off": {
+        "flux_h": 0.1351,
+        "in_region_h": 0.3347,
+        "danger_h": 0.0381,
+        "kept_a_h": 0.8311,
+        "kept_b_more_h": 0.0966,
+        "pass_off_h": 0.0724
+      },
+      "phase_min_max_h": {
+        "in_region_h": [
+          1321.99,
+          1324.89
+        ],
+        "danger_h": [
+          150.3,
+          151.32
+        ],
+        "pass_off_h": [
+          285.9,
+          286.56
+        ],
+        "pass_open_h": [
+          0.15,
+          0.34
+        ]
+      },
+      "n_events": 27,
+      "peak_below_limit": 15,
+      "switch_offs": 818.8
+    }
+  },
+  "main_with_sym_h": {
+    "off_h": 2797.383,
+    "no_flux_h": 6.417,
+    "flux_h": 1442.4,
+    "in_region_h": 792.131,
+    "danger_h": 405.821,
+    "alarm_off_h": 1604.769,
+    "pass_off_h": 686.448,
+    "alarm_open_h": 0.229,
+    "pass_open_h": 0.229,
+    "pass_open_extra_h": 0.0,
+    "alarm_off_restart_h": 2126.353,
+    "alarm_off_15min_h": 1610.519,
+    "pass_off_15min_h": 1175.958,
+    "alarm_off_30min_h": 1616.269,
+    "pass_off_30min_h": 1608.596,
+    "quiet_in_region_h": 792.131,
+    "quiet_danger_h": 405.821,
+    "quiet_pass_off_h": 686.448,
+    "quiet_pass_open_h": 0.229,
+    "kept_a_h": 1192.614,
+    "kept_b_more_h": 918.322,
+    "kept_a_restart_h": 671.031,
+    "kept_a_15min_h": 1186.864,
+    "kept_b_more_15min_h": 434.562,
+    "kept_a_30min_h": 1181.114,
+    "kept_b_more_30min_h": 7.674,
+    "share_of_time_off": {
+      "flux_h": 0.5156,
+      "in_region_h": 0.2832,
+      "danger_h": 0.1451,
+      "kept_a_h": 0.4263,
+      "kept_b_more_h": 0.3283,
+      "pass_off_h": 0.2454
+    },
+    "phase_min_max_h": {
+      "in_region_h": [
+        791.2,
+        792.84
+      ],
+      "danger_h": [
+        404.17,
+        407.34
+      ],
+      "pass_off_h": [
+        685.82,
+        687.03
+      ],
+      "pass_open_h": [
+        0.08,
+        0.36
+      ]
+    },
+    "n_events": 16,
+    "peak_below_limit": 1,
+    "switch_offs": 1957.2
+  },
+  "main_without_sym_h": {
+    "off_h": 1157.119,
+    "no_flux_h": 1.917,
+    "flux_h": 277.9,
+    "in_region_h": 531.432,
+    "danger_h": 127.757,
+    "alarm_off_h": 349.536,
+    "pass_off_h": 211.165,
+    "alarm_open_h": 0.042,
+    "pass_open_h": 0.042,
+    "pass_open_extra_h": 0.0,
+    "alarm_off_restart_h": 649.497,
+    "alarm_off_15min_h": 352.536,
+    "pass_off_15min_h": 319.297,
+    "alarm_off_30min_h": 355.536,
+    "pass_off_30min_h": 354.617,
+    "quiet_in_region_h": 309.011,
+    "quiet_danger_h": 74.45,
+    "quiet_pass_off_h": 144.49,
+    "quiet_pass_open_h": 0.024,
+    "kept_a_h": 807.583,
+    "kept_b_more_h": 138.372,
+    "kept_a_restart_h": 507.622,
+    "kept_a_15min_h": 804.583,
+    "kept_b_more_15min_h": 33.239,
+    "kept_a_30min_h": 801.583,
+    "kept_b_more_30min_h": 0.919,
+    "share_of_time_off": {
+      "flux_h": 0.2402,
+      "in_region_h": 0.4593,
+      "danger_h": 0.1104,
+      "kept_a_h": 0.6979,
+      "kept_b_more_h": 0.1196,
+      "pass_off_h": 0.1825
+    },
+    "phase_min_max_h": {
+      "in_region_h": [
+        530.79,
+        532.07
+      ],
+      "danger_h": [
+        126.74,
+        128.71
+      ],
+      "pass_off_h": [
+        210.31,
+        211.8
+      ],
+      "pass_open_h": [
+        0.0,
+        0.08
+      ]
+    },
+    "n_events": 11,
+    "peak_below_limit": 1,
+    "switch_offs": 430.5
+  },
+  "outside_events": {
+    "valid_share": 0.9957,
+    "10": {
+      "flux_h_in_events": 1719.5,
+      "flux_h_outside": 274.25,
+      "alarm_h_outside": 389.0,
+      "pass_h_outside": 196.31
+    },
+    "50": {
+      "flux_h_in_events": 829.67,
+      "flux_h_outside": 43.17,
+      "alarm_h_outside": 67.0
+    },
+    "100": {
+      "flux_h_in_events": 534.25,
+      "flux_h_outside": 11.25,
+      "alarm_h_outside": 19.42
+    }
+  },
+  "input_files_sha256": {
+    "g11_eps_5m_20061201_20061231.csv": "8a8114eacd7af4261cf5b7a0a3719abf3ad6017a640df8d43e553593d3b6873c",
+    "g11_eps_5m_20100801_20100831.csv": "79e644a27ac7bb094b13890ec9941f3f0ac2c46f52e298cfed15ddb1370e055d",
+    "g13_epead_cpflux_5m_20110301_20110331.csv": "e7c416f0efa949df5856c6969542b64b8f6a97c9523ddd673ba99e9239a3d2ee",
+    "g13_epead_cpflux_5m_20110601_20110630.csv": "66d7c3fa653abd69e804c9da368b2a761eb87cc37c5da5d5ff6a5f276ad78a57",
+    "g13_epead_cpflux_5m_20110801_20110831.csv": "6c87444fde785bfedc975f9e7a64bc7370ef820b7b37a64dab60f242373da776",
+    "g13_epead_cpflux_5m_20110901_20110930.csv": "3245d048d73943dfa49e34dcc2c61cfa135646ee6fd1fd0dd1f98af18b99cadd",
+    "g13_epead_cpflux_5m_20111101_20111130.csv": "f2b8506c55026f4740cd3c4d85024d37901357c33871a56e022b3c7b8eff4329",
+    "g13_epead_cpflux_5m_20120101_20120131.csv": "7a938057c530e0df2e9d342546116b4fd3f9690c727cbc9175c65c4bfb2b6fbc",
+    "g13_epead_cpflux_5m_20120201_20120229.csv": "02f1361f34ec1a3e15f30f36e5960b9a733753f9d40fbc94dd1c58e707b629ce",
+    "g13_epead_cpflux_5m_20120301_20120331.csv": "5707e6f61d7102199431158a283898015a25bd2849865534cbddfd400291c1e3",
+    "g13_epead_cpflux_5m_20120501_20120531.csv": "327be7c03fea5027d73e3caceb48d443d153b4ccbe42437a97d749275d25f98e",
+    "g13_epead_cpflux_5m_20120701_20120731.csv": "c84f51375e3d81bcb39c1f19952da35b2628b8f9325bb6e9263a90b8f11f01bd",
+    "g13_epead_cpflux_5m_20120901_20120930.csv": "b1ddc7879c6f16db146e2ff7da979a39554e495cb930034caf1c0bc73b0c3b44",
+    "g13_epead_cpflux_5m_20130401_20130430.csv": "bd01f04f31be175d7adbb3530b57e87670a79278e7b1a000360a6231d17e7998",
+    "g13_epead_cpflux_5m_20130901_20130930.csv": "e7eae1dcb1cf13e99cd5dd146fd9936a9426abfb960e090c3e197384995bfcf6",
+    "g13_epead_cpflux_5m_20131001_20131031.csv": "d9574873091622fd31dd5902a7c003b5d03b507a15d403ff67aa1ca17e140ebe",
+    "g13_epead_cpflux_5m_20140101_20140131.csv": "2a273b248af1becb918360ad6653577e7dbe6658338fc7b4a37604baa53b9c60",
+    "g13_epead_cpflux_5m_20140201_20140228.csv": "490b9f2262580286a870ead495ce9cdee413764b06a52b402d687becf75ef12d",
+    "g13_epead_cpflux_5m_20140301_20140331.csv": "017f6f2ca7ed2e9799c44d08c91d338720cc8bef68f29bcb22217c45c705cce4",
+    "g13_epead_cpflux_5m_20140401_20140430.csv": "b7b1999f3146113964e910fd377114c0426f68b1c769b72fc754084f0b10d983",
+    "g13_epead_cpflux_5m_20140901_20140930.csv": "f6eff5d17da920ee45f97254186a4f33063eec1f1d10eb6677e80f5134d5bb1e",
+    "g13_epead_cpflux_5m_20150601_20150630.csv": "4d2de3e73ae527ddd83fb79e23a1ffe406bc5f493213eb7f6ca7039619743768",
+    "g13_epead_cpflux_5m_20151001_20151031.csv": "45481e48f2dab16c5fcd103966abb5a68d2dd9e0eb5d7daeb024c92d030eba3b",
+    "g13_epead_cpflux_5m_20151101_20151130.csv": "e9fc98f76ad3c2f9166a643c1b093602a76e27e60f759f7491f190149d08dca1",
+    "g13_epead_cpflux_5m_20170701_20170731.csv": "d4141931ab293bd7b1ffb8ccc14aae811e2810862fae23987143093192d30029",
+    "g13_epead_cpflux_5m_20170901_20170930.csv": "545872247b0ee1f0141e55541ae3788f37a180d7777ae4701425642132625d2c",
+    "g15_epead_cpflux_5m_20130501_20130531.csv": "6db87f876568e23d257d60549bdbf8ceed3e3ee2c103b5614a8e0d3f431c4fd8",
+    "omni_min200612.asc": "0e1394c8612ac8898d70f9ebc6e1dd3e33863c59c29f14e5ae10fcca9475770c",
+    "omni_min201201.asc": "10f821d56a3a62dbe7413958c2e0bbdc965ac39c61dfca9785876ae40635f62e",
+    "omni_min201202.asc": "5a94189c7b5e9d07c02e39177c672a109d87a0eba25075cba62c9d3485ccf4d5",
+    "omni_min201203.asc": "3ae0910f84f04a775b9d3d4bd1ed12f01dedd9ce4cfab2ed82361e9def97dc09",
+    "omni_min201205.asc": "131558b9055d06aa9fe44d65d505200ec125ca5074e13293c63c77aa10281ada",
+    "omni_min201207.asc": "3dffe451342c1a1fe53b9206a24291147d0c257d1cbe1b049050d4ac1adc260d",
+    "omni_min201304.asc": "11d998f34685c95df2b023abe076be8097d73c2b4b99d52315ceea794ae8c7ad",
+    "omni_min201305.asc": "478075e29ba2949c0e48b3b3f431c0d4a5978ad01bee9be613de5ecded5dbbed",
+    "omni_min201309.asc": "0234c4d35d45a99a98e39309b7a14c673a1e2626151eef7b9e02261b17d74106",
+    "omni_min201310.asc": "11a305919c7e3799f8d69438473fa9190f61c4d7bb320e7d00a07d289ccda519",
+    "omni_min201401.asc": "cee3b6a326eb981a839ff5533aec1429b59bb3620ea2a2a00f45d45a0aebfe04",
+    "omni_min201402.asc": "6cf7adfa54fc6f7bfbc1ebf9ba8769514a0e3565b50678dc5016b6e4289d3826",
+    "omni_min201403.asc": "7db8b2715f8f131c56af26754f7b21cb43862b3dbf28968a5b853e5378275233",
+    "omni_min201409.asc": "9e0992164331e0621d4865978b52909cddd75da3501a94e32457d1cad63ccec9",
+    "omni_min201506.asc": "2dd321386f83b0d6323f5dbd8a52bd6c7d57156bab7d21464aa3a2eb5cdab883",
+    "omni_min201709.asc": "a575e4cb77ad0c9907fa8d84d3ba2954ee01486f9b6a95fd7094b08d7c313830"
+  }
+}
