@@ -1,0 +1,6 @@
+{
+  "experiment": "Full simulations with a fifth of the limits (DL-200)",
+  "git_commit": "e3f8b4439c8c1c4283250ca6adca7cc44115bb34",
+  "git_dirty": false,
+  "n_runs": 10
+}

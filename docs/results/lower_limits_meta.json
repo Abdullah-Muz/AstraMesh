@@ -1,0 +1,196 @@
+{
+  "experiment": "The 49 past storms with lower radiation limits (DL-200)",
+  "git_commit": "e3f8b4439c8c1c4283250ca6adca7cc44115bb34",
+  "git_dirty": false,
+  "n_storms": 49,
+  "by_divisor": {
+    "1": {
+      "limits_pfu": [
+        100.0,
+        100.0,
+        50.0,
+        200.0
+      ],
+      "kept": {
+        "baseline": 0.851,
+        "per_pass": 0.9133,
+        "off_only_in_danger": 0.9629,
+        "static_baseline": 0.7761
+      },
+      "hours_per_storm": {
+        "danger": 43.0,
+        "off_baseline": 171.9,
+        "off_per_pass": 75.6,
+        "unprotected_baseline": 0.1,
+        "unprotected_per_pass": 0.1
+      },
+      "per_pass_gain": {
+        "n": 49,
+        "mean": 0.062343,
+        "ci_lo": 0.045325,
+        "ci_hi": 0.079361,
+        "wilcoxon_p": 0.0
+      },
+      "more_unprotected": [],
+      "sharing": {
+        "baseline": {
+          "n": 49,
+          "mean": 0.074829,
+          "ci_lo": 0.062551,
+          "ci_hi": 0.087108,
+          "wilcoxon_p": 0.0
+        },
+        "per_pass": {
+          "n": 49,
+          "mean": 0.043174,
+          "ci_lo": 0.036121,
+          "ci_hi": 0.050228,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "P": true,
+      "S": true
+    },
+    "2": {
+      "limits_pfu": [
+        50.0,
+        50.0,
+        25.0,
+        100.0
+      ],
+      "kept": {
+        "baseline": 0.7733,
+        "per_pass": 0.8686,
+        "off_only_in_danger": 0.9447,
+        "static_baseline": 0.7005
+      },
+      "hours_per_storm": {
+        "danger": 58.5,
+        "off_baseline": 229.3,
+        "off_per_pass": 100.6,
+        "unprotected_baseline": 0.1,
+        "unprotected_per_pass": 0.1
+      },
+      "per_pass_gain": {
+        "n": 49,
+        "mean": 0.095223,
+        "ci_lo": 0.075584,
+        "ci_hi": 0.114862,
+        "wilcoxon_p": 0.0
+      },
+      "more_unprotected": [],
+      "sharing": {
+        "baseline": {
+          "n": 49,
+          "mean": 0.072869,
+          "ci_lo": 0.061244,
+          "ci_hi": 0.084495,
+          "wilcoxon_p": 0.0
+        },
+        "per_pass": {
+          "n": 49,
+          "mean": 0.042307,
+          "ci_lo": 0.035313,
+          "ci_hi": 0.0493,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "P": true,
+      "S": true
+    },
+    "5": {
+      "limits_pfu": [
+        20.0,
+        20.0,
+        10.0,
+        40.0
+      ],
+      "kept": {
+        "baseline": 0.6833,
+        "per_pass": 0.8167,
+        "off_only_in_danger": 0.9175,
+        "static_baseline": 0.5949
+      },
+      "hours_per_storm": {
+        "danger": 81.2,
+        "off_baseline": 312.7,
+        "off_per_pass": 136.9,
+        "unprotected_baseline": 0.1,
+        "unprotected_per_pass": 0.1
+      },
+      "per_pass_gain": {
+        "n": 49,
+        "mean": 0.133377,
+        "ci_lo": 0.112352,
+        "ci_hi": 0.154401,
+        "wilcoxon_p": 0.0
+      },
+      "more_unprotected": [],
+      "sharing": {
+        "baseline": {
+          "n": 49,
+          "mean": 0.088449,
+          "ci_lo": 0.073622,
+          "ci_hi": 0.103277,
+          "wilcoxon_p": 0.0
+        },
+        "per_pass": {
+          "n": 49,
+          "mean": 0.051505,
+          "ci_lo": 0.043045,
+          "ci_hi": 0.059964,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "P": true,
+      "S": true
+    },
+    "10": {
+      "limits_pfu": [
+        10.0,
+        10.0,
+        5.0,
+        20.0
+      ],
+      "kept": {
+        "baseline": 0.5976,
+        "per_pass": 0.7669,
+        "off_only_in_danger": 0.8956,
+        "static_baseline": 0.503
+      },
+      "hours_per_storm": {
+        "danger": 100.0,
+        "off_baseline": 382.7,
+        "off_per_pass": 167.2,
+        "unprotected_baseline": 0.2,
+        "unprotected_per_pass": 0.2
+      },
+      "per_pass_gain": {
+        "n": 49,
+        "mean": 0.16939,
+        "ci_lo": 0.147836,
+        "ci_hi": 0.190943,
+        "wilcoxon_p": 0.0
+      },
+      "more_unprotected": [],
+      "sharing": {
+        "baseline": {
+          "n": 49,
+          "mean": 0.094534,
+          "ci_lo": 0.07757,
+          "ci_hi": 0.111499,
+          "wilcoxon_p": 0.0
+        },
+        "per_pass": {
+          "n": 49,
+          "mean": 0.055811,
+          "ci_lo": 0.045969,
+          "ci_hi": 0.065653,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "P": true,
+      "S": true
+    }
+  }
+}

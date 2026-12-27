@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **The past storms with lower radiation limits** (DL-200, DL-201, [`LOWER_LIMITS.md`](docs/results/LOWER_LIMITS.md)): with a fifth of the limits, near the flux at which CALIPSO was switched off, the baseline keeps 0.683 of the science and per-pass protection 0.817. All marks fixed beforehand are met, also for sharing work.
 - **Sharing work with 8 and 12 spacecraft** (DL-194, DL-199, [`FLEET_SIZE.md`](docs/results/FLEET_SIZE.md)): both marks fixed beforehand are met. Sharing keeps its advantage of 0.075 over a static schedule in storms, and 30 full simulations come within 0.008 of the best possible sharing. More spacecraft add almost no science here.
 - **The storm shutdowns of a real satellite** (DL-198, [`CALIPSO_SHUTDOWNS.md`](docs/results/CALIPSO_SHUTDOWNS.md)): NASA's CALIPSO was switched off for 165 days in 27 solar proton events of 2006 – 2017. With an assumed limit of 10 pfu it was in danger for 13 % of that time. Per-pass protection would have kept 44 days more than switching back on when the flux falls, but only with a payload that restarts within minutes.
 - **Corrections to the README and the report** (DL-197) after a fact-check against the run files. They add missing conditions, sources and data credits. No recorded result or headline number changed.

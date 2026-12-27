@@ -288,6 +288,18 @@ The formation was lengthened to 8 and 12 spacecraft, so that its ends never hear
 - **The advantage still rests on different limits.** With equal limits it is about 0 at every size.
 - **What limits this.** One plane and spacing, 16 regions far apart, five storms in full simulation, one seed and no faults.
 
+### 5.18 The storms with lower radiation limits *(added 2026-12-27)*
+
+([`LOWER_LIMITS.md`](results/LOWER_LIMITS.md), DL-200 and DL-201)
+
+CALIPSO's payload was typically switched off near 21 pfu (§5.16), below all the limits used above. The 49 storms were replayed with the four limits divided by 2, 5 and 10, with marks fixed beforehand. All are met.
+
+- **Storms then cost more.** With 20 / 20 / 10 / 40 pfu, the main case, the baseline keeps 0.683 of the science instead of 0.851.
+- **Per-pass protection gains more:** +0.133 [+0.112, +0.154] instead of +0.062 (both for the best possible sharing), with no more unprotected hazard on any spacecraft. It avoids about 42 % of the loss at every set of limits.
+- **Sharing work still wins,** +0.088 [+0.074, +0.103] over the static schedule in the main case.
+- **Ten full simulations** of the main case on five storms come within 0.0053 of the best assignment.
+- **What limits this.** Restarts are free, the radiation belt is left out, and the danger zone was checked at 50 pfu and more only. The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
