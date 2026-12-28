@@ -1,0 +1,907 @@
+{
+  "experiment": "The storms below 100 pfu with lower limits (DL-207)",
+  "git_commit": "5cadb70fee748b5edb1bf9bce2077f2453e0b35f",
+  "git_dirty": false,
+  "n_storms": 62,
+  "marks": {
+    "H": true,
+    "G": true
+  },
+  "small": {
+    "0": {
+      "kept_baseline": 0.9745,
+      "kept_per_pass": 0.9855,
+      "gain": {
+        "n": 62,
+        "mean": 0.011021,
+        "ci_lo": 0.005658,
+        "ci_hi": 0.016383,
+        "wilcoxon_p": 6e-05
+      },
+      "storms_better": 21,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        56.84,
+        24.09
+      ],
+      "better": true,
+      "useful": false
+    },
+    "5": {
+      "kept_baseline": 0.974,
+      "kept_per_pass": 0.985,
+      "gain": {
+        "n": 62,
+        "mean": 0.011063,
+        "ci_lo": 0.005683,
+        "ci_hi": 0.016443,
+        "wilcoxon_p": 6e-05
+      },
+      "storms_better": 21,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        57.28,
+        30.28
+      ],
+      "better": true,
+      "useful": false
+    },
+    "10": {
+      "kept_baseline": 0.9736,
+      "kept_per_pass": 0.9811,
+      "gain": {
+        "n": 62,
+        "mean": 0.007545,
+        "ci_lo": 0.003852,
+        "ci_hi": 0.011239,
+        "wilcoxon_p": 5.9e-05
+      },
+      "storms_better": 21,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        57.59,
+        36.44
+      ],
+      "better": true,
+      "useful": false
+    },
+    "15": {
+      "kept_baseline": 0.9731,
+      "kept_per_pass": 0.9796,
+      "gain": {
+        "n": 62,
+        "mean": 0.00651,
+        "ci_lo": 0.003387,
+        "ci_hi": 0.009633,
+        "wilcoxon_p": 5.9e-05
+      },
+      "storms_better": 21,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        57.99,
+        42.7
+      ],
+      "better": true,
+      "useful": false
+    },
+    "20": {
+      "kept_baseline": 0.9728,
+      "kept_per_pass": 0.9764,
+      "gain": {
+        "n": 62,
+        "mean": 0.00356,
+        "ci_lo": 0.001728,
+        "ci_hi": 0.005393,
+        "wilcoxon_p": 0.000131
+      },
+      "storms_better": 19,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        58.37,
+        49.0
+      ],
+      "better": true,
+      "useful": false
+    },
+    "25": {
+      "kept_baseline": 0.9725,
+      "kept_per_pass": 0.9737,
+      "gain": {
+        "n": 62,
+        "mean": 0.001177,
+        "ci_lo": 0.000443,
+        "ci_hi": 0.001911,
+        "wilcoxon_p": 0.003346
+      },
+      "storms_better": 11,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        58.78,
+        55.35
+      ],
+      "better": true,
+      "useful": false
+    },
+    "30": {
+      "kept_baseline": 0.9723,
+      "kept_per_pass": 0.9726,
+      "gain": {
+        "n": 62,
+        "mean": 0.000283,
+        "ci_lo": -5.2e-05,
+        "ci_hi": 0.000618,
+        "wilcoxon_p": 0.108809
+      },
+      "storms_better": 3,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 10.86,
+      "off_h_per_storm": [
+        59.14,
+        58.66
+      ],
+      "better": false,
+      "useful": false
+    }
+  },
+  "large": {
+    "0": {
+      "kept_baseline": 0.6833,
+      "kept_per_pass": 0.8167,
+      "gain": {
+        "n": 49,
+        "mean": 0.133377,
+        "ci_lo": 0.112352,
+        "ci_hi": 0.154401,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        312.75,
+        136.88
+      ],
+      "better": true,
+      "useful": true
+    },
+    "5": {
+      "kept_baseline": 0.6825,
+      "kept_per_pass": 0.8093,
+      "gain": {
+        "n": 49,
+        "mean": 0.126751,
+        "ci_lo": 0.107163,
+        "ci_hi": 0.146339,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        313.44,
+        170.04
+      ],
+      "better": true,
+      "useful": true
+    },
+    "10": {
+      "kept_baseline": 0.6812,
+      "kept_per_pass": 0.7621,
+      "gain": {
+        "n": 49,
+        "mean": 0.080967,
+        "ci_lo": 0.069158,
+        "ci_hi": 0.092777,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        314.22,
+        203.38
+      ],
+      "better": true,
+      "useful": true
+    },
+    "15": {
+      "kept_baseline": 0.6802,
+      "kept_per_pass": 0.7488,
+      "gain": {
+        "n": 49,
+        "mean": 0.068606,
+        "ci_lo": 0.058222,
+        "ci_hi": 0.078989,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        315.05,
+        236.85
+      ],
+      "better": true,
+      "useful": true
+    },
+    "20": {
+      "kept_baseline": 0.6788,
+      "kept_per_pass": 0.7102,
+      "gain": {
+        "n": 49,
+        "mean": 0.031381,
+        "ci_lo": 0.026285,
+        "ci_hi": 0.036477,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        315.73,
+        270.26
+      ],
+      "better": true,
+      "useful": true
+    },
+    "25": {
+      "kept_baseline": 0.6779,
+      "kept_per_pass": 0.6853,
+      "gain": {
+        "n": 49,
+        "mean": 0.007439,
+        "ci_lo": 0.00586,
+        "ci_hi": 0.009018,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 45,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        316.54,
+        302.68
+      ],
+      "better": true,
+      "useful": false
+    },
+    "30": {
+      "kept_baseline": 0.6773,
+      "kept_per_pass": 0.6782,
+      "gain": {
+        "n": 49,
+        "mean": 0.000861,
+        "ci_lo": 0.000192,
+        "ci_hi": 0.001529,
+        "wilcoxon_p": 0.017148
+      },
+      "storms_better": 7,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 81.2,
+      "off_h_per_storm": [
+        317.09,
+        316.26
+      ],
+      "better": true,
+      "useful": false
+    }
+  },
+  "both": {
+    "0": {
+      "kept_baseline": 0.846,
+      "kept_per_pass": 0.911,
+      "gain": {
+        "n": 111,
+        "mean": 0.065034,
+        "ci_lo": 0.050092,
+        "ci_hi": 0.079976,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 70,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        169.81,
+        73.88
+      ],
+      "better": true,
+      "useful": true
+    },
+    "5": {
+      "kept_baseline": 0.8453,
+      "kept_per_pass": 0.9074,
+      "gain": {
+        "n": 111,
+        "mean": 0.062133,
+        "ci_lo": 0.048046,
+        "ci_hi": 0.076219,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 70,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        170.36,
+        91.98
+      ],
+      "better": true,
+      "useful": true
+    },
+    "10": {
+      "kept_baseline": 0.8445,
+      "kept_per_pass": 0.8845,
+      "gain": {
+        "n": 111,
+        "mean": 0.039957,
+        "ci_lo": 0.031142,
+        "ci_hi": 0.048772,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 70,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        170.88,
+        110.13
+      ],
+      "better": true,
+      "useful": true
+    },
+    "15": {
+      "kept_baseline": 0.8438,
+      "kept_per_pass": 0.8777,
+      "gain": {
+        "n": 111,
+        "mean": 0.033922,
+        "ci_lo": 0.026366,
+        "ci_hi": 0.041477,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 70,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        171.46,
+        128.41
+      ],
+      "better": true,
+      "useful": true
+    },
+    "20": {
+      "kept_baseline": 0.843,
+      "kept_per_pass": 0.8589,
+      "gain": {
+        "n": 111,
+        "mean": 0.015841,
+        "ci_lo": 0.012278,
+        "ci_hi": 0.019404,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 68,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        171.98,
+        146.68
+      ],
+      "better": true,
+      "useful": false
+    },
+    "25": {
+      "kept_baseline": 0.8425,
+      "kept_per_pass": 0.8464,
+      "gain": {
+        "n": 111,
+        "mean": 0.003941,
+        "ci_lo": 0.002954,
+        "ci_hi": 0.004929,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 56,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        172.57,
+        164.53
+      ],
+      "better": true,
+      "useful": false
+    },
+    "30": {
+      "kept_baseline": 0.8421,
+      "kept_per_pass": 0.8426,
+      "gain": {
+        "n": 111,
+        "mean": 0.000538,
+        "ci_lo": 0.000191,
+        "ci_hi": 0.000885,
+        "wilcoxon_p": 0.004948
+      },
+      "storms_better": 10,
+      "storms_worse": 0,
+      "more_unprotected": [],
+      "danger_h_per_storm": 41.91,
+      "off_h_per_storm": [
+        173.01,
+        172.38
+      ],
+      "better": true,
+      "useful": false
+    }
+  },
+  "yearly": {
+    "0|baseline": {
+      "median_active_year": 11.86,
+      "median_year": 4.71,
+      "mean_year": 6.34,
+      "worst_year": 2001,
+      "worst": 25.25,
+      "total": 133.15,
+      "small_share": 0.095,
+      "by_year": {
+        "1997": 2.38,
+        "1998": 9.03,
+        "1999": 1.17,
+        "2000": 11.86,
+        "2001": 25.25,
+        "2002": 10.47,
+        "2003": 7.8,
+        "2004": 7.23,
+        "2005": 16.1,
+        "2006": 6.49,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.61,
+        "2012": 14.13,
+        "2013": 4.71,
+        "2014": 6.98,
+        "2015": 1.48,
+        "2016": 0.0,
+        "2017": 3.49
+      }
+    },
+    "0|per_pass": {
+      "median_active_year": 6.99,
+      "median_year": 2.7,
+      "mean_year": 3.66,
+      "worst_year": 2001,
+      "worst": 14.57,
+      "total": 76.93,
+      "small_share": 0.0935,
+      "by_year": {
+        "1997": 1.38,
+        "1998": 5.1,
+        "1999": 0.65,
+        "2000": 6.99,
+        "2001": 14.57,
+        "2002": 6.0,
+        "2003": 4.54,
+        "2004": 4.25,
+        "2005": 9.29,
+        "2006": 3.61,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 2.53,
+        "2012": 8.44,
+        "2013": 2.7,
+        "2014": 4.03,
+        "2015": 0.86,
+        "2016": 0.0,
+        "2017": 1.97
+      }
+    },
+    "5|baseline": {
+      "median_active_year": 11.9,
+      "median_year": 4.71,
+      "mean_year": 6.37,
+      "worst_year": 2001,
+      "worst": 25.35,
+      "total": 133.7,
+      "small_share": 0.0965,
+      "by_year": {
+        "1997": 2.38,
+        "1998": 9.03,
+        "1999": 1.2,
+        "2000": 11.9,
+        "2001": 25.35,
+        "2002": 10.54,
+        "2003": 7.82,
+        "2004": 7.27,
+        "2005": 16.16,
+        "2006": 6.51,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.63,
+        "2012": 14.28,
+        "2013": 4.71,
+        "2014": 6.98,
+        "2015": 1.48,
+        "2016": 0.0,
+        "2017": 3.49
+      }
+    },
+    "5|per_pass": {
+      "median_active_year": 7.29,
+      "median_year": 2.7,
+      "mean_year": 3.81,
+      "worst_year": 2001,
+      "worst": 15.38,
+      "total": 80.02,
+      "small_share": 0.0928,
+      "by_year": {
+        "1997": 1.47,
+        "1998": 5.31,
+        "1999": 0.65,
+        "2000": 7.29,
+        "2001": 15.38,
+        "2002": 6.18,
+        "2003": 4.89,
+        "2004": 4.58,
+        "2005": 9.62,
+        "2006": 3.69,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 2.55,
+        "2012": 8.69,
+        "2013": 2.7,
+        "2014": 4.09,
+        "2015": 0.97,
+        "2016": 0.0,
+        "2017": 1.97
+      }
+    },
+    "10|baseline": {
+      "median_active_year": 11.93,
+      "median_year": 4.71,
+      "mean_year": 6.4,
+      "worst_year": 2001,
+      "worst": 25.48,
+      "total": 134.42,
+      "small_share": 0.0973,
+      "by_year": {
+        "1997": 2.38,
+        "1998": 9.21,
+        "1999": 1.22,
+        "2000": 11.93,
+        "2001": 25.48,
+        "2002": 10.59,
+        "2003": 7.84,
+        "2004": 7.39,
+        "2005": 16.16,
+        "2006": 6.52,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.68,
+        "2012": 14.28,
+        "2013": 4.71,
+        "2014": 7.04,
+        "2015": 1.48,
+        "2016": 0.0,
+        "2017": 3.51
+      }
+    },
+    "10|per_pass": {
+      "median_active_year": 9.06,
+      "median_year": 3.41,
+      "mean_year": 4.75,
+      "worst_year": 2001,
+      "worst": 19.05,
+      "total": 99.84,
+      "small_share": 0.0936,
+      "by_year": {
+        "1997": 1.75,
+        "1998": 6.59,
+        "1999": 0.79,
+        "2000": 9.06,
+        "2001": 19.05,
+        "2002": 7.78,
+        "2003": 5.94,
+        "2004": 5.65,
+        "2005": 11.97,
+        "2006": 4.75,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 3.25,
+        "2012": 10.95,
+        "2013": 3.41,
+        "2014": 5.22,
+        "2015": 1.11,
+        "2016": 0.0,
+        "2017": 2.56
+      }
+    },
+    "15|baseline": {
+      "median_active_year": 11.95,
+      "median_year": 4.71,
+      "mean_year": 6.43,
+      "worst_year": 2001,
+      "worst": 25.58,
+      "total": 135.03,
+      "small_share": 0.0986,
+      "by_year": {
+        "1997": 2.38,
+        "1998": 9.23,
+        "1999": 1.24,
+        "2000": 11.95,
+        "2001": 25.58,
+        "2002": 10.71,
+        "2003": 7.88,
+        "2004": 7.41,
+        "2005": 16.23,
+        "2006": 6.52,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.68,
+        "2012": 14.39,
+        "2013": 4.71,
+        "2014": 7.08,
+        "2015": 1.48,
+        "2016": 0.0,
+        "2017": 3.56
+      }
+    },
+    "15|per_pass": {
+      "median_active_year": 9.48,
+      "median_year": 3.63,
+      "mean_year": 5.03,
+      "worst_year": 2001,
+      "worst": 20.31,
+      "total": 105.72,
+      "small_share": 0.0955,
+      "by_year": {
+        "1997": 1.84,
+        "1998": 7.06,
+        "1999": 0.93,
+        "2000": 9.48,
+        "2001": 20.31,
+        "2002": 8.27,
+        "2003": 6.32,
+        "2004": 5.95,
+        "2005": 12.61,
+        "2006": 4.98,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 3.47,
+        "2012": 11.38,
+        "2013": 3.63,
+        "2014": 5.49,
+        "2015": 1.26,
+        "2016": 0.0,
+        "2017": 2.74
+      }
+    },
+    "20|baseline": {
+      "median_active_year": 12.0,
+      "median_year": 4.71,
+      "mean_year": 6.46,
+      "worst_year": 2001,
+      "worst": 25.68,
+      "total": 135.71,
+      "small_share": 0.0993,
+      "by_year": {
+        "1997": 2.41,
+        "1998": 9.27,
+        "1999": 1.24,
+        "2000": 12.0,
+        "2001": 25.68,
+        "2002": 10.75,
+        "2003": 7.95,
+        "2004": 7.52,
+        "2005": 16.32,
+        "2006": 6.52,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.68,
+        "2012": 14.42,
+        "2013": 4.71,
+        "2014": 7.11,
+        "2015": 1.48,
+        "2016": 0.0,
+        "2017": 3.65
+      }
+    },
+    "20|per_pass": {
+      "median_active_year": 10.88,
+      "median_year": 4.08,
+      "mean_year": 5.81,
+      "worst_year": 2001,
+      "worst": 23.38,
+      "total": 121.99,
+      "small_share": 0.096,
+      "by_year": {
+        "1997": 2.15,
+        "1998": 8.2,
+        "1999": 1.01,
+        "2000": 10.88,
+        "2001": 23.38,
+        "2002": 9.53,
+        "2003": 7.14,
+        "2004": 7.19,
+        "2005": 14.58,
+        "2006": 5.72,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 3.98,
+        "2012": 13.22,
+        "2013": 4.08,
+        "2014": 6.39,
+        "2015": 1.34,
+        "2016": 0.0,
+        "2017": 3.21
+      }
+    },
+    "25|baseline": {
+      "median_active_year": 12.07,
+      "median_year": 4.74,
+      "mean_year": 6.49,
+      "worst_year": 2001,
+      "worst": 25.8,
+      "total": 136.19,
+      "small_share": 0.1,
+      "by_year": {
+        "1997": 2.41,
+        "1998": 9.29,
+        "1999": 1.26,
+        "2000": 12.07,
+        "2001": 25.8,
+        "2002": 10.8,
+        "2003": 7.95,
+        "2004": 7.52,
+        "2005": 16.35,
+        "2006": 6.54,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.74,
+        "2012": 14.49,
+        "2013": 4.71,
+        "2014": 7.11,
+        "2015": 1.5,
+        "2016": 0.0,
+        "2017": 3.65
+      }
+    },
+    "25|per_pass": {
+      "median_active_year": 11.85,
+      "median_year": 4.56,
+      "mean_year": 6.32,
+      "worst_year": 2001,
+      "worst": 25.23,
+      "total": 132.79,
+      "small_share": 0.0981,
+      "by_year": {
+        "1997": 2.32,
+        "1998": 8.98,
+        "1999": 1.17,
+        "2000": 11.85,
+        "2001": 25.23,
+        "2002": 10.54,
+        "2003": 7.71,
+        "2004": 7.44,
+        "2005": 16.0,
+        "2006": 6.25,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.52,
+        "2012": 14.32,
+        "2013": 4.56,
+        "2014": 6.9,
+        "2015": 1.44,
+        "2016": 0.0,
+        "2017": 3.55
+      }
+    },
+    "30|baseline": {
+      "median_active_year": 12.07,
+      "median_year": 4.74,
+      "mean_year": 6.5,
+      "worst_year": 2001,
+      "worst": 25.85,
+      "total": 136.53,
+      "small_share": 0.1007,
+      "by_year": {
+        "1997": 2.46,
+        "1998": 9.32,
+        "1999": 1.28,
+        "2000": 12.07,
+        "2001": 25.85,
+        "2002": 10.8,
+        "2003": 7.97,
+        "2004": 7.58,
+        "2005": 16.37,
+        "2006": 6.54,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.74,
+        "2012": 14.54,
+        "2013": 4.73,
+        "2014": 7.13,
+        "2015": 1.5,
+        "2016": 0.0,
+        "2017": 3.65
+      }
+    },
+    "30|per_pass": {
+      "median_active_year": 12.04,
+      "median_year": 4.73,
+      "mean_year": 6.48,
+      "worst_year": 2001,
+      "worst": 25.77,
+      "total": 136.08,
+      "small_share": 0.1,
+      "by_year": {
+        "1997": 2.46,
+        "1998": 9.32,
+        "1999": 1.28,
+        "2000": 12.04,
+        "2001": 25.77,
+        "2002": 10.77,
+        "2003": 7.84,
+        "2004": 7.58,
+        "2005": 16.35,
+        "2006": 6.5,
+        "2007": 0.0,
+        "2008": 0.0,
+        "2009": 0.0,
+        "2010": 0.0,
+        "2011": 4.69,
+        "2012": 14.54,
+        "2013": 4.73,
+        "2014": 7.13,
+        "2015": 1.44,
+        "2016": 0.0,
+        "2017": 3.65
+      }
+    }
+  }
+}

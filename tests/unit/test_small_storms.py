@@ -76,3 +76,26 @@ def test_the_check_reports_a_difference() -> None:
     known = next(r for r in st.rt._table("restart_times.csv") if r["divisor"] == "5")
     assert st.problems([known]) == []
     assert len(st.problems([{**known, "best": "-1"}])) == 1
+
+
+def test_the_recorded_runs_meet_the_marks() -> None:
+    replay = st.rt._table("small_storms.csv")
+    res = st.summarize(replay)
+    assert res["marks"] == {"H": True, "G": True}
+    assert not any(w["useful"] for w in res["small"].values())
+    year = [
+        res["yearly"][k]["median_active_year"] for k in ("0|baseline", "0|per_pass", "15|per_pass")
+    ]
+    assert year == [11.86, 6.99, 9.48]
+    assert 0.09 < res["yearly"]["0|baseline"]["small_share"] < 0.11
+    at = {(r["storm"], r["arm"]): r for r in replay if int(r["warmup_s"]) == 60 * st.rt.FULL_MIN}
+    runs, gaps = st.rt._table("small_storms_full.csv"), []
+    assert [(r["storm"], r["arm"]) for r in runs] == sorted(st.full_jobs())
+    for r in runs:
+        known = at[r["storm"], r["arm"]]
+        gaps.append((int(known["best"]) - int(r["utility_dup_charged"])) / int(known["quiet_best"]))
+        assert int(r["n_duplicates"]) == 0
+        for k in st.rt.SECONDS:
+            assert json.loads(r[k]) == json.loads(known[k])
+    assert gaps.count(0) == 11
+    assert 0 < max(gaps) < 0.003  # mark C: at most 0.02

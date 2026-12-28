@@ -75,7 +75,7 @@ A restart within 5 min keeps about nine tenths of the benefit on these orbits, a
 
 - **The radiation belt over the South Atlantic is left out.** It matters more at lower inclination and at 700 km.
 - **Eight circular orbits between 400 and 700 km,** one formation and one set of 16 regions.
-- **The limits of [`RESTART_TIMES.md`](RESTART_TIMES.md) and [`LOWER_LIMITS.md`](LOWER_LIMITS.md) apply:** only time is modelled, one known warm-up for all payloads, the danger zone was checked at 50 pfu and more only, and storms that peak below 100 pfu are missing.
+- **The limits of [`RESTART_TIMES.md`](RESTART_TIMES.md) and [`LOWER_LIMITS.md`](LOWER_LIMITS.md) apply:** only time is modelled, one known warm-up for all payloads, the danger zone was checked at 50 pfu and more only, and storms that peak below 100 pfu are missing ([`SMALL_STORMS.md`](SMALL_STORMS.md) adds them: they cost little).
 - Synthetic spacecraft and tasks, one seed, two storms in full simulation.
 
 ## Reproduce

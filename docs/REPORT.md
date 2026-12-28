@@ -298,7 +298,7 @@ CALIPSO's payload was typically switched off near 21 pfu (§5.16), below all the
 - **Per-pass protection gains more:** +0.133 [+0.112, +0.154] instead of +0.062 (both for the best possible sharing), with no more unprotected hazard on any spacecraft. It avoids about 42 % of the loss at every set of limits.
 - **Sharing work still wins,** +0.088 [+0.074, +0.103] over the static schedule in the main case.
 - **Ten full simulations** of the main case on five storms come within 0.0053 of the best assignment.
-- **What limits this.** Restarts are free (§5.19 adds a warm-up), the radiation belt is left out, and the danger zone was checked at 50 pfu and more only. The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over.
+- **What limits this.** Restarts are free (§5.19 adds a warm-up), the radiation belt is left out, and the danger zone was checked at 50 pfu and more only. The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over (§5.22 adds the smaller storms and the year).
 
 ### 5.19 How fast a payload must restart *(added 2026-12-27)*
 
@@ -332,6 +332,17 @@ A search of published documents, not a survey.
 - **Restarts within 5 min have been done in orbit:** two high-voltage X-ray detectors on CubeSats, less than 3 and 3.8 min. A CubeSat radiometer needed several minutes.
 - **The one small infrared camera with a figure needs about 20 min** to cool its detectors. Large missions took days to recover, which is not their shortest possible restart.
 - **Switching off around the poles on every orbit is established practice** for such detectors and not new here. What was not found is its use only during solar proton storms, a comparison with shutting down for the whole storm, or a restart time required for it.
+
+### 5.22 Smaller storms, and the year at lower limits *(added 2026-12-27)*
+
+([`SMALL_STORMS.md`](results/SMALL_STORMS.md), DL-207 and DL-208)
+
+The 62 solar proton events of 1997 – 2017 that peak from 10 to below 100 pfu, replayed with a fifth of the limits. Marks fixed beforehand are met.
+
+- **They cost 2.5 % of the science each,** against 32 % for the 49 larger storms. 40 of them cost nothing.
+- **Per pass is better there but not worth having:** +0.0065 at a warm-up of 15 min, with no more unprotected hazard.
+- **All 111 storms cost 11.9 days of science in a typical active year** with the baseline, 7.0 per pass with an instant restart and 9.5 with 15 min. The smaller storms hold a tenth of the loss.
+- **What limits this.** About a tenth of the hours at or above 20 pfu lie in no window, so the yearly numbers are somewhat low. They come from the best assignment, not from full simulations.
 
 ## 6. Negative results
 

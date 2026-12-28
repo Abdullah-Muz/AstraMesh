@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **The storms below 100 pfu, and the year at lower limits** (DL-207, DL-208, [`SMALL_STORMS.md`](docs/results/SMALL_STORMS.md)): 62 smaller storms of 1997 – 2017 cost 2.5 % of the science each, against 32 % for the 49 larger ones. All 111 cost 11.9 days of science in a typical active year with the baseline, 7.0 with per-pass protection and an instant restart, 9.5 with a restart of 15 min. All marks fixed beforehand are met.
 - **How fast real instruments restart** (DL-206, [`PUBLISHED_RESTART_TIMES.md`](docs/results/PUBLISHED_RESTART_TIMES.md)): published figures run from less than 3 min for a CubeSat X-ray detector to about 20 min for a small cooled infrared camera and days for large missions. NASA's final report confirms the 10 pfu limit that the CALIPSO study had assumed. Owner verification pending.
 - **Restart times on other orbits** (DL-204, DL-205, [`OTHER_ORBITS.md`](docs/results/OTHER_ORBITS.md)): on seven of eight orbits per-pass protection is worth having for payloads that restart within 15 to 20 min, and from 25 min almost nothing is left. At 51.6° there is little to gain. All marks fixed beforehand are met.
 - **How fast a payload must restart** (DL-202, DL-203, [`RESTART_TIMES.md`](docs/results/RESTART_TIMES.md)): with a fifth of the limits per-pass protection gains 0.127 with a warm-up of 5 min, 0.069 with 15 min and almost nothing from 25 min. Both marks fixed beforehand are met.

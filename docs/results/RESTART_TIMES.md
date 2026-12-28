@@ -54,7 +54,7 @@ A payload that is ready within about 5 min gets nearly all of the benefit, one t
 - **Only time is modelled.** Wear, energy, thermal cycling and failures at switching are not.
 - **One warm-up for all payloads,** known and constant, and the rule does not use it to plan ahead.
 - **The times belong to this orbit** (one formation of four). [`OTHER_ORBITS.md`](OTHER_ORBITS.md) tests seven others: 15 or 20 min on six of them, and little to gain at 51.6°.
-- **The limits of [`LOWER_LIMITS.md`](LOWER_LIMITS.md) apply:** the radiation belt over the South Atlantic is left out, the danger zone was checked at 50 pfu and more only, and storms that peak below 100 pfu are missing.
+- **The limits of [`LOWER_LIMITS.md`](LOWER_LIMITS.md) apply:** the radiation belt over the South Atlantic is left out, the danger zone was checked at 50 pfu and more only, and storms that peak below 100 pfu are missing ([`SMALL_STORMS.md`](SMALL_STORMS.md) adds them: they cost little).
 - Synthetic spacecraft and tasks, one seed, five storms in full simulation.
 
 ## Reproduce
