@@ -120,6 +120,9 @@ class _ScenarioBase(_Model):
             env.pop("replay", None)  # DL-069
         if isinstance(env, dict) and env.get("radiation_belt", 0) is None:
             env.pop("radiation_belt")  # DL-191: absent = no belt, as recorded before
+        belt = env.get("radiation_belt") if isinstance(env, dict) else None
+        if isinstance(belt, dict) and belt.get("wider_zone", 0) is None:
+            belt.pop("wider_zone")  # DL-215: absent = the map alone, as recorded before
         dyn = d.get("dynamics")
         if isinstance(dyn, dict) and dyn.get("drag") is None:
             dyn.pop("drag", None)  # DL-081
@@ -745,6 +748,11 @@ class RadiationBeltConfig(_Model):
     guard_s: NonNegativeFloat = Field(
         default=120.0, description="Also closed this long before and after a crossing [s]"
     )
+    wider_zone: Literal["always", "alarm"] | None = Field(
+        default=None,
+        description="Also close every place where the field can hold trapped particles (DL-211): "
+        "always, or only while per-pass protection works during an alarm; absent = the map alone",
+    )
 
 
 class EnvironmentConfig(_Model):
@@ -888,6 +896,10 @@ class NominalOperationsScenario(MissionScenarioBase):
         if self.environment is not None and self.environment.radiation_belt is not None:
             self._require_on_grid(self.environment.radiation_belt.guard_s,
                                   "environment.radiation_belt.guard_s")  # fmt: skip
+            if (self.environment.radiation_belt.wider_zone == "alarm"
+                    and self.supervisor.per_pass is None):  # fmt: skip
+                raise ValueError("environment.radiation_belt.wider_zone 'alarm' limits what "
+                                 "supervisor.per_pass opens, so it needs it (DL-215)")  # fmt: skip
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")

@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -239,3 +240,42 @@ def track_flux(belt: BeltMap, field: Field, r_itrs_m: Floats) -> Floats:
     if not box.any():
         return np.zeros(lat.shape)
     return BeltAtHeight.build(field, float(height[box].mean())).flux(belt, lat, lon)
+
+
+# -- the wider closed zone (DL-211): where the field can hold a drifting particle -----------------
+ZONE_OUTER_L, FOOT_KM = 3.0, 100.0
+
+
+def weakest_at_foot(field: Field) -> tuple[Floats, Floats]:
+    """(L, smallest field [nT] at 100 km over all longitudes), in steps of 0.1 L. A particle that
+    drifts around the Earth on a shell stays trapped only if it turns back below this field."""
+    lat, lon = np.arange(-75, 75.1, 1.0), np.arange(-180, 180, 5.0)
+    la, lo = np.meshgrid(lat, lon, indexing="ij")
+    b, ell = field.b_and_l(position_km(la.ravel(), lo.ravel(), FOOT_KM))
+    e = np.arange(1.0, 3.31, 0.1)
+    least = [b[(ell >= x) & (ell < y)].min() for x, y in pairwise(e)]
+    return (e[:-1] + e[1:]) / 2, np.array(least)
+
+
+def trapped(b_nt: Floats, l_shell: Floats, foot: tuple[Floats, Floats],
+            outer: float = ZONE_OUTER_L, margin: float = 0.0) -> npt.NDArray[np.bool_]:  # fmt: skip
+    return np.asarray((l_shell <= outer) & (b_nt <= np.interp(l_shell, *foot) * (1 + margin)))
+
+
+def coordinates_in_box(
+    grid: BeltAtHeight, lat_deg: Floats, lon_deg: Floats
+) -> tuple[Floats, Floats]:
+    """(B, L) inside the box of the belt; far too large outside it."""
+    box = ((lat_deg >= BOX_LAT[0]) & (lat_deg <= BOX_LAT[1])
+           & (lon_deg >= BOX_LON[0]) & (lon_deg <= BOX_LON[1]))  # fmt: skip
+    b, ell = np.full(lat_deg.shape, 9e9), np.full(lat_deg.shape, 99.0)
+    b[box], ell[box] = grid.coordinates(lat_deg[box], lon_deg[box])
+    return b, ell
+
+
+def track_in_zone(field: Field, r_itrs_m: Floats) -> npt.NDArray[np.bool_]:
+    """Whether Earth-fixed tracks (..., 3) [m] of nearly circular orbits lie in the wider zone, with
+    the field taken at their mean height."""
+    lat, lon, height = geodetic(r_itrs_m / 1e3)
+    grid = BeltAtHeight.build(field, float(height.mean()))
+    return trapped(*coordinates_in_box(grid, lat, lon), weakest_at_foot(field))

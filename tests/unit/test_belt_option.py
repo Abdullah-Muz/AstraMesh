@@ -57,3 +57,36 @@ def test_belt_needs_limits_and_the_named_files(raw: dict[str, Any]) -> None:
         parse_scenario({**raw, "environment": env})
     with pytest.raises(ValueError, match="pinned"):
         _run(raw, {"map_sha256": "0" * 64})
+
+
+def test_the_wider_zone_is_off_by_default_and_closes_more(raw: dict[str, Any]) -> None:
+    plain, h_plain = _run(raw, {})
+    assert _run(raw, {"wider_zone": None})[1] == h_plain
+    wide, h_wide = _run(raw, {"wider_zone": "always"})
+    assert h_wide != h_plain
+    a, b = plain["radiation_belt"], wide["radiation_belt"]
+    assert "observed_closed_s" not in a
+    assert "alarm_zone_s" not in b
+    assert all(b["closed_s"][k] > a["closed_s"][k] for k in a["closed_s"])
+    assert b["tasks_dropped"] > a["tasks_dropped"]
+    assert sum(b["observed_closed_s"].values()) == 0
+
+
+def test_the_alarm_zone_only_limits_what_per_pass_opens(raw: dict[str, Any]) -> None:
+    with pytest.raises(ValueError, match="needs it"):
+        _run(raw, {"wider_zone": "alarm"})
+    sys.path.insert(0, str(EXPERIMENTS))
+    try:
+        st = importlib.import_module("low_limit_belt")
+    finally:
+        sys.path.remove(str(EXPERIMENTS))
+    c = st.full_config("20031031", "per_pass")  # an alarm from the first hour on
+    c["time"]["duration_s"], c["operations"]["algorithm"] = 6 * 3600, "static_b0"
+    plain, wide = _run(c, {})[0], _run(c, {"wider_zone": "alarm"})[0]
+    a, b = plain["radiation_belt"], wide["radiation_belt"]
+    assert b["closed_s"] == a["closed_s"]
+    assert b["tasks_dropped"] == a["tasks_dropped"]  # the planners are not told
+    assert sum(b["observed_in_alarm_zone_s"].values()) == 0
+    for k, zone_s in b["alarm_zone_s"].items():
+        clear = [s["protection"]["time_in_mode_s"][k]["STORM_CLEAR"] for s in (plain, wide)]
+        assert 0 < clear[0] - clear[1] <= zone_s

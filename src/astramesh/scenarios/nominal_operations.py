@@ -55,6 +55,7 @@ from astramesh.agents.supervisor import (
     PROTECTIVE,
     RECOVERY,
     SCIENCE_MODES,
+    STORM_CLEAR,
     SupervisorSettings,
 )
 from astramesh.anomaly.adapter import ScoreSensor
@@ -68,6 +69,7 @@ from astramesh.dynamics.radiation_belt import (
     Field,
     pinned,
     track_flux,
+    track_in_zone,
     widened,
 )
 from astramesh.faults.schedule import Fault, FaultSchedule
@@ -235,7 +237,8 @@ def _ownership_sync(config: NominalOperationsScenario) -> OwnershipSync | None:
 @dataclass(frozen=True)
 class _Belt:
     hot: NDArray[np.bool_]  # flux at or above the spacecraft's limit, [tick, spacecraft]
-    closed: NDArray[np.bool_]  # the same within the guard time
+    closed: NDArray[np.bool_]  # the same within the guard time; known beforehand
+    alarm: NDArray[np.bool_] | None = None  # closed only to what per pass opens (DL-215)
 
 
 def _radiation_belt(
@@ -250,7 +253,10 @@ def _radiation_belt(
     limits = np.array([rp.tolerance_pfu(j) for j in range(flux.shape[1])])
     hot = np.asarray(flux * b.strength_ratio >= limits)
     n = seconds_to_ns(b.guard_s) // config.time.clock_spec().step_ns
-    return _Belt(hot, widened(hot, n))
+    if b.wider_zone is None:
+        return _Belt(hot, widened(hot, n))
+    wide = widened(hot | track_in_zone(igrf, r_itrs_m), n)
+    return _Belt(hot, wide) if b.wider_zone == "always" else _Belt(hot, widened(hot, n), wide)
 
 
 def _forecast_max_age_ns(config: NominalOperationsScenario) -> int | None:
@@ -448,6 +454,8 @@ def run_nominal_operations(
     acc = rp.access if rp is not None else None
     cutoff = track_max = in_access = guard_max = None
     per_pass = config.supervisor.per_pass
+    zone = belt.alarm if belt is not None else None
+    in_zone_s = dict.fromkeys(ids, 0.0)  # observed there in an alarm (DL-215)
     if acc is not None and series is not None:  # DL-090 option A, values DL-091
         cutoff = CutoffModel(acc.quiet_cutoff_deg, acc.storm_slope_deg_per_nt, acc.max_shift_deg)
         lam = invariant_latitude_deg(geo.r_itrs, dipole_axis(decimal_year(config.time.epoch_utc)))
@@ -521,6 +529,7 @@ def run_nominal_operations(
                         and guard_max is not None
                         and guard_max[k, j]
                         < cutoff.cutoff_deg(series.indices(tu)[0]) - per_pass.margin_deg
+                        and not (zone is not None and zone[k, j])
                     )
                     issued = series.issued_ns(tu)
                     agents[a].observe(
@@ -545,6 +554,8 @@ def run_nominal_operations(
             cmd = None if down else agents[a].payload_command(t, step_ns, mb_per_step)
             if cmd is not None and agents[a].mode not in SCIENCE_MODES:  # truth check (Gate P3)
                 protection_violations[a] += 1
+            if cmd is not None and zone is not None and zone[k, j]:
+                in_zone_s[a] += step_s * (agents[a].mode == STORM_CLEAR)
             if shadow_on and cmd is not None and agents[a].shadow_mode not in SCIENCE_MODES:
                 sm, why = agents[a].shadow_mode, str(agents[a].shadow_reason())
                 unsafe[a][sm] = unsafe[a].get(sm, 0) + 1
@@ -648,6 +659,16 @@ def run_nominal_operations(
             "observed_over_limit_s": in_belt,
             "tasks_dropped": n_all - len(catalog),
         }
+        b_cfg = config.environment.radiation_belt if config.environment is not None else None
+        if b_cfg is not None and b_cfg.wider_zone is not None:
+            extra["radiation_belt"]["observed_closed_s"] = {
+                a: sum(float(belt.closed[s.start_tick:s.stop_tick, j].sum()) * step_s
+                       for s in segments if s.spacecraft == a)
+                for j, a in enumerate(ids)}  # fmt: skip
+        if belt.alarm is not None:
+            extra["radiation_belt"]["alarm_zone_s"] = {
+                a: float(belt.alarm[:-1, j].sum()) * step_s for j, a in enumerate(ids)}  # fmt: skip
+            extra["radiation_belt"]["observed_in_alarm_zone_s"] = in_zone_s
     if shadow_on:
         extra["supervisor_shadow"] = _shadow_summary(agents, ids, spec.duration_ns, unsafe,
                                                      unsafe_why)  # fmt: skip

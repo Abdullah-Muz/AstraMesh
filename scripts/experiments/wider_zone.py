@@ -62,7 +62,7 @@ import datetime as dt
 import hashlib
 import json
 import sys
-from itertools import pairwise, product
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -83,23 +83,22 @@ from resumable import provenance, run_jobs
 
 from astramesh.dynamics.geomagnetic import decimal_year
 from astramesh.dynamics.radiation_belt import (
-    BOX_LAT,
-    BOX_LON,
     BeltAtHeight,
     BeltMap,
     Field,
     geodetic,
-    position_km,
     track_flux,
+    trapped,
+    weakest_at_foot,
     widened,
 )
+from astramesh.dynamics.radiation_belt import coordinates_in_box as coordinates
 
 PINS = ps.ROOT / "configs" / "data" / "small_storms" / "polar_files.csv"
 USED = (polar.PINS, mk.PINS)  # files that earlier work has read
 FAILED = ("20031031", "20040911", "20050114")
 OUTER, MARGIN = 3.0, 0.0
 CAPS, MARGINS = (2.0, 2.5, 3.0, 3.2), (0.0, 0.05, 0.1, 0.2)
-FOOT_KM = 100.0
 TENTH, DECIDES_S = 0.1, 600.0
 LIMITS, WARMUPS = st.LIMITS_PFU, (0, 15)
 USES = ("map", "always", "alarm")
@@ -107,27 +106,7 @@ Array = np.ndarray
 
 
 # -- the zone ---------------------------------------------------------------------------------
-def weakest_at_foot(field: Field) -> tuple[Array, Array]:
-    """(L, smallest field [nT] at 100 km over all longitudes), in steps of 0.1 L."""
-    lat, lon = np.arange(-75, 75.1, 1.0), np.arange(-180, 180, 5.0)
-    la, lo = np.meshgrid(lat, lon, indexing="ij")
-    b, ell = field.b_and_l(position_km(la.ravel(), lo.ravel(), FOOT_KM))
-    e = np.arange(1.0, 3.31, 0.1)
-    least = [b[(ell >= x) & (ell < y)].min() for x, y in pairwise(e)]
-    return (e[:-1] + e[1:]) / 2, np.array(least)
-
-
-def trapped(b: Array, ell: Array, foot: tuple[Array, Array], outer: float = OUTER,
-            margin: float = MARGIN) -> Array:  # fmt: skip
-    return np.asarray((ell <= outer) & (b <= np.interp(ell, *foot) * (1 + margin)))
-
-
-def coordinates(grid: BeltAtHeight, lat: Array, lon: Array) -> tuple[Array, Array]:
-    """B and L in the box of the belt; far too large outside it."""
-    box = (lat >= BOX_LAT[0]) & (lat <= BOX_LAT[1]) & (lon >= BOX_LON[0]) & (lon <= BOX_LON[1])
-    b, ell = np.full(lat.shape, 9e9), np.full(lat.shape, 99.0)
-    b[box], ell[box] = grid.coordinates(lat[box], lon[box])
-    return b, ell
+# moved to astramesh.dynamics.radiation_belt when the simulator got the zone (DL-215)
 
 
 # -- the satellites ---------------------------------------------------------------------------
