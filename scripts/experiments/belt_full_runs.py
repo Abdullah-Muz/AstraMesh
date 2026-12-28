@@ -33,13 +33,13 @@ def config(storm: str, arm: str) -> dict[str, Any]:
     return raw
 
 
-def one(job: tuple[str, str]) -> dict[str, Any]:
+def one(job: tuple[str, str], raw: dict[str, Any] | None = None) -> dict[str, Any]:
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
     from astramesh.core.events import EventLog
     from astramesh.core.rng import RandomStreams
     from astramesh.scenarios.nominal_operations import run_nominal_operations
 
-    cfg = parse_scenario(config(*job))
+    cfg = parse_scenario(raw or config(*job))
     assert isinstance(cfg, NominalOperationsScenario)
     s = run_nominal_operations(cfg, RandomStreams(cfg.random.seed), EventLog()).summary
     belt = s["radiation_belt"]
