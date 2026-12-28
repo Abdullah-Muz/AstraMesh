@@ -1,6 +1,6 @@
 # How fast a payload must restart, with lower radiation limits
 
-> **Status:** recorded 2026-12-27 from clean commit `74c0c7f` (`git_dirty: false`; replay of 49 storms, 10 full simulations). Design and marks DL-202, outcome DL-203. **Both marks are met. With limits near those at which a real payload was switched off, per-pass protection is worth having for payloads that restart within 20 min. It gains +0.127 at 5 min, +0.069 at 15 min and almost nothing from 25 min.** Owner review pending.
+> **Status:** recorded 2026-12-27 from clean commit `74c0c7f` (`git_dirty: false`; replay of 49 storms, 10 full simulations). Design and marks DL-202, outcome DL-203. **Both marks are met. With limits near those at which a real payload was switched off, per-pass protection is worth having for payloads that restart within 20 min. It gains +0.127 at 5 min, +0.069 at 15 min and almost nothing from 25 min.** Owner review pending. A calculator for other missions: [`WORTH_RULE.md`](WORTH_RULE.md) (DL-214).
 
 ## Question
 

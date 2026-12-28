@@ -1,6 +1,6 @@
 # How fast a payload must restart, on other orbits
 
-> **Status:** recorded 2026-12-27 from clean commit `09cea58` (`git_dirty: false`; replay of 49 storms on eight orbits, 8 full simulations). Design and marks DL-204, outcome DL-205. **All three marks are met. On seven of the eight orbits per-pass protection is worth having for payloads that restart within 15 to 20 min, and from 25 min almost nothing is left on any of them. At 51.6° storms cost so little that it is barely worth having even without a warm-up.** Owner review pending.
+> **Status:** recorded 2026-12-27 from clean commit `09cea58` (`git_dirty: false`; replay of 49 storms on eight orbits, 8 full simulations). Design and marks DL-204, outcome DL-205. **All three marks are met. On seven of the eight orbits per-pass protection is worth having for payloads that restart within 15 to 20 min, and from 25 min almost nothing is left on any of them. At 51.6° storms cost so little that it is barely worth having even without a warm-up.** Owner review pending. A calculator for other missions: [`WORTH_RULE.md`](WORTH_RULE.md) (DL-214).
 
 ## Question
 

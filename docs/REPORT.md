@@ -368,6 +368,18 @@ A zone drawn from where the magnetic field can hold trapped particles was sized 
 - **That does not make either protection safe there.** The conventional shutdown works through 40 h of this danger. Closing the zone always removes most of it and costs 6 % of the science in quiet weeks, 7 % with a 15-minute restart.
 - **What limits this.** Satellites at 807 – 870 km, test storms below 100 pfu, and a replay: the simulator does not have this zone yet.
 
+### 5.25 When per-pass shutdown is worth it *(added 2026-12-28)*
+
+([`WORTH_RULE.md`](results/WORTH_RULE.md), DL-213 and DL-214)
+
+A rule with no fitted number gives the share of a whole-storm shutdown that a mission saves by shutting down around the dangerous passes only. It was tested on 16 random orbits in the simulator and on polar satellites. Three of the four marks fixed beforehand are met and one failed.
+
+- **The calculator,** from orbit and restart time, is off by 0.018 on average and makes the same yes or no as the simulator in 141 of 144 cases.
+- **The one-line formula for near-polar orbits failed its mark:** off by up to 0.041, where 0.03 was allowed, and always too hopeful. It ignores that a higher orbit reaches the edge sooner. A correction found afterwards is untested.
+- **Near-polar orbits save nothing from a restart of 30 min,** and 0.025 to 0.089 at 25 min; the radiation limit hardly changes the share.
+- **Satellites measured clear stretches of 36.8 min** (median, 10 pfu), where the formula gives 35.7. At 40 pfu only four storms carry this check.
+- **What limits this.** The simulator test shares its model of the edge with the rule. The South Atlantic is left out. The idea of using only long enough windows is not new.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

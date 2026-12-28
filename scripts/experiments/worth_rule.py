@@ -51,6 +51,9 @@ satellites; how much longer a shutdown lasts than the flux is above the limit; C
 *Expected:* all four are met. The largest errors lie below 65 deg, where few passes reach the edge
 and a few storms with unusual edges decide the result.
 
+*Outcome (DL-214):* C, K and R are met, L failed (0.041). The line ignores the height of the orbit
+in placing the edge (``edge_at_height``); the calculator does not. docs/results/WORTH_RULE.md
+
     uv run python scripts/experiments/worth_rule.py --mission 525 97.5 --limit 20 --restart 15
     uv run python scripts/experiments/worth_rule.py --out <dir>          # both tests
 """
@@ -108,6 +111,15 @@ def clear_stretch(height_km: float, margin: float = MARGIN_DEG, guard: float = G
 def line(height_km: float, restart_min: float) -> float:
     """Share of the storm time that a near-polar orbit saves."""
     return max(0.0, (clear_stretch(height_km) - restart_min) / (period_min(height_km) / 2))
+
+
+def edge_at_height(height_km: float, edge: float = MEAN_EDGE - MARGIN_DEG) -> float:
+    """Magnetic latitude [deg] at which an orbit meets an edge given as invariant latitude.
+
+    Explains why the line failed its mark; found afterwards and not tested (DL-214).
+    """
+    r = (RE_KM + height_km) / 6371.2
+    return float(np.degrees(np.arccos(np.sqrt(r) * np.cos(np.radians(edge)))))
 
 
 def latitudes(height_km: float, inclination_deg: float, days: float = 5.0) -> Array:
@@ -341,7 +353,7 @@ def advice(height_km: float, inclination_deg: float, limit_pfu: float, restart_m
            f"  storm days a year: {active:.1f} active, {mean:.1f} mean; "
            f"saved: {active * share:.1f} and {mean * share:.1f}"]  # fmt: skip
     if inclination_deg >= 80:
-        out.append(f"  no restart longer than {clear_stretch(height_km):.0f} min pays off")
+        out.append(f"  no restart longer than about {clear_stretch(height_km):.0f} min pays off")
     out.append("  worthwhile" if share >= WORTH else "  not worthwhile (less than a tenth)")
     return "\n".join(out)
 

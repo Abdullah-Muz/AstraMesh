@@ -66,3 +66,33 @@ def test_the_marks_can_fail() -> None:
     assert _case(0.06, 35.0)["C"] is False
     assert _case(-0.2, 35.0)["K"] is False
     assert _case(0.0, 30.0)["R"] is False
+
+
+def _table(name: str) -> list[dict[str, Any]]:
+    return list(wr.wz.rt._table(name))
+
+
+def test_the_recorded_runs_decide_the_marks() -> None:
+    meta = json.loads((wr.ps.ROOT / "docs/results/worth_rule_meta.json").read_text())
+    rows, sat = _table("worth_rule_runs.csv"), _table("worth_rule_satellites.csv")
+    cells = wr.compared(rows)
+    got = json.loads(json.dumps(wr.summarize(cells, rows, sat)))
+    assert got["marks"] == {"C": True, "L": False, "K": True, "R": True}
+    assert not meta["git_dirty"]
+    assert meta["orbits"] == wr.orbits()
+    assert got == {k: meta[k] for k in got}
+    assert [float(c["simulator"]) for c in _table("worth_rule.csv")] == [
+        c["simulator"] for c in cells]  # fmt: skip
+
+
+def test_the_height_of_the_orbit_explains_most_of_the_miss() -> None:
+    errors = []
+    for c in _table("worth_rule.csv"):
+        h, w = float(c["height_km"]), float(c["restart_min"])
+        if c["line"] == "" or w > 25:
+            continue
+        period = wr.period_min(h)
+        stretch = period * wr.edge_at_height(h) / 180 - 2 * wr.GUARD_MIN
+        errors.append(max(0.0, stretch - w) / (period / 2) - float(c["simulator"]))
+    assert max(map(abs, errors)) == pytest.approx(0.0246, abs=0.0005)
+    assert np.mean(np.abs(errors)) == pytest.approx(0.0096, abs=0.0005)
