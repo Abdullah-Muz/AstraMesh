@@ -2,7 +2,7 @@
 
 **Technical report** · Abdullah Muzher · 2026-11-16, storm results updated 2026-12-24 (DL-163), 47 further storms added 2026-12-25 (DL-176) · Phase 6 increment 5 (DL-128) · licensed CC BY 4.0
 
-> **What this is.** AstraMesh is an independent spacecraft-autonomy research project. Every result about the formation is a **simulation** result: the spacecraft, tasks, links and payload tolerances are synthetic, and the radiation hazard is a model. The storms that drive it are **measured** (proton flux from GOES-18, and from GOES-8 to GOES-15 for the storms of 1997 – 2017, with OMNI geomagnetic data). Some results are scored against or compared with real measurements instead: an anomaly-detection benchmark on **real** OPS-SAT telemetry (§5.3), the skill of proton-flux forecasts scored against **measured** flux (§5.4), the check of the danger zone against polar satellites (§5.10), the radiation belt map with its SAMPEX comparison (§5.13), both at lower limits (§5.23), and the logged shutdowns of a real satellite (§5.16). Nothing here is flight software, a real constellation or a flight-validated system, and no novelty is claimed.
+> **What this is.** AstraMesh is an independent spacecraft-autonomy research project. Every result about the formation is a **simulation** result: the spacecraft, tasks, links and payload tolerances are synthetic, and the radiation hazard is a model. The storms that drive it are **measured** (proton flux from GOES-18, and from GOES-8 to GOES-15 for the storms of 1997 – 2017, with OMNI geomagnetic data). Some results are scored against or compared with real measurements instead: an anomaly-detection benchmark on **real** OPS-SAT telemetry (§5.3), the skill of proton-flux forecasts scored against **measured** flux (§5.4), the check of the danger zone against polar satellites (§5.10), the radiation belt map with its SAMPEX comparison (§5.13), both at lower limits (§5.23), a wider zone over the South Atlantic (§5.24), and the logged shutdowns of a real satellite (§5.16). Nothing here is flight software, a real constellation or a flight-validated system, and no novelty is claimed.
 >
 > **How to read the numbers.** This report computes nothing new. Every number is copied from a committed results page in [`docs/results/`](results/) and cites it, except where it is marked unrecorded. Storm results that later changes of the code affect are quoted at the current code, from [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md) *(2026-12-24, DL-163)*; the study pages keep the values first recorded, with dated notes. Each results page names the clean commit, configuration hashes and data series it came from; [`GATE_P6.md`](results/GATE_P6.md) lists the pages up to v2.0.0. Intervals are 95 % t-intervals unless stated otherwise.
 
@@ -59,7 +59,7 @@ Every external file is pinned by SHA-256 in [`DATASET_REGISTRY.md`](DATASET_REGI
 | DS-11, DS-12 | GOES-18 SGPS and OMNI 1-min (Jun 2024 – Oct 2026) | held-out storms | as DS-07 and DS-06 |
 | DS-13 | GOES-8 to GOES-15 5-min protons (57 months, 1997 – 2017) | storms of §5.9 and the studies that reuse them | no licence statement; work of the US government |
 | DS-14 | OMNI 1-min (the same 57 months) | SYM-H and AE for those storms | as DS-06 |
-| DS-15 | NOAA POES and MetOp SEM-2 16-s protons (44 of those storms; 54 satellite-days of 2000 – 2005) | danger-zone check (§5.10); radiation belt map and its safety mark (§5.13); both at lower limits (§5.23) | as DS-13 |
+| DS-15 | NOAA POES and MetOp SEM-2 16-s protons (44 of those storms, 58 smaller ones; 54 satellite-days of 2000 – 2005) | danger-zone check (§5.10); radiation belt map and its safety mark (§5.13); both at lower limits (§5.23); test of a wider zone (§5.24) | as DS-13 |
 | DS-16 | NASA SAMPEX PET protons and orbit, 6 s (16 days, 2000 – 2003) | check of the belt map (§5.13) | no licence statement; open NASA data |
 | DS-17 | CALIPSO instrument status log (32 solar shutdowns, 2006 – 2023) | comparison with real shutdowns (§5.16) | no licence statement found; work of the US government |
 
@@ -355,7 +355,18 @@ The 62 solar proton events of 1997 – 2017 that peak from 10 to below 100 pfu, 
 - **The safety mark near the belt failed at all three limits,** on the three storms that failed at 50 pfu: up to 11.8 % of the danger measured there lies where work is allowed (mark: 5 %). The conventional shutdown meets most of it too; per pass adds 27 – 30 %.
 - **It is trapped radiation that the belt map lacks,** not a leak of storm protons, and in two of the three storms it was there before the storm. In January 2005 electrons alone do not explain it.
 - **Ten full simulations** come within 0.0053 of the best assignment.
-- **What limits this.** The satellites flew at 807 – 870 km, not 525 km. No repair was tried, because it would have been tuned on the test storms.
+- **What limits this.** The satellites flew at 807 – 870 km, not 525 km. No repair was tried, because it would have been tuned on the test storms (§5.24 tries one on others).
+
+### 5.24 A wider closed zone over the South Atlantic *(added 2026-12-28)*
+
+([`WIDER_ZONE.md`](results/WIDER_ZONE.md), DL-211 and DL-212)
+
+A zone drawn from where the magnetic field can hold trapped particles was sized on 41 large storms and tested on 58 smaller ones whose satellite files had not been read. All four marks fixed beforehand are met.
+
+- **It closes the gap of §5.23:** 48 s of 3 030 h of measured danger are left open at 10 pfu, against 46 896 s with the belt map alone.
+- **Closed only during alarms, it lets per pass add nothing** to the exposure of the conventional shutdown near the belt, and the gain stays at +0.114 [+0.096, +0.133], or +0.050 [+0.042, +0.058] with a 15-minute restart.
+- **That does not make either protection safe there.** The conventional shutdown works through 40 h of this danger. Closing the zone always removes most of it and costs 6 % of the science in quiet weeks, 7 % with a 15-minute restart.
+- **What limits this.** Satellites at 807 – 870 km, test storms below 100 pfu, and a replay: the simulator does not have this zone yet.
 
 ## 6. Negative results
 
@@ -381,7 +392,7 @@ From [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md). Each row was drafted by the
 
 ## 8. Limitations
 
-- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13 and §5.23). Nothing here is a radiation or flight-safety result.
+- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13, §5.23 and §5.24). Nothing here is a radiation or flight-safety result.
 - **One formation design:** four spacecraft in one plane, mostly 20 km apart; spreads tested on one storm. Fleets of 8 and 12 were tested in storms only, in one train (§5.17), and every fault result is for four. A count without a planner suggests that sharing work across different orbits would add little in storms *(added 2026-12-24; [`ORBIT_MIX_CHECK.md`](results/ORBIT_MIX_CHECK.md))*.
 - **Small storm samples** (except §5.9 and §5.11 – §5.15, 47 or 49 storms, and §5.10, 44): n = 1 – 6 storms per comparison (one for May 2024, the spread runs and the S11 replay; two for the re-sync test), one under GOES v3-0-3; seeds change neither utility nor hazard. Intervals are wide, and modest gains are not excluded.
 - **Untested or unrun:** H4's with / without supervisor comparison on manoeuvres; health uncertainty and manoeuvre feasibility in storm scenarios; the tight-schedule scenario (density could not create one, DL-096); RL (dropped, DL-105); low-thrust optimisation (deferred, DL-077). *(Updated 2026-12-22: S06, and the supervisor comparison on three fault scenarios, were listed here and have since been run, §5.2. Updated 2026-12-23: so have B1 and B2 on storms and the supervisor comparison on storms, §5.6. Reports that are wrong in the other direction, unhealthy when healthy, are untested.)*

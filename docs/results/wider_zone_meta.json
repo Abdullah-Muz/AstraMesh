@@ -1,0 +1,387 @@
+{
+  "experiment": "A wider closed zone over the South Atlantic (DL-211)",
+  "git_commit": "ed3d08e38a04e9a517f6b2684b49a7c9388f1b64",
+  "git_dirty": false,
+  "outer_shell": 3.0,
+  "margin": 0.0,
+  "n_storms_tested": 58,
+  "n_storms_science": 49,
+  "marks": {
+    "S": "met",
+    "D": "met",
+    "G": "met",
+    "H": "met"
+  },
+  "test_storms": {
+    "S": {
+      "10": {
+        "map": {
+          "danger_h": 3030.1,
+          "allowed_s": 46896.0,
+          "share": 0.004299,
+          "storms_with_1h": 58,
+          "worst_share": 0.06588,
+          "storms_above_5_percent": [
+            "20040917"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 3030.1,
+          "allowed_s": 48.0,
+          "share": 4e-06,
+          "storms_with_1h": 58,
+          "worst_share": 0.00041,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 2988.8,
+          "allowed_s": 0.0,
+          "share": 0.0,
+          "storms_with_1h": 58,
+          "worst_share": 0.0,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "20": {
+        "map": {
+          "danger_h": 2694.1,
+          "allowed_s": 35728.0,
+          "share": 0.003684,
+          "storms_with_1h": 58,
+          "worst_share": 0.06049,
+          "storms_above_5_percent": [
+            "20040917"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 2694.1,
+          "allowed_s": 32.0,
+          "share": 3e-06,
+          "storms_with_1h": 58,
+          "worst_share": 0.00046,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 2674.9,
+          "allowed_s": 0.0,
+          "share": 0.0,
+          "storms_with_1h": 58,
+          "worst_share": 0.0,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "40": {
+        "map": {
+          "danger_h": 2354.6,
+          "allowed_s": 33952.0,
+          "share": 0.004005,
+          "storms_with_1h": 58,
+          "worst_share": 0.04583,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "wider": {
+          "danger_h": 2354.6,
+          "allowed_s": 32.0,
+          "share": 4e-06,
+          "storms_with_1h": 58,
+          "worst_share": 0.00053,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 2344.5,
+          "allowed_s": 0.0,
+          "share": 0.0,
+          "storms_with_1h": 58,
+          "worst_share": 0.0,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      }
+    },
+    "D": {
+      "10": {
+        "conventional_s": 144864.0,
+        "per_pass_map_s": 151984.0,
+        "per_pass_always_s": 32176.0,
+        "per_pass_alarm_s": 144864.0,
+        "added_s": {
+          "map": 7120.0,
+          "always": -112688.0,
+          "alarm": 0.0
+        },
+        "at_most_a_tenth": true
+      },
+      "20": {
+        "conventional_s": 87584.0,
+        "per_pass_map_s": 91072.0,
+        "per_pass_always_s": 16896.0,
+        "per_pass_alarm_s": 87584.0,
+        "added_s": {
+          "map": 3488.0,
+          "always": -70688.0,
+          "alarm": 0.0
+        },
+        "at_most_a_tenth": true
+      },
+      "40": {
+        "conventional_s": 62960.0,
+        "per_pass_map_s": 64688.0,
+        "per_pass_always_s": 8864.0,
+        "per_pass_alarm_s": 62960.0,
+        "added_s": {
+          "map": 1728.0,
+          "always": -54096.0,
+          "alarm": 0.0
+        },
+        "at_most_a_tenth": true
+      }
+    }
+  },
+  "science": {
+    "map|0": {
+      "kept_quiet": 0.9505,
+      "kept_baseline": 0.6496,
+      "kept_per_pass": 0.7672,
+      "gain": {
+        "n": 49,
+        "mean": 0.117638,
+        "ci_lo": 0.099073,
+        "ci_hi": 0.136203,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    },
+    "map|15": {
+      "kept_quiet": 0.8884,
+      "kept_baseline": 0.6045,
+      "kept_per_pass": 0.6542,
+      "gain": {
+        "n": 49,
+        "mean": 0.049718,
+        "ci_lo": 0.0418,
+        "ci_hi": 0.057637,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    },
+    "always|0": {
+      "kept_quiet": 0.8901,
+      "kept_baseline": 0.608,
+      "kept_per_pass": 0.7223,
+      "gain": {
+        "n": 49,
+        "mean": 0.114349,
+        "ci_lo": 0.096009,
+        "ci_hi": 0.132689,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    },
+    "always|15": {
+      "kept_quiet": 0.8162,
+      "kept_baseline": 0.5541,
+      "kept_per_pass": 0.6037,
+      "gain": {
+        "n": 49,
+        "mean": 0.049647,
+        "ci_lo": 0.041757,
+        "ci_hi": 0.057536,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    },
+    "alarm|0": {
+      "kept_quiet": 0.9505,
+      "kept_baseline": 0.6496,
+      "kept_per_pass": 0.7639,
+      "gain": {
+        "n": 49,
+        "mean": 0.114349,
+        "ci_lo": 0.096009,
+        "ci_hi": 0.132689,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    },
+    "alarm|15": {
+      "kept_quiet": 0.8884,
+      "kept_baseline": 0.6045,
+      "kept_per_pass": 0.6541,
+      "gain": {
+        "n": 49,
+        "mean": 0.049647,
+        "ci_lo": 0.041757,
+        "ci_hi": 0.057536,
+        "wilcoxon_p": 0.0
+      },
+      "storms_worse": 0,
+      "better": true,
+      "useful": true
+    }
+  },
+  "failed_storms_no_marks": {
+    "S": {
+      "10": {
+        "map": {
+          "danger_h": 170.3,
+          "allowed_s": 54288.0,
+          "share": 0.088544,
+          "storms_with_1h": 3,
+          "worst_share": 0.10491,
+          "storms_above_5_percent": [
+            "20031031",
+            "20040911",
+            "20050114"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 170.3,
+          "allowed_s": 208.0,
+          "share": 0.000339,
+          "storms_with_1h": 3,
+          "worst_share": 0.00061,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 148.0,
+          "allowed_s": 48.0,
+          "share": 9e-05,
+          "storms_with_1h": 3,
+          "worst_share": 0.00025,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "20": {
+        "map": {
+          "danger_h": 148.3,
+          "allowed_s": 47408.0,
+          "share": 0.088774,
+          "storms_with_1h": 3,
+          "worst_share": 0.11839,
+          "storms_above_5_percent": [
+            "20031031",
+            "20040911",
+            "20050114"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 148.3,
+          "allowed_s": 48.0,
+          "share": 9e-05,
+          "storms_with_1h": 3,
+          "worst_share": 0.00027,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 131.0,
+          "allowed_s": 0.0,
+          "share": 0.0,
+          "storms_with_1h": 3,
+          "worst_share": 0.0,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "40": {
+        "map": {
+          "danger_h": 123.7,
+          "allowed_s": 33872.0,
+          "share": 0.076033,
+          "storms_with_1h": 3,
+          "worst_share": 0.1024,
+          "storms_above_5_percent": [
+            "20031031",
+            "20040911",
+            "20050114"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 123.7,
+          "allowed_s": 16.0,
+          "share": 3.6e-05,
+          "storms_with_1h": 3,
+          "worst_share": 0.00011,
+          "storms_above_5_percent": [],
+          "within": true
+        },
+        "at_most_a_tenth": true,
+        "wider_no_electrons": {
+          "danger_h": 112.7,
+          "allowed_s": 0.0,
+          "share": 0.0,
+          "storms_with_1h": 3,
+          "worst_share": 0.0,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      }
+    },
+    "D": {
+      "10": {
+        "conventional_s": 34272.0,
+        "per_pass_map_s": 70064.0,
+        "per_pass_always_s": 1040.0,
+        "per_pass_alarm_s": 34448.0,
+        "added_s": {
+          "map": 35792.0,
+          "always": -33232.0,
+          "alarm": 176.0
+        },
+        "at_most_a_tenth": true
+      },
+      "20": {
+        "conventional_s": 32320.0,
+        "per_pass_map_s": 60032.0,
+        "per_pass_always_s": 176.0,
+        "per_pass_alarm_s": 32368.0,
+        "added_s": {
+          "map": 27712.0,
+          "always": -32144.0,
+          "alarm": 48.0
+        },
+        "at_most_a_tenth": true
+      },
+      "40": {
+        "conventional_s": 24928.0,
+        "per_pass_map_s": 42976.0,
+        "per_pass_always_s": 16.0,
+        "per_pass_alarm_s": 24944.0,
+        "added_s": {
+          "map": 18048.0,
+          "always": -24912.0,
+          "alarm": 16.0
+        },
+        "at_most_a_tenth": true
+      }
+    }
+  }
+}

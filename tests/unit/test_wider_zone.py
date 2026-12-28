@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -67,3 +68,27 @@ def test_the_alarm_zone_is_compared_with_the_map_baseline() -> None:
     res = wz.gains(rows)
     assert res["marks"] == {"G": "failed", "H": "met"}
     assert res["science"]["alarm|0"]["gain"]["mean"] == 0.061
+
+
+def test_the_recorded_runs_decide_the_marks() -> None:
+    meta = json.loads((wz.ps.ROOT / "docs/results/wider_zone_meta.json").read_text())
+    sat = wz.rt._table("wider_zone_polar.csv")
+    tested, science = (wz.safety([r for r in sat if r["set"] == "test"]),
+                       wz.gains(wz.rt._table("wider_zone.csv")))  # fmt: skip
+    marks = tested.pop("marks") | science.pop("marks")
+    assert marks == meta["marks"] == dict.fromkeys("SDGH", "met")
+    assert not meta["git_dirty"]
+    assert json.loads(json.dumps(tested)) == meta["test_storms"]
+    assert json.loads(json.dumps(science["science"])) == meta["science"]
+    assert [v["added_s"]["alarm"] for v in tested["D"].values()] == [0.0, 0.0, 0.0]
+
+
+def test_the_recorded_choice_is_the_smallest_that_leaves_nothing() -> None:
+    rows: list[dict[str, Any]] = [
+        {**r, "allowed_s": float(r["allowed_s"]), "open_s": float(r["open_s"]),
+         "limit_pfu": float(r["limit_pfu"])}
+        for r in wz.rt._table("wider_zone_candidates.csv")]  # fmt: skip
+    zones = {k: v["development_storms"] for k, v in wz.chosen(rows).items() if k != "map"}
+    clean = {k: sum(v["open_s"].values()) for k, v in zones.items()
+             if not any(v["allowed_s"].values())}  # fmt: skip
+    assert max(clean, key=lambda k: clean[k]) == f"{wz.OUTER}|{wz.MARGIN}"

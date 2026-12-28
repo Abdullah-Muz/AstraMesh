@@ -89,7 +89,7 @@ So the gap is mostly one of the belt map, not of the per-pass rule, but **per pa
 
 - **The gain stands, with less of it:** +0.118 instead of +0.133, and with a restart of 15 min +0.050 instead of +0.069.
 - **The rule is not shown to be safe near the South Atlantic at these limits.** A real system would need a wider closed zone there, or a live reading of the belt, whatever its storm protection.
-- **No repair is proposed here.** One tuned on these storms would prove nothing. It would have to be designed without them and tested on others.
+- **No repair is proposed here.** One tuned on these storms would prove nothing. It would have to be designed without them and tested on others. *(Added 2026-12-28:)* [`WIDER_ZONE.md`](WIDER_ZONE.md) sizes one on the other large storms and tests it on 58 smaller ones, where it holds (DL-212).
 
 ## Limits
 
