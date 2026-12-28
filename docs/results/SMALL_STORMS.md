@@ -86,7 +86,7 @@ Science days lost:
 - **They are not directly comparable with `YEARLY_STORM_COST.md`,** which sums full simulations. The replay gives the best assignment; full simulations came within 0.02 of it wherever this was checked.
 - **The full simulations say little here.** Five of the six storms drawn cost nothing, so only one tests a loss.
 - **That the smallest storms cost nothing depends on the mix of limits.** If all four spacecraft had a limit of 10 pfu, no other could take over.
-- The danger zone was checked at 50 pfu and more only, and the radiation belt over the South Atlantic is left out. One orbit, one seed, synthetic spacecraft and tasks.
+- The danger zone was checked at 50 pfu and more only, and the radiation belt over the South Atlantic is left out. [`LOW_LIMIT_BELT.md`](LOW_LIMIT_BELT.md) adds both for the 49 larger storms, not for these. One orbit, one seed, synthetic spacecraft and tasks.
 
 ## Reproduce
 

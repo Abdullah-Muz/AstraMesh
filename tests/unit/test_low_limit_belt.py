@@ -80,3 +80,37 @@ def test_mark_c_needs_all_three_conditions() -> None:
     for change in ({"utility": 870}, {"utility": 901}, {"observed_over_limit_s": 30.0},
                    {"belt_off_h": 2.1}):  # fmt: skip
         assert not st.compared([{**run, **change}], [k])[0]["as_expected"]
+
+
+def test_the_recorded_runs_decide_the_marks() -> None:
+    table, sat = (st.rt._table(f) for f in ("low_limit_belt.csv", "low_limit_belt_polar.csv"))
+    res = st.summarize(table, sat)
+    meta = json.loads((st.ps.ROOT / "docs/results/low_limit_belt_meta.json").read_text())
+    assert not meta["git_dirty"]
+    assert {k: meta[k] for k in res} == json.loads(json.dumps(res))
+    assert res["marks"] == {"W": True, "A": False, "E": True}
+    assert all(v["useful"] and v["storms_worse"] == 0 for v in res["science"].values())
+    failed = ["20031031", "20040911", "20050114"]
+    assert all(v["storms_above_5_percent"] == failed for v in res["near_the_belt"].values())
+    none = res["near_the_belt_no_electrons"]
+    assert all(v["storms_above_5_percent"] == ["20050114"] for v in none.values())
+    for m in res["met_near_the_belt"].values():
+        assert 1.26 < m["per_pass_s"] / m["conventional_s"] < 1.31
+
+
+def test_no_spacecraft_has_more_hazard_in_the_model() -> None:
+    at = {(r["storm"], r["belt"], r["warmup_s"], r["arm"]): json.loads(r["unprotected_hazard_s"])
+          for r in st.rt._table("low_limit_belt.csv")}  # fmt: skip
+    for (s, b, w, arm), hazard in at.items():
+        if arm == "per_pass":
+            assert all(v <= at[s, b, w, "baseline"][j] for j, v in hazard.items())
+
+
+def test_the_recorded_simulations_meet_mark_c() -> None:
+    table = st.rt._table("low_limit_belt.csv")
+    runs = st.rt._table("low_limit_belt_full.csv")
+    assert [(r["storm"], r["arm"]) for r in runs] == st.full_jobs()
+    raw: list[dict[str, Any]] = [dict(r) for r in runs]
+    assert all(r["as_expected"] for r in st.compared(raw, table))
+    assert max(float(r["gap"]) for r in runs) == 0.0053
+    assert not any(int(r["duplicates"]) for r in runs)

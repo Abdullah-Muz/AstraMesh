@@ -1,0 +1,330 @@
+{
+  "experiment": "The belt and the polar edge with lower limits (DL-209)",
+  "git_commit": "4133712924de77311ebd7ae7a9fbd6d0e9c41249",
+  "git_dirty": false,
+  "n_storms": 49,
+  "n_storms_measured": 44,
+  "marks": {
+    "W": true,
+    "A": false,
+    "E": true
+  },
+  "science": {
+    "none|0": {
+      "kept_quiet": 1.0,
+      "kept_baseline": 0.6833,
+      "kept_per_pass": 0.8167,
+      "gain": {
+        "n": 49,
+        "mean": 0.133377,
+        "ci_lo": 0.112352,
+        "ci_hi": 0.154401,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 0.0,
+      "better": true,
+      "useful": true
+    },
+    "none|5": {
+      "kept_quiet": 1.0,
+      "kept_baseline": 0.6825,
+      "kept_per_pass": 0.8093,
+      "gain": {
+        "n": 49,
+        "mean": 0.126751,
+        "ci_lo": 0.107163,
+        "ci_hi": 0.146339,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 0.0,
+      "better": true,
+      "useful": true
+    },
+    "none|15": {
+      "kept_quiet": 1.0,
+      "kept_baseline": 0.6802,
+      "kept_per_pass": 0.7488,
+      "gain": {
+        "n": 49,
+        "mean": 0.068606,
+        "ci_lo": 0.058222,
+        "ci_hi": 0.078989,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 0.0,
+      "better": true,
+      "useful": true
+    },
+    "map|0": {
+      "kept_quiet": 0.9505,
+      "kept_baseline": 0.6496,
+      "kept_per_pass": 0.7672,
+      "gain": {
+        "n": 49,
+        "mean": 0.117638,
+        "ci_lo": 0.099073,
+        "ci_hi": 0.136203,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 36.51,
+      "better": true,
+      "useful": true
+    },
+    "map|5": {
+      "kept_quiet": 0.917,
+      "kept_baseline": 0.6262,
+      "kept_per_pass": 0.7332,
+      "gain": {
+        "n": 49,
+        "mean": 0.107005,
+        "ci_lo": 0.090111,
+        "ci_hi": 0.123898,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 36.51,
+      "better": true,
+      "useful": true
+    },
+    "map|15": {
+      "kept_quiet": 0.8884,
+      "kept_baseline": 0.6045,
+      "kept_per_pass": 0.6542,
+      "gain": {
+        "n": 49,
+        "mean": 0.049718,
+        "ci_lo": 0.0418,
+        "ci_hi": 0.057637,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 36.51,
+      "better": true,
+      "useful": true
+    },
+    "map_x0.3|0": {
+      "kept_quiet": 0.9505,
+      "kept_baseline": 0.6496,
+      "kept_per_pass": 0.7672,
+      "gain": {
+        "n": 49,
+        "mean": 0.117638,
+        "ci_lo": 0.099073,
+        "ci_hi": 0.136203,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 23.67,
+      "better": true,
+      "useful": true
+    },
+    "map_x0.3|5": {
+      "kept_quiet": 0.9277,
+      "kept_baseline": 0.6335,
+      "kept_per_pass": 0.7412,
+      "gain": {
+        "n": 49,
+        "mean": 0.107651,
+        "ci_lo": 0.090715,
+        "ci_hi": 0.124587,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 23.67,
+      "better": true,
+      "useful": true
+    },
+    "map_x0.3|15": {
+      "kept_quiet": 0.8998,
+      "kept_baseline": 0.6123,
+      "kept_per_pass": 0.6621,
+      "gain": {
+        "n": 49,
+        "mean": 0.04979,
+        "ci_lo": 0.041851,
+        "ci_hi": 0.057729,
+        "wilcoxon_p": 0.0
+      },
+      "storms_better": 49,
+      "storms_worse": 0,
+      "belt_closed_h_per_storm": 23.67,
+      "better": true,
+      "useful": true
+    }
+  },
+  "near_the_belt": {
+    "10": {
+      "danger_h": 2254.2,
+      "allowed_s": 83968.0,
+      "share": 0.01035,
+      "storms_with_1h": 44,
+      "worst_storm": "20031031",
+      "worst_share": 0.10491,
+      "storms_above_5_percent": [
+        "20031031",
+        "20040911",
+        "20050114"
+      ],
+      "passed": false
+    },
+    "20": {
+      "danger_h": 1988.5,
+      "allowed_s": 66128.0,
+      "share": 0.00924,
+      "storms_with_1h": 44,
+      "worst_storm": "20031031",
+      "worst_share": 0.11839,
+      "storms_above_5_percent": [
+        "20031031",
+        "20040911",
+        "20050114"
+      ],
+      "passed": false
+    },
+    "40": {
+      "danger_h": 1716.4,
+      "allowed_s": 50512.0,
+      "share": 0.00817,
+      "storms_with_1h": 44,
+      "worst_storm": "20031031",
+      "worst_share": 0.1024,
+      "storms_above_5_percent": [
+        "20031031",
+        "20040911",
+        "20050114"
+      ],
+      "passed": false
+    }
+  },
+  "elsewhere": {
+    "10": {
+      "danger_h": 2149.9,
+      "allowed_s": 704.0,
+      "share": 9e-05,
+      "storms_with_1h": 42,
+      "worst_storm": "20050114",
+      "worst_share": 0.00094,
+      "storms_above_5_percent": [],
+      "passed": true
+    },
+    "20": {
+      "danger_h": 1672.5,
+      "allowed_s": 352.0,
+      "share": 6e-05,
+      "storms_with_1h": 36,
+      "worst_storm": "20050114",
+      "worst_share": 0.0004,
+      "storms_above_5_percent": [],
+      "passed": true
+    },
+    "40": {
+      "danger_h": 1273.2,
+      "allowed_s": 224.0,
+      "share": 5e-05,
+      "storms_with_1h": 33,
+      "worst_storm": "20031024",
+      "worst_share": 0.00028,
+      "storms_above_5_percent": [],
+      "passed": true
+    }
+  },
+  "near_the_belt_no_electrons": {
+    "10": {
+      "danger_h": 2170.0,
+      "allowed_s": 32720.0,
+      "share": 0.00419,
+      "storms_with_1h": 44,
+      "worst_storm": "20050114",
+      "worst_share": 0.07783,
+      "storms_above_5_percent": [
+        "20050114"
+      ],
+      "passed": false
+    },
+    "20": {
+      "danger_h": 1931.8,
+      "allowed_s": 24768.0,
+      "share": 0.00356,
+      "storms_with_1h": 44,
+      "worst_storm": "20050114",
+      "worst_share": 0.0685,
+      "storms_above_5_percent": [
+        "20050114"
+      ],
+      "passed": false
+    },
+    "40": {
+      "danger_h": 1681.9,
+      "allowed_s": 21600.0,
+      "share": 0.00357,
+      "storms_with_1h": 44,
+      "worst_storm": "20050114",
+      "worst_share": 0.05337,
+      "storms_above_5_percent": [
+        "20050114"
+      ],
+      "passed": false
+    }
+  },
+  "elsewhere_with_electrons": {
+    "10": {
+      "danger_h": 2803.9,
+      "allowed_s": 1888.0,
+      "share": 0.00019,
+      "storms_with_1h": 44,
+      "worst_storm": "20040911",
+      "worst_share": 0.00321,
+      "storms_above_5_percent": [],
+      "passed": true
+    },
+    "20": {
+      "danger_h": 2094.2,
+      "allowed_s": 656.0,
+      "share": 9e-05,
+      "storms_with_1h": 42,
+      "worst_storm": "20041105",
+      "worst_share": 0.00059,
+      "storms_above_5_percent": [],
+      "passed": true
+    },
+    "40": {
+      "danger_h": 1511.8,
+      "allowed_s": 256.0,
+      "share": 5e-05,
+      "storms_with_1h": 38,
+      "worst_storm": "20031024",
+      "worst_share": 0.00027,
+      "storms_above_5_percent": [],
+      "passed": true
+    }
+  },
+  "met_near_the_belt": {
+    "10": {
+      "danger_s": 8106880.0,
+      "conventional_s": 158944.0,
+      "per_pass_s": 207232.0
+    },
+    "20": {
+      "danger_s": 7151120.0,
+      "conventional_s": 125216.0,
+      "per_pass_s": 160176.0
+    },
+    "40": {
+      "danger_s": 6172496.0,
+      "conventional_s": 89344.0,
+      "per_pass_s": 113264.0
+    }
+  }
+}

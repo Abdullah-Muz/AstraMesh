@@ -60,7 +60,7 @@ So the counts are not a leak of storm protons into the open region. **They are s
 
 ## Limits
 
-- **The map does not change with storms.** That is what mark A shows. A real system would need a second zone, or a live electron reading, for the days after a large storm.
+- **The map does not change with storms.** That is what mark A shows. A real system would need a second zone, or a live electron reading, for the days after a large storm. *(Added 2026-12-27:)* at limits of 10 to 40 pfu the mark fails on the same three storms, and in two of them the trapped radiation was there before the storm ([`LOW_LIMIT_BELT.md`](LOW_LIMIT_BELT.md), DL-210).
 - **Heights.** The safety check is at 807 – 870 km. SAMPEX supports the map at 525 km on 16 quieter days, not in storms.
 - **Flux, not dose.** Belt protons are more energetic than storm protons and harder to shield, so the same limit in pfu may be too lenient for them.
 - **No planner runs in the study of 49 storms.** It runs in the ten full simulations below, on five of them.

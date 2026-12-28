@@ -1,0 +1,9 @@
+{
+  "experiment": "Full simulations with the belt and lower limits (DL-209)",
+  "git_commit": "4133712924de77311ebd7ae7a9fbd6d0e9c41249",
+  "git_dirty": false,
+  "n_runs": 10,
+  "marks": {
+    "C": true
+  }
+}
