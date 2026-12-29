@@ -59,6 +59,7 @@ EARTH_RATE_RAD_S = 7.2921159e-5
 TRAIL_S = 5000.0  # just under one orbit
 PAYLOAD_MODES = ("NOMINAL", "STORM_WATCH")
 PALETTE_FRAMES = 12
+DITHER = 10.0  # width of the pattern that hides colour steps, of 255
 SAMPLES = (0.04, 0.42, 0.62, 1.0)  # positions in the clip shown by --still
 
 Colour = tuple[int, int, int]
@@ -150,16 +151,122 @@ def sun_direction(when: dt.datetime, t_s: float) -> Array:
     return np.array([math.cos(dec) * math.cos(lon), math.cos(dec) * math.sin(lon), math.sin(dec)])
 
 
-def _view(position: Callable[[float], Array]) -> tuple[Array, Array, Array]:
-    """Right, up and towards-the-viewer axes: 34 deg off the orbit normal, 30 deg north."""
+def view(position: Callable[[float], Array], off_deg: float = 34.0, north_deg: float = 30.0
+         ) -> tuple[Array, Array, Array]:  # fmt: skip
+    """Right, up and towards-the-viewer axes: ``off_deg`` east of the orbit normal, ``north_deg``
+    north of the equator."""
     n = np.cross(position(START_S), position(START_S + 720.0))
-    az = math.atan2(n[1], n[0]) + math.radians(34.0)
-    el = math.radians(30.0)
+    az = math.atan2(n[1], n[0]) + math.radians(off_deg)
+    el = math.radians(north_deg)
     towards = np.array(
         [math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)], dtype=float
     )
     right = np.array([-math.sin(az), math.cos(az), 0.0], dtype=float)
     return right, np.cross(towards, right), towards
+
+
+class Globe:
+    """The Earth with its access region on a picture of ``shape`` (rows, columns) pixels.
+
+    ``ring_deg``: also draw a thin line where the invariant latitude is that far below the cutoff.
+    """
+
+    def __init__(self, trace: dict[str, Any], axes: tuple[Array, Array, Array], radius: float,
+                 centre: tuple[float, float], shape: tuple[int, int],
+                 ring_deg: float | None = None) -> None:  # fmt: skip
+        self.frames = trace["frames"]
+        self.epoch = dt.datetime.fromisoformat(trace["epoch_utc"])
+        self.right, self.up, self.towards = axes
+        self.radius, (self.cx, self.cy) = radius, centre
+        self.ring_deg = ring_deg
+        # Latitude and inertial longitude of every pixel on the visible hemisphere
+        yy, xx = np.mgrid[0 : shape[0], 0 : shape[1]]
+        a, b = (xx - self.cx) / radius, (self.cy - yy) / radius
+        self.rho = np.sqrt(a * a + b * b)
+        self.disc = self.rho <= 1.0
+        depth = np.sqrt(1.0 - self.rho[self.disc] ** 2)
+        self.v = (a[self.disc][:, None] * self.right + b[self.disc][:, None] * self.up
+                  + depth[:, None] * self.towards)  # fmt: skip
+        self.lat = np.degrees(np.arcsin(np.clip(self.v[:, 2], -1.0, 1.0)))
+        self.lon0 = np.degrees(np.arctan2(self.v[:, 1], self.v[:, 0]))
+        self.rim = ((1.0 - depth) ** 3)[:, None] * 0.55
+        self.mask = land_mask()
+        self.per_deg = self.mask.shape[0] // 180
+        self.row = np.clip(((self.lat + 90.0) * self.per_deg).astype(int), 0,
+                           self.mask.shape[0] - 1)  # fmt: skip
+        self.parallels = np.abs((self.lat + 15.0) % 30.0 - 15.0) < 0.35
+        grid = trace["invariant_grid"]
+        self.g = np.asarray(grid["invariant_lat_deg"], dtype=float)
+        self.d_lon = grid["lon_deg"][1] - grid["lon_deg"][0]
+        fi = (self.lat + 90.0) / (grid["lat_deg"][1] - grid["lat_deg"][0])
+        self.i = np.clip(fi.astype(int), 0, self.g.shape[0] - 2)
+        self.ui = fi - self.i
+
+    def project(self, v: Array) -> Point:
+        return (float(self.cx + self.radius * (v @ self.right)),
+                float(self.cy - self.radius * (v @ self.up)), float(v @ self.towards))  # fmt: skip
+
+    def visible(self, p: Point) -> bool:
+        return p[2] > 0 or (p[0] - self.cx) ** 2 + (p[1] - self.cy) ** 2 > self.radius**2
+
+    def invariant_lat(self, lon: Array) -> Array:
+        g, i, ui = self.g, self.i, self.ui
+        fj = ((lon + 180.0) % 360.0) / self.d_lon
+        j = np.clip(fj.astype(int), 0, g.shape[1] - 2)
+        uj = fj - j
+        south = (1 - uj) * g[i, j] + uj * g[i, j + 1]
+        north = (1 - uj) * g[i + 1, j] + uj * g[i + 1, j + 1]
+        out: Array = (1 - ui) * south + ui * north
+        return out
+
+    def air(self, pixels: Array) -> Array:
+        """``pixels`` with the glow of the atmosphere around the disc."""
+        glow = np.where(self.rho > 1.0, np.exp(-(self.rho - 1.0) / 0.035), 0.0)[..., None] * 0.6
+        out: Array = pixels * (1 - glow) + np.array(RIM, dtype=float) * glow
+        return out
+
+    def paint(self, pixels: Array, k: int, x: float) -> None:
+        """Draw the globe of trace frame ``k`` at time ``x`` into ``pixels``."""
+        lat, mask = self.lat, self.mask
+        lon = self.lon0 - math.degrees(EARTH_RATE_RAD_S * x)
+        col = (((lon + 180.0) % 360.0) * self.per_deg).astype(int) % mask.shape[1]
+        land = mask[self.row, col][:, None]
+        colour = np.array(SEA, dtype=float) * (1 - land) + np.array(GROUND, dtype=float) * land
+        meridians = np.abs((lon + 15.0) % 30.0 - 15.0) * np.cos(np.radians(lat)) < 0.35
+        lines = self.parallels | (meridians & (np.abs(lat) < 88.0))
+        colour[lines] = colour[lines] * 0.88 + 16.0
+        sun = self.v @ sun_direction(self.epoch + dt.timedelta(seconds=float(x)), x)
+        light = 0.50 + 0.75 * np.clip(sun * 2.5 + 0.35, 0.0, 1.0)
+        colour *= light[:, None]
+        beyond = self.invariant_lat(lon) - self.frames["cutoff_deg"][k]
+        hue, opacity = cap_style(self.frames["flux_pfu"][k])
+        edge = np.exp(-(((beyond - 0.8) / 0.9) ** 2)) * 0.35
+        alpha = np.clip(np.clip(beyond / 1.5 + 0.5, 0, 1) * opacity + edge * opacity, 0, 0.95)
+        colour = colour * (1 - alpha[:, None]) + hue * alpha[:, None]
+        if self.ring_deg is not None:
+            line = np.exp(-(((beyond + self.ring_deg) / 0.45) ** 2))[:, None] * 0.75
+            colour = colour * (1 - line) + 235.0 * line
+        colour = colour * (1 - self.rim) + np.array(RIM, dtype=float) * self.rim
+        pixels[self.disc] = colour
+
+
+def spacecraft(dr: ImageDraw.ImageDraw, p: Point, ahead: Point, colour: Colour, z: int
+               ) -> None:  # fmt: skip
+    """A body and two solar panels, the panels across the track."""
+    ux, uy = ahead[0] - p[0], ahead[1] - p[1]
+    length = math.hypot(ux, uy) or 1.0
+    ux, uy = ux / length, uy / length
+
+    def quad(along: float, across: float, half_a: float, half_c: float) -> list[Any]:
+        c = (p[0] + (along * ux - across * uy) * z, p[1] + (along * uy + across * ux) * z)
+        return [(c[0] + (s * half_a * ux - q * half_c * uy) * z,
+                 c[1] + (s * half_a * uy + q * half_c * ux) * z)
+                for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]  # fmt: skip
+
+    for side in (-1, 1):
+        dr.polygon(quad(0, side * 9.5, 3.6, 5.4), fill=colour)
+    dr.line([*quad(0, 0, 0, 4)[1:3]], fill=WHITE, width=z)
+    dr.polygon(quad(0, 0, 4.2, 3.6), fill=WHITE)
 
 
 def build(trace: dict[str, Any], scale: int = 1, ss: int = 2) -> Callable[[float], Image.Image]:
@@ -175,8 +282,9 @@ def build(trace: dict[str, Any], scale: int = 1, ss: int = 2) -> Callable[[float
     lag_s = EXAGGERATION * SPACING_KM / speed_km_s  # drawn delay between neighbours
     epoch = dt.datetime.fromisoformat(trace["epoch_utc"])
     position = track(trace)
-    right, up, towards = _view(position)
-    radius, cx, cy = EARTH_PX * z, CENTRE_PX[0] * z, CENTRE_PX[1] * z
+    earth = Globe(trace, view(position), EARTH_PX * z, (CENTRE_PX[0] * z, CENTRE_PX[1] * z),
+                  (HEIGHT * z, WIDTH * z))  # fmt: skip
+    project, visible = earth.project, earth.visible
     fonts: dict[tuple[float, bool], ImageFont.FreeTypeFont] = {}
 
     def font(size: float, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -186,91 +294,18 @@ def build(trace: dict[str, Any], scale: int = 1, ss: int = 2) -> Callable[[float
             fonts[size, bold] = ImageFont.truetype(str(path), round(size * z))
         return fonts[size, bold]
 
-    def project(v: Array) -> Point:
-        return (float(cx + radius * (v @ right)), float(cy - radius * (v @ up)),
-                float(v @ towards))  # fmt: skip
-
-    def visible(p: Point) -> bool:
-        return p[2] > 0 or (p[0] - cx) ** 2 + (p[1] - cy) ** 2 > radius**2
-
-    # Latitude and inertial longitude of every pixel on the visible hemisphere
-    yy, xx = np.mgrid[0 : HEIGHT * z, 0 : WIDTH * z]
-    a, b = (xx - cx) / radius, (cy - yy) / radius
-    rho = np.sqrt(a * a + b * b)
-    disc = rho <= 1.0
-    depth = np.sqrt(1.0 - rho[disc] ** 2)
-    v = a[disc][:, None] * right + b[disc][:, None] * up + depth[:, None] * towards
-    lat = np.degrees(np.arcsin(np.clip(v[:, 2], -1.0, 1.0)))
-    lon0 = np.degrees(np.arctan2(v[:, 1], v[:, 0]))
-    rim = ((1.0 - depth) ** 3)[:, None] * 0.55
-    mask = land_mask()
-    per_deg = mask.shape[0] // 180
-    row = np.clip(((lat + 90.0) * per_deg).astype(int), 0, mask.shape[0] - 1)
-    parallels = np.abs((lat + 15.0) % 30.0 - 15.0) < 0.35
-
-    grid = trace["invariant_grid"]
-    g = np.asarray(grid["invariant_lat_deg"], dtype=float)
-    d_lat = grid["lat_deg"][1] - grid["lat_deg"][0]
-    d_lon = grid["lon_deg"][1] - grid["lon_deg"][0]
-    fi = (lat + 90.0) / d_lat
-    i = np.clip(fi.astype(int), 0, g.shape[0] - 2)
-    ui = fi - i
-
-    def invariant_lat(lon: Array) -> Array:
-        fj = ((lon + 180.0) % 360.0) / d_lon
-        j = np.clip(fj.astype(int), 0, g.shape[1] - 2)
-        uj = fj - j
-        south = (1 - uj) * g[i, j] + uj * g[i, j + 1]
-        north = (1 - uj) * g[i + 1, j] + uj * g[i + 1, j + 1]
-        out: Array = (1 - ui) * south + ui * north
-        return out
-
     background = np.zeros((HEIGHT * z, WIDTH * z, 3), dtype=float)
     background[:] = SPACE
     rng = np.random.default_rng(3)  # decorative stars
     for x, y, grey in zip(rng.integers(4, 420, 110), rng.integers(4, 404, 110),
                           rng.integers(45, 150, 110), strict=True):  # fmt: skip
         background[y * z : (y + 1) * z - z // 3, x * z : (x + 1) * z - z // 3] = grey
-    air = np.where(rho > 1.0, np.exp(-(rho - 1.0) / 0.035), 0.0)[..., None] * 0.6
-    background = background * (1 - air) + np.array(RIM, dtype=float) * air
+    background = earth.air(background)
 
     def globe(k: int, x: float) -> Image.Image:
-        lon = lon0 - math.degrees(EARTH_RATE_RAD_S * x)
-        col = (((lon + 180.0) % 360.0) * per_deg).astype(int) % mask.shape[1]
-        land = mask[row, col][:, None]
-        colour = np.array(SEA, dtype=float) * (1 - land) + np.array(GROUND, dtype=float) * land
-        meridians = np.abs((lon + 15.0) % 30.0 - 15.0) * np.cos(np.radians(lat)) < 0.35
-        lines = parallels | (meridians & (np.abs(lat) < 88.0))
-        colour[lines] = colour[lines] * 0.88 + 16.0
-        sun = v @ sun_direction(epoch + dt.timedelta(seconds=float(x)), x)
-        light = 0.50 + 0.75 * np.clip(sun * 2.5 + 0.35, 0.0, 1.0)
-        colour *= light[:, None]
-        beyond = invariant_lat(lon) - fr["cutoff_deg"][k]
-        hue, opacity = cap_style(fr["flux_pfu"][k])
-        edge = np.exp(-(((beyond - 0.8) / 0.9) ** 2)) * 0.35
-        alpha = np.clip(np.clip(beyond / 1.5 + 0.5, 0, 1) * opacity + edge * opacity, 0, 0.95)
-        colour = colour * (1 - alpha[:, None]) + hue * alpha[:, None]
-        colour = colour * (1 - rim) + np.array(RIM, dtype=float) * rim
         pixels = background.copy()
-        pixels[disc] = colour
+        earth.paint(pixels, k, x)
         return Image.fromarray(np.clip(pixels, 0, 255).astype(np.uint8))
-
-    def spacecraft(dr: ImageDraw.ImageDraw, p: Point, ahead: Point, colour: Colour) -> None:
-        """A body and two solar panels, the panels across the track."""
-        ux, uy = ahead[0] - p[0], ahead[1] - p[1]
-        length = math.hypot(ux, uy) or 1.0
-        ux, uy = ux / length, uy / length
-
-        def quad(along: float, across: float, half_a: float, half_c: float) -> list[Any]:
-            c = (p[0] + (along * ux - across * uy) * z, p[1] + (along * uy + across * ux) * z)
-            return [(c[0] + (s * half_a * ux - q * half_c * uy) * z,
-                     c[1] + (s * half_a * uy + q * half_c * ux) * z)
-                    for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]  # fmt: skip
-
-        for side in (-1, 1):
-            dr.polygon(quad(0, side * 9.5, 3.6, 5.4), fill=colour)
-        dr.line([*quad(0, 0, 0, 4)[1:3]], fill=WHITE, width=z)
-        dr.polygon(quad(0, 0, 4.2, 3.6), fill=WHITE)
 
     def time_x(x: float) -> float:
         return (CHART_X[0] + (CHART_X[1] - CHART_X[0]) * (x - START_S) / (STOP_S - START_S)) * z
@@ -344,7 +379,7 @@ def build(trace: dict[str, Any], scale: int = 1, ss: int = 2) -> Callable[[float
         dr = ImageDraw.Draw(im)
         for p, ahead, colour in reversed(craft):
             if visible(p):
-                spacecraft(dr, p, ahead, colour)
+                spacecraft(dr, p, ahead, colour, z)
             else:  # behind Earth
                 r = 3 * z
                 dim = tuple(round(0.6 * c) for c in colour)
@@ -412,14 +447,13 @@ def still(trace: dict[str, Any], out: Path | None = None) -> Image.Image:
     return sheet
 
 
-def _palette(draw: Callable[[float], Image.Image]) -> Image.Image:
+def palette(draw: Callable[[float], Image.Image], times: Array) -> Image.Image:
     """One palette for the whole clip, so that colours do not flicker between frames.
 
     Each colour of the sampled frames counts by the square root of its area: the dark
     background would otherwise take the entries that the shading of the globe needs.
     """
     solid = [*MODE_COLOURS.values(), WHITE, TEXT, MUTED, PANEL, GRID, SPACE]
-    times = frame_times()
     picks = np.unique(np.linspace(0, len(times) - 1, PALETTE_FRAMES).astype(int))
     pixels = np.concatenate([np.asarray(draw(float(times[q]))).reshape(-1, 3) for q in picks])
     colours, counts = np.unique(pixels // 3, axis=0, return_counts=True)
@@ -433,24 +467,36 @@ def _palette(draw: Callable[[float], Image.Image]) -> Image.Image:
     return pal
 
 
-def render(trace: dict[str, Any], out: Path) -> int:
-    """Write the GIF; returns the number of frames."""
-    draw = build(trace)
-    pal = _palette(draw)
-    frames = [draw(float(x)).quantize(palette=pal, dither=Image.Dither.NONE)
-              for x in frame_times()]  # fmt: skip
+def to_palette(im: Image.Image, pal: Image.Image) -> Image.Image:
+    """``im`` in the colours of ``pal``. A fixed fine pattern hides the steps in the shading of the
+    globe; it stays in place from frame to frame, so it does not flicker and compresses well."""
+    a = np.asarray(im, dtype=np.int16)
+    shaded = (np.abs(a - np.array(SPACE)).max(axis=2) > 6)[..., None]
+    pattern = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 15.0 - 0.5
+    tiled = np.tile(pattern, (a.shape[0] // 4 + 1, a.shape[1] // 4 + 1))[: a.shape[0], : a.shape[1]]
+    b = np.clip(a + shaded * np.round(DITHER * tiled)[..., None], 0, 255).astype(np.uint8)
+    return Image.fromarray(b).quantize(palette=pal, dither=Image.Dither.NONE)
+
+
+def write_gif(draw: Callable[[float], Image.Image], times: Array, out: Path, hold_ms: int) -> int:
+    """One frame per time, the last shown for ``hold_ms``; returns the number of frames."""
+    pal = palette(draw, times)
+    frames = [to_palette(draw(float(x)), pal) for x in times]
     out.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(out, save_all=True, append_images=frames[1:], loop=0, optimize=True, disposal=1,
-                   duration=[FRAME_MS] * (len(frames) - 1) + [HOLD_MS])  # fmt: skip
+                   duration=[FRAME_MS] * (len(frames) - 1) + [hold_ms])  # fmt: skip
     return len(frames)
 
 
-def render_mp4(trace: dict[str, Any], out: Path) -> int:
-    """Write an H.264 video at twice the size, for sites that do not play a GIF."""
+def render(trace: dict[str, Any], out: Path) -> int:
+    """Write the GIF; returns the number of frames."""
+    return write_gif(build(trace), frame_times(), out, HOLD_MS)
+
+
+def write_mp4(draw: Callable[[float], Image.Image], times: Array, out: Path, hold_ms: int) -> int:
+    """An H.264 video of pictures twice the size of the GIF, for sites that do not play one."""
     import imageio_ffmpeg
 
-    draw = build(trace, scale=2, ss=2)
-    times = frame_times()
     out.parent.mkdir(parents=True, exist_ok=True)
     fps = 1000 / FRAME_MS
     writer = imageio_ffmpeg.write_frames(
@@ -463,11 +509,15 @@ def render_mp4(trace: dict[str, Any], out: Path) -> int:
     for x in times:
         data = draw(float(x)).tobytes()
         writer.send(data)
-    hold = round(HOLD_MS / FRAME_MS)
+    hold = round(hold_ms / FRAME_MS)
     for _ in range(hold):
         writer.send(data)
     writer.close()
     return len(times) + hold
+
+
+def render_mp4(trace: dict[str, Any], out: Path) -> int:
+    return write_mp4(build(trace, scale=2, ss=2), frame_times(), out, HOLD_MS)
 
 
 def main() -> None:

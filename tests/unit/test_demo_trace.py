@@ -176,3 +176,59 @@ def test_committed_trace_matches_the_recorded_run(name: str) -> None:
     assert set(trace["frames"]) == keys
     n = len(trace["frames"]["t_s"])
     assert all(len(trace["frames"][k]) in (n, len(trace["spacecraft"])) for k in keys)
+
+
+def _two_mod() -> ModuleType:
+    return _load("scripts/figures/make_protection_globe.py", "make_protection_globe")
+
+
+def test_two_protections_gif_draws_every_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    g = _two_mod()
+    trace = _synthetic() | {"altitude_km": 525.0}
+    t = trace["frames"]["t_s"]
+    clear = ["STORM_CLEAR" if m == "PROTECTIVE" else m for m in trace["frames"]["mode"][0]]
+    modes = {"quiet_utility": 100,
+             "arms": {"baseline": {"utility": 80, "mode": trace["frames"]["mode"]},
+                      "per_pass": {"utility": 90, "mode": [clear] * 4}}}  # fmt: skip
+    assert g.allowed(modes, "per_pass").count(True) > g.allowed(modes, "baseline").count(True)
+    monkeypatch.setattr(g, "START_S", t[0])
+    monkeypatch.setattr(g, "STOP_S", t[-1])
+    monkeypatch.setattr(g, "TRAIL_S", 200.0)
+    out = tmp_path / "two.gif"
+    assert g.mg.write_gif(g.build(trace, modes), np.asarray(t), out, 500) == len(t)
+    with Image.open(out) as im:
+        assert im.size == (g.mg.WIDTH, g.mg.HEIGHT)
+
+
+def test_the_spacecraft_is_never_behind_earth_in_the_two_protections_gif() -> None:
+    g = _two_mod()
+    trace = g.mg.load()
+    position = g.mg.track(trace)
+    earth = g.mg.Globe(trace, g.mg.view(position, g.OFF_DEG, g.NORTH_DEG), 50.0, (60.0, 60.0),
+                       (120, 120))  # fmt: skip
+    ratio = 1.0 + trace["altitude_km"] / g.mg.R_EARTH_KM
+    assert all(earth.visible(earth.project(position(float(x)) * ratio)) for x in g.frame_times())
+
+
+def test_committed_two_protections_gif_and_modes_match_the_recorded_runs() -> None:
+    g = _two_mod()
+    if not g.MODES.exists():
+        pytest.skip("modes not recorded yet (DL-217 order: code, then the recorded modes)")
+    m = _load("scripts/experiments/protection_trace.py", "protection_trace")
+    modes = json.loads(g.MODES.read_text())
+    assert modes["git_dirty"] is False
+    trace = g.mg.load()
+    for arm, run in modes["arms"].items():
+        want = m.recorded(arm)
+        assert (run["config_hash"], str(run["utility"])) == (want["config_hash"], want["utility"])
+        assert {len(x) for x in run["mode"]} == {len(trace["frames"]["t_s"])}
+    assert modes["arms"]["baseline"]["mode"] == trace["frames"]["mode"]
+    # The baseline never lets instruments run where per pass does not.
+    pairs = zip(g.allowed(modes, "baseline"), g.allowed(modes, "per_pass"), strict=True)
+    assert all(per_pass or not baseline for baseline, per_pass in pairs)
+    assert g.GIF.stat().st_size < 6_000_000
+    with Image.open(g.GIF) as im:
+        assert im.size == (g.mg.WIDTH, g.mg.HEIGHT)
+        assert getattr(im, "n_frames", 1) == len(g.frame_times())
