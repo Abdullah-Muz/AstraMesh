@@ -51,3 +51,23 @@ def test_each_mark_can_fail() -> None:
         rows[-1][key] = value
         got = wf.judged(rows)[1]
         assert "".join(k for k, ok in got.items() if not ok) == marks
+
+
+def test_the_recorded_runs_give_the_published_marks() -> None:
+    import json
+
+    from astramesh.core.config import parse_scenario
+
+    rows = wf.rt._table("wider_zone_full.csv")
+    meta = json.loads((wf.ps.ROOT / "docs/results/wider_zone_full_meta.json").read_text())
+    assert {(r["storm"], r["zone"], r["arm"]) for r in rows} == set(wf.jobs()[1:])
+    for r in rows:
+        cfg = parse_scenario(wf.config(r["storm"], r["zone"], r["arm"]))
+        assert cfg.config_hash() == r["config_hash"]
+    again, marks = wf.judged(rows)
+    assert marks == meta["marks"] == dict.fromkeys("ZTBP", True)
+    assert max(r["gap"] for r in again) < 0.0027
+    gains = {z: [r["gain"] for r in again if r["zone"] == z and r["gain"] != ""]
+             for z in ("always", "alarm")}  # fmt: skip
+    assert gains["always"] == gains["alarm"]
+    assert (min(gains["alarm"]), max(gains["alarm"])) == (0.07944, 0.19947)

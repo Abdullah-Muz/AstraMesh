@@ -1,6 +1,6 @@
 # A wider closed zone over the South Atlantic
 
-> **Status:** recorded 2026-12-28 from clean commit `ed3d08e` (`git_dirty: false`). Design and marks DL-211, outcome DL-212. **All four marks are met. On 58 storms that had no part in its design, a zone drawn from the magnetic field leaves 48 s of the danger measured near the belt open at 10 pfu, where the belt map alone leaves 46 896 s. Closed only during an alarm, it takes 0.003 of the gain of per-pass protection and costs nothing in quiet weeks.** Not yet run in the full simulator. Owner review pending.
+> **Status:** recorded 2026-12-28 from clean commit `ed3d08e` (`git_dirty: false`). Design and marks DL-211, outcome DL-212. **All four marks are met. On 58 storms that had no part in its design, a zone drawn from the magnetic field leaves 48 s of the danger measured near the belt open at 10 pfu, where the belt map alone leaves 46 896 s. Closed only during an alarm, it takes 0.003 of the gain of per-pass protection and costs nothing in quiet weeks.** Fifteen full simulations on five storms agree (DL-215, DL-216, commit `37c13a2`). Owner review pending.
 
 ## Question
 
@@ -62,11 +62,37 @@ Science kept, mean of the 49 large storms, as a share of a quiet week without th
 
 **Expected beforehand:** S, G and H met, D perhaps undecided, gains near 0.10 and 0.04 with `always`. D was decided, because the map adds more than 600 s at every limit, and the gains are a little larger.
 
+## Result: full simulations *(DL-215, DL-216)*
+
+The simulator now has the zone as an option, `environment.radiation_belt.wider_zone`, off by default. Four spacecraft planned with it on the five storms of the earlier full runs, with limits of 20 / 20 / 10 / 40 pfu and no warm-up. A run with the map alone first repeated its recorded hash and science. The marks were set before the runs:
+
+| Mark | Needed | Found | |
+|---|---|---|---|
+| Z | nothing observed in what is closed | 0 s in 15 runs | met |
+| T | closed time as in the replay | the same in 15 runs | met |
+| B | at most 0.02 below the best assignment | at most 0.0027 | met |
+| P | per pass above its baseline on each storm, both uses | by 0.079 to 0.199 | met |
+
+Science kept, as a share of a quiet week without the belt:
+
+| Week from | Baseline, map | Per pass, map | Per pass, `alarm` | Baseline, `always` | Per pass, `always` | Gain, either use |
+|---|---|---|---|---|---|---|
+| 4 Nov 1997 | 0.671 | 0.781 | 0.775 | 0.628 | 0.733 | +0.105 |
+| 14 Aug 2001 | 0.752 | 0.837 | 0.831 | 0.702 | 0.781 | +0.079 |
+| 24 Oct 2003 | 0.480 | 0.658 | 0.655 | 0.454 | 0.629 | +0.175 |
+| 21 Jan 2012 | 0.415 | 0.614 | 0.614 | 0.388 | 0.588 | +0.199 |
+| 3 Sep 2017 | 0.539 | 0.699 | 0.696 | 0.502 | 0.659 | +0.157 |
+
+8. **The spacecraft reach what the replay promised.** They are not told of the `alarm` zone and may plan tasks over it. The gap was expected to grow for that reason and did not.
+9. **`alarm` costs 0.003 on average** on these storms against per pass with the map alone, as in the replay, and at most 0.005.
+10. **The two gains are equal on every storm,** as finding 6 says.
+11. **Mark Z shows that the option works, not that the zone is safe.** The rule itself forbids work there. Only the satellites test the safety.
+
 ## What follows
 
 - **Per pass need not add exposure near the South Atlantic.** With `alarm` it added none on the test storms and kept its gain. This answers the failed marks of DL-191 and DL-210 for the exposure that per pass adds.
 - **Whether to close the zone always is another question,** about the belt and not about storms. An instrument that must not meet trapped radiation at these limits needs it under any storm protection, at the price above.
-- **The defaults stay as they are.** The simulator does not have this zone yet.
+- **The defaults stay as they are.** The zone is an option of the simulator, off by default.
 
 ## How the zone was chosen
 
@@ -87,7 +113,7 @@ The table is made by the published script with `--candidates`. It shows how the 
 - **Heights.** The satellites flew at 807 – 870 km, the formation at 525 km. The zone is drawn for each height from the field, but it is tested only at the first.
 - **Smaller storms.** The test storms peak below 100 pfu. On larger ones the zone was seen only on storms that helped to choose it.
 - **The zone is nearly bound to hold for trapped particles,** because they cannot be elsewhere for long. The test shows that little else is there.
-- **Replay, not simulation.** The science is that of the best assignment. No planner has run with this zone. One of 16 targets lies in the map's zone; another set would give another cost.
+- **Mostly replay.** The science of the 49 storms is that of the best assignment. Full simulations cover five of them, without a warm-up; the cost in quiet weeks comes from the replay alone. One of 16 targets lies in the map's zone; another set would give another cost.
 - Flux is not dose. One orbit, one seed, synthetic spacecraft and tasks.
 
 ## Reproduce
@@ -95,5 +121,6 @@ The table is made by the published script with `--candidates`. It shows how the 
     uv run python scripts/experiments/wider_zone.py --fetch                    # 3.5 GB from NOAA
     uv run python scripts/experiments/wider_zone.py --out <dir>                # about 2 h, 1 worker
     uv run python scripts/experiments/wider_zone.py --out <dir> --candidates   # about 30 min
+    uv run python scripts/experiments/wider_zone_full.py --out <dir>           # about 2.5 h or more, 1 worker
 
-Files: [`wider_zone.csv`](wider_zone.csv) (science), [`wider_zone_polar.csv`](wider_zone_polar.csv) (satellites), [`wider_zone_meta.json`](wider_zone_meta.json) (marks), [`wider_zone_candidates.csv`](wider_zone_candidates.csv), [`wider_zone_candidates_meta.json`](wider_zone_candidates_meta.json) (choice). `tests/unit/test_wider_zone.py` decides the marks again from the tables.
+Files: [`wider_zone.csv`](wider_zone.csv) (science), [`wider_zone_polar.csv`](wider_zone_polar.csv) (satellites), [`wider_zone_meta.json`](wider_zone_meta.json) (marks), [`wider_zone_candidates.csv`](wider_zone_candidates.csv), [`wider_zone_candidates_meta.json`](wider_zone_candidates_meta.json) (choice), [`wider_zone_full.csv`](wider_zone_full.csv), [`wider_zone_full_meta.json`](wider_zone_full_meta.json) (simulations). `tests/unit/test_wider_zone.py` and `tests/unit/test_wider_zone_full.py` decide the marks again from the tables.

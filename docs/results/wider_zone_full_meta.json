@@ -1,0 +1,12 @@
+{
+  "experiment": "Full simulations with the wider closed zone (DL-215)",
+  "git_commit": "37c13a2bd201883c5dc6225fb9ea840cddeea4c0",
+  "git_dirty": false,
+  "n_runs": 15,
+  "marks": {
+    "Z": true,
+    "T": true,
+    "B": true,
+    "P": true
+  }
+}

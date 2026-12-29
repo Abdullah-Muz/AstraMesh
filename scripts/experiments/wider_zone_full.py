@@ -25,6 +25,9 @@ B3 + timeout, limits of 20 / 20 / 10 / 40 pfu, no warm-up:
 *Expected:* all four are met. The gap to the best assignment was at most 0.005 with the map alone.
 With ``alarm`` it may be a little larger, because tasks planned over the zone are lost there.
 
+*Outcome (DL-216):* all four are met, and the gap with ``alarm`` is no larger.
+docs/results/WIDER_ZONE.md.
+
 *What this cannot show:* the zone's safety, which only the satellites test (DL-212).
 
     uv run python scripts/experiments/wider_zone_full.py --out <dir>

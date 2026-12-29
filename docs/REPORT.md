@@ -359,14 +359,15 @@ The 62 solar proton events of 1997 – 2017 that peak from 10 to below 100 pfu, 
 
 ### 5.24 A wider closed zone over the South Atlantic *(added 2026-12-28)*
 
-([`WIDER_ZONE.md`](results/WIDER_ZONE.md), DL-211 and DL-212)
+([`WIDER_ZONE.md`](results/WIDER_ZONE.md), DL-211, DL-212, DL-215 and DL-216)
 
 A zone drawn from where the magnetic field can hold trapped particles was sized on 41 large storms and tested on 58 smaller ones whose satellite files had not been read. All four marks fixed beforehand are met.
 
 - **It closes the gap of §5.23:** 48 s of 3 030 h of measured danger are left open at 10 pfu, against 46 896 s with the belt map alone.
 - **Closed only during alarms, it lets per pass add nothing** to the exposure of the conventional shutdown near the belt, and the gain stays at +0.114 [+0.096, +0.133], or +0.050 [+0.042, +0.058] with a 15-minute restart.
 - **That does not make either protection safe there.** The conventional shutdown works through 40 h of this danger. Closing the zone always removes most of it and costs 6 % of the science in quiet weeks, 7 % with a 15-minute restart.
-- **What limits this.** Satellites at 807 – 870 km, test storms below 100 pfu, and a replay: the simulator does not have this zone yet.
+- **Fifteen full simulations** on five storms come within 0.0027 of the best assignment, and per pass keeps 0.079 to 0.199 more than its baseline on each, with either use.
+- **What limits this.** Satellites at 807 – 870 km, test storms below 100 pfu, and full simulations on five storms only, without a warm-up. The cost in quiet weeks comes from the replay.
 
 ### 5.25 When per-pass shutdown is worth it *(added 2026-12-28)*
 
