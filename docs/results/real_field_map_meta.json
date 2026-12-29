@@ -1,0 +1,378 @@
+{
+  "git_commit": "574518c71f9427b0bd5b78d61b15946bf22ed768",
+  "git_dirty": false,
+  "rules": {
+    "today": [
+      "dipole",
+      5.0,
+      120
+    ],
+    "retuned": [
+      "dipole",
+      5.0,
+      90
+    ],
+    "new": [
+      "field",
+      5.0,
+      60
+    ]
+  },
+  "result": {
+    "sets": {
+      "large": {
+        "rules": {
+          "today": {
+            "10": {
+              "cleared": 0.467,
+              "danger_h": 960.7,
+              "open_s": 704.0,
+              "share": 0.0002035576322546321,
+              "storms_with_1h": 18,
+              "worst_storm": "20050114",
+              "worst_share": 0.0009316770186335404,
+              "with_electrons": {
+                "danger_h": 1195.7,
+                "open_s": 1536.0
+              }
+            },
+            "20": {
+              "cleared": 0.467,
+              "danger_h": 807.3,
+              "open_s": 368.0,
+              "share": 0.00012662548585648376,
+              "storms_with_1h": 17,
+              "worst_storm": "20050114",
+              "worst_share": 0.000391491582930967,
+              "with_electrons": {
+                "danger_h": 970.4,
+                "open_s": 800.0
+              }
+            },
+            "50": {
+              "cleared": 0.467,
+              "danger_h": 571.1,
+              "open_s": 192.0,
+              "share": 9.338666749677037e-05,
+              "storms_with_1h": 16,
+              "worst_storm": "20031024",
+              "worst_share": 0.00027948574622694243,
+              "with_electrons": {
+                "danger_h": 651.3,
+                "open_s": 384.0
+              }
+            },
+            "100": {
+              "cleared": 0.467,
+              "danger_h": 420.3,
+              "open_s": 144.0,
+              "share": 9.516256938937351e-05,
+              "storms_with_1h": 14,
+              "worst_storm": "20031024",
+              "worst_share": 0.00023887727679904448,
+              "with_electrons": {
+                "danger_h": 470.3,
+                "open_s": 192.0
+              }
+            },
+            "200": {
+              "cleared": 0.467,
+              "danger_h": 317.7,
+              "open_s": 128.0,
+              "share": 0.00011191785229641443,
+              "storms_with_1h": 13,
+              "worst_storm": "20031024",
+              "worst_share": 0.0002680605816914623,
+              "with_electrons": {
+                "danger_h": 347.8,
+                "open_s": 128.0
+              }
+            }
+          },
+          "retuned": {
+            "10": {
+              "cleared": 0.4896,
+              "danger_h": 960.7,
+              "open_s": 2560.0,
+              "share": 0.0007402095718350258,
+              "storms_with_1h": 18,
+              "worst_storm": "20050114",
+              "worst_share": 0.0031677018633540373,
+              "with_electrons": {
+                "danger_h": 1195.7,
+                "open_s": 6416.0
+              }
+            },
+            "20": {
+              "cleared": 0.4896,
+              "danger_h": 807.3,
+              "open_s": 1680.0,
+              "share": 0.0005780728702143824,
+              "storms_with_1h": 17,
+              "worst_storm": "20050114",
+              "worst_share": 0.0021532037061203183,
+              "with_electrons": {
+                "danger_h": 970.4,
+                "open_s": 3904.0
+              }
+            },
+            "50": {
+              "cleared": 0.4896,
+              "danger_h": 571.1,
+              "open_s": 800.0,
+              "share": 0.00038911111456987657,
+              "storms_with_1h": 16,
+              "worst_storm": "20050114",
+              "worst_share": 0.0008892481810832659,
+              "with_electrons": {
+                "danger_h": 651.3,
+                "open_s": 1760.0
+              }
+            },
+            "100": {
+              "cleared": 0.4896,
+              "danger_h": 420.3,
+              "open_s": 624.0,
+              "share": 0.0004123711340206186,
+              "storms_with_1h": 14,
+              "worst_storm": "20050114",
+              "worst_share": 0.0009475080538184574,
+              "with_electrons": {
+                "danger_h": 470.3,
+                "open_s": 784.0
+              }
+            },
+            "200": {
+              "cleared": 0.4896,
+              "danger_h": 317.7,
+              "open_s": 464.0,
+              "share": 0.0004057022145745023,
+              "storms_with_1h": 13,
+              "worst_storm": "20050114",
+              "worst_share": 0.0006838191298401573,
+              "with_electrons": {
+                "danger_h": 347.8,
+                "open_s": 480.0
+              }
+            }
+          },
+          "new": {
+            "10": {
+              "cleared": 0.5116,
+              "danger_h": 960.7,
+              "open_s": 3760.0,
+              "share": 0.0010871828086326941,
+              "storms_with_1h": 18,
+              "worst_storm": "20050114",
+              "worst_share": 0.005031055900621118,
+              "with_electrons": {
+                "danger_h": 1195.7,
+                "open_s": 22496.0
+              }
+            },
+            "20": {
+              "cleared": 0.5116,
+              "danger_h": 807.3,
+              "open_s": 2352.0,
+              "share": 0.0008093020183001354,
+              "storms_with_1h": 17,
+              "worst_storm": "20050114",
+              "worst_share": 0.0032298055591804776,
+              "with_electrons": {
+                "danger_h": 970.4,
+                "open_s": 12896.0
+              }
+            },
+            "50": {
+              "cleared": 0.5116,
+              "danger_h": 571.1,
+              "open_s": 976.0,
+              "share": 0.00047471555977524944,
+              "storms_with_1h": 16,
+              "worst_storm": "20050114",
+              "worst_share": 0.0012126111560226355,
+              "with_electrons": {
+                "danger_h": 651.3,
+                "open_s": 5040.0
+              }
+            },
+            "100": {
+              "cleared": 0.5116,
+              "danger_h": 420.3,
+              "open_s": 656.0,
+              "share": 0.00043351837166270157,
+              "storms_with_1h": 14,
+              "worst_storm": "20011121",
+              "worst_share": 0.0009240436148586213,
+              "with_electrons": {
+                "danger_h": 470.3,
+                "open_s": 1168.0
+              }
+            },
+            "200": {
+              "cleared": 0.5116,
+              "danger_h": 317.7,
+              "open_s": 384.0,
+              "share": 0.0003357535568892433,
+              "storms_with_1h": 13,
+              "worst_storm": "20011121",
+              "worst_share": 0.0006138735420503376,
+              "with_electrons": {
+                "danger_h": 347.8,
+                "open_s": 400.0
+              }
+            }
+          }
+        },
+        "electron_share": {
+          "today_quiet": 0.0,
+          "today_storm": 0.001545,
+          "retuned_quiet": 0.000207,
+          "retuned_storm": 0.004831,
+          "new_quiet": 0.004581,
+          "new_storm": 0.012775
+        }
+      },
+      "small": {
+        "rules": {
+          "today": {
+            "10": {
+              "cleared": 0.4769,
+              "danger_h": 261.1,
+              "open_s": 288.0,
+              "share": 0.00030638297872340425,
+              "storms_with_1h": 16,
+              "worst_storm": "20110306",
+              "worst_share": 0.001397428731134712,
+              "with_electrons": {
+                "danger_h": 383.2,
+                "open_s": 864.0
+              }
+            },
+            "20": {
+              "cleared": 0.4769,
+              "danger_h": 74.0,
+              "open_s": 0.0,
+              "share": 0.0,
+              "storms_with_1h": 5,
+              "worst_storm": "20040917",
+              "worst_share": 0.0,
+              "with_electrons": {
+                "danger_h": 102.2,
+                "open_s": 272.0
+              }
+            },
+            "40": {
+              "cleared": 0.4769,
+              "danger_h": 7.3,
+              "open_s": 0.0,
+              "share": 0.0,
+              "storms_with_1h": 2,
+              "worst_storm": "20110605",
+              "worst_share": 0.0,
+              "with_electrons": {
+                "danger_h": 18.6,
+                "open_s": 176.0
+              }
+            }
+          },
+          "retuned": {
+            "10": {
+              "cleared": 0.4995,
+              "danger_h": 261.1,
+              "open_s": 384.0,
+              "share": 0.00040851063829787235,
+              "storms_with_1h": 16,
+              "worst_storm": "20041030",
+              "worst_share": 0.0036496350364963502,
+              "with_electrons": {
+                "danger_h": 383.2,
+                "open_s": 3472.0
+              }
+            },
+            "20": {
+              "cleared": 0.4995,
+              "danger_h": 74.0,
+              "open_s": 16.0,
+              "share": 6.0070883642698386e-05,
+              "storms_with_1h": 5,
+              "worst_storm": "20040917",
+              "worst_share": 0.002145922746781116,
+              "with_electrons": {
+                "danger_h": 102.2,
+                "open_s": 1488.0
+              }
+            },
+            "40": {
+              "cleared": 0.4995,
+              "danger_h": 7.3,
+              "open_s": 0.0,
+              "share": 0.0,
+              "storms_with_1h": 2,
+              "worst_storm": "20110605",
+              "worst_share": 0.0,
+              "with_electrons": {
+                "danger_h": 18.6,
+                "open_s": 656.0
+              }
+            }
+          },
+          "new": {
+            "10": {
+              "cleared": 0.5215,
+              "danger_h": 261.1,
+              "open_s": 608.0,
+              "share": 0.0006468085106382978,
+              "storms_with_1h": 16,
+              "worst_storm": "20041030",
+              "worst_share": 0.010427528675703858,
+              "with_electrons": {
+                "danger_h": 383.2,
+                "open_s": 35680.0
+              }
+            },
+            "20": {
+              "cleared": 0.5215,
+              "danger_h": 74.0,
+              "open_s": 16.0,
+              "share": 6.0070883642698386e-05,
+              "storms_with_1h": 5,
+              "worst_storm": "20040917",
+              "worst_share": 0.002145922746781116,
+              "with_electrons": {
+                "danger_h": 102.2,
+                "open_s": 17152.0
+              }
+            },
+            "40": {
+              "cleared": 0.5215,
+              "danger_h": 7.3,
+              "open_s": 0.0,
+              "share": 0.0,
+              "storms_with_1h": 2,
+              "worst_storm": "20110605",
+              "worst_share": 0.0,
+              "with_electrons": {
+                "danger_h": 18.6,
+                "open_s": 7824.0
+              }
+            }
+          }
+        },
+        "electron_share": {
+          "today_quiet": 2.9e-05,
+          "today_storm": 0.000732,
+          "retuned_quiet": 0.000227,
+          "retuned_storm": 0.002137,
+          "new_quiet": 0.0034,
+          "new_storm": 0.007026
+        }
+      }
+    },
+    "marks": {
+      "A": false,
+      "E": false,
+      "T": true
+    }
+  }
+}

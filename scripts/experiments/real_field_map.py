@@ -64,6 +64,7 @@ from resumable import provenance, run_jobs
 from astramesh.dynamics.field_latitude import FieldLatitude, track_latitude
 from astramesh.dynamics.geomagnetic import decimal_year
 from astramesh.dynamics.radiation_belt import Field
+from astramesh.evaluation.manifest import git_state
 
 MAPS = ("dipole", "field")
 MARGINS = tuple(x / 2 for x in range(15))
@@ -383,7 +384,8 @@ def main() -> int:
     if args.choose:  # by rule and limit is enough
         rows = [r for r in rows if r["rule"] in {x["rule"] for v in res.values() for x in v}]
     write(args.out / f"{name}.csv", rows)
-    meta = {"git": prov, "rules": RULES, "result": res}
+    git = git_state(ps.ROOT)
+    meta = {"git_commit": git["commit"], "git_dirty": git["dirty"], "rules": RULES, "result": res}
     (args.out / f"{name}_meta.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
     print(json.dumps(res, indent=1))
     return 0

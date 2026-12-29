@@ -402,6 +402,17 @@ With a fifth of the limits per-pass protection switches a payload on 99 times pe
 - **A daily limit costs little.** With the best choice of stretches 4 switch-ons a day keep all of the science on each of the 49 storms, 2 keep 91 % of the gain and 1 keeps 60 %.
 - **What limits this.** The best choice knows the whole storm. The scenario has few targets, and a payload that observes all the time would need every stretch. How much wear a switch-on causes is not modelled.
 
+### 5.28 A danger zone drawn with the real magnetic field *(added 2026-12-29)*
+
+([`REAL_FIELD_MAP.md`](results/REAL_FIELD_MAP.md), DL-224 and DL-225)
+
+The margin and the guard cover the errors of an edge that is placed with a tilted dipole. With the full magnetic field a tighter rule was chosen on the 26 large storms of even years and tested on satellite files of storms that had no part in it. Two of the five marks fixed beforehand failed, and the present rule stays.
+
+- **It was not safe enough.** At 10 pfu it left 0.11 % of the measured danger open on the 18 large test storms, where 0.05 % was allowed and the present rule leaves 0.02 %. One storm, January 2005, has 69 % of it.
+- **The dipole with a shorter guard failed in the same way,** so the present margin and guard are not waste.
+- **The gain was real but small:** +0.011 at the limits used so far and +0.023 at a fifth of them, a little under half of it from the map and the rest from less caution.
+- **What limits this.** Part of the open danger may be electrons that the detector cannot tell apart. A setting between the two rules was not tried, because it would need storms that nothing here has seen.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

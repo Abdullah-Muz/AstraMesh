@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -92,3 +93,39 @@ def test_share_reads_the_worst_storm() -> None:
     assert r["cleared"] == 0.4
     assert r["share"] == pytest.approx(580 / 9000)
     assert (r["worst_storm"], r["worst_share"]) == ("a", 0.01)  # b has less than an hour of danger
+
+
+def test_the_recorded_choice_is_the_rule_in_use() -> None:
+    meta = json.loads((rf.rt.RESULTS / "real_field_map_choice_meta.json").read_text())
+    for rule in (rf.RETUNED, rf.NEW):
+        name, margin, guard = rule
+        assert meta["result"][name][0]["rule"] == f"{name}|{margin:g}|{guard}"
+
+
+def test_the_recorded_test_fails_the_safety_mark() -> None:
+    rows = rf.rt._table("real_field_map.csv")
+    res = rf.read_test(rows, [])
+    assert not res["marks"]["A"]
+    assert res["marks"]["T"]
+    large = {n: res["sets"]["large"]["rules"][n]["10"] for n in rf.RULES}
+    assert [large[n]["open_s"] for n in rf.RULES] == [704.0, 2560.0, 3760.0]
+    assert large["new"]["worst_storm"] == "20050114"
+
+
+def test_the_recorded_science_repeats_earlier_results_and_the_gain() -> None:
+    rows = rf.rt._table("real_field_map_science.csv")
+    assert len(rows) == 49 * 5 * 2 * 2
+    typed = [{**r, "best": float(r["best"]), "quiet_best": float(r["quiet_best"])} for r in rows]
+    assert rf.problems(typed) == []
+    res = rf.read_science(rows)
+    assert res["marks"] == {"G": True, "M": True}
+    assert res["cases"]["limits/5, 0 min"]["new_minus_today"]["mean"] == pytest.approx(
+        0.0231, abs=1e-4
+    )
+
+
+def test_the_listed_samples_add_up_to_the_open_danger() -> None:
+    rows = rf.rt._table("real_field_map_open.csv")
+    for kind, total in (("large", 3760), ("small", 608)):
+        mine = [r for r in rows if r["set"] == kind and r["electrons"] == "0"]
+        assert len(mine) * polar.SAMPLE_S == total

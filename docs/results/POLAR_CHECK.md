@@ -47,6 +47,7 @@ Negative means nearer the equator than the model, which is the dangerous directi
 - **Another height and energy:** 840 km instead of 525 km, and above 16 MeV instead of 10 MeV. The edge for 16 MeV is expected about 1.7° nearer the equator than for 10 MeV, so part of the negative side is not an error of the model.
 - **The South Atlantic Anomaly is outside this check.** A real spacecraft would have to handle it separately. *(Added 2026-12-26: [`RADIATION_BELT.md`](RADIATION_BELT.md) does, DL-191.)*
 - **Limits of 50 pfu and more only.** *(Added 2026-12-27:)* [`LOW_LIMIT_BELT.md`](LOW_LIMIT_BELT.md) repeats mark A at 10, 20 and 40 pfu, where it is met too (DL-210).
+- **The edge comes from a tilted dipole.** *(Added 2026-12-29:)* the real field cuts its scatter by 41 % on half of the storms, but a tighter rule built on it failed its safety mark ([`REAL_FIELD_MAP.md`](REAL_FIELD_MAP.md), DL-225).
 - **16-s averages** along the track of a few satellites: short or narrow events between them are not seen.
 
 ## Added after the result

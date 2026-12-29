@@ -1,0 +1,177 @@
+{
+  "git_commit": "574518c71f9427b0bd5b78d61b15946bf22ed768",
+  "git_dirty": false,
+  "rules": {
+    "today": [
+      "dipole",
+      5.0,
+      120
+    ],
+    "retuned": [
+      "dipole",
+      5.0,
+      90
+    ],
+    "new": [
+      "field",
+      5.0,
+      60
+    ]
+  },
+  "result": {
+    "cases": {
+      "limits/1, 0 min": {
+        "kept": {
+          "baseline": 0.851,
+          "baseline_field": 0.851,
+          "today": 0.9133,
+          "retuned": 0.9194,
+          "new": 0.9244
+        },
+        "exposed_h": {
+          "baseline": 5.49,
+          "baseline_field": 5.49,
+          "today": 5.49,
+          "retuned": 5.49,
+          "new": 5.49
+        },
+        "new_minus_today": {
+          "n": 49,
+          "mean": 0.011107,
+          "ci_lo": 0.008087,
+          "ci_hi": 0.014126,
+          "wilcoxon_p": 0.0
+        },
+        "new_minus_retuned": {
+          "n": 49,
+          "mean": 0.004962,
+          "ci_lo": 0.003065,
+          "ci_hi": 0.006858,
+          "wilcoxon_p": 5e-06
+        },
+        "new_minus_baseline": {
+          "n": 49,
+          "mean": 0.073449,
+          "ci_lo": 0.053593,
+          "ci_hi": 0.093306,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "limits/1, 15 min": {
+        "kept": {
+          "baseline": 0.8495,
+          "baseline_field": 0.8495,
+          "today": 0.8813,
+          "retuned": 0.884,
+          "new": 0.8855
+        },
+        "exposed_h": {
+          "baseline": 5.4,
+          "baseline_field": 5.4,
+          "today": 5.4,
+          "retuned": 5.4,
+          "new": 5.4
+        },
+        "new_minus_today": {
+          "n": 49,
+          "mean": 0.004205,
+          "ci_lo": 0.002691,
+          "ci_hi": 0.005719,
+          "wilcoxon_p": 2e-06
+        },
+        "new_minus_retuned": {
+          "n": 49,
+          "mean": 0.001545,
+          "ci_lo": 0.000692,
+          "ci_hi": 0.002398,
+          "wilcoxon_p": 0.000212
+        },
+        "new_minus_baseline": {
+          "n": 49,
+          "mean": 0.036031,
+          "ci_lo": 0.026394,
+          "ci_hi": 0.045669,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "limits/5, 0 min": {
+        "kept": {
+          "baseline": 0.6833,
+          "baseline_field": 0.6833,
+          "today": 0.8167,
+          "retuned": 0.83,
+          "new": 0.8399
+        },
+        "exposed_h": {
+          "baseline": 6.99,
+          "baseline_field": 6.99,
+          "today": 6.99,
+          "retuned": 6.99,
+          "new": 6.99
+        },
+        "new_minus_today": {
+          "n": 49,
+          "mean": 0.023131,
+          "ci_lo": 0.019305,
+          "ci_hi": 0.026957,
+          "wilcoxon_p": 0.0
+        },
+        "new_minus_retuned": {
+          "n": 49,
+          "mean": 0.009814,
+          "ci_lo": 0.00738,
+          "ci_hi": 0.012248,
+          "wilcoxon_p": 0.0
+        },
+        "new_minus_baseline": {
+          "n": 49,
+          "mean": 0.156507,
+          "ci_lo": 0.132039,
+          "ci_hi": 0.180975,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "limits/5, 15 min": {
+        "kept": {
+          "baseline": 0.6802,
+          "baseline_field": 0.6802,
+          "today": 0.7488,
+          "retuned": 0.7547,
+          "new": 0.7573
+        },
+        "exposed_h": {
+          "baseline": 6.53,
+          "baseline_field": 6.53,
+          "today": 6.53,
+          "retuned": 6.53,
+          "new": 6.53
+        },
+        "new_minus_today": {
+          "n": 49,
+          "mean": 0.008552,
+          "ci_lo": 0.006578,
+          "ci_hi": 0.010527,
+          "wilcoxon_p": 0.0
+        },
+        "new_minus_retuned": {
+          "n": 49,
+          "mean": 0.00264,
+          "ci_lo": 0.001498,
+          "ci_hi": 0.003781,
+          "wilcoxon_p": 3.2e-05
+        },
+        "new_minus_baseline": {
+          "n": 49,
+          "mean": 0.077158,
+          "ci_lo": 0.065373,
+          "ci_hi": 0.088942,
+          "wilcoxon_p": 0.0
+        }
+      }
+    },
+    "marks": {
+      "G": true,
+      "M": true
+    }
+  }
+}
