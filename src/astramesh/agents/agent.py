@@ -361,6 +361,10 @@ class SpacecraftAgent:
             return dict.fromkeys(fc.as_mapping())
         return fc.as_mapping()
 
+    def payload_warming(self) -> bool:
+        """The payload is off for a storm alarm and warming up (DL-220)."""
+        return self._sup is not None and self._sup.warming()
+
     def _supervise(self, now_ns: int) -> bool:
         """Update the supervisor from own housekeeping and forecast; True if science allowed."""
         sup = self._sup
@@ -368,6 +372,8 @@ class SpacecraftAgent:
             return True
         hk = self._hk
         frac = hk.battery_wh / hk.battery_capacity_wh if hk and hk.battery_capacity_wh else None
+        fc = self._forecast  # an old packet says nothing about now
+        now = fc if fc is not None and fc.t_ns == now_ns else None
         sup.update(
             now_ns,
             battery_fraction=frac,
@@ -376,9 +382,9 @@ class SpacecraftAgent:
             # a configured service that has delivered nothing is missing input, not no service
             forecast_enabled=self.settings.forecast_service or self._forecast is not None,
             recovery_checks_ok=self._recovery_checks_ok(now_ns),
-            track_clear=self._forecast is not None  # an old packet says nothing about now
-            and self._forecast.t_ns == now_ns
-            and self._forecast.track_clear,
+            track_clear=now is not None and now.track_clear,
+            warmup_start=now is not None and now.warmup_start,
+            warmup_hold=now is not None and now.warmup_hold,
         )
         if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
             for t, old, new, why in sup.history[self._sup_seen :]:

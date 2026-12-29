@@ -69,3 +69,33 @@ def forward_window_max(x: FloatArray, window: int) -> FloatArray:
                 q.popleft()
             out[i, c] = col[q[0]]
     return out.reshape(x.shape)
+
+
+@dataclass(frozen=True)
+class EarlyWarmup:
+    """When a payload that is off may warm up ahead of a clear track (DL-220).
+
+    It uses the own predicted track and the cutoff estimated now, nothing else. A warm-up may
+    start if the track is clear, margin and guard included, for one observation from the moment
+    the payload would be ready. So none is started for a gap that is too short to be used."""
+
+    ready_max: FloatArray  # guarded latitude over one observation from when it would be ready
+    path_max: FloatArray | None  # latitude from now until that observation ends; None: not limited
+    lam: FloatArray
+
+    @classmethod
+    def build(cls, lam: FloatArray, guard_max: FloatArray, warmup_steps: int, use_steps: int,
+              inside: bool) -> EarlyWarmup:  # fmt: skip
+        """``inside``: also warm up inside the estimated region that protons can reach."""
+        ready = np.full_like(guard_max, np.inf)  # nothing is known after the end
+        ready[: len(lam) - warmup_steps] = forward_window_max(guard_max, use_steps)[warmup_steps:]
+        return cls(
+            ready, None if inside else forward_window_max(lam, warmup_steps + use_steps), lam
+        )
+
+    def at(self, k: int, j: int, cutoff_deg: float, margin_deg: float) -> tuple[bool, bool]:
+        """(a warm-up may start now, one that has started may go on) for spacecraft ``j``."""
+        start = bool(self.ready_max[k, j] < cutoff_deg - margin_deg)
+        if self.path_max is None:
+            return start, True
+        return start and bool(self.path_max[k, j] < cutoff_deg), bool(self.lam[k, j] < cutoff_deg)

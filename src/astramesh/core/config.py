@@ -113,6 +113,9 @@ class _ScenarioBase(_Model):
             sv.pop("enabled")  # DL-146: true = the recorded supervisor
         if isinstance(sv, dict) and sv.get("per_pass", 0) is None:
             sv.pop("per_pass")  # DL-170: absent = the recorded supervisor
+        pp = sv.get("per_pass") if isinstance(sv, dict) else None
+        if isinstance(pp, dict) and pp.get("early_warmup", 0) is None:
+            pp.pop("early_warmup")  # DL-220: absent = warm up on a clear track only
         if isinstance(sv, dict) and sv.get("payload_warmup_s") == 0:
             sv.pop("payload_warmup_s")  # DL-183: 0 = the recorded supervisor
         env = d.get("environment")
@@ -789,6 +792,12 @@ class PerPassConfig(_Model):
     guard_s: NonNegativeFloat = Field(
         default=120.0, description="Also protected this long before and after [s] (step grid)"
     )
+    early_warmup: Literal["edge", "zone"] | None = Field(
+        default=None,
+        description="Start the payload's warm-up so that it is ready when the own predicted track "
+        "is clear for one observation (DL-220): 'edge' only outside the estimated region that "
+        "protons can reach, 'zone' also inside it; absent = only once the track is clear",
+    )
 
 
 class SupervisorConfig(_Model):
@@ -918,6 +927,13 @@ class NominalOperationsScenario(MissionScenarioBase):
         if self.agents.handover is not None:
             raise ValueError(f"{name} cannot be combined with agents.handover (DL-170)")
         self._require_on_grid(per_pass.guard_s, f"{name}.guard_s")
+        if per_pass.early_warmup is not None:
+            warmup_s = self.supervisor.payload_warmup_s
+            if warmup_s <= 0:
+                raise ValueError(f"{name}.early_warmup needs supervisor.payload_warmup_s (DL-220)")
+            self._require_on_grid(warmup_s, "supervisor.payload_warmup_s")
+            if self.environment is not None and self.environment.radiation_belt is not None:
+                raise ValueError(f"{name}.early_warmup does not know the radiation belt (DL-220)")
 
     def _check_provisional_hand_on(self) -> None:
         """What the provisional hand-on (DL-162) was built and tested for."""

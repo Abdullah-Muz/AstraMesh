@@ -83,13 +83,16 @@ def typical_gap(clear: np.ndarray) -> int:
 
 def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
         warmups_s: tuple[int, ...] | None = None,
-        orbit: dict[str, float] | None = None) -> list[dict[str, Any]]:  # fmt: skip
+        orbit: dict[str, float] | None = None,
+        arms: tuple[str, ...] = ARMS) -> list[dict[str, Any]]:  # fmt: skip
     """``warmups_s``: also repeat every case with these warm-ups (``restart_times``, DL-202).
     ``orbit``: changes to the reference orbit (``other_orbits``, DL-204); adds what is left with an
-    edge ``EDGE_DEG`` nearer the equator than the model's, and the time between dangerous passes."""
+    edge ``EDGE_DEG`` nearer the equator than the model's, and the time between dangerous passes.
+    ``arms``: also ``edge`` and ``zone``, per pass with an early warm-up (``early_warmup``, DL-220);
+    adds the time spent warming up, in danger and in all, and how many warm-ups began."""
     from astramesh.planning.static_b0 import plan_static
     from astramesh.resources.ledgers import data_volume_mb
-    from astramesh.scenarios.nominal_operations import replay_risks
+    from astramesh.scenarios.nominal_operations import early_warmup, replay_risks
 
     raw = None
     if orbit is not None:
@@ -139,29 +142,44 @@ def one(storm: str, divisors: tuple[int, ...] = DIVISORS,
         danger = np.stack([(flux >= sc.rp.tolerance_pfu(j) / d) & (sc.lam[:, j] >= sc.true)
                            for j in range(n_sc)], axis=1)  # fmt: skip
         ceiling = science(~danger)[0]
-        for w, arm in product(warmups_s or (0,), ARMS):
+        for w, arm in product(warmups_s or (0,), arms):
             own_cfg = cfg
+            if arm not in ARMS and not w:
+                continue  # nothing to start early
             if w:
-                own = cfg.supervisor.model_copy(update={"payload_warmup_s": float(w)})
+                changes: dict[str, Any] = {"payload_warmup_s": float(w)}
+                if arm not in ARMS:
+                    changes["per_pass"] = sc.pp.model_copy(update={"early_warmup": arm})
+                own = cfg.supervisor.model_copy(update=changes)
                 own_cfg = cfg.model_copy(update={"supervisor": own})
-            on = np.ones((n_t, n_sc), dtype=bool)
+            on, warming = np.ones((n_t, n_sc), dtype=bool), np.zeros((n_t, n_sc), dtype=bool)
+            ahead = early_warmup(own_cfg, sc.lam, sc.guard)
             for j in range(n_sc):
                 risks = [{**r, "radiation": None if r["radiation"] is None else r["radiation"] * d}
                          for r in base[j]]  # fmt: skip
                 clear = sc.guard[:, j] < sc.seen - sc.pp.margin_deg
-                on[:steps, j] = replay(own_cfg, arm == "per_pass", risks, clear)
+                early = None if ahead is None else [
+                    ahead.at(k, j, sc.seen[k], sc.pp.margin_deg) for k in range(steps)]  # fmt: skip
+                on[:steps, j] = replay(own_cfg, arm != "baseline", risks, clear, early,
+                                       warming[:steps, j])  # fmt: skip
             best, static = science(on)
 
             def by_sc(x: np.ndarray) -> str:
                 s = x[:steps].sum(axis=0) * float(sc.step_s)
                 return json.dumps(dict(zip(ids, s.tolist(), strict=True)))
 
-            extra = {}
+            extra: dict[str, Any] = {}
             if orbit is not None:
                 wide = np.stack([(flux >= sc.rp.tolerance_pfu(j) / d)
                                  & (sc.lam[:, j] >= sc.true - EDGE_DEG)
                                  for j in range(n_sc)], axis=1)  # fmt: skip
                 extra = {"unprotected_edge_s": by_sc(on & wide), "gap_s": gap_s}
+            if arms != ARMS:
+                began = (warming[1:steps] & ~warming[: steps - 1]).sum(axis=0)
+                extra |= {"warming_s": by_sc(warming),
+                          "warming_in_hazard_s": by_sc(warming & danger),
+                          "warmups": json.dumps(dict(zip(ids, began.tolist(),
+                                                         strict=True)))}  # fmt: skip
             out.append({"storm": storm, "divisor": d,
                         **({} if warmups_s is None else {"warmup_s": w}), "arm": arm,
                         "quiet_best": quiet[0], "quiet_static": quiet[1],

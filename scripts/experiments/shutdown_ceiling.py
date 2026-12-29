@@ -82,8 +82,11 @@ def best_utility(slots: list[list[Slot]], on: np.ndarray, priority: list[int]) -
 
 
 def replay(cfg: Any, per_pass: bool, risks: list[dict[str, float | None]],
-           clear: np.ndarray) -> np.ndarray:  # fmt: skip
-    """Steps with the payload allowed, from the project's own supervisor on recorded inputs."""
+           clear: np.ndarray, early: list[tuple[bool, bool]] | None = None,
+           warming: np.ndarray | None = None) -> np.ndarray:  # fmt: skip
+    """Steps with the payload allowed, from the project's own supervisor on recorded inputs.
+    ``early``: (start, hold) of an early warm-up (DL-220). ``warming`` is filled with the steps on
+    which the payload warms up."""
     from dataclasses import replace
 
     from astramesh.agents.supervisor import Supervisor
@@ -96,8 +99,12 @@ def replay(cfg: Any, per_pass: bool, risks: list[dict[str, float | None]],
     out = np.zeros(len(risks), dtype=bool)
     for k, r in enumerate(risks):
         sup.update(k * step, battery_fraction=1.0, critical_flags=(), risks=r,
-                   forecast_enabled=True, track_clear=bool(clear[k]))  # fmt: skip
+                   forecast_enabled=True, track_clear=bool(clear[k]),
+                   warmup_start=early is not None and early[k][0],
+                   warmup_hold=early is not None and early[k][1])  # fmt: skip
         out[k] = sup.allows_payload()
+        if warming is not None:
+            warming[k] = sup.warming()
     return out
 
 

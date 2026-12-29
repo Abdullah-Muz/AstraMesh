@@ -162,6 +162,8 @@ class RiskForecast:
     orbital: float | None
     issued_ns: int | None = None  # when the inputs were issued (DL-090); None = unknown
     track_clear: bool = False  # own track clear of the reach of protons at t_ns (DL-170)
+    warmup_start: bool = False  # a payload that is off may begin its warm-up now (DL-220)
+    warmup_hold: bool = False  # and one that has begun may go on
 
     def __post_init__(self) -> None:
         for r in (self.radiation, self.navcomms, self.orbital):

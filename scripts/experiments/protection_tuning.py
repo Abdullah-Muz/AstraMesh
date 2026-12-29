@@ -125,6 +125,7 @@ def storm_metrics(run: Any) -> dict[str, Any]:
             {a: sum(1 for x in tr if x["to"] == "PROTECTIVE")
              for a, tr in sorted(p["transitions"].items())}),
         "payload_steps_in_protected_modes": sum(p["payload_steps_in_protected_modes"].values()),
+        **{k: per_sc(st[k]) for k in ("warming_s", "warming_in_hazard_s") if k in st},  # DL-220
     }  # fmt: skip
 
 

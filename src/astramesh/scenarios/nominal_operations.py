@@ -73,7 +73,7 @@ from astramesh.dynamics.radiation_belt import (
     widened,
 )
 from astramesh.faults.schedule import Fault, FaultSchedule
-from astramesh.forecast.access import CutoffModel, forward_window_max
+from astramesh.forecast.access import CutoffModel, EarlyWarmup, forward_window_max
 from astramesh.forecast.replay import StormSeries
 from astramesh.planning.centralized_b1 import EnergyModel, plan_centralized
 from astramesh.planning.plans import Assignment, Plan
@@ -259,6 +259,19 @@ def _radiation_belt(
     return _Belt(hot, wide) if b.wider_zone == "always" else _Belt(hot, widened(hot, n), wide)
 
 
+def early_warmup(
+    config: NominalOperationsScenario, lam: NDArray[np.float64], guard_max: NDArray[np.float64]
+) -> EarlyWarmup | None:
+    """``lam``: latitude [deg] by step and spacecraft, ``guard_max``: its maximum in the guard."""
+    pp = config.supervisor.per_pass
+    if pp is None or pp.early_warmup is None:
+        return None
+    step_ns = config.time.clock_spec().step_ns
+    warm = seconds_to_ns(config.supervisor.payload_warmup_s) // step_ns
+    use = seconds_to_ns(config.operations.min_observation_s) // step_ns
+    return EarlyWarmup.build(lam, guard_max, warm, use, pp.early_warmup == "zone")
+
+
 def _forecast_max_age_ns(config: NominalOperationsScenario) -> int | None:
     rp = config.environment.replay if config.environment is not None else None
     age = rp.forecast_max_age_s if rp is not None else None
@@ -281,6 +294,7 @@ def supervisor_settings(config: NominalOperationsScenario) -> SupervisorSettings
         recovery_min_dwell_ns=seconds_to_ns(sv.recovery_min_dwell_s),
         per_pass=sv.per_pass is not None,
         payload_warmup_ns=seconds_to_ns(sv.payload_warmup_s),
+        early_warmup=sv.per_pass is not None and sv.per_pass.early_warmup is not None,
     )
 
 
@@ -452,7 +466,7 @@ def run_nominal_operations(
              ("hazard_s", "exposed_s", "protected_in_hazard_s", "protected_outside_hazard_s",
               "no_truth_s")}  # fmt: skip
     acc = rp.access if rp is not None else None
-    cutoff = track_max = in_access = guard_max = None
+    cutoff = track_max = in_access = guard_max = early = None
     per_pass = config.supervisor.per_pass
     zone = belt.alarm if belt is not None else None
     in_zone_s = dict.fromkeys(ids, 0.0)  # observed there in an alarm (DL-215)
@@ -469,6 +483,9 @@ def run_nominal_operations(
             guard_max[g:] = np.maximum(guard_max[g:], guard_max[: len(lam) - g])
             for k in range(min(g, len(lam))):  # no track before the start
                 guard_max[k] = lam[: k + g + 1].max(axis=0)
+            early = early_warmup(config, lam, guard_max)
+            if early is not None:  # powered but not in use (DL-220)
+                storm |= {k: dict.fromkeys(ids, 0.0) for k in ("warming_s", "warming_in_hazard_s")}
         storm["in_access_s"] = {a: float(in_access[:, j].sum()) * step_s
                                 for j, a in enumerate(ids)}  # fmt: skip
     # unprotected hazard as intervals, with what the spacecraft saw when each began (DL-106)
@@ -531,6 +548,11 @@ def run_nominal_operations(
                         < cutoff.cutoff_deg(series.indices(tu)[0]) - per_pass.margin_deg
                         and not (zone is not None and zone[k, j])
                     )
+                    start = hold = False
+                    if early is not None and cutoff is not None and per_pass is not None:
+                        start, hold = early.at(
+                            k, j, cutoff.cutoff_deg(series.indices(tu)[0]), per_pass.margin_deg
+                        )
                     issued = series.issued_ns(tu)
                     agents[a].observe(
                         RiskForecast(
@@ -540,6 +562,8 @@ def run_nominal_operations(
                             orb,
                             None if issued is None else issued - epoch_unix_ns,
                             clear,
+                            start,
+                            hold,
                         )
                     )
                 elif series is None and config.environment is not None:  # scheduled forecasts
@@ -562,6 +586,9 @@ def run_nominal_operations(
                 unsafe_why[a][why] = unsafe_why[a].get(why, 0) + 1
             if series is not None and rp is not None and not down:  # S11 truth (DL-069)
                 flux = series.truth(epoch_unix_ns + t)
+                warming = early is not None and agents[a].payload_warming()
+                if warming:
+                    storm["warming_s"][a] += step_s
                 if flux is None:
                     storm["no_truth_s"][a] += step_s
                 else:
@@ -571,6 +598,8 @@ def run_nominal_operations(
                     protected = agents[a].mode in (PROTECTIVE, RECOVERY)
                     if hazard:
                         storm["hazard_s"][a] += step_s
+                        if warming:
+                            storm["warming_in_hazard_s"][a] += step_s
                         storm["exposed_s"][a] += step_s if cmd is not None else 0.0
                         storm["protected_in_hazard_s"][a] += step_s if protected else 0.0
                         if not protected:

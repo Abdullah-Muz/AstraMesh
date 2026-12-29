@@ -41,6 +41,10 @@ input says that the spacecraft is clear of the region protons can reach, the mod
 is STORM_CLEAR, a science mode. Without a current input it stays protected. The alarm is
 never released early by this, and SAFE is never affected.
 
+A payload with a warm-up normally starts it once the track is clear. With ``early_warmup``
+(option; DL-220) it starts when ``warmup_start`` says so and starts again if ``warmup_hold``
+ends. It is still used on a clear track only.
+
 Standard library only (agent isolation rule).
 """
 
@@ -76,6 +80,7 @@ class SupervisorSettings:
     recovery_min_dwell_ns: int = 300 * 10**9
     per_pass: bool = False  # DL-170
     payload_warmup_ns: int = 0  # DL-183: the payload stays off this much longer at every switch-on
+    early_warmup: bool = False  # DL-220: per pass, the warm-up may start before the track is clear
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.safe_battery_fraction < self.safe_exit_battery_fraction <= 1.0:
@@ -100,11 +105,16 @@ class Supervisor:
     _safe_ok_since: int | None = None
     _release_ok_since: int | None = None
     _invalid_since: int | None = None
-    _clear_since: int | None = None  # track clear and not SAFE since then (DL-183)
+    _clear_since: int | None = None  # track clear and not SAFE since then (DL-183), or with
+    # early_warmup: warming up since then (DL-220)
     _alarm: str | None = None  # the alarm's own mode while STORM_CLEAR is acted on (DL-170)
 
     def allows_payload(self) -> bool:
         return self.mode in SCIENCE_MODES
+
+    def warming(self) -> bool:
+        """Off for a storm alarm, with the payload powered to warm up."""
+        return self._clear_since is not None and not self.allows_payload()
 
     def accepts_tasks(self) -> bool:
         return self.mode in TASKING_MODES
@@ -140,8 +150,11 @@ class Supervisor:
         forecast_enabled: bool,
         recovery_checks_ok: bool = True,
         track_clear: bool = False,
+        warmup_start: bool = False,
+        warmup_hold: bool = False,
     ) -> None:
-        """One step. ``track_clear`` matters only with ``per_pass`` (DL-170)."""
+        """One step. ``track_clear`` matters only with ``per_pass`` (DL-170), the last two only
+        with ``early_warmup`` (DL-220)."""
         acted, n = self.mode, len(self.history)
         if self._alarm is not None:
             self.mode, self._alarm = self._alarm, None
@@ -155,7 +168,13 @@ class Supervisor:
         )
         if not self.settings.per_pass:
             return
-        if not track_clear or self.mode == SAFE:
+        if self.settings.early_warmup:
+            stays_on = acted in SCIENCE_MODES and track_clear
+            if self.mode not in (PROTECTIVE, RECOVERY) or stays_on or not warmup_hold:
+                self._clear_since = None
+            elif self._clear_since is None and warmup_start:
+                self._clear_since = now_ns
+        elif not track_clear or self.mode == SAFE:
             self._clear_since = None
         elif self._clear_since is None:
             self._clear_since = now_ns
