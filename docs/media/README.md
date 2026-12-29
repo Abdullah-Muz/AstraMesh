@@ -1,6 +1,35 @@
-# Demonstration video and animation
+# Videos and animations
 
-The [3D animation](#3d-storm-animation) and the [comparison of the two protections](#two-protections-side-by-side) are described below the video.
+- [Console video](#console-video): both protections in one storm, with the readings behind each decision
+- [Demonstration video](#demonstration-video): 52 h of the same storm, with the flux and the modes of all four spacecraft
+- [3D storm animation](#3d-storm-animation)
+- [Two protections side by side](#two-protections-side-by-side): a simpler view of the same comparison
+
+## Console video
+
+[![Animation of a control-room screen: two globes with the same simulated satellite in the 23 March 2024 solar storm, its orbit and storm readings, the shutdown rule and a timeline](astramesh_console.gif)](astramesh_console.mp4)
+
+[`astramesh_console.mp4`](astramesh_console.mp4) (37 s, 1920 × 1080, H.264, 8.4 MB) and a shorter loop of it, [`astramesh_console.gif`](astramesh_console.gif) (960 × 540, 118 frames, 5.1 MB). One simulated spacecraft, sc00 with a limit of 100 pfu, flies through the same 5 h 10 min of the storm twice, 23 Mar 2024 13:31 – 18:41 UTC (DL-218). It is a replay of recorded runs, not a tool that can be operated.
+
+- **A, the baseline protection:** instruments are off for as long as the storm alarm is on. **B, per-pass protection:** they are off only if the spacecraft is also within 5° or 2 min of the danger zone ([`PASS_PROTECTION.md`](../results/PASS_PROTECTION.md)). For every frame a test checks that this rule gives the recorded state of both runs.
+- **Globes:** seen from 35° north, the angle of an isometric view, by a camera that moves 43° round the Earth. Earth, the orbit and the position are to scale; the symbol of the spacecraft is far larger than life. What lies behind the Earth is dimmed. Red is the region that storm protons reach (invariant latitude above the cutoff), at the orbit's altitude and drawn on the ground below it. The amber line is B's margin of 5°.
+- **Measured:** the GOES-18 ≥ 10 MeV proton flux and SYM-H, which moves the edge of the danger zone. **Computed:** magnetic latitude (dipole), inclination from the track, and speed for a circular orbit at the mean altitude. Positions are interpolated between frames of 2 min; everything else changes with those frames.
+- **Exposed over limit while on:** time in the danger zone with the flux at or above the limit and instruments allowed on. It is 0 for all four spacecraft with both protections, in the whole recorded window of 52 h.
+- **Satellite systems:** what each protection switches on this spacecraft. In the simulation that is the science instrument and the taking of new tasks; the flight computer, navigation, power and radio run in every mode ([`PROTECTION_MODES.md`](../PROTECTION_MODES.md)). A white outline marks a change in the last 9 min of simulated time. The drawing is a schematic, not the design of a real satellite.
+- **Radiation at the satellite:** the measured flux while the spacecraft is in the danger zone and none outside it, as the simulation models it. It colours the glow round the satellites and the strip on the timeline, from purple through red to yellow at about 1 000 pfu.
+- **All four satellites:** whether each may use its instruments, labelled with its limit in pfu.
+- **Science kept:** the four spacecraft together over the whole simulation of 8 days, against the same planner without a storm (969 and 1 037 of 1 136 points, [`pass_protection_runs.csv`](../results/pass_protection_runs.csv)).
+- **Illustrative:** the particles. They follow dipole field lines into the danger zone, and their number grows with the measured flux; they are not tracked protons.
+- **What it leaves out:** the time instruments need to restart, which takes much of the gain from about 15 min ([`SWITCHING_COST.md`](../results/SWITCHING_COST.md)), and the South Atlantic radiation belt ([`WIDER_ZONE.md`](../results/WIDER_ZONE.md)). It illustrates one storm and is not evidence; that is in [`PAST_STORMS.md`](../results/PAST_STORMS.md).
+
+**Provenance:** drawn from [`demo_trace_current.json`](../results/demo_trace_current.json), [`protection_trace.json`](../results/protection_trace.json) and the storm series `configs/data/fold_mar23_2024_series.json`; no simulation is run. **Images:** NASA Blue Marble Next Generation (March 2004) and NASA Black Marble 2016 (VIIRS, from NASA GIBS); NASA does not endorse this project. **Font:** IBM Plex, SIL Open Font License 1.1. The script downloads these files and checks their hashes.
+
+**Regenerate** (about 20 min with 3 workers of 0.8 GB each; `--still` writes four sample frames instead):
+
+    uv run python scripts/figures/make_console.py --fetch
+    uv run --group viz python scripts/figures/make_console.py --frames <dir> --workers 3 --mp4 <dir>/console.mp4 --gif <dir>/console.gif
+
+## Demonstration video
 
 [`astramesh_demo_mar2024.mp4`](astramesh_demo_mar2024.mp4) (52 s, 1280 × 720, H.264) and a still of the frame with the highest flux, [`astramesh_demo_mar2024.png`](astramesh_demo_mar2024.png).
 

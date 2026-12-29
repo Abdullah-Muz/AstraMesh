@@ -535,6 +535,7 @@ No raw external file is committed. The files below are derived from registered d
 
 **Notes:**
 - **Map outline, not a dataset of the study:** `scripts/figures/ne_110m_land.json` holds the Natural Earth 1:110m land polygons (v5.1.2, public domain, rounded to 0.01°; the SHA-256 of the source is in the file). The 3D animation and the storm watch page use it.
+- **Pictures for the console video, not datasets of the study** (DL-218): NASA Blue Marble Next Generation, March 2004 (`world.topo.bathy.200403.3x5400x2700.jpg`) and NASA Black Marble 2016 (layer `VIIRS_Black_Marble` of NASA GIBS), and four files of the IBM Plex font (SIL Open Font License 1.1). `scripts/figures/make_console.py --fetch` downloads them to `data/raw/console` and checks their SHA-256 hashes, which are in the script. They are not stored here.
 - `negative_results.json` holds no measured values, so it is not listed.
 - **DS-10** (OMNI2 hourly, F10.7 and ap) has no committed derived file. Its citation is the OMNI Hourly Data DOI (doi:10.48322/1shr-ht18), confirmed 2026-11-17 (DL-140); until then its record said "As DS-06", which pointed to the 1-min data DOI.
 - Every row's decision entry and script were checked against `DECISION_LOG.md` and `scripts/` on 2026-11-16 (DL-136).

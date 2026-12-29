@@ -478,13 +478,14 @@ def to_palette(im: Image.Image, pal: Image.Image) -> Image.Image:
     return Image.fromarray(b).quantize(palette=pal, dither=Image.Dither.NONE)
 
 
-def write_gif(draw: Callable[[float], Image.Image], times: Array, out: Path, hold_ms: int) -> int:
+def write_gif(draw: Callable[[float], Image.Image], times: Array, out: Path, hold_ms: int,
+              frame_ms: int = FRAME_MS) -> int:  # fmt: skip
     """One frame per time, the last shown for ``hold_ms``; returns the number of frames."""
     pal = palette(draw, times)
     frames = [to_palette(draw(float(x)), pal) for x in times]
     out.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(out, save_all=True, append_images=frames[1:], loop=0, optimize=True, disposal=1,
-                   duration=[FRAME_MS] * (len(frames) - 1) + [hold_ms])  # fmt: skip
+                   duration=[frame_ms] * (len(frames) - 1) + [hold_ms])  # fmt: skip
     return len(frames)
 
 

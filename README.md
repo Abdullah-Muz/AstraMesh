@@ -12,9 +12,9 @@ AstraMesh is a research simulator. Four spacecraft in low Earth orbit share out 
 
 **[Technical report](docs/REPORT.md)** · [Results](docs/results/) · [Figures](docs/figures/README.md) · [Video](docs/media/README.md) · [Changelog](CHANGELOG.md)
 
-![Animation of the 23 March 2024 solar storm. Left, a globe with four simulated spacecraft whose polar cap turns from yellow to red as the measured proton flux rises. Right, the flux and the mode of each spacecraft: by the end all four are in protective mode](docs/media/astramesh_3d_storm.gif)
+[![Animation of a control-room screen. Two globes show the same simulated satellite in the 23 March 2024 solar storm. On the left its instruments go off with the storm alarm and stay off. On the right they go off only near the red danger zone. After 5 hours 10 minutes the instruments have worked for 0:30 hours on the left and 3:06 hours on the right, and neither satellite was exposed](docs/media/astramesh_console.gif)](docs/media/astramesh_console.mp4)
 
-*The 23 March 2024 solar storm: simulated spacecraft, measured GOES-18 proton flux. Each spacecraft protects itself according to its own radiation limit. Spacing is drawn 50 times wider than the simulated 20 km.*
+*The same simulated satellite in the measured storm of 23 March 2024, with two ways of protecting its instruments. **A** switches them off for the whole storm. **B** switches them off only near the danger zone. Neither was exposed above its limit with instruments on. Over the 8-day simulation the team kept 85% of its science with A and 91% with B, if instruments restart at once. This is one storm; across 49 past storms the averages are 85% and 91% too. [Full video](docs/media/astramesh_console.mp4) · [What it shows](docs/media/README.md#console-video)*
 
 **[Live storm watch](https://abdullah-muz.github.io/AstraMesh/):** would the simulated satellites be protecting themselves right now? It applies the protection rules to live NOAA data.
 
@@ -44,10 +44,6 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 | **If the magnetic data fails** | That protection stays better than the baseline when its magnetic reading is late, wrong or missing. Without a reading it adds no unprotected radiation in the model. The failure to guard against is an old reading taken for a current one ([details](docs/results/MAGNETIC_READING.md)). |
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
 | **Orbit model** | Agrees with Basilisk, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. |
-
-![Animation of two globes with the same simulated spacecraft in the 23 March 2024 solar storm. Left, its track turns red and stays red. Right, it is red only near the poles. Instruments are on for 1.0 of 8 hours on the left and 4.9 on the right](docs/media/astramesh_two_protections.gif)
-
-*The same simulated satellite with both kinds of protection, over 8 hours of the 23 March 2024 storm. Blue: instruments on. Red: off. Over the 8-day simulation the team kept 85% of its science with the first and 91% with the second, if instruments restart at once. This is one storm; across 49 past storms the averages are 85% and 91% too ([details](docs/media/README.md#two-protections-side-by-side)).*
 
 ![Dot plot of the science kept under nine simulated faults. The static schedule falls to 0.81 with one spacecraft lost and 0.68 with two, while CBBA with a timeout and B4 stay at or close to 1.00. With a degraded payload the three keep 0.88, 0.95 and 0.88](docs/figures/f10_fault_retention.png)
 

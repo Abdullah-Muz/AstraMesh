@@ -17,6 +17,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
+from astramesh.agents import supervisor
 from astramesh.core.config import parse_scenario
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -232,3 +233,55 @@ def test_committed_two_protections_gif_and_modes_match_the_recorded_runs() -> No
     with Image.open(g.GIF) as im:
         assert im.size == (g.mg.WIDTH, g.mg.HEIGHT)
         assert getattr(im, "n_frames", 1) == len(g.frame_times())
+
+
+def _console_mod() -> ModuleType:
+    return _load("scripts/figures/make_console.py", "make_console")
+
+
+def test_the_rule_on_the_console_gives_the_recorded_states() -> None:
+    c = _console_mod()
+    trace, modes = c.mg.load(), json.loads(c.mp.MODES.read_text())
+    s = c.States(trace, modes)
+    shown = (s.t >= c.START_S) & (s.t <= c.STOP_S)
+    assert shown.sum() > 100
+    assert (~s.on["baseline"] == s.alarm)[shown].all()
+    assert (~s.on["per_pass"] == (s.alarm & s.near))[shown].all()
+    flux = np.nan_to_num(s.flux, nan=0.0)
+    for arm in c.GLOBES:
+        for j, limit in enumerate(trace["tolerance_pfu"]):
+            danger = np.array(trace["frames"]["in_access"][j]) & (flux >= limit)
+            assert danger.any()
+            assert not (danger & s.team[arm][j]).any()
+    # The systems panel: a science mode allows the payload and new tasks, and nothing else changes.
+    assert set(c.mp.ON_MODES) == supervisor.SCIENCE_MODES == supervisor.TASKING_MODES
+    assert [name for name, _, _ in c.BLOCKS].count(c.SWITCHED) == 1
+    assert (s.local[~np.array(trace["frames"]["in_access"][0])] == 0).all()
+    times = [t for t, _ in s.captions]
+    assert times == sorted(times)
+    assert "B 3:06 h" in s.caption(c.STOP_S)
+
+
+def test_console_draws_a_frame_without_the_downloaded_files(tmp_path: Path) -> None:
+    import matplotlib
+
+    c = _console_mod()
+    for name in ("day.jpg", "night.jpg"):
+        Image.new("RGB", (64, 32), (40, 60, 90)).save(tmp_path / name)
+    font = Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
+    for face in (c.REGULAR, c.SEMI, c.MONO, c.MONO_MEDIUM):
+        (tmp_path / f"{face}.ttf").write_bytes(font.read_bytes())
+    console = c.Console(c.mg.load(), json.loads(c.mp.MODES.read_text()), tmp_path)
+    assert console.inclination == pytest.approx(97.5, abs=0.05)
+    im = console.draw(c.STOP_S)
+    assert im.size == (c.WIDTH, c.HEIGHT)
+    assert len(im.getcolors(c.WIDTH * c.HEIGHT) or []) > 1000
+
+
+def test_committed_console_video_and_gif() -> None:
+    c = _console_mod()
+    assert c.MP4.stat().st_size < 25_000_000
+    assert c.GIF.stat().st_size < 10_000_000
+    with Image.open(c.GIF) as im:
+        assert im.size == c.GIF_SIZE
+        assert getattr(im, "n_frames", 1) == len(c.gif_frames())
