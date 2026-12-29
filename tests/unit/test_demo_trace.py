@@ -243,26 +243,29 @@ def test_the_rule_on_the_console_gives_the_recorded_states() -> None:
     c = _console_mod()
     trace, modes = c.mg.load(), json.loads(c.mp.MODES.read_text())
     s = c.States(trace, modes)
-    shown = (s.t >= c.START_S) & (s.t <= c.STOP_S)
-    assert shown.sum() > 100
-    assert (~s.on["baseline"] == s.alarm)[shown].all()
-    assert (~s.on["per_pass"] == (s.alarm & s.near))[shown].all()
-    flux = np.nan_to_num(s.flux, nan=0.0)
-    for arm in c.GLOBES:
-        for j, limit in enumerate(trace["tolerance_pfu"]):
-            danger = np.array(trace["frames"]["in_access"][j]) & (flux >= limit)
-            assert danger.any()
-            assert not (danger & s.team[arm][j]).any()
+    shown = np.flatnonzero((s.t >= c.START_S) & (s.t <= c.STOP_S))
+    assert len(shown) > 100
+    assert (~s.on["baseline"] == s.alarm)[:, shown].all()
+    off = ~s.on["per_pass"]
+    differs = [(j, k) for j in range(4) for k in shown if off[j, k] != (s.alarm & s.near)[j, k]]
+    # A spacecraft acts on its own estimate of the zone: one frame at a switch may differ.
+    assert len(differs) <= 4
+    assert all(off[j, k - 1] != off[j, k] or off[j, k] != off[j, k + 1] for j, k in differs)
+    for on in s.on.values():
+        assert s.hazard.any(axis=1).all()
+        assert not (on & s.hazard).any()
     # The systems panel: a science mode allows the payload and new tasks, and nothing else changes.
     assert set(c.mp.ON_MODES) == supervisor.SCIENCE_MODES == supervisor.TASKING_MODES
-    assert [name for name, _, _ in c.BLOCKS].count(c.SWITCHED) == 1
+    assert c.BLOCKS.count(c.SWITCHED) == 1
     assert (s.local[~np.array(trace["frames"]["in_access"][0])] == 0).all()
     times = [t for t, _ in s.captions]
     assert times == sorted(times)
-    assert "B 3:06 h" in s.caption(c.STOP_S)
+    assert "A 2:24 h, B 12:22 h" in s.caption(c.STOP_S)
 
 
-def test_console_draws_a_frame_without_the_downloaded_files(tmp_path: Path) -> None:
+def test_console_draws_a_frame_without_the_downloaded_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import matplotlib
 
     c = _console_mod()
@@ -273,6 +276,17 @@ def test_console_draws_a_frame_without_the_downloaded_files(tmp_path: Path) -> N
         (tmp_path / f"{face}.ttf").write_bytes(font.read_bytes())
     console = c.Console(c.mg.load(), json.loads(c.mp.MODES.read_text()), tmp_path)
     assert console.inclination == pytest.approx(97.5, abs=0.05)
+    # Drawn further apart than they fly, no spacecraft may seem exposed with its instruments on.
+    s = console.s
+    for x in np.arange(c.START_S, c.STOP_S, 60.0):
+        k = s.index(x)
+        for j in range(4):
+            v = console.along(x, np.radians((1.5 - j) * c.SPREAD_DEG))
+            lon = np.degrees(np.arctan2(v[1], v[0]) - c.mg.EARTH_RATE_RAD_S * x)
+            at = s.invariant(np.degrees(np.arcsin(v[2:])), np.array([(lon + 180) % 360 - 180]))
+            if at[0] >= s.cutoff[k] and s.flux[k] >= s.limits[j]:
+                assert not any(on[j, k] for on in s.on.values())
+    monkeypatch.setattr(c.satellite_model, "SAMPLES", 1)
     im = console.draw(c.STOP_S)
     assert im.size == (c.WIDTH, c.HEIGHT)
     assert len(im.getcolors(c.WIDTH * c.HEIGHT) or []) > 1000

@@ -36,11 +36,13 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_globe as mg
 import make_protection_globe as mp
+import satellite_model
 
 from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis
 from astramesh.forecast.replay import StormSeries
@@ -110,15 +112,20 @@ RULE: Box = (1304, 778, 1900, 1040)
 TIMELINE: Box = (20, 696, 1292, 1040)
 PLOT_X = (236, 1272)
 FLUX_Y, LAT_Y = (724, 808), (826, 910)
-STRIPS_Y = (924, 951, 978)
+STRIPS = ((922, 14), (942, 27), (974, 27))  # top and height
 COLUMNS = (RULE[2] - 190, RULE[2] - 62)  # A and B in the tables
 
 # What protection does to each system of a spacecraft in the simulation. It switches the payload
 # and stops new tasks (supervisor.allows_payload, accepts_tasks); the rest runs in every mode.
-# The place of each block along the body is schematic: (name, from, to).
-BLOCKS = (("Science instrument", 4.35, 5.55), ("Flight computer", 3.2, 4.1),
-          ("Navigation", 2.2, 2.95), ("Power", 1.0, 1.95), ("Radio", 0.0, 0.75))  # fmt: skip
+BLOCKS = ("Science instrument", "Flight computer", "Navigation", "Power", "Radio")
+# Where the number of each stands on the drawing, and the point it belongs to
+BADGES = (((196, 158), (3.0, -0.36, -0.1)), ((150, 24), (1.32, 0.1, 0.69)),
+          ((196, 38), (1.93, 0.24, 0.64)), ((262, 62), (1.3, 1.9, 0.0)),
+          ((66, 22), (0.2, 0.0, 0.9)))  # fmt: skip
+SPREAD_DEG = 4.0  # between neighbours along the orbit as drawn; 20 km is 0.17 deg
 SWITCHED = "Science instrument"
+GUARD_S = 120.0  # supervisor.per_pass default
+DRAWING = (282, 178)
 FLASH_S = 540.0  # a change is outlined for this long
 HEAT = (((14, 19, 28), 0.0), ((72, 24, 84), 1.0), ((190, 44, 72), 2.0), ((255, 138, 48), 2.6),
         ((255, 226, 130), 3.1))  # colour at log10 of the flux in pfu  # fmt: skip
@@ -176,73 +183,114 @@ def hours_minutes(seconds: float) -> str:
     return f"{m // 60}:{m % 60:02d}"
 
 
+def named(which: NDArray[np.bool_]) -> str:
+    """The satellites of a mask in words, counted from 1."""
+    if which.all():
+        return "All four"
+    n = [str(j + 1) for j in np.flatnonzero(which)]
+    return f"Satellite {n[0]}" if len(n) == 1 else f"Satellites {', '.join(n[:-1])} and {n[-1]}"
+
+
+def be(who: str) -> str:
+    return "is" if who.startswith("Satellite ") else "are"
+
+
+def together(share: float) -> mg.Colour:
+    """Colour of a team: all on, some on or none on."""
+    return ON if share >= 1.0 else AMBER if share > 0.0 else OFF
+
+
 class States:
-    """What the console says about each frame of the trace."""
+    """What the console says about each frame of the trace, as arrays [satellite, frame]."""
 
     def __init__(self, trace: dict[str, Any], modes: dict[str, Any]) -> None:
-        fr = trace["frames"]
-        sc = mp.SPACECRAFT
+        fr, grid = trace["frames"], trace["invariant_grid"]
         self.t = np.asarray(fr["t_s"], dtype=float)
         self.flux = np.array([np.nan if f is None else f for f in fr["flux_pfu"]], dtype=float)
         self.cutoff = np.asarray(fr["cutoff_deg"], dtype=float)
-        self.lat = np.asarray(fr["lat_deg"][sc], dtype=float)
-        self.lon = np.asarray(fr["lon_deg"][sc], dtype=float)
-        self.on = {arm: np.array(mp.allowed(modes, arm)) for arm in GLOBES}
-        self.alarm = np.array([m in ("PROTECTIVE", "RECOVERY")
-                               for m in modes["arms"]["baseline"]["mode"][sc]])  # fmt: skip
-        grid = trace["invariant_grid"]
-        g = np.asarray(grid["invariant_lat_deg"], dtype=float)
-        fi = (self.lat + 90.0) / (grid["lat_deg"][1] - grid["lat_deg"][0])
-        fj = (self.lon + 180.0) / (grid["lon_deg"][1] - grid["lon_deg"][0])
+        self.grid = np.asarray(grid["invariant_lat_deg"], dtype=float)
+        self.step = (
+            grid["lat_deg"][1] - grid["lat_deg"][0],
+            grid["lon_deg"][1] - grid["lon_deg"][0],
+        )
+        lat = np.asarray(fr["lat_deg"], dtype=float)
+        lon = np.asarray(fr["lon_deg"], dtype=float)
+        self.lat = lat[mp.SPACECRAFT]
+        self.magnetic = self.invariant(lat[mp.SPACECRAFT], lon[mp.SPACECRAFT])
+        self.on = {arm: np.array([[m in mp.ON_MODES for m in row] for row in run["mode"]])
+                   for arm, run in modes["arms"].items()}  # fmt: skip
+        self.alarm = np.array([[m in ("PROTECTIVE", "RECOVERY") for m in row]
+                               for row in modes["arms"]["baseline"]["mode"]])  # fmt: skip
+        self.near = np.array([self.guarded(a, b) for a, b in zip(lat, lon, strict=True)])
+        self.limits = np.asarray(trace["tolerance_pfu"], dtype=float)
+        flux = np.nan_to_num(self.flux, nan=0.0)
+        access = np.array(fr["in_access"])
+        self.hazard = access & (flux >= self.limits[:, None])
+        self.local = np.where(access[mp.SPACECRAFT], flux, 0.0)  # at satellite 1
+        self.captions = self.events(dt.datetime.fromisoformat(trace["epoch_utc"]))
+
+    def invariant(self, lat: mg.Array, lon: mg.Array) -> mg.Array:
+        fi, fj = (lat + 90.0) / self.step[0], (lon + 180.0) / self.step[1]
+        g = self.grid
         i = np.clip(fi.astype(int), 0, g.shape[0] - 2)
         j = np.clip(fj.astype(int), 0, g.shape[1] - 2)
         u, v = fi - i, fj - j
-        self.magnetic = ((1 - u) * ((1 - v) * g[i, j] + v * g[i, j + 1])
+        out: mg.Array = ((1 - u) * ((1 - v) * g[i, j] + v * g[i, j + 1])
                          + u * ((1 - v) * g[i + 1, j] + v * g[i + 1, j + 1]))  # fmt: skip
-        inside = self.magnetic >= self.cutoff - mp.MARGIN_DEG
-        near = inside.copy()  # the guard of 2 min is one frame either side
-        near[1:] |= inside[:-1]
-        near[:-1] |= inside[1:]
-        self.near = near
-        above = np.nan_to_num(self.flux, nan=0.0) >= trace["tolerance_pfu"][sc]
-        access = np.array(fr["in_access"][sc])
-        self.hazard = access & above
-        self.local = np.where(access, np.nan_to_num(self.flux, nan=0.0), 0.0)  # at the spacecraft
-        self.team = {arm: [np.array([m in mp.ON_MODES for m in modes["arms"][arm]["mode"][j]])
-                           for j in range(len(trace["tolerance_pfu"]))]
-                     for arm in GLOBES}  # fmt: skip
-        self.captions = self.events(dt.datetime.fromisoformat(trace["epoch_utc"]))
+        return out
+
+    def guarded(self, lat: mg.Array, lon: mg.Array) -> NDArray[np.bool_]:
+        """Within the margin of the danger zone, now or 2 min before or after."""
+        la, lo = np.radians(lat), np.radians(lon) + mg.EARTH_RATE_RAD_S * self.t
+        p = np.stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)], axis=1)
+        near = np.zeros(len(self.t), dtype=bool)
+        for shift in np.arange(-GUARD_S, GUARD_S + 1.0, 10.0):  # the step of the simulation
+            at = np.clip(self.t + shift, self.t[0], self.t[-1])
+            i = np.clip(np.searchsorted(self.t, at) - 1, 0, len(self.t) - 2)
+            u = ((at - self.t[i]) / (self.t[i + 1] - self.t[i]))[:, None]
+            w = np.arccos(np.clip((p[i] * p[i + 1]).sum(axis=1), -1.0, 1.0))[:, None]
+            q = (np.sin((1 - u) * w) * p[i] + np.sin(u * w) * p[i + 1]) / np.sin(w)
+            turn = np.arctan2(q[:, 1], q[:, 0]) - mg.EARTH_RATE_RAD_S * at
+            east = (np.degrees(turn) + 180.0) % 360.0 - 180.0
+            north = np.degrees(np.arcsin(np.clip(q[:, 2], -1.0, 1.0)))
+            near |= self.invariant(north, east) >= self.cutoff - mp.MARGIN_DEG
+        return near
 
     def events(self, epoch: dt.datetime) -> list[tuple[float, str]]:
         """What happens, from the recorded states: (time, caption)."""
-        a, b = self.on["baseline"], self.on["per_pass"]
-        out = [(START_S, "Radiation is rising. Both satellites are working.")]
+        out = [(START_S, "The same four satellites in the same storm, under two rules.")]
         first, last = self.index(START_S), self.index(STOP_S)
         for k in range(first + 1, last + 1):
-            what = ""
-            if self.alarm[k] and not self.alarm[k - 1]:
-                what = "Storm alarm. A switches off. B keeps working."
-            elif b[k - 1] and not b[k]:
-                what = "B nears the danger zone and switches off."
-            elif b[k] and not b[k - 1]:
-                what = "B has left the danger zone and switches back on."
-            if (a[k] != a[k - 1]) and not what:
-                raise ValueError("a change of A without a caption")
-            if what:
+            said = []
+            for arm, (_, tag, _) in GLOBES.items():
+                now, before = self.on[arm][:, k], self.on[arm][:, k - 1]
+                went_off, came_on = before & ~now, now & ~before
+                if came_on.any():
+                    who = "All four" if now.all() else named(came_on)
+                    said.append(f"{who} on team {tag} {be(who)} working again.")
+                if went_off.any():
+                    who = named(went_off) if now.any() or went_off.all() else "The rest"
+                    why = ("for the storm alarm" if arm == "baseline" else
+                           "near the danger zone")  # fmt: skip
+                    verb = "switches" if who.startswith("Satellite ") else "switch"
+                    said.append(f"{who} on team {tag} {verb} off {why}.")
+            if said:
                 when = epoch + dt.timedelta(seconds=float(self.t[k]))
-                out.append((float(self.t[k]), f"{when:%H:%M}  {what}"))
-        if (a & self.hazard)[first:last].any() or (b & self.hazard)[first:last].any():
-            raise ValueError("a satellite was exposed with its instruments on")
-        hours = [hours_minutes(float(on[first:last].sum()) * mg.STEP_S) for on in (a, b)]
-        out.append((STOP_S, "Neither was exposed while on. Instrument time: "
+                out.append((float(self.t[k]), f"{when:%H:%M}  {' '.join(said)}"))
+        hours = []
+        for on in (self.on[arm] for arm in GLOBES):
+            if (on & self.hazard)[:, first:last].any():
+                raise ValueError("a satellite was exposed with its instruments on")
+            hours.append(hours_minutes(float(on[:, first:last].sum()) * mg.STEP_S))
+        out.append((STOP_S, "No satellite was exposed while on. Instrument time: "
                     f"A {hours[0]} h, B {hours[1]} h."))  # fmt: skip
         return out
 
-    def changed(self, arm: str, x: float) -> bool:
-        """Whether the instruments of ``arm`` were switched in the last moments."""
+    def changed(self, arm: str, j: int, x: float) -> bool:
+        """Whether the instruments of satellite ``j`` were switched in the last moments."""
         k, first = self.index(x), self.index(START_S)
         back = np.arange(max(self.index(x - FLASH_S), first), k)
-        return bool((self.on[arm][back] != self.on[arm][k]).any())
+        return bool((self.on[arm][j, back] != self.on[arm][j, k]).any())
 
     def caption(self, x: float) -> str:
         return [text for at, text in self.captions if at <= x][-1]
@@ -379,8 +427,10 @@ class Console:
         epoch_ns = int(self.epoch.timestamp()) * 10**9
         self.sym_h = [series.sym_h_truth(epoch_ns + int(q * 1e9)) for q in self.s.t]
         n = np.cross(self.position(START_S), self.position(START_S + 720.0))
+        self.normal = n / np.linalg.norm(n)
         self.inclination = math.degrees(math.acos(float(n[2] / np.linalg.norm(n))))
         self.speed = math.sqrt(MU_KM3_S2 / (mg.R_EARTH_KM + trace["altitude_km"]))
+        self.model: satellite_model.Picture | None = None
         self.fonts: dict[tuple[float, str], ImageFont.FreeTypeFont] = {}
 
     def image(self, name: str, width: int = 3600) -> mg.Array:
@@ -431,6 +481,7 @@ class Console:
 
     def globe(self, arm: str, x: float, k: int) -> Image.Image:
         e, on = self.earth, self.s.on[arm]
+        share = on.mean(axis=0)
         u = (x - START_S) / (STOP_S - START_S)
         e.look(mg.view(self.position, EAST_DEG[0] + (EAST_DEG[1] - EAST_DEG[0]) * u, NORTH_DEG))
         pixels = e.picture(k, x, arm == "per_pass")
@@ -459,26 +510,40 @@ class Console:
         track = [e.project(self.position(x - u) * self.ratio) for u in past]
         for q, (p0, p1) in enumerate(pairwise(track)):
             w = 0.12 + 0.88 * (q / len(track)) ** 0.9
-            hue = ON if on[self.s.index(x - past[q + 1])] else OFF
+            hue = together(share[self.s.index(x - past[q + 1])])
             line(p0, p1, hue, 3.4, w, q % 4 < 2)
         im = Image.alpha_composite(im.convert("RGBA"), hidden)
         im = Image.alpha_composite(im, near).convert("RGB")
-        p, hue = track[-1], ON if on[k] else OFF
+        crafts = []
+        for j in reversed(range(len(on))):  # the last one first
+            away = math.radians(((len(on) - 1) / 2 - j) * SPREAD_DEG)
+            at, nose = (e.project(self.along(x, away + step) * self.ratio) for step in (0.0, 0.04))
+            crafts.append((at, nose, ON if on[j, k] else OFF, 1.0 if e.visible(at) else 0.45))
         halo = Image.new("RGB", im.size)
-        ImageDraw.Draw(halo).ellipse([p[0] - 20 * Z, p[1] - 20 * Z, p[0] + 20 * Z, p[1] + 20 * Z],
-                                     fill=tuple(round(0.7 * a) for a in hue))  # fmt: skip
-        dim = 1.0 if e.visible(p) else 0.45
+        glow = ImageDraw.Draw(halo)
+        r = 11 * Z
+        for p, _, hue, dim in crafts:
+            colour = tuple(round(0.7 * dim * a) for a in hue)
+            glow.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=colour)
         streaks = self.particles(e, x, k)
-        light = dim * np.asarray(halo.filter(ImageFilter.GaussianBlur(9 * Z)), dtype=float)
+        light = np.asarray(halo.filter(ImageFilter.GaussianBlur(8 * Z)), dtype=float)
         light = light + np.asarray(streaks, dtype=float)
         soft = np.asarray(streaks.filter(ImageFilter.GaussianBlur(2 * Z)), dtype=float)
         light = np.clip(light + 0.8 * soft, 0, 255)
         lit = 255 - (255 - np.asarray(im, dtype=float)) * (255 - light) / 255
         im = Image.fromarray(lit.astype(np.uint8))
-        nose = e.project(self.position(x + 60.0) * self.ratio)
-        craft = im.copy()
-        mg.spacecraft(ImageDraw.Draw(craft), p, nose, hue, round(1.9 * Z))
-        return Image.blend(im, craft, dim)
+        for p, nose, hue, dim in crafts:
+            craft = im.copy()
+            mg.spacecraft(ImageDraw.Draw(craft), p, nose, hue, round(1.0 * Z))
+            im = Image.blend(im, craft, dim)
+        return im
+
+    def along(self, x: float, angle: float) -> mg.Array:
+        """The position of satellite 1 at ``x``, turned forward along the orbit."""
+        p = self.position(x)
+        across = np.cross(self.normal, p)
+        out: mg.Array = math.cos(angle) * p + math.sin(angle) * across
+        return out
 
     def globes(self, im: Image.Image, d: ImageDraw.ImageDraw, x: float, k: int) -> None:
         first = self.s.index(START_S)
@@ -486,132 +551,128 @@ class Console:
             im.paste(self.globe(arm, x, k), (box[0] * Z, box[1] * Z))
             d.rectangle([v * Z for v in box], outline=EDGE, width=Z)
             on = self.s.on[arm]
-            hue, word = (ON, "ON") if on[k] else (OFF, "OFF")
+            working = int(on[:, k].sum())
+            hue = together(working / len(on))
             self.text(d, (box[0] + 16, box[1] + 11), tag, 24, WHITE, SEMI)
             self.text(d, (box[0] + 42, box[1] + 15), name, 20)
             chip = [(box[2] - 212) * Z, (box[1] + 12) * Z, (box[2] - 16) * Z, (box[1] + 46) * Z]
             back = tuple(round(0.2 * a + 0.8 * b) for a, b in zip(hue, PANEL, strict=True))
             d.rectangle(chip, fill=back, outline=hue, width=Z)
-            self.text(d, (box[2] - 114, box[1] + 29), f"INSTRUMENTS {word}", 16, hue, SEMI, "mm")
-            self.text(d, (box[0] + 16, box[3] - 56), "Instrument time", 15, MUTED)
-            used = hours_minutes(float(on[first:k].sum()) * mg.STEP_S)
+            self.text(
+                d,
+                (box[2] - 114, box[1] + 29),
+                f"{working} OF {len(on)} WORKING",
+                16,
+                hue,
+                SEMI,
+                "mm",
+            )
+            self.text(d, (box[0] + 16, box[3] - 56), "Team's instrument time", 15, MUTED)
+            used = hours_minutes(float(on[:, first:k].sum()) * mg.STEP_S)
             self.text(d, (box[0] + 16, box[3] - 38), used, 26, ON, MONO_MEDIUM)
-            passed = f"of {hours_minutes(x - START_S)} h"
-            self.text(d, (box[0] + 84, box[3] - 31), passed, 18, MUTED, MONO)
+            passed = f"of {hours_minutes(len(on) * (x - START_S))} h"
+            self.text(d, (box[0] + 20 + 15.6 * len(used), box[3] - 31), passed, 18, MUTED, MONO)
             limits = self.trace["tolerance_pfu"]
             left = box[2] - 16 - 48 * len(limits) + 6
-            self.text(d, (box[2] - 16, box[3] - 58), "All four satellites, by limit", 15, MUTED,
+            self.text(d, (box[2] - 16, box[3] - 58), "Satellites 1 to 4, by limit", 15, MUTED,
                       anchor="ra")  # fmt: skip
             for j, limit in enumerate(limits):
-                hue = ON if self.s.team[arm][j][k] else OFF
+                hue = ON if on[j, k] else OFF
                 x0, y0 = left + 48 * j, box[3] - 36
                 back = tuple(round(0.2 * a + 0.8 * b) for a, b in zip(hue, PANEL, strict=True))
                 d.rectangle([x0 * Z, y0 * Z, (x0 + 42) * Z, (y0 + 24) * Z], fill=back, outline=hue,
                             width=Z)  # fmt: skip
                 self.text(d, (x0 + 21, y0 + 12), f"{limit:g}", 14, hue, MONO_MEDIUM, "mm")
 
-    def satellite(self, size: tuple[int, int], on: bool, flux: float, flash: bool) -> Image.Image:
-        """Isometric drawing of the systems, with a glow for the protons that arrive."""
-        unit = 29.0 * Z
-        across, down = math.cos(math.radians(30)) * unit, 0.5 * unit
-        origin = (size[0] * Z / 2 - 2.05 * across, size[1] * Z / 2 - 1.75 * down)
-
-        def at(x: float, y: float, z: float) -> tuple[float, float]:
-            return origin[0] + (x - y) * across, origin[1] + (x + y) * down - z * unit
-
-        def box(d: ImageDraw.ImageDraw, x: tuple[float, float], y: tuple[float, float],
-                z: tuple[float, float], colour: mg.Colour, edge: mg.Colour) -> None:  # fmt: skip
-            (x0, x1), (y0, y1), (z0, z1) = x, y, z
-            top = [at(x0, y0, z1), at(x1, y0, z1), at(x1, y1, z1), at(x0, y1, z1)]
-            side = [at(x0, y1, z1), at(x1, y1, z1), at(x1, y1, z0), at(x0, y1, z0)]
-            end = [at(x1, y0, z1), at(x1, y1, z1), at(x1, y1, z0), at(x1, y0, z0)]
-            for face, light in ((top, 1.0), (side, 0.62), (end, 0.42)):
-                d.polygon(face, fill=shade(colour, light))
-                d.line([*face, face[0]], fill=edge, width=Z, joint="curve")
-
-        halo = Image.new("RGB", (size[0] * Z, size[1] * Z))
+    def satellite(self, on: bool, flux: float, flash: bool) -> Image.Image:
+        """Satellite 1 with its instrument on or off and a glow for the protons that arrive."""
+        if self.model is None:
+            w, h = DRAWING
+            self.model = satellite_model.Picture((w * Z, h * Z), 54.0 * Z, (100.0 * Z, 74.0 * Z))
+        m = self.model
+        part = m.parts[satellite_model.INSTRUMENT]
+        rgb = m.rgb
+        if on:
+            rgb = rgb + m.lens * np.array([30.0, 150.0, 235.0])
+        else:
+            grey = rgb.mean(axis=2, keepdims=True) * 0.42
+            rgb = rgb * (1 - part) + (grey + np.array([74.0, 8.0, 8.0])) * part
+        base = np.zeros_like(rgb)
+        base[:] = PANEL
         if flux > 1.0:
-            g = ImageDraw.Draw(halo)
-            g.line(
-                [at(-0.2, 0.5, 0.5), at(5.8, 0.5, 0.5)], fill=heat(flux), width=round(2.2 * unit)
-            )
-            halo = halo.filter(ImageFilter.GaussianBlur(15 * Z))
-        glow = np.asarray(halo, dtype=float)
-        base = np.array(PANEL, dtype=float)
-        lit = 255 - (255 - base) * (255 - np.clip(1.15 * glow, 0, 255)) / 255
-        im = Image.fromarray(lit.astype(np.uint8))
+            hot = np.array(heat(flux), dtype=float)
+            shape = Image.fromarray((255 * m.alpha[..., 0]).astype(np.uint8))
+            glow = np.asarray(shape.filter(ImageFilter.GaussianBlur(13 * Z)), dtype=float) / 255
+            base = 255 - (255 - base) * (255 - np.clip(1.5 * glow[..., None], 0, 1) * hot) / 255
+            rgb = 255 - (255 - np.clip(rgb, 0, 255)) * (255 - 0.16 * hot) / 255
+        out = base * (1 - m.alpha) + rgb * m.alpha
+        mask = Image.fromarray((255 * part[..., 0]).astype(np.uint8))
+        edge = np.asarray(mask.filter(ImageFilter.MaxFilter(2 * Z + 1)), dtype=float)
+        edge = (edge - np.asarray(mask, dtype=float))[..., None] / 255
+        out = out * (1 - edge) + np.array(WHITE if flash else ON if on else OFF) * edge
+        im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
         d = ImageDraw.Draw(im)
-        running, rim = (38, 116, 178), (134, 206, 255)
-        cells = (28, 74, 128)
-        for y0, y1 in ((-2.75, -1.45), (-1.4, -0.1)):
-            box(d, (1.05, 1.9), (y0, y1), (0.48, 0.54), cells, rim)
-        for name, x0, x1 in reversed(BLOCKS):
-            off = name == SWITCHED and not on
-            colour, edge = ((120, 34, 36), OFF) if off else (running, rim)
-            if name == SWITCHED and flash:
-                edge = WHITE
-            box(d, (x0, x1), (0.0, 1.0), (0.0, 1.0), colour, edge)
-            if name == SWITCHED:  # its aperture
-                box(d, (x1, x1 + 0.3), (0.25, 0.75), (0.25, 0.75), colour, edge)
-            if name == "Radio":
-                d.line([at(0.3, 0.5, 1.0), at(0.3, 0.5, 1.9)], fill=rim, width=2 * Z)
-                tip = at(0.3, 0.5, 1.9)
-                d.ellipse(
-                    [tip[0] - 3 * Z, tip[1] - 3 * Z, tip[0] + 3 * Z, tip[1] + 3 * Z], fill=rim
-                )
-            number = str([b[0] for b in BLOCKS].index(name) + 1)
-            middle = at((x0 + x1) / 2, 0.5, 1.0)
-            d.text(middle, number, font=self.font(15, SEMI), fill=WHITE, anchor="mm")
-        for y0, y1 in ((1.1, 2.4), (2.45, 3.75)):
-            box(d, (1.05, 1.9), (y0, y1), (0.48, 0.54), cells, rim)
+        for q, ((x, y), point) in enumerate(BADGES):
+            hue = ON if on or BLOCKS[q] != SWITCHED else OFF
+            d.line([(x * Z, y * Z), m.at(*point)], fill=TEXT, width=Z)
+            box = [(x - 9) * Z, (y - 9) * Z, (x + 9) * Z, (y + 9) * Z]
+            d.ellipse(box, fill=shade(hue, 0.55), outline=hue, width=Z)
+            d.text((x * Z, y * Z), str(q + 1), font=self.font(13, SEMI), fill=WHITE, anchor="mm")
         return im
 
     def systems(self, im: Image.Image, d: ImageDraw.ImageDraw, x: float, k: int) -> None:
         s, box = self.s, SYSTEMS_BOX
         self.panel(d, box, "SATELLITE SYSTEMS")
         flux = float(s.local[k])
-        half = ((box[2] - box[0] - 32) // 2, 176)
         for q, (arm, (_, tag, _)) in enumerate(GLOBES.items()):
-            left = box[0] + 16 + q * half[0]
-            drawing = self.satellite(half, bool(s.on[arm][k]), flux, s.changed(arm, x))
-            im.paste(drawing, (left * Z, (box[1] + 34) * Z))
-            self.text(d, (left + 4, box[1] + 44), tag, 22, WHITE, SEMI)
-        y = box[1] + 214
-        self.text(d, (box[0] + 16, y), "Storm protons reaching the satellite", 16, MUTED)
+            left = box[0] + 16 + q * DRAWING[0]
+            sc = mp.SPACECRAFT
+            drawing = self.satellite(bool(s.on[arm][sc, k]), flux, s.changed(arm, sc, x))
+            im.paste(drawing, (left * Z, (box[1] + 32) * Z))
+            self.text(d, (left + 2, box[1] + 40), f"{tag}{sc + 1}", 22, WHITE, SEMI)
+        y = box[1] + 212
+        self.text(d, (box[0] + 16, y), "Storm protons reaching the satellites", 16, MUTED)
         words = f"{flux:,.0f} pfu" if flux > 0 else "none"
         hue = shade(heat(flux), 1.15) if flux > 0 else TEXT
         self.text(d, (box[2] - 16, y - 2), words, 19, hue, MONO_MEDIUM, "ra")
-        rows = [f"{q + 1}  {name}" for q, (name, _, _) in enumerate(BLOCKS)] + [
-            "    Takes new tasks"
-        ]
+        rows = [*(f"{q + 1}  {name}" for q, name in enumerate(BLOCKS)), "    Takes new tasks"]
+        columns = [(arm, tag, j, box[0] + 212 + q * 194 + j * 44)
+                   for q, (arm, (_, tag, _)) in enumerate(GLOBES.items())
+                   for j in range(len(s.limits))]  # fmt: skip
+        for _, tag, j, left in columns:
+            self.text(d, (left + 20, box[1] + 246), f"{tag}{j + 1}", 14, TEXT, SEMI, "mm")
         for q, row in enumerate(rows):
-            y = box[1] + 243 + q * 24
+            y = box[1] + 257 + q * 22
             switched = q in (0, len(rows) - 1)
-            self.text(d, (box[0] + 16, y + 10), row, 16, TEXT if switched else MUTED,
+            self.text(d, (box[0] + 16, y + 9), row, 16, TEXT if switched else MUTED,
                       SEMI if switched else REGULAR, "lm")  # fmt: skip
-            for at, arm in zip(COLUMNS, GLOBES, strict=True):
-                on = bool(s.on[arm][k]) or not switched
+            for arm, _, j, left in columns:
+                on = bool(s.on[arm][j, k]) or not switched
                 hue = ON if on else OFF
-                level = 0.42 if switched else 0.16
+                level = 0.46 if switched else 0.15
                 fill = tuple(round(level * a + (1 - level) * b)
                              for a, b in zip(hue, PANEL, strict=True))  # fmt: skip
-                cell = [(at - 46) * Z, y * Z, (at + 46) * Z, (y + 20) * Z]
-                flash = switched and s.changed(arm, x)
+                flash = switched and s.changed(arm, j, x)
+                cell = [left * Z, y * Z, (left + 40) * Z, (y + 19) * Z]
                 d.rectangle(cell, fill=fill, outline=WHITE if flash else None, width=2 * Z)
                 word = ("YES" if on else "NO") if q == len(rows) - 1 else ("ON" if on else "OFF")
-                self.text(d, (at, y + 10), word, 14, WHITE if switched else MUTED, SEMI, "mm")
+                self.text(d, (left + 20, y + 9.5), word, 12, WHITE if switched else MUTED, SEMI,
+                          "mm")  # fmt: skip
 
     def readings(self, d: ImageDraw.ImageDraw, x: float, k: int) -> None:
         s, box = self.s, READINGS
-        self.panel(d, box, "ORBIT")
-        self.text(d, (box[2] - 16, box[1] + 13), "same for A and B", 14, MUTED, anchor="ra")
+        self.panel(d, box, "ORBIT OF SATELLITE 1")
+        self.text(
+            d, (box[2] - 16, box[1] + 13), "the others follow, 20 km apart", 14, MUTED, anchor="ra"
+        )
         lat, p = s.at(s.lat, x), self.position(x)
         turn = math.degrees(math.atan2(p[1], p[0]) - mg.EARTH_RATE_RAD_S * x)
         lon = (turn + 180.0) % 360.0 - 180.0
         flux, sym_h = s.flux[k], self.sym_h[k]
         peak = float(np.nanmax(s.flux[: k + 1]))
         north, east = "N" if lat >= 0 else "S", "E" if lon >= 0 else "W"
-        hue = OFF if flux >= self.limit else TEXT
+        over = int((flux >= s.limits).sum())
+        hue = OFF if over else TEXT
         cells: list[tuple[str, str, mg.Colour]] = [
             ("Latitude", f"{abs(lat):.1f}°{north}", TEXT),
             ("Longitude", f"{abs(lon):.1f}°{east}", TEXT),
@@ -620,12 +681,8 @@ class Console:
             ("Speed", f"{self.speed:.1f} km/s", TEXT),
             ("Inclination", f"{self.inclination:.1f}°", TEXT),
             ("Protons over 10 MeV", "no data" if np.isnan(flux) else f"{flux:,.0f} pfu", hue),
-            ("Satellite's limit", f"{self.limit:g} pfu", TEXT),
-            (
-                "Compared to limit",
-                "no data" if np.isnan(flux) else f"{flux / self.limit:.1f} times",
-                hue,
-            ),
+            ("Satellites' limits", f"{s.limits.min():g} to {s.limits.max():g}", TEXT),
+            ("Over their limit", f"{over} of {len(s.limits)}", hue),
             ("Peak so far", f"{peak:,.0f} pfu", TEXT),
             ("Magnetic index SYM-H", "no data" if sym_h is None else f"{sym_h:.0f} nT", TEXT),
             ("Danger zone above", f"{s.cutoff[k]:.1f}°", TEXT),
@@ -646,24 +703,23 @@ class Console:
         for at, tag in zip(columns, "AB", strict=True):
             self.text(d, (at, box[1] + 12), tag, 20, WHITE, SEMI, "ma")
 
-        def answer(yes: bool) -> Cell:
-            return ("YES", AMBER) if yes else ("NO", TEXT)
-
         first = s.index(START_S)
         done = x >= STOP_S
 
         def exposed(arm: str) -> Cell:
-            minutes = float((s.on[arm] & s.hazard)[first:k].sum()) * mg.STEP_S
+            minutes = float((s.on[arm] & s.hazard)[:, first:k].sum()) * mg.STEP_S
             return (f"{hours_minutes(minutes)} h", TEXT)
 
         def kept(arm: str) -> Cell:
             share = self.modes["arms"][arm]["utility"] / self.modes["quiet_utility"]
             return (f"{share:.0%}", WHITE) if done else ("at the end", MUTED)
 
-        alarm = answer(bool(s.alarm[k]))
+        alarms, total = int(s.alarm[:, k].sum()), len(s.limits)
+        alarm: Cell = (f"{alarms} of {total}", AMBER if alarms else TEXT)
+        close: Cell = ("YES", AMBER) if s.near[:, k].any() else ("NO", TEXT)
         rows: list[tuple[str, Cell, Cell]] = [
-            ("Storm alarm on", alarm, alarm),
-            ("Near the danger zone", ("not used", MUTED), answer(bool(s.near[k]))),
+            ("Satellites with a storm alarm", alarm, alarm),
+            ("Near the danger zone", ("not used", MUTED), close),
             ("Exposed over limit while on", exposed("baseline"), exposed("per_pass")),
             ("Team's science kept, 8 days", kept("baseline"), kept("per_pass")),
         ]
@@ -676,10 +732,10 @@ class Console:
                 size, face = (16, REGULAR) if colour == MUTED else (19, SEMI)
                 self.text(d, (at, y), word, size, colour, face, "ma")
         for dy, words in (
-            (207, "A is off for as long as the alarm is on."),
+            (207, "A: a satellite is off for as long as its alarm is on."),
             (
                 230,
-                f"B only if it is also within {mp.MARGIN_DEG:g}° or 2 min of the danger zone.",
+                f"B: only if it is also within {mp.MARGIN_DEG:g}° or 2 min of the danger zone.",
             ),
         ):
             self.text(d, (box[0] + 16, box[1] + dy), words, 15, MUTED)
@@ -715,9 +771,10 @@ class Console:
         if len(curve) > 1:
             base = FLUX_Y[1] * Z
             d.polygon([(curve[0][0], base), *curve, (curve[-1][0], base)], fill=(56, 26, 32))
-        limit_y = flux_y(self.limit)
-        for q in range(x0, x1, 10):
-            d.line([q * Z, limit_y, (q + 5) * Z, limit_y], fill=AMBER, width=round(1.4 * Z))
+        for limit in np.unique(s.limits):
+            y = flux_y(float(limit))
+            for q in range(x0, x1, 10):
+                d.line([q * Z, y, (q + 5) * Z, y], fill=shade(AMBER, 0.8), width=round(1.2 * Z))
         if len(curve) > 1:
             d.line(curve, fill=WHITE, width=round(2.2 * Z), joint="curve")
         top = [(tx(at), lat_y(90)) for at in reversed(t)]
@@ -732,24 +789,27 @@ class Console:
         path = [(tx(at), lat_y(v)) for at, v in zip(t, values, strict=True)]
         d.line(path, fill=WHITE, width=round(2.2 * Z), joint="curve")
         for y, label, notes in (
-            (FLUX_Y[0] + 20, "Proton flux", ["pfu, dashed: limit"]),
+            (FLUX_Y[0] + 20, "Proton flux", ["pfu, dashed: the limits"]),
             (LAT_Y[0] + 8, "Magnetic latitude",
              ["red: danger zone", f"amber: {mp.MARGIN_DEG:g}° margin"]),
         ):  # fmt: skip
             self.text(d, (36, y), label, 17, TEXT, SEMI)
             for q, note in enumerate(notes):
                 self.text(d, (36, y + 24 + 16 * q), note, 13, MUTED)
-        lanes = [("Radiation at satellite", [heat(f) for f in s.local])]
+        lanes = [("Radiation at satellite", [[heat(f) for f in s.local]])]
         for arm, (_, tag, _) in GLOBES.items():
-            lanes.append((f"{tag}  Instruments", [ON if on else OFF for on in s.on[arm]]))
-        for y, (label, colours) in zip(STRIPS_Y, lanes, strict=True):
-            self.text(d, (36, y + 9), label, 17, TEXT, SEMI, "lm")
-            d.rectangle([x0 * Z, y * Z, x1 * Z, (y + 19) * Z], fill=EMPTY)
-            for q in past:
-                span = [tx(max(s.t[q], START_S)), y * Z, tx(min(s.t[q] + mg.STEP_S, x)),
-                        (y + 19) * Z]  # fmt: skip
-                d.rectangle(span, fill=colours[q])
-        d.line([tx(x), FLUX_Y[0] * Z, tx(x), 1000 * Z], fill=WHITE, width=round(1.4 * Z))
+            lanes.append((f"{tag}  Satellites 1 to 4",
+                          [[ON if on else OFF for on in row] for row in s.on[arm]]))  # fmt: skip
+        for (y, tall), (label, lines) in zip(STRIPS, lanes, strict=True):
+            self.text(d, (36, y + tall / 2), label, 17, TEXT, SEMI, "lm")
+            each = (tall + 1) / len(lines)
+            for j, colours in enumerate(lines):
+                top_y, low_y = (y + j * each) * Z, (y + (j + 1) * each - 1) * Z
+                d.rectangle([x0 * Z, top_y, x1 * Z, low_y], fill=EMPTY)
+                for q in past:
+                    until = tx(min(s.t[q] + mg.STEP_S, x))
+                    d.rectangle([tx(max(s.t[q], START_S)), top_y, until, low_y], fill=colours[q])
+        d.line([tx(x), FLUX_Y[0] * Z, tx(x), 1003 * Z], fill=WHITE, width=round(1.4 * Z))
 
     def draw(self, x: float) -> Image.Image:
         """The console at one simulated time."""
@@ -769,9 +829,9 @@ class Console:
         self.rule(d, x, k)
         self.timeline(d, x, k)
         note = (
-            "Simulated satellite. Measured storm: GOES-18 protons, OMNI magnetic data. Assumes "
-            "instruments restart at once. Particles and satellite drawings are illustrative. "
-            "Earth images: NASA."
+            "Simulated satellites, 20 km apart, drawn 24 times wider. Measured storm: GOES-18 "
+            "protons, OMNI magnetic data. Assumes instruments restart at once. Particles and "
+            "satellite drawings are illustrative. Earth images: NASA."
         )
         self.text(d, (20, 1052), note, 15, MUTED)
         self.text(d, (1900, 1052), "github.com/Abdullah-Muz/AstraMesh", 15, MUTED, anchor="ra")
