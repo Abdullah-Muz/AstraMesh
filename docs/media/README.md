@@ -1,6 +1,6 @@
 # Demonstration video and animation
 
-The [3D animation](#3d-storm-animation) is described at the end of this page.
+The [3D animation](#3d-storm-animation) and the [comparison of the two protections](#two-protections-side-by-side) are described below the video.
 
 [`astramesh_demo_mar2024.mp4`](astramesh_demo_mar2024.mp4) (52 s, 1280 × 720, H.264) and a still of the frame with the highest flux, [`astramesh_demo_mar2024.png`](astramesh_demo_mar2024.png).
 
@@ -29,7 +29,7 @@ The `viz` group installs `imageio-ffmpeg`, whose bundled ffmpeg is a GPL v3+ bui
 
 ![Animation of the 23 March 2024 solar storm: a globe with four simulated spacecraft and a polar cap coloured by the measured proton flux, beside the flux and the mode of each spacecraft](astramesh_3d_storm.gif)
 
-[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (20 s loop, 303 frames, 800 × 450, 4.8 MB) shows the storm from its first hours to just after the highest flux, 23 Mar 2024 09:15 – 19:19 UTC. It is drawn from [`demo_trace_current.json`](../results/demo_trace_current.json); no simulation is run. In this window the first trace has the same values.
+[`astramesh_3d_storm.gif`](astramesh_3d_storm.gif) (20 s loop, 303 frames, 800 × 450, 5.2 MB) shows the storm from its first hours to just after the highest flux, 23 Mar 2024 09:15 – 19:19 UTC. It is drawn from [`demo_trace_current.json`](../results/demo_trace_current.json); no simulation is run. In this window the first trace has the same values.
 
 - **Simulated:** the four spacecraft, their orbit and their modes. **Measured:** the GOES-18 ≥ 10 MeV proton flux, and the SYM-H that moves the cap edge.
 - **Spacing is not to scale:** neighbours are 20 km apart in the simulation and are drawn 50 times wider (1 000 km), all on sc00's track. Each spacecraft shows the mode it has at its simulated position, so a mode can change before or after the drawn one crosses the cap edge. The spacecraft symbols are far larger than life. Earth and the orbit altitude are to scale.
@@ -44,3 +44,25 @@ The `viz` group installs `imageio-ffmpeg`, whose bundled ffmpeg is a GPL v3+ bui
     uv run --group viz python scripts/figures/make_globe.py --mp4 <dir>/storm.mp4
 
 It uses NumPy, and Pillow and the fonts that come with Matplotlib. The bytes depend on the Pillow and ffmpeg versions, so the files are not hashed.
+
+*(Redrawn 2026-12-28, DL-217: a fixed fine pattern hides the colour steps on the globe. What is shown is unchanged.)*
+
+## Two protections side by side
+
+![Animation of two globes with the same simulated spacecraft in the 23 March 2024 solar storm. Left, its track turns red and stays red. Right, it is red only near the poles. Instruments are on for 1.0 of 8 hours on the left and 4.9 on the right](astramesh_two_protections.gif)
+
+[`astramesh_two_protections.gif`](astramesh_two_protections.gif) (about 19 s, 241 frames, 800 × 450, 5.1 MB) shows one simulated spacecraft, sc00 with a limit of 100 pfu, through the same 8 h of the storm twice, 23 Mar 2024 13:01 – 21:01 UTC (DL-217).
+
+- **Left, the baseline protection:** instruments go off when the spacecraft is due to meet too much radiation within the hour. In this orbit that means for as long as the flux stays above the limit.
+- **Right, per-pass protection** ([`PASS_PROTECTION.md`](../results/PASS_PROTECTION.md)): instruments go off only near the region that storm protons reach, from 5° before its edge (white line) and 2 min either side.
+- **Colours:** blue where instruments are allowed on, red where they are off, for the spacecraft, about the last orbit of its track, and the bars. *On for* counts frames of 2 min.
+- **To scale:** Earth, the orbit and the spacecraft's position. Its symbol is far larger than life.
+- **Science kept:** the four spacecraft together over the whole simulation of 8 days, against the same planner without a storm (B3 + timeout: 969 and 1 037 of 1 136 points, [`pass_protection_runs.csv`](../results/pass_protection_runs.csv)).
+- **What it leaves out:** the time instruments need to restart, which takes much of the gain from about 15 min ([`SWITCHING_COST.md`](../results/SWITCHING_COST.md)), and the South Atlantic radiation belt ([`WIDER_ZONE.md`](../results/WIDER_ZONE.md)). It illustrates one storm and is not evidence; that is in [`PAST_STORMS.md`](../results/PAST_STORMS.md).
+
+**Provenance:** drawn from [`demo_trace_current.json`](../results/demo_trace_current.json) (orbit, measured flux, access region) and [`protection_trace.json`](../results/protection_trace.json) (modes), written from clean commit `92fc174` by a script that checked both runs against the recorded ones.
+
+**Regenerate:**
+
+    uv run python scripts/experiments/protection_trace.py --out <dir>    # about 15 min
+    uv run python scripts/figures/make_protection_globe.py --modes <dir>/protection_trace.json --out <dir>/two.gif

@@ -189,7 +189,7 @@ The Phase 5 main result holds on unseen storms. Shorter protection gains on five
 
 ### 5.8 Demonstration
 
-A 52 s video, [`astramesh_demo_mar2024.mp4`](media/astramesh_demo_mar2024.mp4), shows the simulated formation (B4, baseline protection, seed 1) through the measured 23 Mar 2024 storm: ground track and access region, flux against each tolerance, and each spacecraft's mode, hazard and task take-overs. It is rendered from [`demo_trace_current.json`](results/demo_trace_current.json), a run of the current code whose configuration hash and utility (969 points) equal the recorded run ([`docs/media/README.md`](media/README.md)). *(Redrawn 2026-12-24, DL-165.)*
+A 52 s video, [`astramesh_demo_mar2024.mp4`](media/astramesh_demo_mar2024.mp4), shows the simulated formation (B4, baseline protection, seed 1) through the measured 23 Mar 2024 storm: ground track and access region, flux against each tolerance, and each spacecraft's mode, hazard and task take-overs. It is rendered from [`demo_trace_current.json`](results/demo_trace_current.json), a run of the current code whose configuration hash and utility (969 points) equal the recorded run ([`docs/media/README.md`](media/README.md)). *(Redrawn 2026-12-24, DL-165.)* A second animation, [`astramesh_two_protections.gif`](media/astramesh_two_protections.gif), shows one spacecraft in the same storm with the baseline and with per-pass protection side by side *(added 2026-12-28, DL-217)*.
 
 ### 5.9 Twenty years of storms *(added 2026-12-25)*
 

@@ -45,6 +45,10 @@ All values are simulated. *Science kept* is the summed priority of completed obs
 | **Known weakness** | If all spacecraft enter protection in the same step, the rule-based planner loses its remaining tasks. On the May 2024 storm, with one radiation limit for all four, it kept about a third of the science. An experimental repair failed one of its nine checks and is off by default. |
 | **Orbit model** | Agrees with Basilisk, given the same models and constants, to 0.22 mm (J2) and 8 cm (J2 and drag) over 8 days. |
 
+![Animation of two globes with the same simulated spacecraft in the 23 March 2024 solar storm. Left, its track turns red and stays red. Right, it is red only near the poles. Instruments are on for 1.0 of 8 hours on the left and 4.9 on the right](docs/media/astramesh_two_protections.gif)
+
+*The same simulated satellite with both kinds of protection, over 8 hours of the 23 March 2024 storm. Blue: instruments on. Red: off. Over the 8-day simulation the team kept 85% of its science with the first and 91% with the second, if instruments restart at once. This is one storm; across 49 past storms the averages are 85% and 91% too ([details](docs/media/README.md#two-protections-side-by-side)).*
+
 ![Dot plot of the science kept under nine simulated faults. The static schedule falls to 0.81 with one spacecraft lost and 0.68 with two, while CBBA with a timeout and B4 stay at or close to 1.00. With a degraded payload the three keep 0.88, 0.95 and 0.88](docs/figures/f10_fault_retention.png)
 
 *Science kept under each synthetic fault, with 95% intervals over 10 seeds. Reacting does not always help: no planner notices a degraded payload, and when a spacecraft is only out of contact, reacting repeats observations.*
