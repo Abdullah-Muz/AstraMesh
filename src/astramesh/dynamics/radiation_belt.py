@@ -112,9 +112,11 @@ class Field:
             b_r * ct - b_t * st,
         ])  # fmt: skip
 
-    def b_and_l(self, r_km: Floats, step_km: float = 100.0) -> tuple[Floats, Floats]:
+    def b_and_l(
+        self, r_km: Floats, step_km: float = 100.0, l_stop: float = L_STOP
+    ) -> tuple[Floats, Floats]:
         """(B [nT], L) at each position. The line is followed both ways to its weakest field, or
-        until L exceeds ``L_STOP``, beyond the map; such an L is only a lower bound."""
+        until L exceeds ``l_stop``, beyond the map; such an L is only a lower bound."""
 
         def along(x: Floats) -> Floats:
             b = self.at(x)
@@ -135,7 +137,7 @@ class Field:
                 b = np.linalg.norm(self.at(y), axis=1)
                 least[live] = np.minimum(least[live], b)
                 go = (b < last[live]) & (np.linalg.norm(y, axis=1) > R_REF_KM)
-                go &= b > M_NT / L_STOP**3
+                go &= b > M_NT / l_stop**3
                 x[live], last[live] = y, b
                 live = live[go]
         return np.asarray(here), np.asarray((M_NT / least) ** (1 / 3))
