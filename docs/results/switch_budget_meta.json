@@ -1,0 +1,149 @@
+{
+  "experiment": "Switch-ons of per-pass protection (DL-222)",
+  "git_commit": "46b57192c1adbea8b2ee28536882330bbde84217",
+  "git_dirty": false,
+  "n_storms": 49,
+  "0": {
+    "by_budget": {
+      "none": {
+        "gain": {
+          "n": 49,
+          "mean": 0.133377,
+          "ci_lo": 0.112352,
+          "ci_hi": 0.154401,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 99.2,
+        "share_of_gain": 1.0
+      },
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.080615,
+          "ci_lo": 0.068497,
+          "ci_hi": 0.092732,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_gain": 0.604
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.121234,
+          "ci_lo": 0.1026,
+          "ci_hi": 0.139869,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 6.1,
+        "share_of_gain": 0.909
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.133377,
+          "ci_lo": 0.112352,
+          "ci_hi": 0.154401,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 8.0,
+        "share_of_gain": 1.0
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.133377,
+          "ci_lo": 0.112352,
+          "ci_hi": 0.154401,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 10.3,
+        "share_of_gain": 1.0
+      }
+    },
+    "baseline_switch_ons_per_spacecraft": 1.5,
+    "fewest_for_best_per_spacecraft": 6.7,
+    "smallest_useful_budget": 1,
+    "worst_year_switch_ons": [
+      952.2,
+      "2001"
+    ]
+  },
+  "15": {
+    "by_budget": {
+      "none": {
+        "gain": {
+          "n": 49,
+          "mean": 0.068606,
+          "ci_lo": 0.058222,
+          "ci_hi": 0.078989,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 99.8,
+        "share_of_gain": 1.0
+      },
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.044409,
+          "ci_lo": 0.037531,
+          "ci_hi": 0.051287,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 3.9,
+        "share_of_gain": 0.647
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.068265,
+          "ci_lo": 0.057882,
+          "ci_hi": 0.078648,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 5.4,
+        "share_of_gain": 0.995
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.068606,
+          "ci_lo": 0.058222,
+          "ci_hi": 0.078989,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 6.8,
+        "share_of_gain": 1.0
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.068606,
+          "ci_lo": 0.058222,
+          "ci_hi": 0.078989,
+          "wilcoxon_p": 0.0
+        },
+        "useful": true,
+        "switch_ons_per_spacecraft": 16.8,
+        "share_of_gain": 1.0
+      }
+    },
+    "baseline_switch_ons_per_spacecraft": 1.4,
+    "fewest_for_best_per_spacecraft": 4.9,
+    "smallest_useful_budget": 1,
+    "worst_year_switch_ons": [
+      958.2,
+      "2001"
+    ]
+  },
+  "B": true
+}

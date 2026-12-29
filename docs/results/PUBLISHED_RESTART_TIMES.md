@@ -57,4 +57,4 @@ The final report of the mission ([NASA/TP-2026000771](https://ntrs.nasa.gov/api/
 
 - One evening of searching, in English, without paywalled sources. Teams publish a restart time mostly when it was a problem or a success.
 - For GNSS receivers the figure ends at a position fix. Science data may need longer.
-- Wear from frequent switching is not covered. MinXSS avoided it for that reason ([arXiv 1508.05354](https://arxiv.org/pdf/1508.05354)).
+- Wear from frequent switching is not covered ([`SWITCH_BUDGET.md`](SWITCH_BUDGET.md) counts how many switch-ons are needed). MinXSS avoided it for that reason ([arXiv 1508.05354](https://arxiv.org/pdf/1508.05354)).

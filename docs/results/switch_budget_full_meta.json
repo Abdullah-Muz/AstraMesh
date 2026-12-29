@@ -1,0 +1,8 @@
+{
+  "experiment": "Switch-ons of per-pass protection (DL-222)",
+  "git_commit": "46b57192c1adbea8b2ee28536882330bbde84217",
+  "git_dirty": false,
+  "n_storms": 5,
+  "share_with_observation": 0.0927,
+  "N": true
+}

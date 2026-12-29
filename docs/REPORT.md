@@ -392,6 +392,16 @@ A rule with no fitted number gives the share of a whole-storm shutdown that a mi
 - **No storm was worse** than with the present rule, and the unprotected hazard is the same on every spacecraft. Ten full simulations at 15 min come within 0.0053 of the best assignment.
 - **What limits this.** Whether a payload may be powered in danger is an assumption about the instrument; only time is counted, not dose. The uneven gain depends on where the targets lie. The idea came from results on the same storms, and an early start-up has been flown before (§5.21).
 
+### 5.27 How many switch-ons are needed *(added 2026-12-29)*
+
+([`SWITCH_BUDGET.md`](results/SWITCH_BUDGET.md), DL-222 and DL-223)
+
+With a fifth of the limits per-pass protection switches a payload on 99 times per storm, against 1.5 with the baseline. Marks were fixed beforehand and both are met.
+
+- **Few are needed.** In five full simulations 9.3 % of the switch-ons were followed by an observation. Leaving out the others changes no science.
+- **A daily limit costs little.** With the best choice of stretches 4 switch-ons a day keep all of the science on each of the 49 storms, 2 keep 91 % of the gain and 1 keeps 60 %.
+- **What limits this.** The best choice knows the whole storm. The scenario has few targets, and a payload that observes all the time would need every stretch. How much wear a switch-on causes is not modelled.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
