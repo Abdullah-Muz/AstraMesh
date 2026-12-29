@@ -413,6 +413,17 @@ The margin and the guard cover the errors of an edge that is placed with a tilte
 - **The gain was real but small:** +0.011 at the limits used so far and +0.023 at a fifth of them, a little under half of it from the map and the rest from less caution.
 - **What limits this.** Part of the open danger may be electrons that the detector cannot tell apart. A setting between the two rules was not tried, because it would need storms that nothing here has seen.
 
+### 5.29 Protons met with the power on *(added 2026-12-29)*
+
+([`POWERED_DOSE.md`](results/POWERED_DOSE.md), DL-226 and DL-227)
+
+The other sections count time above a flux limit. This one counts protons above 16, 35 and 70 MeV, as polar satellites measured them, and asks how many arrive while a payload is powered. Switching off keeps none out. All three marks fixed beforehand are met on 18 large storms.
+
+- **Per pass adds almost nothing away from the South Atlantic:** at most 0.13 % of the storms' protons, an upper value that is mostly noise. The conventional shutdown lets through 0.12 to 4.5 % itself, more at every energy and limit.
+- **Over the South Atlantic it needs a closed zone.** Without one it adds 3.6 ordinary belt days per storm at 10 pfu, almost three times what a large storm brings above 70 MeV. With the wider zone of §5.24 closed during alarms it adds none.
+- **On smaller storms the answer is weaker.** They had no mark. At 10 pfu the upper value is 1.5 % above 35 MeV and 6.4 % above 70 MeV, because the same noise is set against far fewer protons.
+- **What limits this.** Counts are not dose: no shield, part or damage is modelled. The early warm-up of §5.26, which powers payloads inside the danger zone, is not covered.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
@@ -437,7 +448,7 @@ From [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md). Each row was drafted by the
 
 ## 8. Limitations
 
-- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13, §5.23 and §5.24). Nothing here is a radiation or flight-safety result.
+- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13, §5.23, §5.24 and §5.29). Nothing here is a radiation or flight-safety result.
 - **One formation design:** four spacecraft in one plane, mostly 20 km apart; spreads tested on one storm. Fleets of 8 and 12 were tested in storms only, in one train (§5.17), and every fault result is for four. A count without a planner suggests that sharing work across different orbits would add little in storms *(added 2026-12-24; [`ORBIT_MIX_CHECK.md`](results/ORBIT_MIX_CHECK.md))*.
 - **Small storm samples** (except §5.9 and §5.11 – §5.15, 47 or 49 storms, and §5.10, 44): n = 1 – 6 storms per comparison (one for May 2024, the spread runs and the S11 replay; two for the re-sync test), one under GOES v3-0-3; seeds change neither utility nor hazard. Intervals are wide, and modest gains are not excluded.
 - **Untested or unrun:** H4's with / without supervisor comparison on manoeuvres; health uncertainty and manoeuvre feasibility in storm scenarios; the tight-schedule scenario (density could not create one, DL-096); RL (dropped, DL-105); low-thrust optimisation (deferred, DL-077). *(Updated 2026-12-22: S06, and the supervisor comparison on three fault scenarios, were listed here and have since been run, §5.2. Updated 2026-12-23: so have B1 and B2 on storms and the supervisor comparison on storms, §5.6. Reports that are wrong in the other direction, unhealthy when healthy, are untested.)*

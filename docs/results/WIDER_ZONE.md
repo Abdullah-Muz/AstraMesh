@@ -114,7 +114,7 @@ The table is made by the published script with `--candidates`. It shows how the 
 - **Smaller storms.** The test storms peak below 100 pfu. On larger ones the zone was seen only on storms that helped to choose it.
 - **The zone is nearly bound to hold for trapped particles,** because they cannot be elsewhere for long. The test shows that little else is there.
 - **Mostly replay.** The science of the 49 storms is that of the best assignment. Full simulations cover five of them, without a warm-up; the cost in quiet weeks comes from the replay alone. One of 16 targets lies in the map's zone; another set would give another cost.
-- Flux is not dose. One orbit, one seed, synthetic spacecraft and tasks.
+- Flux is not dose. *(Added 2026-12-29:)* counted in protons above 16, 35 and 70 MeV, per pass adds none near the belt with this zone closed during alarms ([`POWERED_DOSE.md`](POWERED_DOSE.md), DL-227). One orbit, one seed, synthetic spacecraft and tasks.
 
 ## Reproduce
 

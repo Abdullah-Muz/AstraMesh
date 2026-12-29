@@ -1,0 +1,300 @@
+{
+  "git_commit": "3ebb3bf0463d937394cdcef5fa5614139c410e22",
+  "git_dirty": false,
+  "result": {
+    "energies": {
+      "above 16 MeV": {
+        "storm_in_belt_days": 13.16,
+        "limits": {
+          "10": {
+            "met_powered_share": 0.00131,
+            "added_share": 5.3e-05,
+            "added_share_upper": 0.000206,
+            "storms_counted": 17,
+            "worst_storm": "20130928",
+            "worst_share_upper": 0.00733,
+            "off_days_per_storm": 3.94,
+            "belt_days_per_storm": {
+              "conventional": 3.98,
+              "added_none": 3.611,
+              "added_map": 0.014,
+              "added_alarm": -0.0
+            }
+          },
+          "20": {
+            "met_powered_share": 0.00352,
+            "added_share": 6.9e-05,
+            "added_share_upper": 0.000191,
+            "storms_counted": 17,
+            "worst_storm": "20130928",
+            "worst_share_upper": 0.007,
+            "off_days_per_storm": 3.18,
+            "belt_days_per_storm": {
+              "conventional": 4.7,
+              "added_none": 2.892,
+              "added_map": 0.016,
+              "added_alarm": -0.0
+            }
+          },
+          "40": {
+            "met_powered_share": 0.0059,
+            "added_share": 7.9e-05,
+            "added_share_upper": 0.000182,
+            "storms_counted": 17,
+            "worst_storm": "20130928",
+            "worst_share_upper": 0.00622,
+            "off_days_per_storm": 2.73,
+            "belt_days_per_storm": {
+              "conventional": 5.1,
+              "added_none": 2.495,
+              "added_map": 0.02,
+              "added_alarm": -0.0
+            }
+          },
+          "50": {
+            "met_powered_share": 0.00714,
+            "added_share": 8.2e-05,
+            "added_share_upper": 0.000179,
+            "storms_counted": 17,
+            "worst_storm": "20130928",
+            "worst_share_upper": 0.00603,
+            "off_days_per_storm": 2.58,
+            "belt_days_per_storm": {
+              "conventional": 5.25,
+              "added_none": 2.346,
+              "added_map": 0.022,
+              "added_alarm": -0.0
+            }
+          },
+          "100": {
+            "met_powered_share": 0.0151,
+            "added_share": 8.8e-05,
+            "added_share_upper": 0.000165,
+            "storms_counted": 17,
+            "worst_storm": "20130928",
+            "worst_share_upper": 0.00494,
+            "off_days_per_storm": 2.06,
+            "belt_days_per_storm": {
+              "conventional": 5.73,
+              "added_none": 1.862,
+              "added_map": 0.034,
+              "added_alarm": -0.0
+            }
+          },
+          "200": {
+            "met_powered_share": 0.03366,
+            "added_share": 9.5e-05,
+            "added_share_upper": 0.000145,
+            "storms_counted": 17,
+            "worst_storm": "20050821",
+            "worst_share_upper": 0.00193,
+            "off_days_per_storm": 1.34,
+            "belt_days_per_storm": {
+              "conventional": 6.39,
+              "added_none": 1.203,
+              "added_map": 0.047,
+              "added_alarm": 0.0
+            }
+          }
+        }
+      },
+      "above 35 MeV": {
+        "storm_in_belt_days": 4.2,
+        "limits": {
+          "10": {
+            "met_powered_share": 0.00123,
+            "added_share": -2.9e-05,
+            "added_share_upper": 0.000427,
+            "storms_counted": 14,
+            "worst_storm": "20130409",
+            "worst_share_upper": 0.00653,
+            "off_days_per_storm": 3.94,
+            "belt_days_per_storm": {
+              "conventional": 3.98,
+              "added_none": 3.617,
+              "added_map": 0.003,
+              "added_alarm": -0.0
+            }
+          },
+          "20": {
+            "met_powered_share": 0.00277,
+            "added_share": 2e-05,
+            "added_share_upper": 0.00038,
+            "storms_counted": 14,
+            "worst_storm": "20130409",
+            "worst_share_upper": 0.00446,
+            "off_days_per_storm": 3.18,
+            "belt_days_per_storm": {
+              "conventional": 4.7,
+              "added_none": 2.896,
+              "added_map": 0.005,
+              "added_alarm": -0.0
+            }
+          },
+          "40": {
+            "met_powered_share": 0.00493,
+            "added_share": 4.6e-05,
+            "added_share_upper": 0.000351,
+            "storms_counted": 14,
+            "worst_storm": "20130409",
+            "worst_share_upper": 0.00247,
+            "off_days_per_storm": 2.73,
+            "belt_days_per_storm": {
+              "conventional": 5.1,
+              "added_none": 2.497,
+              "added_map": 0.01,
+              "added_alarm": -0.0
+            }
+          },
+          "50": {
+            "met_powered_share": 0.00629,
+            "added_share": 5.4e-05,
+            "added_share_upper": 0.000342,
+            "storms_counted": 14,
+            "worst_storm": "20130409",
+            "worst_share_upper": 0.00207,
+            "off_days_per_storm": 2.58,
+            "belt_days_per_storm": {
+              "conventional": 5.24,
+              "added_none": 2.35,
+              "added_map": 0.012,
+              "added_alarm": -0.0
+            }
+          },
+          "100": {
+            "met_powered_share": 0.01335,
+            "added_share": 7.8e-05,
+            "added_share_upper": 0.000306,
+            "storms_counted": 14,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.00142,
+            "off_days_per_storm": 2.06,
+            "belt_days_per_storm": {
+              "conventional": 5.73,
+              "added_none": 1.862,
+              "added_map": 0.025,
+              "added_alarm": -0.0
+            }
+          },
+          "200": {
+            "met_powered_share": 0.03219,
+            "added_share": 9.8e-05,
+            "added_share_upper": 0.000245,
+            "storms_counted": 14,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.00106,
+            "off_days_per_storm": 1.34,
+            "belt_days_per_storm": {
+              "conventional": 6.39,
+              "added_none": 1.205,
+              "added_map": 0.04,
+              "added_alarm": -0.0
+            }
+          }
+        }
+      },
+      "above 70 MeV": {
+        "storm_in_belt_days": 1.26,
+        "limits": {
+          "10": {
+            "met_powered_share": 0.00179,
+            "added_share": -0.000546,
+            "added_share_upper": 0.001295,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.01351,
+            "off_days_per_storm": 3.94,
+            "belt_days_per_storm": {
+              "conventional": 3.98,
+              "added_none": 3.618,
+              "added_map": 0.002,
+              "added_alarm": -0.0
+            }
+          },
+          "20": {
+            "met_powered_share": 0.00304,
+            "added_share": -0.00036,
+            "added_share_upper": 0.001099,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.01081,
+            "off_days_per_storm": 3.18,
+            "belt_days_per_storm": {
+              "conventional": 4.7,
+              "added_none": 2.895,
+              "added_map": 0.004,
+              "added_alarm": -0.0
+            }
+          },
+          "40": {
+            "met_powered_share": 0.00593,
+            "added_share": -0.000261,
+            "added_share_upper": 0.000978,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.0101,
+            "off_days_per_storm": 2.73,
+            "belt_days_per_storm": {
+              "conventional": 5.1,
+              "added_none": 2.498,
+              "added_map": 0.009,
+              "added_alarm": -0.0
+            }
+          },
+          "50": {
+            "met_powered_share": 0.00845,
+            "added_share": -0.000231,
+            "added_share_upper": 0.000937,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.00984,
+            "off_days_per_storm": 2.58,
+            "belt_days_per_storm": {
+              "conventional": 5.25,
+              "added_none": 2.349,
+              "added_map": 0.011,
+              "added_alarm": -0.0
+            }
+          },
+          "100": {
+            "met_powered_share": 0.01845,
+            "added_share": -0.000129,
+            "added_share_upper": 0.000792,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.00806,
+            "off_days_per_storm": 2.06,
+            "belt_days_per_storm": {
+              "conventional": 5.73,
+              "added_none": 1.865,
+              "added_map": 0.025,
+              "added_alarm": -0.0
+            }
+          },
+          "200": {
+            "met_powered_share": 0.04475,
+            "added_share": -4.5e-05,
+            "added_share_upper": 0.000545,
+            "storms_counted": 11,
+            "worst_storm": "20130520",
+            "worst_share_upper": 0.00607,
+            "off_days_per_storm": 1.34,
+            "belt_days_per_storm": {
+              "conventional": 6.39,
+              "added_none": 1.203,
+              "added_map": 0.04,
+              "added_alarm": -0.0
+            }
+          }
+        }
+      }
+    },
+    "satellite_storms": 56,
+    "storms": 18,
+    "marks": {
+      "S": true,
+      "W": true,
+      "B": true
+    }
+  }
+}
