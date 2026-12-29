@@ -381,6 +381,17 @@ A rule with no fitted number gives the share of a whole-storm shutdown that a mi
 - **Satellites measured clear stretches of 36.8 min** (median, 10 pfu), where the formula gives 35.7. At 40 pfu only four storms carry this check.
 - **What limits this.** The simulator test shares its model of the edge with the rule. The South Atlantic is left out. The idea of using only long enough windows is not new.
 
+### 5.26 Starting the warm-up before the danger is over *(added 2026-12-29)*
+
+([`EARLY_WARMUP.md`](results/EARLY_WARMUP.md), DL-220 and DL-221)
+
+§5.19 starts every warm-up after the pass. Two rules without a tuned number start it earlier, so that the payload is ready when the track is clear. They were replayed on the 49 storms with a fifth of the limits and marks fixed beforehand. All are met.
+
+- **A payload that may be powered, but not used, in the danger zone** gains +0.135 with a warm-up of 15 min instead of +0.069, and stays within 0.005 of an instant restart up to 25 min. The price: at 15 min it is warming up for 83 % of its time in danger.
+- **A payload that must stay off there** can use only the safety margin around the zone. It gains 0.023 more than the present rule at 10 and 20 min and 0.003 more at 15 min. Its longest useful warm-up stays 20 min; 25 was expected.
+- **No storm was worse** than with the present rule, and the unprotected hazard is the same on every spacecraft. Ten full simulations at 15 min come within 0.0053 of the best assignment.
+- **What limits this.** Whether a payload may be powered in danger is an assumption about the instrument; only time is counted, not dose. The uneven gain depends on where the targets lie. The idea came from results on the same storms, and an early start-up has been flown before (§5.21).
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

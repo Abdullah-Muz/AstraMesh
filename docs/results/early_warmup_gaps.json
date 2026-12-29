@@ -1,0 +1,85 @@
+{
+  "experiment": "Clear stretches and early warm-ups (DL-221)",
+  "git_commit": "a1d4ebeccbc4c9f8ca32b14595df62e7c0edfce3",
+  "git_dirty": false,
+  "n_storms": 49,
+  "n_stretches": 19482,
+  "p10_p50_p90_min": {
+    "clear_min": [
+      24.7,
+      26.8,
+      29.2
+    ],
+    "closed_min": [
+      18.8,
+      20.7,
+      22.5
+    ]
+  },
+  "n_starts": 9554,
+  "starts_by_minute": [
+    17,
+    9,
+    35,
+    75,
+    385,
+    862,
+    961,
+    94,
+    246,
+    1203,
+    626,
+    3,
+    11,
+    38,
+    105,
+    530,
+    1339,
+    276,
+    129,
+    427,
+    1395,
+    223,
+    0,
+    0,
+    0,
+    1,
+    229,
+    312,
+    23,
+    0,
+    0
+  ],
+  "use": {
+    "15 per_pass": {
+      "stretches_used": 0.996,
+      "median_min_when_used": 11.8,
+      "share_of_clear_time": 0.442
+    },
+    "15 edge": {
+      "stretches_used": 0.996,
+      "median_min_when_used": 15.2,
+      "share_of_clear_time": 0.572
+    },
+    "15 zone": {
+      "stretches_used": 1.0,
+      "median_min_when_used": 26.7,
+      "share_of_clear_time": 0.998
+    },
+    "30 zone": {
+      "stretches_used": 0.995,
+      "median_min_when_used": 17.5,
+      "share_of_clear_time": 0.657
+    },
+    "45 zone": {
+      "stretches_used": 0.987,
+      "median_min_when_used": 2.7,
+      "share_of_clear_time": 0.106
+    },
+    "60 zone": {
+      "stretches_used": 0.501,
+      "median_min_when_used": 26.7,
+      "share_of_clear_time": 0.497
+    }
+  }
+}

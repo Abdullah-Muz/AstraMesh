@@ -35,7 +35,7 @@ The times of days are what operators took to recover carefully. They are not the
 
 1. **A restart well within 15 min is possible.** Two high-voltage detectors and a microwave radiometer on CubeSats did it in orbit, two of them as routine.
 2. **Cooled infrared cameras are the open question.** The one figure, 20 min, lies where the gain has mostly gone. Keeping the cooler running through a pass would avoid it, if the cooler can stand the protons.
-3. **The clock need not start at the end of the pass.** SpIRIT began its start-up "a few minutes before SpIRIT exited a region of high particle background" ✓, so that computers and checks were done in time. Only the parts that the protons can harm have to stay off. The simulations do not model this; they start every warm-up after the pass.
+3. **The clock need not start at the end of the pass.** SpIRIT began its start-up "a few minutes before SpIRIT exited a region of high particle background" ✓, so that computers and checks were done in time. Only the parts that the protons can harm have to stay off. The simulations do not model this; they start every warm-up after the pass. *(Updated 2026-12-29:)* [`EARLY_WARMUP.md`](EARLY_WARMUP.md) does.
 
 ## What was done before
 

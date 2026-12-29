@@ -1,0 +1,1724 @@
+{
+  "experiment": "Warm-up ahead of a clear track (DL-220)",
+  "git_commit": "e0cfe7b74a44058f2b942874cd35ecf5353868c8",
+  "git_dirty": false,
+  "n_storms": 49,
+  "by_divisor": {
+    "1": {
+      "kept_instant": 0.9133,
+      "by_warmup_min": {
+        "5": {
+          "baseline": {
+            "kept": 0.8507,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.058716,
+              "ci_lo": -0.074589,
+              "ci_hi": -0.042843,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0626,
+            "more_unprotected": [],
+            "off_h_per_storm": 172.6,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.9094,
+            "gain": {
+              "n": 49,
+              "mean": 0.058716,
+              "ci_lo": 0.042843,
+              "ci_hi": 0.074589,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0039,
+            "more_unprotected": [],
+            "off_h_per_storm": 94.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 54.4,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.913,
+            "gain": {
+              "n": 49,
+              "mean": 0.062307,
+              "ci_lo": 0.045307,
+              "ci_hi": 0.079307,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.003591,
+              "ci_lo": 0.00186,
+              "ci_hi": 0.005322,
+              "wilcoxon_p": 8.8e-05
+            },
+            "below_instant": 0.0003,
+            "more_unprotected": [],
+            "off_h_per_storm": 81.3,
+            "warming_share_of_danger": 0.0014,
+            "warmups_per_spacecraft": 54.4,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.9131,
+            "gain": {
+              "n": 49,
+              "mean": 0.062414,
+              "ci_lo": 0.045402,
+              "ci_hi": 0.079427,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.003699,
+              "ci_lo": 0.00198,
+              "ci_hi": 0.005418,
+              "wilcoxon_p": 4e-05
+            },
+            "below_instant": 0.0002,
+            "more_unprotected": [],
+            "off_h_per_storm": 76.0,
+            "warming_share_of_danger": 0.1069,
+            "warmups_per_spacecraft": 54.5,
+            "useful": true
+          }
+        },
+        "10": {
+          "baseline": {
+            "kept": 0.85,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.037864,
+              "ci_lo": -0.047654,
+              "ci_hi": -0.028074,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0633,
+            "more_unprotected": [],
+            "off_h_per_storm": 173.1,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8879,
+            "gain": {
+              "n": 49,
+              "mean": 0.037864,
+              "ci_lo": 0.028074,
+              "ci_hi": 0.047654,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0254,
+            "more_unprotected": [],
+            "off_h_per_storm": 112.4,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 54.5,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.8982,
+            "gain": {
+              "n": 49,
+              "mean": 0.048217,
+              "ci_lo": 0.035432,
+              "ci_hi": 0.061001,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.010352,
+              "ci_lo": 0.007135,
+              "ci_hi": 0.013569,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0151,
+            "more_unprotected": [],
+            "off_h_per_storm": 99.7,
+            "warming_share_of_danger": 0.0014,
+            "warmups_per_spacecraft": 54.6,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.9127,
+            "gain": {
+              "n": 49,
+              "mean": 0.06263,
+              "ci_lo": 0.045658,
+              "ci_hi": 0.079601,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.024765,
+              "ci_lo": 0.01735,
+              "ci_hi": 0.032181,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0006,
+            "more_unprotected": [],
+            "off_h_per_storm": 76.3,
+            "warming_share_of_danger": 0.4645,
+            "warmups_per_spacecraft": 54.7,
+            "useful": true
+          }
+        },
+        "15": {
+          "baseline": {
+            "kept": 0.8495,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.031826,
+              "ci_lo": -0.040284,
+              "ci_hi": -0.023368,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0638,
+            "more_unprotected": [],
+            "off_h_per_storm": 173.7,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8813,
+            "gain": {
+              "n": 49,
+              "mean": 0.031826,
+              "ci_lo": 0.023368,
+              "ci_hi": 0.040284,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.032,
+            "more_unprotected": [],
+            "off_h_per_storm": 130.8,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 54.7,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.8828,
+            "gain": {
+              "n": 49,
+              "mean": 0.033263,
+              "ci_lo": 0.02441,
+              "ci_hi": 0.042116,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.001437,
+              "ci_lo": 0.000328,
+              "ci_hi": 0.002546,
+              "wilcoxon_p": 0.011616
+            },
+            "below_instant": 0.0305,
+            "more_unprotected": [],
+            "off_h_per_storm": 118.2,
+            "warming_share_of_danger": 0.0014,
+            "warmups_per_spacecraft": 54.7,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.9123,
+            "gain": {
+              "n": 49,
+              "mean": 0.062773,
+              "ci_lo": 0.045823,
+              "ci_hi": 0.079723,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.030947,
+              "ci_lo": 0.022234,
+              "ci_hi": 0.03966,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.001,
+            "more_unprotected": [],
+            "off_h_per_storm": 76.7,
+            "warming_share_of_danger": 0.8192,
+            "warmups_per_spacecraft": 55.1,
+            "useful": true
+          }
+        },
+        "20": {
+          "baseline": {
+            "kept": 0.8489,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.014789,
+              "ci_lo": -0.018983,
+              "ci_hi": -0.010596,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0644,
+            "more_unprotected": [],
+            "off_h_per_storm": 174.4,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8637,
+            "gain": {
+              "n": 49,
+              "mean": 0.014789,
+              "ci_lo": 0.010596,
+              "ci_hi": 0.018983,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0496,
+            "more_unprotected": [],
+            "off_h_per_storm": 149.4,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 54.9,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.874,
+            "gain": {
+              "n": 49,
+              "mean": 0.025069,
+              "ci_lo": 0.018497,
+              "ci_hi": 0.031642,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.01028,
+              "ci_lo": 0.007263,
+              "ci_hi": 0.013298,
+              "wilcoxon_p": 1e-06
+            },
+            "below_instant": 0.0393,
+            "more_unprotected": [],
+            "off_h_per_storm": 136.8,
+            "warming_share_of_danger": 0.0014,
+            "warmups_per_spacecraft": 54.9,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.9118,
+            "gain": {
+              "n": 49,
+              "mean": 0.062882,
+              "ci_lo": 0.04597,
+              "ci_hi": 0.079793,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.048092,
+              "ci_lo": 0.034632,
+              "ci_hi": 0.061552,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0015,
+            "more_unprotected": [],
+            "off_h_per_storm": 78.0,
+            "warming_share_of_danger": 0.9825,
+            "warmups_per_spacecraft": 55.4,
+            "useful": true
+          }
+        },
+        "25": {
+          "baseline": {
+            "kept": 0.8484,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.003285,
+              "ci_lo": -0.004593,
+              "ci_hi": -0.001978,
+              "wilcoxon_p": 1.8e-05
+            },
+            "below_instant": 0.0649,
+            "more_unprotected": [],
+            "off_h_per_storm": 175.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8516,
+            "gain": {
+              "n": 49,
+              "mean": 0.003285,
+              "ci_lo": 0.001978,
+              "ci_hi": 0.004593,
+              "wilcoxon_p": 1.8e-05
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0617,
+            "more_unprotected": [],
+            "off_h_per_storm": 167.2,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 55.0,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.8525,
+            "gain": {
+              "n": 49,
+              "mean": 0.004148,
+              "ci_lo": 0.002548,
+              "ci_hi": 0.005748,
+              "wilcoxon_p": 8e-06
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.000862,
+              "ci_lo": 0.000377,
+              "ci_hi": 0.001347,
+              "wilcoxon_p": 0.003268
+            },
+            "below_instant": 0.0608,
+            "more_unprotected": [],
+            "off_h_per_storm": 155.3,
+            "warming_share_of_danger": 0.0012,
+            "warmups_per_spacecraft": 52.7,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.9109,
+            "gain": {
+              "n": 49,
+              "mean": 0.062522,
+              "ci_lo": 0.045771,
+              "ci_hi": 0.079273,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.059237,
+              "ci_lo": 0.043242,
+              "ci_hi": 0.075232,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0024,
+            "more_unprotected": [],
+            "off_h_per_storm": 92.6,
+            "warming_share_of_danger": 0.9959,
+            "warmups_per_spacecraft": 55.7,
+            "useful": true
+          }
+        },
+        "30": {
+          "baseline": {
+            "kept": 0.8472,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000807,
+              "ci_lo": -0.001334,
+              "ci_hi": -0.000279,
+              "wilcoxon_p": 0.007632
+            },
+            "below_instant": 0.0661,
+            "more_unprotected": [],
+            "off_h_per_storm": 175.8,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.848,
+            "gain": {
+              "n": 49,
+              "mean": 0.000807,
+              "ci_lo": 0.000279,
+              "ci_hi": 0.001334,
+              "wilcoxon_p": 0.007632
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0653,
+            "more_unprotected": [],
+            "off_h_per_storm": 175.1,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 55.3,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.8503,
+            "gain": {
+              "n": 49,
+              "mean": 0.003124,
+              "ci_lo": 0.00184,
+              "ci_hi": 0.004408,
+              "wilcoxon_p": 1.8e-05
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.002317,
+              "ci_lo": 0.001251,
+              "ci_hi": 0.003383,
+              "wilcoxon_p": 5.9e-05
+            },
+            "below_instant": 0.063,
+            "more_unprotected": [],
+            "off_h_per_storm": 172.3,
+            "warming_share_of_danger": 0.0004,
+            "warmups_per_spacecraft": 18.1,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.8899,
+            "gain": {
+              "n": 49,
+              "mean": 0.042678,
+              "ci_lo": 0.031325,
+              "ci_hi": 0.054032,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.041871,
+              "ci_lo": 0.030687,
+              "ci_hi": 0.053056,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0234,
+            "more_unprotected": [],
+            "off_h_per_storm": 111.0,
+            "warming_share_of_danger": 0.996,
+            "warmups_per_spacecraft": 55.9,
+            "useful": true
+          }
+        },
+        "45": {
+          "baseline": {
+            "kept": 0.8454,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000681,
+              "ci_lo": -0.001159,
+              "ci_hi": -0.000203,
+              "wilcoxon_p": 0.011311
+            },
+            "below_instant": 0.0679,
+            "more_unprotected": [],
+            "off_h_per_storm": 177.5,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8461,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011311
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0672,
+            "more_unprotected": [],
+            "off_h_per_storm": 176.7,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 55.9,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.8461,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011311
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0672,
+            "more_unprotected": [],
+            "off_h_per_storm": 176.7,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.8498,
+            "gain": {
+              "n": 49,
+              "mean": 0.004381,
+              "ci_lo": 0.002831,
+              "ci_hi": 0.005931,
+              "wilcoxon_p": 2e-06
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0037,
+              "ci_lo": 0.002467,
+              "ci_hi": 0.004932,
+              "wilcoxon_p": 2e-06
+            },
+            "below_instant": 0.0635,
+            "more_unprotected": [],
+            "off_h_per_storm": 166.3,
+            "warming_share_of_danger": 0.9923,
+            "warmups_per_spacecraft": 55.8,
+            "useful": false
+          }
+        },
+        "60": {
+          "baseline": {
+            "kept": 0.8439,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000681,
+              "ci_lo": -0.001159,
+              "ci_hi": -0.000203,
+              "wilcoxon_p": 0.011616
+            },
+            "below_instant": 0.0694,
+            "more_unprotected": [],
+            "off_h_per_storm": 179.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8446,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011616
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0687,
+            "more_unprotected": [],
+            "off_h_per_storm": 178.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 56.4,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.8446,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011616
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0687,
+            "more_unprotected": [],
+            "off_h_per_storm": 178.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.8953,
+            "gain": {
+              "n": 49,
+              "mean": 0.051357,
+              "ci_lo": 0.036983,
+              "ci_hi": 0.06573,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.050676,
+              "ci_lo": 0.036465,
+              "ci_hi": 0.064886,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.018,
+            "more_unprotected": [],
+            "off_h_per_storm": 129.4,
+            "warming_share_of_danger": 0.8135,
+            "warmups_per_spacecraft": 28.6,
+            "useful": true
+          }
+        },
+        "180": {
+          "baseline": {
+            "kept": 0.8288,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000681,
+              "ci_lo": -0.001159,
+              "ci_hi": -0.000203,
+              "wilcoxon_p": 0.011311
+            },
+            "below_instant": 0.0845,
+            "more_unprotected": [],
+            "off_h_per_storm": 191.5,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8294,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011311
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0839,
+            "more_unprotected": [],
+            "off_h_per_storm": 190.8,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 60.3,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.8294,
+            "gain": {
+              "n": 49,
+              "mean": 0.000681,
+              "ci_lo": 0.000203,
+              "ci_hi": 0.001159,
+              "wilcoxon_p": 0.011311
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0839,
+            "more_unprotected": [],
+            "off_h_per_storm": 190.8,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.8455,
+            "gain": {
+              "n": 49,
+              "mean": 0.016699,
+              "ci_lo": 0.012128,
+              "ci_hi": 0.021269,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.016017,
+              "ci_lo": 0.011572,
+              "ci_hi": 0.020463,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0678,
+            "more_unprotected": [],
+            "off_h_per_storm": 180.6,
+            "warming_share_of_danger": 0.994,
+            "warmups_per_spacecraft": 15.6,
+            "useful": false
+          }
+        }
+      },
+      "longest_useful_warmup_min": {
+        "per_pass": 15,
+        "edge": 20,
+        "zone": 30
+      },
+      "E": true,
+      "Z": true
+    },
+    "5": {
+      "kept_instant": 0.8167,
+      "by_warmup_min": {
+        "5": {
+          "baseline": {
+            "kept": 0.6825,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.126751,
+              "ci_lo": -0.146339,
+              "ci_hi": -0.107163,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1342,
+            "more_unprotected": [],
+            "off_h_per_storm": 313.4,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.8093,
+            "gain": {
+              "n": 49,
+              "mean": 0.126751,
+              "ci_lo": 0.107163,
+              "ci_hi": 0.146339,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0074,
+            "more_unprotected": [],
+            "off_h_per_storm": 170.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 98.6,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.816,
+            "gain": {
+              "n": 49,
+              "mean": 0.133432,
+              "ci_lo": 0.112488,
+              "ci_hi": 0.154376,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.006681,
+              "ci_lo": 0.004311,
+              "ci_hi": 0.00905,
+              "wilcoxon_p": 1e-06
+            },
+            "below_instant": 0.0008,
+            "more_unprotected": [],
+            "off_h_per_storm": 147.0,
+            "warming_share_of_danger": 0.0012,
+            "warmups_per_spacecraft": 98.7,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.8163,
+            "gain": {
+              "n": 49,
+              "mean": 0.133808,
+              "ci_lo": 0.112836,
+              "ci_hi": 0.154781,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.007057,
+              "ci_lo": 0.00471,
+              "ci_hi": 0.009404,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0004,
+            "more_unprotected": [],
+            "off_h_per_storm": 137.3,
+            "warming_share_of_danger": 0.1077,
+            "warmups_per_spacecraft": 98.8,
+            "useful": true
+          }
+        },
+        "10": {
+          "baseline": {
+            "kept": 0.6812,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.080967,
+              "ci_lo": -0.092777,
+              "ci_hi": -0.069158,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1356,
+            "more_unprotected": [],
+            "off_h_per_storm": 314.2,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.7621,
+            "gain": {
+              "n": 49,
+              "mean": 0.080967,
+              "ci_lo": 0.069158,
+              "ci_hi": 0.092777,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0546,
+            "more_unprotected": [],
+            "off_h_per_storm": 203.4,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 98.9,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.7849,
+            "gain": {
+              "n": 49,
+              "mean": 0.103749,
+              "ci_lo": 0.087831,
+              "ci_hi": 0.119666,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.022781,
+              "ci_lo": 0.018209,
+              "ci_hi": 0.027354,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0318,
+            "more_unprotected": [],
+            "off_h_per_storm": 180.3,
+            "warming_share_of_danger": 0.0012,
+            "warmups_per_spacecraft": 99.0,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.8155,
+            "gain": {
+              "n": 49,
+              "mean": 0.134383,
+              "ci_lo": 0.113399,
+              "ci_hi": 0.155367,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.053416,
+              "ci_lo": 0.043778,
+              "ci_hi": 0.063053,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0012,
+            "more_unprotected": [],
+            "off_h_per_storm": 137.8,
+            "warming_share_of_danger": 0.4685,
+            "warmups_per_spacecraft": 99.2,
+            "useful": true
+          }
+        },
+        "15": {
+          "baseline": {
+            "kept": 0.6802,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.068606,
+              "ci_lo": -0.078989,
+              "ci_hi": -0.058222,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1365,
+            "more_unprotected": [],
+            "off_h_per_storm": 315.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.7488,
+            "gain": {
+              "n": 49,
+              "mean": 0.068606,
+              "ci_lo": 0.058222,
+              "ci_hi": 0.078989,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.0679,
+            "more_unprotected": [],
+            "off_h_per_storm": 236.9,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 99.2,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.7513,
+            "gain": {
+              "n": 49,
+              "mean": 0.071119,
+              "ci_lo": 0.06036,
+              "ci_hi": 0.081878,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.002513,
+              "ci_lo": 0.00093,
+              "ci_hi": 0.004096,
+              "wilcoxon_p": 0.003299
+            },
+            "below_instant": 0.0654,
+            "more_unprotected": [],
+            "off_h_per_storm": 213.8,
+            "warming_share_of_danger": 0.0012,
+            "warmups_per_spacecraft": 99.2,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.815,
+            "gain": {
+              "n": 49,
+              "mean": 0.134815,
+              "ci_lo": 0.11389,
+              "ci_hi": 0.15574,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.066209,
+              "ci_lo": 0.055341,
+              "ci_hi": 0.077077,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0017,
+            "more_unprotected": [],
+            "off_h_per_storm": 138.4,
+            "warming_share_of_danger": 0.8266,
+            "warmups_per_spacecraft": 99.6,
+            "useful": true
+          }
+        },
+        "20": {
+          "baseline": {
+            "kept": 0.6788,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.031381,
+              "ci_lo": -0.036477,
+              "ci_hi": -0.026285,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1379,
+            "more_unprotected": [],
+            "off_h_per_storm": 315.7,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.7102,
+            "gain": {
+              "n": 49,
+              "mean": 0.031381,
+              "ci_lo": 0.026285,
+              "ci_hi": 0.036477,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1066,
+            "more_unprotected": [],
+            "off_h_per_storm": 270.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 99.5,
+            "useful": true
+          },
+          "edge": {
+            "kept": 0.733,
+            "gain": {
+              "n": 49,
+              "mean": 0.054232,
+              "ci_lo": 0.04604,
+              "ci_hi": 0.062424,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.022852,
+              "ci_lo": 0.018849,
+              "ci_hi": 0.026854,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0837,
+            "more_unprotected": [],
+            "off_h_per_storm": 247.2,
+            "warming_share_of_danger": 0.0012,
+            "warmups_per_spacecraft": 99.5,
+            "useful": true
+          },
+          "zone": {
+            "kept": 0.8138,
+            "gain": {
+              "n": 49,
+              "mean": 0.135014,
+              "ci_lo": 0.114052,
+              "ci_hi": 0.155976,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.103633,
+              "ci_lo": 0.086138,
+              "ci_hi": 0.121129,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0029,
+            "more_unprotected": [],
+            "off_h_per_storm": 140.3,
+            "warming_share_of_danger": 0.988,
+            "warmups_per_spacecraft": 99.9,
+            "useful": true
+          }
+        },
+        "25": {
+          "baseline": {
+            "kept": 0.6779,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.007439,
+              "ci_lo": -0.009018,
+              "ci_hi": -0.00586,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1388,
+            "more_unprotected": [],
+            "off_h_per_storm": 316.5,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.6853,
+            "gain": {
+              "n": 49,
+              "mean": 0.007439,
+              "ci_lo": 0.00586,
+              "ci_hi": 0.009018,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1314,
+            "more_unprotected": [],
+            "off_h_per_storm": 302.7,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 99.7,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.6871,
+            "gain": {
+              "n": 49,
+              "mean": 0.009235,
+              "ci_lo": 0.007206,
+              "ci_hi": 0.011265,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.001797,
+              "ci_lo": 0.001078,
+              "ci_hi": 0.002515,
+              "wilcoxon_p": 0.000131
+            },
+            "below_instant": 0.1296,
+            "more_unprotected": [],
+            "off_h_per_storm": 280.7,
+            "warming_share_of_danger": 0.0011,
+            "warmups_per_spacecraft": 96.9,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.8119,
+            "gain": {
+              "n": 49,
+              "mean": 0.134008,
+              "ci_lo": 0.113071,
+              "ci_hi": 0.154945,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.126569,
+              "ci_lo": 0.106235,
+              "ci_hi": 0.146902,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0048,
+            "more_unprotected": [],
+            "off_h_per_storm": 167.0,
+            "warming_share_of_danger": 0.9967,
+            "warmups_per_spacecraft": 100.1,
+            "useful": true
+          }
+        },
+        "30": {
+          "baseline": {
+            "kept": 0.6773,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000861,
+              "ci_lo": -0.001529,
+              "ci_hi": -0.000192,
+              "wilcoxon_p": 0.017148
+            },
+            "below_instant": 0.1394,
+            "more_unprotected": [],
+            "off_h_per_storm": 317.1,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.6782,
+            "gain": {
+              "n": 49,
+              "mean": 0.000861,
+              "ci_lo": 0.000192,
+              "ci_hi": 0.001529,
+              "wilcoxon_p": 0.017148
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1385,
+            "more_unprotected": [],
+            "off_h_per_storm": 316.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 99.9,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.6845,
+            "gain": {
+              "n": 49,
+              "mean": 0.007169,
+              "ci_lo": 0.005565,
+              "ci_hi": 0.008773,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.006309,
+              "ci_lo": 0.00491,
+              "ci_hi": 0.007707,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1322,
+            "more_unprotected": [],
+            "off_h_per_storm": 311.2,
+            "warming_share_of_danger": 0.0003,
+            "warmups_per_spacecraft": 33.5,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.7679,
+            "gain": {
+              "n": 49,
+              "mean": 0.090596,
+              "ci_lo": 0.07647,
+              "ci_hi": 0.104722,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.089736,
+              "ci_lo": 0.075663,
+              "ci_hi": 0.103808,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0488,
+            "more_unprotected": [],
+            "off_h_per_storm": 200.0,
+            "warming_share_of_danger": 0.9968,
+            "warmups_per_spacecraft": 100.2,
+            "useful": true
+          }
+        },
+        "45": {
+          "baseline": {
+            "kept": 0.6751,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000861,
+              "ci_lo": -0.001529,
+              "ci_hi": -0.000192,
+              "wilcoxon_p": 0.017148
+            },
+            "below_instant": 0.1416,
+            "more_unprotected": [],
+            "off_h_per_storm": 319.0,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.676,
+            "gain": {
+              "n": 49,
+              "mean": 0.000861,
+              "ci_lo": 0.000192,
+              "ci_hi": 0.001529,
+              "wilcoxon_p": 0.017148
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1407,
+            "more_unprotected": [],
+            "off_h_per_storm": 318.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 100.4,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.676,
+            "gain": {
+              "n": 49,
+              "mean": 0.000861,
+              "ci_lo": 0.000192,
+              "ci_hi": 0.001529,
+              "wilcoxon_p": 0.017148
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1407,
+            "more_unprotected": [],
+            "off_h_per_storm": 318.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.684,
+            "gain": {
+              "n": 49,
+              "mean": 0.008877,
+              "ci_lo": 0.006949,
+              "ci_hi": 0.010805,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.008016,
+              "ci_lo": 0.006319,
+              "ci_hi": 0.009713,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1327,
+            "more_unprotected": [],
+            "off_h_per_storm": 300.0,
+            "warming_share_of_danger": 0.9952,
+            "warmups_per_spacecraft": 100.4,
+            "useful": false
+          }
+        },
+        "60": {
+          "baseline": {
+            "kept": 0.6728,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000788,
+              "ci_lo": -0.001448,
+              "ci_hi": -0.000129,
+              "wilcoxon_p": 0.026014
+            },
+            "below_instant": 0.144,
+            "more_unprotected": [],
+            "off_h_per_storm": 320.9,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.6735,
+            "gain": {
+              "n": 49,
+              "mean": 0.000788,
+              "ci_lo": 0.000129,
+              "ci_hi": 0.001448,
+              "wilcoxon_p": 0.026014
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1432,
+            "more_unprotected": [],
+            "off_h_per_storm": 320.1,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 101.1,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.6735,
+            "gain": {
+              "n": 49,
+              "mean": 0.000788,
+              "ci_lo": 0.000129,
+              "ci_hi": 0.001448,
+              "wilcoxon_p": 0.026014
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1432,
+            "more_unprotected": [],
+            "off_h_per_storm": 320.1,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.7914,
+            "gain": {
+              "n": 49,
+              "mean": 0.11864,
+              "ci_lo": 0.097366,
+              "ci_hi": 0.139914,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.117852,
+              "ci_lo": 0.096612,
+              "ci_hi": 0.139092,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.0253,
+            "more_unprotected": [],
+            "off_h_per_storm": 231.4,
+            "warming_share_of_danger": 0.8171,
+            "warmups_per_spacecraft": 50.9,
+            "useful": true
+          }
+        },
+        "180": {
+          "baseline": {
+            "kept": 0.6542,
+            "gain": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": -0.000645,
+              "ci_lo": -0.001252,
+              "ci_hi": -3.8e-05,
+              "wilcoxon_p": 0.043114
+            },
+            "below_instant": 0.1625,
+            "more_unprotected": [],
+            "off_h_per_storm": 334.3,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "per_pass": {
+            "kept": 0.6548,
+            "gain": {
+              "n": 49,
+              "mean": 0.000645,
+              "ci_lo": 3.8e-05,
+              "ci_hi": 0.001252,
+              "wilcoxon_p": 0.043114
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1619,
+            "more_unprotected": [],
+            "off_h_per_storm": 333.6,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 105.2,
+            "useful": false
+          },
+          "edge": {
+            "kept": 0.6548,
+            "gain": {
+              "n": 49,
+              "mean": 0.000645,
+              "ci_lo": 3.8e-05,
+              "ci_hi": 0.001252,
+              "wilcoxon_p": 0.043114
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "wilcoxon_p": 1.0
+            },
+            "below_instant": 0.1619,
+            "more_unprotected": [],
+            "off_h_per_storm": 333.6,
+            "warming_share_of_danger": 0.0,
+            "warmups_per_spacecraft": 0.0,
+            "useful": false
+          },
+          "zone": {
+            "kept": 0.6865,
+            "gain": {
+              "n": 49,
+              "mean": 0.03233,
+              "ci_lo": 0.026226,
+              "ci_hi": 0.038433,
+              "wilcoxon_p": 0.0
+            },
+            "over_present_rule": {
+              "n": 49,
+              "mean": 0.031684,
+              "ci_lo": 0.025623,
+              "ci_hi": 0.037745,
+              "wilcoxon_p": 0.0
+            },
+            "below_instant": 0.1302,
+            "more_unprotected": [],
+            "off_h_per_storm": 315.4,
+            "warming_share_of_danger": 0.9937,
+            "warmups_per_spacecraft": 26.8,
+            "useful": true
+          }
+        }
+      },
+      "longest_useful_warmup_min": {
+        "per_pass": 20,
+        "edge": 20,
+        "zone": 30
+      },
+      "E": true,
+      "Z": true
+    }
+  }
+}

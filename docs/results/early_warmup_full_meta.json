@@ -1,0 +1,6 @@
+{
+  "experiment": "Full simulations with an early warm-up (DL-220)",
+  "git_commit": "e0cfe7b74a44058f2b942874cd35ecf5353868c8",
+  "git_dirty": false,
+  "n_runs": 10
+}

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import sys
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -9,6 +12,9 @@ import pytest
 
 from astramesh.agents.supervisor import PROTECTIVE, STORM_CLEAR, Supervisor, SupervisorSettings
 from astramesh.forecast.access import EarlyWarmup
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
+import early_warmup as ew  # type: ignore[import-not-found,unused-ignore]
 
 STEP, CUT, MARGIN, USE = 10 * 10**9, 60.0, 5.0, 6
 
@@ -87,3 +93,56 @@ def test_the_end_of_the_known_track_starts_nothing() -> None:
     early = EarlyWarmup.build(lam, lam, 20, USE, True)
     assert early.at(0, 0, CUT, MARGIN) == (True, True)
     assert early.at(30, 0, CUT, MARGIN)[0] is False
+
+
+def test_the_recorded_runs_meet_the_marks() -> None:
+    replay = ew.rt._table("early_warmup.csv")
+    assert ew.problems(replay) == []
+    res = ew.summarize(replay)
+    main, old = res[str(ew.ll.MAIN)], res["1"]
+    assert main["E"]
+    assert main["Z"]
+    assert main["longest_useful_warmup_min"] == {"per_pass": 20, "edge": 20, "zone": 30}
+    assert old["longest_useful_warmup_min"] == {"per_pass": 15, "edge": 20, "zone": 30}
+    by = main["by_warmup_min"]
+    extra = [round(by[m]["edge"]["over_present_rule"]["mean"], 3) for m in ("10", "15", "20", "25")]
+    assert extra == [0.023, 0.003, 0.023, 0.002]
+    assert [round(by[m]["zone"]["gain"]["mean"], 3) for m in ("15", "25", "45", "60")] == [
+        0.135, 0.134, 0.009, 0.119]  # fmt: skip
+    assert round(by["15"]["zone"]["warming_share_of_danger"], 2) == 0.83
+
+
+def test_no_storm_is_worse_than_with_the_present_rule() -> None:
+    replay = ew.rt._table("early_warmup.csv")
+    now = {(r["storm"], r["divisor"], r["warmup_s"]): r for r in replay if r["arm"] == "per_pass"}
+    early = [r for r in replay if r["arm"] in ew.EARLY]
+    assert len(early) == 49 * 2 * 9 * 2
+    for r in early:
+        known = now[r["storm"], r["divisor"], r["warmup_s"]]
+        assert int(r["best"]) >= int(known["best"])
+        assert r["unprotected_hazard_s"] == known["unprotected_hazard_s"]
+
+
+def test_the_recorded_simulations_equal_the_replay() -> None:
+    case = (ew.ll.MAIN, 60 * ew.rt.FULL_MIN)
+    at = {(r["storm"], r["arm"]): r for r in ew.rt._table("early_warmup.csv")
+          if (int(r["divisor"]), int(r["warmup_s"])) == case}  # fmt: skip
+    runs, gaps = ew.rt._table("early_warmup_full.csv"), []
+    assert len(runs) == 10
+    for r in runs:
+        known = at[r["storm"], r["arm"]]
+        gaps.append((int(known["best"]) - int(r["utility_dup_charged"])) / int(known["quiet_best"]))
+        assert int(r["payload_steps_in_protected_modes"]) == 0
+        for k in ew.SAME:
+            assert json.loads(r[k]) == json.loads(known[k])
+    assert gaps.count(0) == 7
+    assert max(gaps) == pytest.approx(0.0053, abs=5e-5)  # mark C: at most 0.02
+
+
+def test_few_observations_begin_in_the_time_that_the_edge_gains_at_15_min() -> None:
+    gaps = json.loads((ew.rt.RESULTS / "early_warmup_gaps.json").read_text())
+    assert (gaps["git_dirty"], gaps["n_storms"], gaps["n_starts"]) == (False, 49, 9554)
+    assert sum(gaps["starts_by_minute"][11:15]) == 157
+    used = {k: v["share_of_clear_time"] for k, v in gaps["use"].items()}
+    assert (used["15 per_pass"], used["15 edge"]) == (0.442, 0.572)
+    assert used["45 zone"] < used["60 zone"]

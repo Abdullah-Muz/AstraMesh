@@ -38,7 +38,7 @@ Per-pass protection suits a payload that is ready within about 15 min of switch-
 
 - **Only time is modelled.** Wear, energy, thermal cycling and failures at switching are not. An instrument that allows few power cycles needs a different rule.
 - **One warm-up for all payloads,** known and constant.
-- **The rule does not use the warm-up.** It could stay off when a gap is too short to be useful, or warm up during the end of a pass. Neither was tried; designing it on these storms would be tuning on the test data.
+- **The rule does not use the warm-up.** It could stay off when a gap is too short to be useful, or warm up during the end of a pass. Neither was tried; designing it on these storms would be tuning on the test data. *(Updated 2026-12-29:)* both were later tried together, in a rule without a number to tune, on the same storms ([`EARLY_WARMUP.md`](EARLY_WARMUP.md)).
 - Synthetic spacecraft and tasks, one formation of four, one seed.
 
 ## Reproduce
