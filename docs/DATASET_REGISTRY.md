@@ -616,6 +616,27 @@ partitions: "None"
 caveats: "The release notes list low live times in the largest events; intensities near their peaks are probably low"
 ```
 
+### DS-25 — SAMPEX PET protons of 19 – 500 MeV, 6 s, from Caltech (1997 – 2003)
+
+```yaml
+id: DS-25
+name: "6-second proton intensities from SAMPEX / PET in 15 bands, 19 - 500 MeV"
+owner_provider: "SAMPEX Data Center, Caltech"
+url: https://izw1.caltech.edu/sampex/DataCenter/DATA/PETProtonsAlphas/Protons/
+doi: null
+version_or_date: "files of 2007-09-30, as served on 2026-12-30"
+retrieved_utc: "2026-12-30"
+retrieved_files: "4 files a day for the 200 days of DS-22, the 16 days of DS-16 and 44 other days (sha256 in configs/data/low_height/pet_files.csv); orbit and pointing are those of DS-22 and DS-16, and for the 44 days an extract of PSSet_6sec from the same server (place_files.csv)"
+license_terms: "None stated"
+citation_required: "Acknowledge the SAMPEX Data Center and the PET team; description at https://izw1.caltech.edu/sampex/DataCenter/docs/PETProtonsAlphas.html"
+sampling_interval: "6 s"
+units: "protons / (cm2 s sr MeV)"
+missingness_quality_flags: "-9.9999 where the live time is not valid, about a quarter of the time and most of it where there is little to count. Flag 1: live-time correction of 50 or more; 2: coincidences out of calibration"
+intended_experiment: "The per-pass rule and the closed zone at 450 - 680 km (DL-248)"
+partitions: "Development: the 16 days of DS-16. Validation: the 44 other days. Test: the 200 days of DS-22"
+caveats: "One directional telescope. Over the polar caps it reads about 0.7 of GOES above 19 MeV in 26 storms, 0.55 in two weak events"
+```
+
 ## Derived files committed to the repository (added 2026-11-16, DL-136)
 
 No raw external file is committed. The files below are derived from registered data and are committed, so each carries its sources' credit lines.
@@ -681,6 +702,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`online_switching_fallback.csv`](results/online_switching_fallback.csv) | DS-07, DS-08, DS-11, DS-12 | fixed turns without contact, 28 building storms | `scripts/experiments/online_switching_fallback.py` (DL-238) | `2d30dd8ca576640a755a1cb71b828d0f0894773879e43bc5b64d6af4b35f2d23` | GOES, OMNI |
 | [`online_switching_sim.csv`](results/online_switching_sim.csv) | DS-07, DS-08, DS-11, DS-12 | observations made by the payload that the rule powers, six full simulations of two storms | `scripts/experiments/online_switching_sim.py` (DL-238) | `f17d2eb1e01e86d08a29219b62049328577b700e034cc989e8df0eecd1f9783c` | GOES, OMNI |
 | [`ions/sampex_files.csv`](../configs/data/ions/sampex_files.csv), [`ions/charge_states.csv`](../configs/data/ions/charge_states.csv) | DS-22, DS-23 | names, sizes and sha256 of the SAMPEX files; mean charge of solar O and Fe by event | `scripts/experiments/ion_access.py --fetch`; copied by hand (DL-242) | `c8e71b8fca6c9b9ef6d3cabe8bf3ab8a524e243677e1143133911fb66bfe5014`, `82f67ee7c9431ad3ea771502ac9d0e36973c8a5b8204f4fbdf377d57b14eea30` | NASA SPDF, Caltech and the papers named in the file |
+| [`low_height/pet_files.csv`](../configs/data/low_height/pet_files.csv), [`low_height/place_files.csv`](../configs/data/low_height/place_files.csv) | DS-25 | names, sizes and sha256 of the PET files and of the extracts of place and pointing | `scripts/experiments/low_height_check.py --fetch` (DL-248) | `7e3417fadb121a29aeb5700837455f2f019e0892b88088544494043b851df556`, `fa6b85462093349289af82b9594d049ce20236a073daef5c4f4e9be45e9670d9` | SAMPEX Data Center, Caltech |
 | [`ions/sis_files.csv`](../configs/data/ions/sis_files.csv) | DS-24 | names, sizes and sha256 of the ACE SIS files | `scripts/experiments/ion_access_after.py --fetch` (DL-243) | `8f11aa9e195c4c401ba982d137fd03a815e6cb5f0c4d827559209cad00d44d89` | ACE SIS team, NASA SPDF |
 | [`live_trial_rehearsal.csv`](results/live_trial_rehearsal.csv) | DS-07, DS-08, DS-11, DS-06, DS-09, DS-12, 2-s files of DL-228 | rehearsal of the live trial on the 14 storms of DL-229: danger measured and left open, by satellite, version and limit | `scripts/live/live_trial.py --rehearse` (DL-234) | `cac0d8d84a034fe8a9d4197aaf454aaabf7aede7dfea30adb7b82c7819950867` | NOAA NCEI, NASA OMNI |
 | [`recent_storms/polar_files.csv`](../configs/data/recent_storms/polar_files.csv) | DS-15 | names, sizes and sha256 of 534 2-s files, 2021 – 2026. **In 13 of them one MetOp holds the counts of the other for a time** (DL-229) | `scripts/experiments/recent_storms.py --fetch` (DL-228) | `c132e6448b9967f2edef338b72add0bea38f40b4d959fbdb1791a8a743b11f6e` | NOAA NCEI |
