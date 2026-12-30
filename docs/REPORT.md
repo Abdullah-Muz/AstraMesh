@@ -477,6 +477,19 @@ The counts of §5.29 were turned into bit flips and crashes of eight real parts 
 - **Upsets per storm.** In a typical large storm behind 10 mm, 64 and 31 bit flips in two commercial memories, about one or less in every other part, and 0.015 crashes of a Raspberry Pi. In July 2000 about 100 times as many.
 - **What limits this.** For three memories over 90 % of the upsets come from slow protons, where published methods differ by up to 12 times. Heavy ions, the reason that NASA names for CALIPSO's shutdowns, are not covered.
 
+### 5.35 Few switch-ons, chosen on board *(added 2026-12-30)*
+
+([`ONLINE_SWITCHING.md`](results/ONLINE_SWITCHING.md), DL-235 and DL-238)
+
+§5.27 and §5.31 found that few switch-ons are enough, but chose them with the whole storm known. Here rules choose step by step, from what a satellite knows at that moment. They were chosen on 28 storms and tested on 21 others. **Three of four marks are met and one failed.**
+
+- **At the full number hindsight is not needed.** With 4 a day for few targets and 8 each for four satellites in turns, the rules keep 0.982 to 0.998 of the gain with hindsight, and no storm loses more than 0.006 of a quiet week against it.
+- **The failed mark: half of that is not dependable with a restart of 15 min.** The rule for turns keeps 0.862 of the hindsight gain, where 0.9 was needed. The rule for few targets does worse than the baseline on one storm. In the storms examined an alarm ended, came back and ended again, and no switch-on was left for the second end.
+- **A plain daily counter is mostly worse than the baseline.** It spends the switch-ons during the alarm and has none when the alarm ends.
+- **The rules need contact.** With 30 % of the reports lost they hold. With none at all, 0.27 to 0.59 of the gain is left. Turns fixed in advance kept 0.96 to 0.99 on the building storms; this was tried after the result and has no test.
+- **The planner must be told which payload is powered.** In simulations of two storms it otherwise gave 28 and 43 % of the science to a payload that the rule keeps off. Once told, it kept at least 98.6 %.
+- **What limits this.** A replay with predicted tracks taken as exact, one orbit and one set of targets, and storms that earlier studies had used.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

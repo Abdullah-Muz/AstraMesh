@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 import numpy as np
 import pytest
@@ -16,6 +19,7 @@ import online_switching_hours as hours  # type: ignore[import-not-found,unused-i
 import online_switching_sim as sim  # type: ignore[import-not-found,unused-ignore]
 
 STEP = 10 * 10**9
+RESULTS = Path(__file__).resolve().parents[2] / "docs" / "results"
 
 
 def test_the_wrapped_supervisor_only_keeps_a_payload_off_longer() -> None:
@@ -67,3 +71,43 @@ def test_fixed_turns_give_every_pass_to_one_spacecraft() -> None:
 def test_switch_ons_are_used_up_until_the_day_ends() -> None:
     power = np.array([1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0], dtype=bool)[:, None]
     assert hours.spent(power, 8, 2)[:, 0].tolist() == [False] * 5 + [True] * 3 + [False] * 4
+
+
+def _meta(name: str) -> dict[str, Any]:
+    path = RESULTS / f"online_switching_{name}_meta.json"
+    return cast(dict[str, Any], json.loads(path.read_text()))
+
+
+def test_recorded_simulations_need_the_planner_to_know_the_powered_payload() -> None:
+    with (RESULTS / "online_switching_sim.csv").open(newline="") as f:
+        rows = {(r["storm"], r["case"], int(r["warmup_s"])): r for r in csv.DictReader(f)}
+    assert len(rows) == 6
+    made = {k: int(r["made_by_powered_payload"]) for k, r in rows.items()}
+    possible = {k: int(r["rule_science"]) for k, r in rows.items()}
+    assert (made["20041105", "not told", 0], made["20120121", "not told", 0]) == (542, 426)
+    assert min(made[k] / possible[k] for k in rows if k[1] == "told") >= 0.986
+    assert {r["n_duplicates"] for r in rows.values()} == {"0"}
+
+
+def test_recorded_naive_loses_its_hours_with_no_switch_ons_left() -> None:
+    mean = _meta("hours")["mean_hours_per_storm"]["test|0|naive|4"]
+    assert mean["team_won_h"] == 6.9
+    assert mean["team_lost_h"] == mean["team_lost_none_left_h"] == 11.6
+
+
+def test_recorded_fixed_turns_are_from_building_storms_only() -> None:
+    with (RESULTS / "online_switching_fallback.csv").open(newline="") as f:
+        storms = {r["storm"] for r in csv.DictReader(f)}
+    assert len(storms) == 28 and all(int(s[:4]) % 2 == 0 for s in storms)
+    share = {k: v["share_of_gain"] for k, v in _meta("fallback")["cases"].items()}
+    assert [share[k] for k in ("science|0|4", "science|15|4", "team|0|8", "team|15|8")] == [
+        0.989, 0.98, 0.969, 0.96]  # fmt: skip
+
+
+def test_recorded_worst_storms_lose_after_a_returning_alarm() -> None:
+    for case in _meta("worst")["cases"]:
+        alarm = case["alarm_h"][case["highest_limit"]]
+        lost = case["team_off_where_baseline_on_h"]
+        first, last = alarm[-2][1], alarm[-1]
+        assert first < last[0] < last[1] < lost[-1][0]
+        assert lost[-1][1] % 24 < 1.2  # until the day ends
