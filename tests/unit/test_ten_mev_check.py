@@ -34,9 +34,10 @@ def counts(j7: float, j16: float, side: float | None = None, p7: float = 0.5) ->
     lam = np.r_[np.full(50, 80.0), np.full(50, 55.0)]
     n = len(lam)
     p6 = j16 * tm.polar.RESPONSE_CM2SR
+    other = 0.47 * np.interp(lam, [55.0, 72.0], [0.64, 1.0]) + tm.WALLS * p7 * p6
     d = {"t": 16.0 * np.arange(n), "p6": np.full(n, p6 + 0.6), "p7": np.full(n, p7 * p6 + 0.6),
-         "p8": np.full(n, 0.6), "up": np.full(n, 0.01 * j7 + 0.3),
-         "side": np.full(n, 0.01 * (j7 if side is None else side) + 0.3)}  # fmt: skip
+         "p8": np.full(n, 0.6), "up": 0.01 * j7 + other,
+         "side": 0.01 * (j7 if side is None else side) + other}  # fmt: skip
     return {"d": d, "lam": lam}
 
 
@@ -52,7 +53,8 @@ def test_a_telescope_below_the_wider_channel_is_not_believed() -> None:
 
 def test_both_estimates_agree_on_storm_protons() -> None:
     x = counts(1000.0, 100.0)
-    est = tm.estimates(x["d"], x["lam"], np.ones(100, dtype=bool), np.full(100, 500.0))
+    est = tm.estimates(x["d"], x["lam"], np.ones(100, dtype=bool), np.full(100, 500.0),
+                       np.zeros(100, dtype=bool))  # fmt: skip
     want = 1000.0 * (100.0 / 1000.0) ** tm.WEIGHT
     for pfu, electrons in est.values():
         assert pfu == pytest.approx(np.full(100, want), rel=1e-6)
@@ -62,19 +64,30 @@ def test_both_estimates_agree_on_storm_protons() -> None:
 def test_electrons_are_told_from_protons() -> None:
     use, storm = np.ones(100, dtype=bool), np.full(100, 500.0)
     x = counts(1000.0, 100.0, side=20000.0)  # trapped particles from the side
-    assert tm.estimates(x["d"], x["lam"], use, storm)["T"][1].all()
+    assert tm.estimates(x["d"], x["lam"], use, storm, ~use)["T"][1].all()
     x = counts(0.0, 100.0, p7=0.0)  # P6 alone, and no telescope sees it
-    est = tm.estimates(x["d"], x["lam"], use, storm)
+    est = tm.estimates(x["d"], x["lam"], use, storm, ~use)
     assert est["T"][1].all()
     assert est["B"][1].all()
     x = counts(2000.0, 100.0, p7=0.0)  # soft protons: both telescopes see them
-    est = tm.estimates(x["d"], x["lam"], use, storm)
+    est = tm.estimates(x["d"], x["lam"], use, storm, ~use)
     assert not est["T"][1].any()
     assert not est["B"][1].any()
     x = counts(1000.0, 100.0)  # far more than there is outside the magnetic field
-    est = tm.estimates(x["d"], x["lam"], use, np.full(100, 10.0))
+    est = tm.estimates(x["d"], x["lam"], use, np.full(100, 10.0), ~use)
     assert est["T"][1].all()
     assert est["B"][1].all()
+
+
+def test_the_level_of_cosmic_rays_is_measured_over_quiet_caps() -> None:
+    lam = np.r_[np.full(60, 80.0), np.full(60, 55.0)]
+    d = {k: np.full(120, 0.6) for k in ("p6", "p7", "up", "side")}
+    d["up"][60:] = 9.0  # electrons, which must not pass for cosmic rays
+    n = tm.net(d, lam, np.ones(120, dtype=bool))
+    assert n["up"][:60] == pytest.approx(np.zeros(60))
+    assert n["up"][60:] == pytest.approx(np.full(60, 9.0 - 0.64 * 0.6))
+    n = tm.net(d, lam, np.zeros(120, dtype=bool))
+    assert n["up"][:60] == pytest.approx(np.full(60, 0.6 - tm.TEL_QUIET_CPS))
 
 
 def test_the_softer_neighbouring_cap_sets_the_ratio() -> None:
