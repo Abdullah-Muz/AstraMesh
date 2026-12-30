@@ -477,6 +477,19 @@ The counts of §5.29 were turned into bit flips and crashes of eight real parts 
 - **Upsets per storm.** In a typical large storm behind 10 mm, 64 and 31 bit flips in two commercial memories, about one or less in every other part, and 0.015 crashes of a Raspberry Pi. In July 2000 about 100 times as many.
 - **What limits this.** For three memories over 90 % of the upsets come from slow protons, where published methods differ by up to 12 times. Heavy ions, the reason that NASA names for CALIPSO's shutdowns, are not covered.
 
+### 5.35 Few switch-ons, chosen on board *(added 2026-12-30)*
+
+([`ONLINE_SWITCHING.md`](results/ONLINE_SWITCHING.md), DL-235 and DL-238)
+
+§5.27 and §5.31 found that few switch-ons are enough, but chose them with the whole storm known. Here rules choose step by step, from what a satellite knows at that moment. They were chosen on 28 storms and tested on 21 others. **Three of four marks are met and one failed.**
+
+- **At the full number hindsight is not needed.** With 4 a day for few targets and 8 each for four satellites in turns, the rules keep 0.982 to 0.998 of the gain with hindsight, and no storm loses more than 0.006 of a quiet week against it.
+- **The failed mark: half of that is not dependable with a restart of 15 min.** The rule for turns keeps 0.862 of the hindsight gain, where 0.9 was needed. The rule for few targets does worse than the baseline on one storm. In the storms examined an alarm ended, came back and ended again, and no switch-on was left for the second end.
+- **A plain daily counter is mostly worse than the baseline.** It spends the switch-ons during the alarm and has none when the alarm ends.
+- **The rules need contact.** With 30 % of the reports lost they hold. With none at all, 0.27 to 0.59 of the gain is left. Turns fixed in advance kept 0.96 to 0.99 on the building storms; this was tried after the result and has no test.
+- **The planner must be told which payload is powered.** In simulations of two storms it otherwise gave 28 and 43 % of the science to a payload that the rule keeps off. Once told, it kept at least 98.6 %.
+- **What limits this.** A replay with predicted tracks taken as exact, one orbit and one set of targets, and storms that earlier studies had used.
+
 ### 5.36 Danger measured at the energy of the limits *(added 2026-12-30)*
 
 ([`TEN_MEV_CHECK.md`](results/TEN_MEV_CHECK.md), DL-240 and DL-241)
@@ -488,6 +501,7 @@ The checks of §5.10, §5.23 and §5.30 counted protons above 16 MeV. The limits
 - **Most of what is open is not storm radiation.** It lies in a strip just west of the box with which the project leaves out the South Atlantic, where quiet days show the same counts: the inner radiation belt. By its definition, the wider zone of DL-212 covers 2 913 of the 2 929 open samples near the equator, but as coded it ends at 120° W and covers 2 170. At the simulated 525 km none of these places lies in the zone.
 - **The method failed its first validation** and was repaired on days outside all storms. On four other weak events it then agreed with GOES-16 within a factor of 2 in 92 % of the passes. Two checks on calculated spectra stay failed.
 - **What limits this.** 16 of the 58 small storms are left out for want of a good comparison over the caps. With them, one storm would break the looser mark. With every count taken as a proton, the looser mark would fail on small storms.
+
 
 ### 5.37 Heavy ions and the per-pass rule *(added 2026-12-30)*
 

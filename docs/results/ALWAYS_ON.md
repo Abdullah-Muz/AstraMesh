@@ -78,7 +78,7 @@ With the limits used so far the gains with an instant restart are +0.126, +0.083
 ## Limits
 
 - **A count on the replay, not a simulation.** The simulator has no payload that observes all the time. Its time off is the replay's.
-- **The turns know the whole storm.** A rule on board would have to agree on them ahead of time over the crosslinks. That was not simulated.
+- **The turns know the whole storm.** A rule on board would have to agree on them ahead of time over the crosslinks. That was not simulated. *(Added 2026-12-30:)* a rule that takes turns on board was tested in [`ONLINE_SWITCHING.md`](ONLINE_SWITCHING.md) (DL-238). With 8 a day each it keeps 99.3 % of the gain with an instant restart and 97.8 % with 15 min, if the satellites are in contact; without contact about 30 %. **With 4 a day each and 15 min the number here is not reached on board:** 58 % of the gain instead of 68 %.
 - **All observing time is worth the same,** day or night, and all cells are too. A payload that needs daylight or clear sky was not looked at.
 - **The map sees only the point below the satellite.** A wide swath would fill gaps from neighbouring passes and lose less.
 - **Without the radiation belt** over the South Atlantic. Near these limits a payload would also have to be off there ([`LOW_LIMIT_BELT.md`](LOW_LIMIT_BELT.md)), with either protection.

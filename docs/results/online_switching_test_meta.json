@@ -1,0 +1,2536 @@
+{
+  "experiment": "Switch-ons chosen on board, test storms (DL-235)",
+  "git_commit": "7f709e401b471598243e67f882b5045507be2393",
+  "git_dirty": false,
+  "n_storms": 21,
+  "cases": {
+    "science|0|1": {
+      "hindsight": {
+        "share_of_gain": 0.607
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.058222,
+          "ci_lo": -0.075852,
+          "ci_hi": -0.040593,
+          "wilcoxon_p": 7e-06
+        },
+        "share_of_gain": -0.382,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -0.629,
+        "worst_storm_below_hindsight": 0.2348
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": -0.04409,
+          "ci_lo": -0.062164,
+          "ci_hi": -0.026016,
+          "wilcoxon_p": 0.000241
+        },
+        "share_of_gain": -0.289,
+        "storms_below_baseline": 18,
+        "switch_ons_per_spacecraft": 5.3,
+        "share_of_hindsight": -0.476,
+        "worst_storm_below_hindsight": 0.2278
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.039424,
+          "ci_lo": 0.020256,
+          "ci_hi": 0.058591,
+          "wilcoxon_p": 0.000607
+        },
+        "share_of_gain": 0.259,
+        "storms_below_baseline": 5,
+        "switch_ons_per_spacecraft": 4.0,
+        "share_of_hindsight": 0.426,
+        "worst_storm_below_hindsight": 0.1513
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.080862,
+          "ci_lo": 0.058639,
+          "ci_hi": 0.103085,
+          "wilcoxon_p": 9.2e-05
+        },
+        "share_of_gain": 0.531,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_hindsight": 0.874,
+        "worst_storm_below_hindsight": 0.0561
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.079686,
+          "ci_lo": 0.057808,
+          "ci_hi": 0.101563,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": 0.523,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 3.9,
+        "share_of_hindsight": 0.861,
+        "worst_storm_below_hindsight": 0.0561
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.021289,
+          "ci_lo": -0.040563,
+          "ci_hi": -0.002015,
+          "wilcoxon_p": 0.059507
+        },
+        "share_of_gain": -0.14,
+        "storms_below_baseline": 12,
+        "switch_ons_per_spacecraft": 5.2,
+        "share_of_hindsight": -0.23,
+        "worst_storm_below_hindsight": 0.219
+      }
+    },
+    "science|0|2": {
+      "hindsight": {
+        "share_of_gain": 0.908
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.049926,
+          "ci_lo": -0.069298,
+          "ci_hi": -0.030554,
+          "wilcoxon_p": 0.000197
+        },
+        "share_of_gain": -0.328,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -0.361,
+        "worst_storm_below_hindsight": 0.2885
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": -0.014981,
+          "ci_lo": -0.033917,
+          "ci_hi": 0.003955,
+          "wilcoxon_p": 0.095799
+        },
+        "share_of_gain": -0.098,
+        "storms_below_baseline": 13,
+        "switch_ons_per_spacecraft": 9.8,
+        "share_of_hindsight": -0.108,
+        "worst_storm_below_hindsight": 0.2709
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.120987,
+          "ci_lo": 0.092084,
+          "ci_hi": 0.14989,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.794,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 6.8,
+        "share_of_hindsight": 0.875,
+        "worst_storm_below_hindsight": 0.0456
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.13171,
+          "ci_lo": 0.100828,
+          "ci_hi": 0.162592,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.864,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 6.8,
+        "share_of_hindsight": 0.952,
+        "worst_storm_below_hindsight": 0.0386
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.130704,
+          "ci_lo": 0.100015,
+          "ci_hi": 0.161393,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.858,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 6.9,
+        "share_of_hindsight": 0.945,
+        "worst_storm_below_hindsight": 0.0386
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.021608,
+          "ci_lo": 0.005191,
+          "ci_hi": 0.038025,
+          "wilcoxon_p": 0.027621
+        },
+        "share_of_gain": 0.142,
+        "storms_below_baseline": 5,
+        "switch_ons_per_spacecraft": 9.3,
+        "share_of_hindsight": 0.156,
+        "worst_storm_below_hindsight": 0.248
+      }
+    },
+    "science|0|4": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.026556,
+          "ci_lo": -0.047639,
+          "ci_hi": -0.005474,
+          "wilcoxon_p": 0.023857
+        },
+        "share_of_gain": -0.174,
+        "storms_below_baseline": 15,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -0.174,
+        "worst_storm_below_hindsight": 0.299
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.042813,
+          "ci_lo": 0.02423,
+          "ci_hi": 0.061396,
+          "wilcoxon_p": 0.000197
+        },
+        "share_of_gain": 0.281,
+        "storms_below_baseline": 4,
+        "switch_ons_per_spacecraft": 17.9,
+        "share_of_hindsight": 0.281,
+        "worst_storm_below_hindsight": 0.2296
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0053
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0053
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.151876,
+          "ci_lo": 0.119374,
+          "ci_hi": 0.184378,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.997,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 8.1,
+        "share_of_hindsight": 0.997,
+        "worst_storm_below_hindsight": 0.0079
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.089202,
+          "ci_lo": 0.070331,
+          "ci_hi": 0.108072,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.585,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 16.7,
+        "share_of_hindsight": 0.585,
+        "worst_storm_below_hindsight": 0.1228
+      }
+    },
+    "science|0|8": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.003678,
+          "ci_lo": -0.015073,
+          "ci_hi": 0.022428,
+          "wilcoxon_p": 0.707934
+        },
+        "share_of_gain": 0.024,
+        "storms_below_baseline": 10,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": 0.024,
+        "worst_storm_below_hindsight": 0.2603
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.125084,
+          "ci_lo": 0.097207,
+          "ci_hi": 0.15296,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.821,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 31.0,
+        "share_of_hindsight": 0.821,
+        "worst_storm_below_hindsight": 0.0629
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0053
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0053
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152128,
+          "ci_lo": 0.119732,
+          "ci_hi": 0.184523,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 8.1,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0026
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.13917,
+          "ci_lo": 0.110752,
+          "ci_hi": 0.167588,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.913,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 30.8,
+        "share_of_hindsight": 0.913,
+        "worst_storm_below_hindsight": 0.0316
+      }
+    },
+    "science|0|16": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.072415,
+          "ci_lo": 0.055639,
+          "ci_hi": 0.089191,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.475,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.5
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.15238,
+          "ci_lo": 0.120082,
+          "ci_hi": 0.184677,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 36.0
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152002,
+          "ci_lo": 0.119554,
+          "ci_hi": 0.18445,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.152128,
+          "ci_lo": 0.119732,
+          "ci_hi": 0.184523,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 8.1
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.15238,
+          "ci_lo": 0.120082,
+          "ci_hi": 0.184677,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 36.0
+      }
+    },
+    "science|0|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.15238,
+          "ci_lo": 0.120082,
+          "ci_hi": 0.184677,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.15238,
+          "ci_lo": 0.120082,
+          "ci_hi": 0.184677,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 36.0
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.151877,
+          "ci_lo": 0.119553,
+          "ci_hi": 0.1842,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.997,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.151877,
+          "ci_lo": 0.119553,
+          "ci_hi": 0.1842,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.997,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 7.8
+      }
+    },
+    "science|15|1": {
+      "hindsight": {
+        "share_of_gain": 0.648
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.060359,
+          "ci_lo": -0.07794,
+          "ci_hi": -0.042779,
+          "wilcoxon_p": 7e-06
+        },
+        "share_of_gain": -0.785,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -1.211,
+        "worst_storm_below_hindsight": 0.2005
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": -0.046896,
+          "ci_lo": -0.064156,
+          "ci_hi": -0.029636,
+          "wilcoxon_p": 0.000105
+        },
+        "share_of_gain": -0.61,
+        "storms_below_baseline": 18,
+        "switch_ons_per_spacecraft": 5.3,
+        "share_of_hindsight": -0.941,
+        "worst_storm_below_hindsight": 0.1865
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.025568,
+          "ci_lo": 0.009605,
+          "ci_hi": 0.041531,
+          "wilcoxon_p": 0.004879
+        },
+        "share_of_gain": 0.332,
+        "storms_below_baseline": 5,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_hindsight": 0.513,
+        "worst_storm_below_hindsight": 0.0833
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.028718,
+          "ci_lo": 0.012763,
+          "ci_hi": 0.044673,
+          "wilcoxon_p": 0.002857
+        },
+        "share_of_gain": 0.373,
+        "storms_below_baseline": 5,
+        "switch_ons_per_spacecraft": 3.7,
+        "share_of_hindsight": 0.576,
+        "worst_storm_below_hindsight": 0.0868
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.025441,
+          "ci_lo": 0.008972,
+          "ci_hi": 0.041911,
+          "wilcoxon_p": 0.006281
+        },
+        "share_of_gain": 0.331,
+        "storms_below_baseline": 6,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_hindsight": 0.511,
+        "worst_storm_below_hindsight": 0.0874
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.032446,
+          "ci_lo": -0.051093,
+          "ci_hi": -0.013798,
+          "wilcoxon_p": 0.005542
+        },
+        "share_of_gain": -0.422,
+        "storms_below_baseline": 14,
+        "switch_ons_per_spacecraft": 5.1,
+        "share_of_hindsight": -0.651,
+        "worst_storm_below_hindsight": 0.175
+      }
+    },
+    "science|15|2": {
+      "hindsight": {
+        "share_of_gain": 0.995
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.056087,
+          "ci_lo": -0.074233,
+          "ci_hi": -0.037942,
+          "wilcoxon_p": 1e-05
+        },
+        "share_of_gain": -0.729,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -0.733,
+        "worst_storm_below_hindsight": 0.2287
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": -0.019943,
+          "ci_lo": -0.038296,
+          "ci_hi": -0.00159,
+          "wilcoxon_p": 0.043804
+        },
+        "share_of_gain": -0.259,
+        "storms_below_baseline": 13,
+        "switch_ons_per_spacecraft": 9.6,
+        "share_of_hindsight": -0.261,
+        "worst_storm_below_hindsight": 0.2005
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.072215,
+          "ci_lo": 0.05367,
+          "ci_hi": 0.090761,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.939,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.944,
+        "worst_storm_below_hindsight": 0.0395
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.072468,
+          "ci_lo": 0.053894,
+          "ci_hi": 0.091041,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.942,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.947,
+        "worst_storm_below_hindsight": 0.0395
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.072342,
+          "ci_lo": 0.053805,
+          "ci_hi": 0.090878,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.941,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 5.7,
+        "share_of_hindsight": 0.945,
+        "worst_storm_below_hindsight": 0.0395
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.004064,
+          "ci_lo": -0.021358,
+          "ci_hi": 0.013231,
+          "wilcoxon_p": 0.811678
+        },
+        "share_of_gain": -0.053,
+        "storms_below_baseline": 10,
+        "switch_ons_per_spacecraft": 9.2,
+        "share_of_hindsight": -0.053,
+        "worst_storm_below_hindsight": 0.1865
+      }
+    },
+    "science|15|4": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.041228,
+          "ci_lo": -0.059639,
+          "ci_hi": -0.022817,
+          "wilcoxon_p": 0.000426
+        },
+        "share_of_gain": -0.536,
+        "storms_below_baseline": 16,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -0.536,
+        "worst_storm_below_hindsight": 0.2287
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.031931,
+          "ci_lo": 0.018099,
+          "ci_hi": 0.045762,
+          "wilcoxon_p": 0.000197
+        },
+        "share_of_gain": 0.415,
+        "storms_below_baseline": 4,
+        "switch_ons_per_spacecraft": 16.7,
+        "share_of_hindsight": 0.415,
+        "worst_storm_below_hindsight": 0.0982
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076406,
+          "ci_lo": 0.060098,
+          "ci_hi": 0.092713,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.7,
+        "share_of_hindsight": 0.993,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.035499,
+          "ci_lo": 0.021876,
+          "ci_hi": 0.049122,
+          "wilcoxon_p": 0.000105
+        },
+        "share_of_gain": 0.462,
+        "storms_below_baseline": 4,
+        "switch_ons_per_spacecraft": 16.6,
+        "share_of_hindsight": 0.462,
+        "worst_storm_below_hindsight": 0.1018
+      }
+    },
+    "science|15|8": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.021778,
+          "ci_lo": -0.038946,
+          "ci_hi": -0.00461,
+          "wilcoxon_p": 0.027621
+        },
+        "share_of_gain": -0.283,
+        "storms_below_baseline": 13,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": -0.283,
+        "worst_storm_below_hindsight": 0.2005
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076361,
+          "ci_lo": 0.060006,
+          "ci_hi": 0.092716,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.0,
+        "share_of_hindsight": 0.993,
+        "worst_storm_below_hindsight": 0.0115
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076406,
+          "ci_lo": 0.060098,
+          "ci_hi": 0.092713,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.7,
+        "share_of_hindsight": 0.993,
+        "worst_storm_below_hindsight": 0.0027
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076784,
+          "ci_lo": 0.060525,
+          "ci_hi": 0.093043,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.998,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.0,
+        "share_of_hindsight": 0.998,
+        "worst_storm_below_hindsight": 0.0026
+      }
+    },
+    "science|15|16": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.023356,
+          "ci_lo": 0.010862,
+          "ci_hi": 0.035851,
+          "wilcoxon_p": 0.002069
+        },
+        "share_of_gain": 0.304,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 66.5
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076909,
+          "ci_lo": 0.060568,
+          "ci_hi": 0.093251,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.0
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076532,
+          "ci_lo": 0.060185,
+          "ci_hi": 0.092879,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5
+      },
+      "due_best, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076406,
+          "ci_lo": 0.060098,
+          "ci_hi": 0.092713,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.7
+      },
+      "due_best, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076909,
+          "ci_lo": 0.060568,
+          "ci_hi": 0.093251,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.0
+      }
+    },
+    "science|15|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076909,
+          "ci_lo": 0.060568,
+          "ci_hi": 0.093251,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "due": {
+        "gain": {
+          "n": 21,
+          "mean": 0.076909,
+          "ci_lo": 0.060568,
+          "ci_hi": 0.093251,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.0
+      },
+      "due_shared": {
+        "gain": {
+          "n": 21,
+          "mean": 0.07624,
+          "ci_lo": 0.059982,
+          "ci_hi": 0.092497,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.991,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5
+      },
+      "due_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.07624,
+          "ci_lo": 0.059982,
+          "ci_hi": 0.092497,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.991,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 5.5
+      }
+    },
+    "monitor|0|1": {
+      "hindsight": {
+        "share_of_gain": 0.03
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.06719,
+          "ci_lo": -0.086083,
+          "ci_hi": -0.048297,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": -0.275,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -9.083,
+        "worst_storm_below_hindsight": 0.1499
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": -0.000562,
+          "ci_lo": -0.010444,
+          "ci_hi": 0.00932,
+          "wilcoxon_p": 0.009016
+        },
+        "share_of_gain": -0.002,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 4.8,
+        "share_of_hindsight": -0.076,
+        "worst_storm_below_hindsight": 0.0753
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": -0.000562,
+          "ci_lo": -0.010444,
+          "ci_hi": 0.00932,
+          "wilcoxon_p": 0.009016
+        },
+        "share_of_gain": -0.002,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 4.8,
+        "share_of_hindsight": -0.076,
+        "worst_storm_below_hindsight": 0.0753
+      }
+    },
+    "monitor|0|2": {
+      "hindsight": {
+        "share_of_gain": 0.086
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.050561,
+          "ci_lo": -0.069072,
+          "ci_hi": -0.03205,
+          "wilcoxon_p": 3.1e-05
+        },
+        "share_of_gain": -0.207,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -2.39,
+        "worst_storm_below_hindsight": 0.1559
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.009987,
+          "ci_lo": -0.000475,
+          "ci_hi": 0.020448,
+          "wilcoxon_p": 0.00801
+        },
+        "share_of_gain": 0.041,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 9.5,
+        "share_of_hindsight": 0.472,
+        "worst_storm_below_hindsight": 0.0815
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.016084,
+          "ci_lo": 0.012284,
+          "ci_hi": 0.019883,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.066,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 8.9,
+        "share_of_hindsight": 0.76,
+        "worst_storm_below_hindsight": 0.0167
+      }
+    },
+    "monitor|0|4": {
+      "hindsight": {
+        "share_of_gain": 0.178
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.020214,
+          "ci_lo": -0.036906,
+          "ci_hi": -0.003523,
+          "wilcoxon_p": 0.01578
+        },
+        "share_of_gain": -0.083,
+        "storms_below_baseline": 16,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -0.464,
+        "worst_storm_below_hindsight": 0.1351
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.030808,
+          "ci_lo": 0.018678,
+          "ci_hi": 0.042938,
+          "wilcoxon_p": 0.000852
+        },
+        "share_of_gain": 0.126,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 18.5,
+        "share_of_hindsight": 0.707,
+        "worst_storm_below_hindsight": 0.0834
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.037367,
+          "ci_lo": 0.030961,
+          "ci_hi": 0.043773,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.153,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 16.8,
+        "share_of_hindsight": 0.858,
+        "worst_storm_below_hindsight": 0.0137
+      }
+    },
+    "monitor|0|8": {
+      "hindsight": {
+        "share_of_gain": 0.348
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.039757,
+          "ci_lo": 0.024951,
+          "ci_hi": 0.054563,
+          "wilcoxon_p": 4.1e-05
+        },
+        "share_of_gain": 0.163,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": 0.468,
+        "worst_storm_below_hindsight": 0.0885
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.074699,
+          "ci_lo": 0.059896,
+          "ci_hi": 0.089502,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.305,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 35.7,
+        "share_of_hindsight": 0.878,
+        "worst_storm_below_hindsight": 0.0555
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.074191,
+          "ci_lo": 0.060552,
+          "ci_hi": 0.08783,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.303,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 31.9,
+        "share_of_hindsight": 0.873,
+        "worst_storm_below_hindsight": 0.0246
+      }
+    },
+    "monitor|0|16": {
+      "hindsight": {
+        "share_of_gain": 0.634
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.13154,
+          "ci_lo": 0.109184,
+          "ci_hi": 0.153895,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.538,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.5,
+        "share_of_hindsight": 0.849,
+        "worst_storm_below_hindsight": 0.0629
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.149722,
+          "ci_lo": 0.125553,
+          "ci_hi": 0.173891,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.612,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 65.7,
+        "share_of_hindsight": 0.966,
+        "worst_storm_below_hindsight": 0.0132
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.142909,
+          "ci_lo": 0.117203,
+          "ci_hi": 0.168615,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.584,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 61.2,
+        "share_of_hindsight": 0.922,
+        "worst_storm_below_hindsight": 0.0258
+      }
+    },
+    "monitor|0|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.244602,
+          "ci_lo": 0.201253,
+          "ci_hi": 0.287951,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.244602,
+          "ci_lo": 0.201253,
+          "ci_hi": 0.287951,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.244602,
+          "ci_lo": 0.201253,
+          "ci_hi": 0.287951,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      }
+    },
+    "monitor|15|1": {
+      "hindsight": {
+        "share_of_gain": 0.027
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.070243,
+          "ci_lo": -0.088687,
+          "ci_hi": -0.051799,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": -0.649,
+        "storms_below_baseline": 21,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -23.785,
+        "worst_storm_below_hindsight": 0.1508
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": -0.004237,
+          "ci_lo": -0.013689,
+          "ci_hi": 0.005215,
+          "wilcoxon_p": 0.242842
+        },
+        "share_of_gain": -0.039,
+        "storms_below_baseline": 9,
+        "switch_ons_per_spacecraft": 4.8,
+        "share_of_hindsight": -1.435,
+        "worst_storm_below_hindsight": 0.0756
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": -0.004237,
+          "ci_lo": -0.013689,
+          "ci_hi": 0.005215,
+          "wilcoxon_p": 0.242842
+        },
+        "share_of_gain": -0.039,
+        "storms_below_baseline": 9,
+        "switch_ons_per_spacecraft": 4.8,
+        "share_of_hindsight": -1.435,
+        "worst_storm_below_hindsight": 0.0756
+      }
+    },
+    "monitor|15|2": {
+      "hindsight": {
+        "share_of_gain": 0.096
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.059814,
+          "ci_lo": -0.077824,
+          "ci_hi": -0.041803,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": -0.552,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -5.729,
+        "worst_storm_below_hindsight": 0.1562
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.00031,
+          "ci_lo": -0.009359,
+          "ci_hi": 0.00998,
+          "wilcoxon_p": 0.010622
+        },
+        "share_of_gain": 0.003,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 9.5,
+        "share_of_hindsight": 0.03,
+        "worst_storm_below_hindsight": 0.0812
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.007027,
+          "ci_lo": 0.004546,
+          "ci_hi": 0.009508,
+          "wilcoxon_p": 0.000105
+        },
+        "share_of_gain": 0.065,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 8.9,
+        "share_of_hindsight": 0.673,
+        "worst_storm_below_hindsight": 0.015
+      }
+    },
+    "monitor|15|4": {
+      "hindsight": {
+        "share_of_gain": 0.194
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.041297,
+          "ci_lo": -0.056798,
+          "ci_hi": -0.025795,
+          "wilcoxon_p": 4.1e-05
+        },
+        "share_of_gain": -0.381,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -1.961,
+        "worst_storm_below_hindsight": 0.1341
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.009357,
+          "ci_lo": -0.000884,
+          "ci_hi": 0.019599,
+          "wilcoxon_p": 0.00801
+        },
+        "share_of_gain": 0.086,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 18.5,
+        "share_of_hindsight": 0.444,
+        "worst_storm_below_hindsight": 0.0837
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.017838,
+          "ci_lo": 0.014924,
+          "ci_hi": 0.020753,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.165,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 16.8,
+        "share_of_hindsight": 0.847,
+        "worst_storm_below_hindsight": 0.0106
+      }
+    },
+    "monitor|15|8": {
+      "hindsight": {
+        "share_of_gain": 0.372
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.004027,
+          "ci_lo": -0.014721,
+          "ci_hi": 0.006666,
+          "wilcoxon_p": 0.287734
+        },
+        "share_of_gain": -0.037,
+        "storms_below_baseline": 14,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": -0.1,
+        "worst_storm_below_hindsight": 0.0876
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.030808,
+          "ci_lo": 0.021916,
+          "ci_hi": 0.0397,
+          "wilcoxon_p": 6.7e-05
+        },
+        "share_of_gain": 0.284,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 35.7,
+        "share_of_hindsight": 0.765,
+        "worst_storm_below_hindsight": 0.0554
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.034912,
+          "ci_lo": 0.028815,
+          "ci_hi": 0.041009,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.322,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 31.9,
+        "share_of_hindsight": 0.866,
+        "worst_storm_below_hindsight": 0.0113
+      }
+    },
+    "monitor|15|16": {
+      "hindsight": {
+        "share_of_gain": 0.657
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.048057,
+          "ci_lo": 0.037227,
+          "ci_hi": 0.058886,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.444,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.5,
+        "share_of_hindsight": 0.676,
+        "worst_storm_below_hindsight": 0.0595
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.066412,
+          "ci_lo": 0.055511,
+          "ci_hi": 0.077312,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.613,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 65.7,
+        "share_of_hindsight": 0.934,
+        "worst_storm_below_hindsight": 0.0112
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.06551,
+          "ci_lo": 0.054288,
+          "ci_hi": 0.076731,
+          "wilcoxon_p": 5.9e-05
+        },
+        "share_of_gain": 0.605,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 61.2,
+        "share_of_hindsight": 0.921,
+        "worst_storm_below_hindsight": 0.0109
+      }
+    },
+    "monitor|15|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.108292,
+          "ci_lo": 0.089534,
+          "ci_hi": 0.12705,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "own_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.108292,
+          "ci_lo": 0.089534,
+          "ci_hi": 0.12705,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "own_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.108292,
+          "ci_lo": 0.089534,
+          "ci_hi": 0.12705,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      }
+    },
+    "team|0|1": {
+      "hindsight": {
+        "share_of_gain": 0.163
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.057404,
+          "ci_lo": -0.076291,
+          "ci_hi": -0.038517,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": -0.284,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -1.743,
+        "worst_storm_below_hindsight": 0.1689
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": -0.037593,
+          "ci_lo": -0.057138,
+          "ci_hi": -0.018047,
+          "wilcoxon_p": 0.001374
+        },
+        "share_of_gain": -0.186,
+        "storms_below_baseline": 16,
+        "switch_ons_per_spacecraft": 4.7,
+        "share_of_hindsight": -1.141,
+        "worst_storm_below_hindsight": 0.144
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.019342,
+          "ci_lo": 0.006276,
+          "ci_hi": 0.032408,
+          "wilcoxon_p": 0.010125
+        },
+        "share_of_gain": 0.096,
+        "storms_below_baseline": 4,
+        "switch_ons_per_spacecraft": 4.2,
+        "share_of_hindsight": 0.587,
+        "worst_storm_below_hindsight": 0.0639
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.016686,
+          "ci_lo": 0.003877,
+          "ci_hi": 0.029495,
+          "wilcoxon_p": 0.01578
+        },
+        "share_of_gain": 0.082,
+        "storms_below_baseline": 4,
+        "switch_ons_per_spacecraft": 4.5,
+        "share_of_hindsight": 0.507,
+        "worst_storm_below_hindsight": 0.0639
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.002402,
+          "ci_lo": -0.013198,
+          "ci_hi": 0.008393,
+          "wilcoxon_p": 0.811678
+        },
+        "share_of_gain": -0.012,
+        "storms_below_baseline": 8,
+        "switch_ons_per_spacecraft": 5.3,
+        "share_of_hindsight": -0.073,
+        "worst_storm_below_hindsight": 0.0754
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.022203,
+          "ci_lo": 0.010986,
+          "ci_hi": 0.03342,
+          "wilcoxon_p": 0.000607
+        },
+        "share_of_gain": 0.11,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_hindsight": 0.674,
+        "worst_storm_below_hindsight": 0.0517
+      }
+    },
+    "team|0|2": {
+      "hindsight": {
+        "share_of_gain": 0.359
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.048167,
+          "ci_lo": -0.06718,
+          "ci_hi": -0.029153,
+          "wilcoxon_p": 0.000105
+        },
+        "share_of_gain": -0.238,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -0.663,
+        "worst_storm_below_hindsight": 0.2182
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.007557,
+          "ci_lo": -0.012949,
+          "ci_hi": 0.028064,
+          "wilcoxon_p": 0.516761
+        },
+        "share_of_gain": 0.037,
+        "storms_below_baseline": 11,
+        "switch_ons_per_spacecraft": 8.5,
+        "share_of_hindsight": 0.104,
+        "worst_storm_below_hindsight": 0.1395
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.054585,
+          "ci_lo": 0.036909,
+          "ci_hi": 0.07226,
+          "wilcoxon_p": 1.8e-05
+        },
+        "share_of_gain": 0.27,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 8.1,
+        "share_of_hindsight": 0.752,
+        "worst_storm_below_hindsight": 0.067
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.048904,
+          "ci_lo": 0.031968,
+          "ci_hi": 0.065841,
+          "wilcoxon_p": 3.1e-05
+        },
+        "share_of_gain": 0.242,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 8.5,
+        "share_of_hindsight": 0.674,
+        "worst_storm_below_hindsight": 0.0711
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.006845,
+          "ci_lo": -0.004607,
+          "ci_hi": 0.018297,
+          "wilcoxon_p": 0.07598
+        },
+        "share_of_gain": 0.034,
+        "storms_below_baseline": 6,
+        "switch_ons_per_spacecraft": 9.9,
+        "share_of_hindsight": 0.094,
+        "worst_storm_below_hindsight": 0.1177
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.059569,
+          "ci_lo": 0.044471,
+          "ci_hi": 0.074666,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.294,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 7.2,
+        "share_of_hindsight": 0.82,
+        "worst_storm_below_hindsight": 0.0438
+      }
+    },
+    "team|0|4": {
+      "hindsight": {
+        "share_of_gain": 0.658
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.024595,
+          "ci_lo": -0.043059,
+          "ci_hi": -0.006131,
+          "wilcoxon_p": 0.019473
+        },
+        "share_of_gain": -0.121,
+        "storms_below_baseline": 14,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -0.185,
+        "worst_storm_below_hindsight": 0.2845
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.10027,
+          "ci_lo": 0.079454,
+          "ci_hi": 0.121086,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.495,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 14.8,
+        "share_of_hindsight": 0.753,
+        "worst_storm_below_hindsight": 0.1337
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.123834,
+          "ci_lo": 0.099592,
+          "ci_hi": 0.148077,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.612,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 14.5,
+        "share_of_hindsight": 0.93,
+        "worst_storm_below_hindsight": 0.0354
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.112619,
+          "ci_lo": 0.090219,
+          "ci_hi": 0.13502,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.556,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 15.1,
+        "share_of_hindsight": 0.846,
+        "worst_storm_below_hindsight": 0.0475
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.024809,
+          "ci_lo": 0.011302,
+          "ci_hi": 0.038317,
+          "wilcoxon_p": 0.002857
+        },
+        "share_of_gain": 0.123,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 19.0,
+        "share_of_hindsight": 0.186,
+        "worst_storm_below_hindsight": 0.1839
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.120623,
+          "ci_lo": 0.094877,
+          "ci_hi": 0.146368,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.596,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 13.4,
+        "share_of_hindsight": 0.906,
+        "worst_storm_below_hindsight": 0.0358
+      }
+    },
+    "team|0|8": {
+      "hindsight": {
+        "share_of_gain": 0.999
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.019794,
+          "ci_lo": -0.000569,
+          "ci_hi": 0.040158,
+          "wilcoxon_p": 0.102315
+        },
+        "share_of_gain": 0.098,
+        "storms_below_baseline": 9,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": 0.098,
+        "worst_storm_below_hindsight": 0.3213
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.200963,
+          "ci_lo": 0.157916,
+          "ci_hi": 0.24401,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.994,
+        "worst_storm_below_hindsight": 0.0086
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201108,
+          "ci_lo": 0.157945,
+          "ci_hi": 0.244271,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.993,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0056
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.19587,
+          "ci_lo": 0.154432,
+          "ci_hi": 0.237307,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.967,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 24.4,
+        "share_of_hindsight": 0.969,
+        "worst_storm_below_hindsight": 0.0282
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.063581,
+          "ci_lo": 0.047392,
+          "ci_hi": 0.07977,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": 0.314,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 36.1,
+        "share_of_hindsight": 0.314,
+        "worst_storm_below_hindsight": 0.286
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201318,
+          "ci_lo": 0.157983,
+          "ci_hi": 0.244653,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.996,
+        "worst_storm_below_hindsight": 0.0014
+      }
+    },
+    "team|0|16": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.104816,
+          "ci_lo": 0.083105,
+          "ci_hi": 0.126527,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.518,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.5,
+        "share_of_hindsight": 0.518,
+        "worst_storm_below_hindsight": 0.2222
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201323,
+          "ci_lo": 0.157984,
+          "ci_hi": 0.244661,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.994,
+        "worst_storm_below_hindsight": 0.002
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201323,
+          "ci_lo": 0.157984,
+          "ci_hi": 0.244661,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.994,
+        "worst_storm_below_hindsight": 0.002
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.20138,
+          "ci_lo": 0.158054,
+          "ci_hi": 0.244707,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.995,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 25.1,
+        "share_of_hindsight": 0.995,
+        "worst_storm_below_hindsight": 0.0019
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.130263,
+          "ci_lo": 0.104436,
+          "ci_hi": 0.156089,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.643,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.2,
+        "share_of_hindsight": 0.643,
+        "worst_storm_below_hindsight": 0.1766
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201323,
+          "ci_lo": 0.157984,
+          "ci_hi": 0.244661,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1,
+        "share_of_hindsight": 0.994,
+        "worst_storm_below_hindsight": 0.002
+      }
+    },
+    "team|0|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.202463,
+          "ci_lo": 0.158934,
+          "ci_hi": 0.245992,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201326,
+          "ci_lo": 0.158001,
+          "ci_hi": 0.244651,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201326,
+          "ci_lo": 0.158001,
+          "ci_hi": 0.244651,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.201326,
+          "ci_lo": 0.158001,
+          "ci_hi": 0.244651,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.994,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 22.1
+      }
+    },
+    "team|15|1": {
+      "hindsight": {
+        "share_of_gain": 0.165
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.060057,
+          "ci_lo": -0.078344,
+          "ci_hi": -0.04177,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": -0.664,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 5.5,
+        "share_of_hindsight": -4.013,
+        "worst_storm_below_hindsight": 0.1458
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": -0.043263,
+          "ci_lo": -0.060692,
+          "ci_hi": -0.025835,
+          "wilcoxon_p": 0.000161
+        },
+        "share_of_gain": -0.478,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 4.5,
+        "share_of_hindsight": -2.891,
+        "worst_storm_below_hindsight": 0.1299
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.002039,
+          "ci_lo": -0.008861,
+          "ci_hi": 0.012939,
+          "wilcoxon_p": 0.157134
+        },
+        "share_of_gain": 0.023,
+        "storms_below_baseline": 7,
+        "switch_ons_per_spacecraft": 4.0,
+        "share_of_hindsight": 0.136,
+        "worst_storm_below_hindsight": 0.0646
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.001439,
+          "ci_lo": -0.009377,
+          "ci_hi": 0.012255,
+          "wilcoxon_p": 0.157134
+        },
+        "share_of_gain": 0.016,
+        "storms_below_baseline": 7,
+        "switch_ons_per_spacecraft": 4.3,
+        "share_of_hindsight": 0.096,
+        "worst_storm_below_hindsight": 0.0646
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.007006,
+          "ci_lo": -0.017189,
+          "ci_hi": 0.003176,
+          "wilcoxon_p": 0.452368
+        },
+        "share_of_gain": -0.077,
+        "storms_below_baseline": 8,
+        "switch_ons_per_spacecraft": 5.2,
+        "share_of_hindsight": -0.468,
+        "worst_storm_below_hindsight": 0.0696
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.005573,
+          "ci_lo": -0.003422,
+          "ci_hi": 0.014568,
+          "wilcoxon_p": 0.045993
+        },
+        "share_of_gain": 0.062,
+        "storms_below_baseline": 7,
+        "switch_ons_per_spacecraft": 3.8,
+        "share_of_hindsight": 0.372,
+        "worst_storm_below_hindsight": 0.053
+      }
+    },
+    "team|15|2": {
+      "hindsight": {
+        "share_of_gain": 0.38
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.056033,
+          "ci_lo": -0.074394,
+          "ci_hi": -0.037672,
+          "wilcoxon_p": 5e-06
+        },
+        "share_of_gain": -0.619,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 10.1,
+        "share_of_hindsight": -1.63,
+        "worst_storm_below_hindsight": 0.1668
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": -0.019206,
+          "ci_lo": -0.036687,
+          "ci_hi": -0.001724,
+          "wilcoxon_p": 0.082195
+        },
+        "share_of_gain": -0.212,
+        "storms_below_baseline": 12,
+        "switch_ons_per_spacecraft": 8.2,
+        "share_of_hindsight": -0.559,
+        "worst_storm_below_hindsight": 0.1268
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.017534,
+          "ci_lo": 0.004893,
+          "ci_hi": 0.030175,
+          "wilcoxon_p": 0.012691
+        },
+        "share_of_gain": 0.194,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 7.9,
+        "share_of_hindsight": 0.51,
+        "worst_storm_below_hindsight": 0.0683
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.015705,
+          "ci_lo": 0.003276,
+          "ci_hi": 0.028135,
+          "wilcoxon_p": 0.017547
+        },
+        "share_of_gain": 0.174,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 8.2,
+        "share_of_hindsight": 0.457,
+        "worst_storm_below_hindsight": 0.0692
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": -0.002953,
+          "ci_lo": -0.013382,
+          "ci_hi": 0.007476,
+          "wilcoxon_p": 0.707934
+        },
+        "share_of_gain": -0.033,
+        "storms_below_baseline": 8,
+        "switch_ons_per_spacecraft": 9.9,
+        "share_of_hindsight": -0.086,
+        "worst_storm_below_hindsight": 0.0783
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.025084,
+          "ci_lo": 0.016407,
+          "ci_hi": 0.033761,
+          "wilcoxon_p": 8.4e-05
+        },
+        "share_of_gain": 0.277,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 7.2,
+        "share_of_hindsight": 0.73,
+        "worst_storm_below_hindsight": 0.0451
+      }
+    },
+    "team|15|4": {
+      "hindsight": {
+        "share_of_gain": 0.676
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.042639,
+          "ci_lo": -0.059936,
+          "ci_hi": -0.025341,
+          "wilcoxon_p": 0.000161
+        },
+        "share_of_gain": -0.471,
+        "storms_below_baseline": 19,
+        "switch_ons_per_spacecraft": 19.1,
+        "share_of_hindsight": -0.697,
+        "worst_storm_below_hindsight": 0.1964
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.036455,
+          "ci_lo": 0.023499,
+          "ci_hi": 0.04941,
+          "wilcoxon_p": 2.4e-05
+        },
+        "share_of_gain": 0.403,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 14.5,
+        "share_of_hindsight": 0.596,
+        "worst_storm_below_hindsight": 0.1216
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.052707,
+          "ci_lo": 0.04106,
+          "ci_hi": 0.064354,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.582,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 14.3,
+        "share_of_hindsight": 0.862,
+        "worst_storm_below_hindsight": 0.0367
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.049287,
+          "ci_lo": 0.038244,
+          "ci_hi": 0.06033,
+          "wilcoxon_p": 2e-06
+        },
+        "share_of_gain": 0.545,
+        "storms_below_baseline": 1,
+        "switch_ons_per_spacecraft": 14.8,
+        "share_of_hindsight": 0.806,
+        "worst_storm_below_hindsight": 0.0398
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.00489,
+          "ci_lo": -0.006319,
+          "ci_hi": 0.016099,
+          "wilcoxon_p": 0.095799
+        },
+        "share_of_gain": 0.054,
+        "storms_below_baseline": 6,
+        "switch_ons_per_spacecraft": 18.8,
+        "share_of_hindsight": 0.08,
+        "worst_storm_below_hindsight": 0.1014
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.05349,
+          "ci_lo": 0.042211,
+          "ci_hi": 0.06477,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.591,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 13.4,
+        "share_of_hindsight": 0.875,
+        "worst_storm_below_hindsight": 0.0328
+      }
+    },
+    "team|15|8": {
+      "hindsight": {
+        "share_of_gain": 0.997
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": -0.018054,
+          "ci_lo": -0.035704,
+          "ci_hi": -0.000404,
+          "wilcoxon_p": 0.088799
+        },
+        "share_of_gain": -0.2,
+        "storms_below_baseline": 12,
+        "switch_ons_per_spacecraft": 36.3,
+        "share_of_hindsight": -0.2,
+        "worst_storm_below_hindsight": 0.2139
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088547,
+          "ci_lo": 0.069809,
+          "ci_hi": 0.107285,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.978,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.982,
+        "worst_storm_below_hindsight": 0.0058
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088541,
+          "ci_lo": 0.069808,
+          "ci_hi": 0.107275,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.978,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.982,
+        "worst_storm_below_hindsight": 0.0058
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.08744,
+          "ci_lo": 0.06893,
+          "ci_hi": 0.10595,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.966,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 23.5,
+        "share_of_hindsight": 0.969,
+        "worst_storm_below_hindsight": 0.0069
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.024158,
+          "ci_lo": 0.013571,
+          "ci_hi": 0.034746,
+          "wilcoxon_p": 0.000426
+        },
+        "share_of_gain": 0.267,
+        "storms_below_baseline": 2,
+        "switch_ons_per_spacecraft": 36.0,
+        "share_of_hindsight": 0.268,
+        "worst_storm_below_hindsight": 0.122
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088627,
+          "ci_lo": 0.069822,
+          "ci_hi": 0.107432,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.979,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.983,
+        "worst_storm_below_hindsight": 0.0058
+      }
+    },
+    "team|15|16": {
+      "hindsight": {
+        "share_of_gain": 1.0
+      },
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.033005,
+          "ci_lo": 0.01893,
+          "ci_hi": 0.047081,
+          "wilcoxon_p": 0.000161
+        },
+        "share_of_gain": 0.365,
+        "storms_below_baseline": 3,
+        "switch_ons_per_spacecraft": 66.5,
+        "share_of_hindsight": 0.365,
+        "worst_storm_below_hindsight": 0.167
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088632,
+          "ci_lo": 0.069823,
+          "ci_hi": 0.107441,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.979,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.979,
+        "worst_storm_below_hindsight": 0.0062
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088632,
+          "ci_lo": 0.069823,
+          "ci_hi": 0.107441,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.979,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.979,
+        "worst_storm_below_hindsight": 0.0062
+      },
+      "turns_keep, 30% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088548,
+          "ci_lo": 0.069757,
+          "ci_hi": 0.107338,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.978,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 23.8,
+        "share_of_hindsight": 0.978,
+        "worst_storm_below_hindsight": 0.0063
+      },
+      "turns_keep, 100% lost": {
+        "gain": {
+          "n": 21,
+          "mean": 0.057041,
+          "ci_lo": 0.044765,
+          "ci_hi": 0.069317,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.63,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 66.0,
+        "share_of_hindsight": 0.63,
+        "worst_storm_below_hindsight": 0.0754
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088632,
+          "ci_lo": 0.069823,
+          "ci_hi": 0.107441,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.979,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9,
+        "share_of_hindsight": 0.979,
+        "worst_storm_below_hindsight": 0.0062
+      }
+    },
+    "team|15|none": {
+      "naive": {
+        "gain": {
+          "n": 21,
+          "mean": 0.090494,
+          "ci_lo": 0.071571,
+          "ci_hi": 0.109417,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 1.0,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 106.2
+      },
+      "turns": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088683,
+          "ci_lo": 0.069866,
+          "ci_hi": 0.107499,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.98,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9
+      },
+      "turns_keep": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088683,
+          "ci_lo": 0.069866,
+          "ci_hi": 0.107499,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.98,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9
+      },
+      "turns_best": {
+        "gain": {
+          "n": 21,
+          "mean": 0.088683,
+          "ci_lo": 0.069866,
+          "ci_hi": 0.107499,
+          "wilcoxon_p": 1e-06
+        },
+        "share_of_gain": 0.98,
+        "storms_below_baseline": 0,
+        "switch_ons_per_spacecraft": 21.9
+      }
+    }
+  },
+  "marks": {
+    "H": true,
+    "E": true,
+    "L": false,
+    "R": true,
+    "by_case": {
+      "science|0": {
+        "H": true,
+        "E": true,
+        "L": true,
+        "R": true
+      },
+      "science|15": {
+        "H": true,
+        "E": true,
+        "L": false,
+        "R": true
+      },
+      "team|0": {
+        "H": true,
+        "E": true,
+        "L": true,
+        "R": true
+      },
+      "team|15": {
+        "H": true,
+        "E": true,
+        "L": false,
+        "R": true
+      }
+    }
+  }
+}

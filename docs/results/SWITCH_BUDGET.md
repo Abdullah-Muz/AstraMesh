@@ -58,7 +58,7 @@ All with a fifth of the radiation limits (20 / 20 / 10 / 40 pfu), as in [`LOWER_
 ## Limits
 
 - **The number depends on the targets.** This scenario has 16 regions and about 345 observations of 60 s in 8 days for the whole team. More targets need more switch-ons; how many was not tested.
-- **The budget results know the whole storm.** A rule on board would have to choose without knowing its end or the later path of the edge, and would keep less.
+- **The budget results know the whole storm.** A rule on board would have to choose without knowing its end or the later path of the edge, and would keep less. *(Added 2026-12-30:)* rules that choose on board were tested in [`ONLINE_SWITCHING.md`](ONLINE_SWITCHING.md) (DL-238). With 4 a day they keep 99.8 % of this gain with an instant restart and 99.5 % with 15 min, if the satellites are in contact. **With 2 a day and 15 min the number here is not reached dependably:** the mean is 94 % of the gain instead of 99.5 %, and one of 21 storms falls below the baseline.
 - **Only switch-ons are counted.** How much wear one causes, and whether staying on longer would be worse, is not modelled.
 - **Switching on only when needed is not an option in the simulator.** It was counted afterwards on runs in which the payload was on for every clear stretch.
 - **The limits of [`LOWER_LIMITS.md`](LOWER_LIMITS.md) apply,** without the radiation belt. The 49 storms were used before. One seed, five storms in full simulation.

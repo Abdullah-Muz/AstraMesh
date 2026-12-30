@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -258,3 +259,45 @@ def test_each_mark_can_fail(shares: tuple[float, ...], met: str) -> None:
         rows = [{"science": 0, "team": 0, **r} for r in rows]
     res = on.marks(on.summarize(rows)["cases"])
     assert "".join(k for k in "HELR" if res[k]) == met
+
+
+def test_the_recorded_test_storms_decide_the_marks() -> None:
+    rows = on.rt._table("online_switching_test.csv")
+    assert len(rows) == 21 * (4 + 2 * 9 * 6 + 2 * 2 * 5 * 2)
+    assert all(on.is_test(r["storm"]) for r in rows)
+    assert on.problems(rows) == []  # and no rule is less safe than today's
+    res = on.summarize(rows)
+    assert [res["marks"][k] for k in "HELR"] == [True, True, False, True]
+    failed = {(c, k) for c, v in res["marks"]["by_case"].items() for k, ok in v.items() if not ok}
+    assert failed == {("science|15", "L"), ("team|15", "L")}
+    share = {c: res["cases"][c][n]["share_of_hindsight"] for c, n in (
+        ("science|0|4", "due_best"), ("science|15|4", "due_best"), ("team|0|8", "turns_keep"),
+        ("team|15|8", "turns_keep"), ("science|15|2", "due_best"), ("team|15|4", "turns_keep"),
+    )}  # fmt: skip
+    assert list(share.values()) == [0.998, 0.995, 0.995, 0.982, 0.947, 0.862]
+    assert res["cases"]["science|15|2"]["due_best"]["storms_below_baseline"] == 1
+    meta = json.loads((on.rt.RESULTS / "online_switching_test_meta.json").read_text())
+    assert (meta["marks"], meta["cases"]) == (res["marks"], res["cases"])
+
+
+def test_the_building_storms_meet_the_marks_and_favour_the_chosen_rules() -> None:
+    rows = on.rt._table("online_switching_build.csv")
+    assert len({r["storm"] for r in rows}) == 28
+    assert not any(on.is_test(r["storm"]) for r in rows)
+    res = on.summarize(rows)
+    assert all(res["marks"][k] for k in "HELR")
+    for m, chosen in on.CHOSEN.items():
+        total = {
+            name: sum(res["cases"][f"{m}|{w}|{b}"][name]["share_of_gain"]
+                      for w in on.WARMUPS_MIN for b in (on.MARKED[m], on.MARKED[m] // 2))
+            for name in on.USES[m]
+        }  # fmt: skip
+        assert max(total, key=lambda x: total[x]) == chosen
+
+
+@pytest.mark.parametrize(("kind", "low"), [("test", False), ("build", True)])
+def test_the_recount_agrees(kind: str, low: bool) -> None:
+    script = on.ps.ROOT / "scripts" / "experiments" / "online_switching_recount.py"
+    out = subprocess.run([sys.executable, str(script), kind], capture_output=True, text=True,
+                         check=True).stdout  # fmt: skip
+    assert out.splitlines()[-1] == f"marks: {{'H': True, 'E': True, 'L': {low}, 'R': True}}"

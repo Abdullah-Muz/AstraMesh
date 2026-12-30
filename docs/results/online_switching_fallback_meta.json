@@ -1,0 +1,48 @@
+{
+  "experiment": "Fixed turns without contact, building storms (after DL-235)",
+  "git_commit": "4cd166366f5bb801db4e8f398886e8d02a5e572e",
+  "git_dirty": false,
+  "n_storms": 28,
+  "cases": {
+    "science|0|2": {
+      "share_of_gain": 0.596,
+      "storms_below_baseline": 1,
+      "switch_ons_per_spacecraft": 6.8
+    },
+    "science|0|4": {
+      "share_of_gain": 0.989,
+      "storms_below_baseline": 0,
+      "switch_ons_per_spacecraft": 8.8
+    },
+    "science|15|2": {
+      "share_of_gain": 0.642,
+      "storms_below_baseline": 3,
+      "switch_ons_per_spacecraft": 5.6
+    },
+    "science|15|4": {
+      "share_of_gain": 0.98,
+      "storms_below_baseline": 0,
+      "switch_ons_per_spacecraft": 6.6
+    },
+    "team|0|4": {
+      "share_of_gain": 0.507,
+      "storms_below_baseline": 0,
+      "switch_ons_per_spacecraft": 13.2
+    },
+    "team|0|8": {
+      "share_of_gain": 0.969,
+      "storms_below_baseline": 0,
+      "switch_ons_per_spacecraft": 23.8
+    },
+    "team|15|4": {
+      "share_of_gain": 0.502,
+      "storms_below_baseline": 1,
+      "switch_ons_per_spacecraft": 13.2
+    },
+    "team|15|8": {
+      "share_of_gain": 0.96,
+      "storms_below_baseline": 0,
+      "switch_ons_per_spacecraft": 23.8
+    }
+  }
+}

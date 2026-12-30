@@ -1,0 +1,8 @@
+{
+  "experiment": "The rule's powered payload in the simulator (after DL-235)",
+  "git_commit": "4cd166366f5bb801db4e8f398886e8d02a5e572e",
+  "git_dirty": false,
+  "rule": "due_best",
+  "budget_per_day": 4,
+  "n_runs": 6
+}
