@@ -38,6 +38,11 @@ as many upsets as 8 ordinary belt days, so that leaving the payload on at least 
 bears anyway. Protection against proton upsets is worth having *often* if the median large storm
 matters, *rarely* if only some do, and *not* if none does.
 
+``--upsets`` reads the recorded marks from ``<dir>`` and stops if one is missing. It writes nothing
+for a case that failed R or G, and nothing about the belt at a thickness that failed L or D. The
+counts of DL-227 are sums over 8 days, so a storm's worst day cannot be told from them. Upsets by
+day exist only for the 8 days of L and D, whose counts ``--orbit`` records; they have no mark.
+
     uv run python scripts/experiments/proton_upsets.py --out <dir> --weights | --goes
     uv run python scripts/experiments/proton_upsets.py --out <dir> --orbit | --upsets
 """
@@ -57,11 +62,13 @@ from typing import Any
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import past_storms_comparison as ps
 import shield_dose as sd
 from resumable import provenance, run_jobs
 
+RUN = {"published": "weights", "goes": "goes", "orbit": "orbit"}
 CONFIG = ps.ROOT / "configs" / "data" / "upsets"
 RESULTS = ps.ROOT / "docs" / "results"
 DEPTHS_MM = (10.0, 20.0)
@@ -280,13 +287,33 @@ def mark_orbit(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+# -- what the marks allow -----------------------------------------------------------------------
+def allowed(out: Path) -> tuple[set[tuple[str, float]], set[float]]:
+    """(cases that met R and G, thicknesses that met L and D), from the recorded results. The marks
+    are decided again from the tables and must be those that were recorded."""
+    marks = {}
+    for name, key, decide in (("published", "R", mark_r), ("goes", "G", mark_g),
+                              ("orbit", "marks", mark_orbit)):  # fmt: skip
+        table, meta = (out / f"proton_upsets_{name}{end}" for end in (".csv", "_meta.json"))
+        if not (table.exists() and meta.exists()):
+            raise SystemExit(f"no recorded result for --{RUN[name]}: run it first")
+        marks[key] = json.loads(meta.read_text())["result"][key]
+        if marks[key] != json.loads(json.dumps(decide(sd.table(table)))):
+            raise SystemExit(f"{table.name} and {meta.name} do not agree")
+    ok = {(p, z) for p, z in cases() if all(marks[k][f"{p} {z:g}"]["met"] for k in "RG")}
+    belt = {z for z in DEPTHS_MM if all(marks["marks"][f"{z:g}"][k] for k in "LD")}
+    return ok, belt
+
+
 # -- upsets of the recorded storms --------------------------------------------------------------
 KINDS = ("storm_counts", "conventional", "added", "added_upper", "belt_conventional",
          "belt_added_none", "belt_added_alarm")  # fmt: skip
 
 
-def upsets(counts: list[dict[str, str]]) -> list[dict[str, Any]]:
-    """Upsets of the whole part in every storm of DL-227, mean of the satellites, by limit."""
+def upsets(counts: list[dict[str, str]], ok: set[tuple[str, float]],
+           belt: set[float]) -> list[dict[str, Any]]:  # fmt: skip
+    """Upsets of the whole part in every storm of DL-227, mean of the satellites, by limit: for the
+    cases in ``ok``, and with those of the belt for the thicknesses in ``belt``."""
     m = matrix()[0]
     by: dict[tuple[str, str, str], dict[str, dict[str, dict[str, str]]]] = {}
     for r in counts:
@@ -300,10 +327,26 @@ def upsets(counts: list[dict[str, str]]) -> list[dict[str, Any]]:
             # an upper value of each channel is not a sum: it takes the channel for the range
             v[k] = ((c if k == "added_upper" else sd.bands(c)) @ m).mean(axis=0)
         for i, (part, z) in enumerate(cases()):
+            if (part, z) not in ok:
+                continue
             size = float(parts()[part]["size"])
+            row = {"belt_day": usual[i], **{k: x[i] for k, x in v.items()}}
             out.append({"set": kind, "storm": storm, "limit_pfu": lim, "part": part, "depth_mm": z,
-                        "belt_day": f"{usual[i] * size:.5g}",
-                        **{k: f"{x[i] * size:.5g}" for k, x in v.items()}})  # fmt: skip
+                        **{k: f"{x * size:.5g}" if z in belt or not k.startswith("belt") else ""
+                           for k, x in row.items()}})  # fmt: skip
+    return out
+
+
+def day_upsets(days: list[dict[str, Any]], ok: set[tuple[str, float]]) -> list[dict[str, Any]]:
+    """Upsets of storm protons on each day of L and D, mean of the satellites. Not worst days."""
+    m, out = matrix()[0], []
+    for day in sorted({r["day"] for r in days}):
+        mine = [r for r in days if r["day"] == day]
+        c = np.array([[float(r[k]) for k in sd.CHANNELS] for r in mine])
+        x = (sd.bands(c) @ m).mean(axis=0)
+        out += [{"day": day, "part": p, "depth_mm": z,
+                 "upsets": f"{x[i] * float(parts()[p]['size']):.5g}"}
+                for i, (p, z) in enumerate(cases()) if (p, z) in ok]  # fmt: skip
     return out
 
 
@@ -312,20 +355,30 @@ def read_upsets(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for part, z in cases():
         at = [r for r in rows if r["part"] == part and float(r["depth_mm"]) == z
               and float(r["limit_pfu"]) == 10.0]  # fmt: skip
-        day = float(at[0]["belt_day"])
-        big = {r["storm"]: float(r["storm_counts"]) / day for r in at if r["set"] != "small"}
+        if not at:
+            continue
+        big = {r["storm"]: float(r["storm_counts"]) for r in at if r["set"] != "small"}
         x, top = np.array(list(big.values())), max(big, key=lambda k: big[k])
-        many = int((x >= WINDOW_DAYS).sum())
         odd = [r for r in at if r["set"] == "large"]
-        mean = {k: float(np.mean([float(r[k]) for r in odd])) / day for k in KINDS}
-        out[f"{part} {z:g}"] = {
-            "belt_day_upsets": day, "counts": parts()[part]["counts"],
-            "median_storm_belt_days": round(float(np.median(x)), 3),
-            "largest_storm": top, "largest_storm_belt_days": round(big[top], 2),
-            "storms_that_matter": many, "large_storms": len(big),
-            "worth": "often" if np.median(x) >= WINDOW_DAYS else "rarely" if many else "not",
-            "belt_days_per_test_storm_at_10_pfu": {k: round(v, 4) for k, v in mean.items()},
+        kinds = [k for k in KINDS if odd and odd[0][k] != ""]
+        mean = {k: float(np.mean([float(r[k]) for r in odd])) for k in kinds}
+        res: dict[str, Any] = {
+            "counts": parts()[part]["counts"], "large_storms": len(big),
+            "median_storm_upsets": float(f"{np.median(x):.4g}"),
+            "largest_storm": top, "largest_storm_upsets": float(f"{big[top]:.4g}"),
+            "upsets_per_test_storm_at_10_pfu": {k: float(f"{v:.4g}") for k, v in mean.items()},
         }  # fmt: skip
+        if at[0]["belt_day"] != "":
+            day = float(at[0]["belt_day"])
+            many = int((x / day >= WINDOW_DAYS).sum())
+            res |= {
+                "belt_day_upsets": day,
+                "median_storm_belt_days": round(float(np.median(x)) / day, 3),
+                "largest_storm_belt_days": round(big[top] / day, 2), "storms_that_matter": many,
+                "worth": ("often" if np.median(x) / day >= WINDOW_DAYS
+                          else "rarely" if many else "not"),
+            }  # fmt: skip
+        out[f"{part} {z:g}"] = res
     return out
 
 
@@ -372,8 +425,15 @@ def main() -> int:
         rows = orbit(days, recorded())
         record("proton_upsets_orbit", rows, {"marks": mark_orbit(rows)})
     if args.upsets:
-        rows = upsets(recorded())
+        ok, belt = allowed(args.out)
+        print("met R and G:", sorted(ok), "met L and D:", sorted(belt), flush=True)
+        if not ok:
+            print("no case has a number of upsets")
+            return 0
+        rows = upsets(recorded(), ok, belt)
         record("proton_upsets_storms", rows, read_upsets(rows))
+        by_day = day_upsets(sd.table(args.out / "proton_upsets_orbit_counts.csv"), ok)
+        ps._write(args.out / "proton_upsets_days.csv", by_day)
     return 0
 
 

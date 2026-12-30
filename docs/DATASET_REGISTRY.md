@@ -509,6 +509,51 @@ partitions: "None: reference data"
 caveats: "Not in the repository; the script fetches it"
 ```
 
+### DS-20 — Published proton cross-sections of memories, an FPGA and small computers
+
+```yaml
+id: DS-20
+name: "Upsets per proton of eight parts, read from five publications"
+owner_provider: "Coronetti et al. (2021, 2023); Noordeh (2014); Davis et al. (2019); Memon et al. (2026)"
+url: "see the source column of configs/data/upsets/parts.csv"
+doi: "10.1109/TNS.2021.3061209, 10.1109/TNS.2022.3207877; SAND2019-7539C; arXiv 2503.03722v4"
+version_or_date: "As served on 2026-12-29"
+retrieved_utc: "2026-12-29"
+retrieved_files: "5 PDF files, not stored here"
+sha256:
+  coronetti_2021: "b65794578b9139fa7b929e7f95da09aaa2052a8018df8f66f661f807be0f0887"
+  coronetti_2023: "51d5fdee6739c470f902c39b1274908d10c619235b3613a73087a38fa67fe2de"
+  noordeh_2014: "4f2e42fbc5d78451f3e8200e3d6f1c98605c6035598d9a6cd0c3d1069faf245f"
+  davis_2019: "8dad672554d830c496cf5db85c78b5c38fcf7ee2a06856bacf359e19ff7fc194"
+  memon_2026: "ae793de741ddce69e37e96e49e350e0c703111497370bb766e7b59c9c524d5ca"
+license_terms: "Papers and reports of their authors; only numbers are kept here, not the files"
+citation_required: "Each paper, as in parts.csv"
+units: "MeV; cm2 per bit, or per computer"
+intended_experiment: "Upsets by single protons (DL-236)"
+partitions: "None: reference data"
+caveats: "Many points are read off figures, within about 10 %"
+```
+
+### DS-21 — Daily bit flips in the recorders of OrbView-2
+
+```yaml
+id: DS-21
+name: "Solid State Recorder update: upsets of the OrbView-2 (SeaStar) recorders, 2000 - 2001"
+owner_provider: "R. Ladbury, NASA Electronic Parts and Packaging Program (2013)"
+url: https://nepp.nasa.gov/files/24662/Ladbury_2013_n224_SSR%20Update.pdf
+doi: null
+version_or_date: "2013, as served on 2026-12-29"
+retrieved_utc: "2026-12-29"
+retrieved_files: "1 PDF file, not stored here"
+sha256: "9449d7a5759a5ca32ed8b98bfca95fa5d32bad09211d2b2615baa7916e9837ba"
+license_terms: "Work of the US government; none stated"
+citation_required: "Ladbury (2013), NASA NEPP"
+units: "bit flips per day in 2 x 512 Mbit"
+intended_experiment: "Marks L and D of DL-236"
+partitions: "None: a check"
+caveats: "Read off figures 11 and 13. The recorders' shield and cross-section are not published, and ions flip bits too"
+```
+
 ## Derived files committed to the repository (added 2026-11-16, DL-136)
 
 No raw external file is committed. The files below are derived from registered data and are committed, so each carries its sources' credit lines.
@@ -566,6 +611,8 @@ No raw external file is committed. The files below are derived from registered d
 | [`always_on.csv`](results/always_on.csv) | DS-07, DS-08, DS-11, DS-12 | observing time, team coverage, daily map and switch-ons of a payload that observes all the time, by storm, limits, warm-up and switch-on budget | `scripts/experiments/always_on.py` (DL-231) | `e1f12bdb1bb80faffa5338b66891b603a500cbc86cb7ad7aed390fb8d935340b` | GOES, OMNI |
 | [`shield_dose_published.csv`](results/shield_dose_published.csv), [`shield_dose_goes.csv`](results/shield_dose_goes.csv), [`shield_dose_storms.csv`](results/shield_dose_storms.csv), [`shield_dose_events.csv`](results/shield_dose_events.csv), [`shield_dose_reference.csv`](results/shield_dose_reference.csv) | DS-07, DS-08, DS-11, DS-15, DS-18, DS-19 | dose behind aluminium: error of the weights on published spectra; polar caps against GOES-18; every storm and satellite of DL-227 as rad(Si) behind 10 and 20 mm; published events; made-up spectra through SHIELDOSE-2 | `scripts/experiments/shield_dose.py`, `scripts/experiments/shieldose2_reference.py` (DL-233) | `672d4c13d12a0ab0ea5f26b97d2909a99c6e36b5bf0dfd20d7690bf8d20a6e7b`, `ec19ca859e5adc35586ace63ab1581ab87a9fcd1a258190bd57d32ed65e76085`, `4bb5c73fcd337250805888a041734e17ab67d1b71fc249e69828125223ac1d8c`, `02de2ec2d393ed31ef609c885c536d534eba190ff8bce8ddb11da3d8b3051726`, `8c2ca19f15b41a35413613814ecfb72613216ed240cff3914192bed4bf33c4fa` | NOAA NCEI, NIST, Koldobskiy et al. (2021) |
 | [`dose/storm_spectra.csv`](../configs/data/dose/storm_spectra.csv), [`dose/files.csv`](../configs/data/dose/files.csv) | DS-18, DS-19 | parameters of 58 published storm spectra (table 2 of the paper); sha256 of the NOAA and NIST tables | `scripts/experiments/shield_dose.py --fetch` (DL-232) | `8ba8262b94bb8568452bfcf41651ced7154dacc64669cbe85064d439f5546e2a`, `46e399b57ed65dacc37f6b506beee89f4656bee87cc25d55af67e31b4cc2e89e` | Koldobskiy et al. (2021), NOAA NCEI, NIST |
+| [`proton_upsets_published.csv`](results/proton_upsets_published.csv), [`proton_upsets_goes.csv`](results/proton_upsets_goes.csv), [`proton_upsets_orbit.csv`](results/proton_upsets_orbit.csv), [`proton_upsets_orbit_counts.csv`](results/proton_upsets_orbit_counts.csv), [`proton_upsets_storms.csv`](results/proton_upsets_storms.csv), [`proton_upsets_days.csv`](results/proton_upsets_days.csv), [`proton_upsets_recount.json`](results/proton_upsets_recount.json) | DS-08, DS-11, DS-15, DS-18, DS-19, DS-20, DS-21 | upsets by single protons: error of the weights on published spectra; polar caps against GOES-18; storm days against the recorders of OrbView-2, and the counts behind them; upsets by storm and limit; upsets on 8 storm days; the second count | `scripts/experiments/proton_upsets.py`, `scripts/experiments/proton_upsets_recount.py` (DL-237) | `86d0902c0c441e910708478b4661b51196a2e63165172440f775da5aa7201b3a`, `8becd9a85293f589dd78c8bb1fe1011fba3b0de67d014d707be2ff6bcd018bc9`, `44f7ed97b2002440fafc35ee79f68ab2c5a0f710dd594ad4bf89f9b4d1d95559`, `7820810a313212f2c30cb08182b66436c74261e35f8dace290bb3a74a6b47c58`, `622ed59b4056e6d7fcc3434b4ab326baf5c837cbb3c5c4817d3cdf2fd5cc0669`, `95255190c807a9127def66bea7037dfd3de3e3875f27f174eca0db71f6358ed7`, `c3ebab1ca3280c26ee9cd86fef10660164f1264e935e4ca9a1458352e2d1d87e` | POES and MetOp, OMNI, GOES, NIST, NOAA NCEI, the sources of DS-20 and DS-21 |
+| [`upsets/parts.csv`](../configs/data/upsets/parts.csv), [`upsets/cross_sections.csv`](../configs/data/upsets/cross_sections.csv), [`upsets/seastar_days.csv`](../configs/data/upsets/seastar_days.csv) | DS-20, DS-21 | the eight parts and where they were read; their cross-sections; bit flips of OrbView-2 by day | copied by hand (DL-236) | `d7337b9c65e109d029daab54c80a3f8060a535fdd132a60d1d5f09df20ca78e5`, `2acba6d3076c8be6f334b5ba8872c657cf8ca3ea58b07f4576d796cb10d24981`, `7cdcb5eba66647658819af87e00d365e582d8f8fa171857aadee6e03eeb9954c` | the sources of DS-20 and DS-21 |
 | [`live_trial_rehearsal.csv`](results/live_trial_rehearsal.csv) | DS-07, DS-08, DS-11, DS-06, DS-09, DS-12, 2-s files of DL-228 | rehearsal of the live trial on the 14 storms of DL-229: danger measured and left open, by satellite, version and limit | `scripts/live/live_trial.py --rehearse` (DL-234) | `cac0d8d84a034fe8a9d4197aaf454aaabf7aede7dfea30adb7b82c7819950867` | NOAA NCEI, NASA OMNI |
 | [`recent_storms/polar_files.csv`](../configs/data/recent_storms/polar_files.csv) | DS-15 | names, sizes and sha256 of 534 2-s files, 2021 – 2026. **In 13 of them one MetOp holds the counts of the other for a time** (DL-229) | `scripts/experiments/recent_storms.py --fetch` (DL-228) | `c132e6448b9967f2edef338b72add0bea38f40b4d959fbdb1791a8a743b11f6e` | NOAA NCEI |
 | [`other_orbits.csv`](results/other_orbits.csv), [`other_orbits_full.csv`](results/other_orbits_full.csv) | as `past_storms/` | science, time off, unprotected hazard and typical clear stretch by orbit, storm, warm-up and protection; eight full runs | `scripts/experiments/other_orbits.py` (DL-205) | `d9cc062c2cf45fec24de2dbab9f762f21392b2695e66d988717137f276ab4674`, `081d719e0ca35109053e15ec53101c18c18b4e83bf9d81b74f9841ada3133d3e` | OMNI, GOES |

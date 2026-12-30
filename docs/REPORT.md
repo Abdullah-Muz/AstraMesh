@@ -457,14 +457,25 @@ The counts of §5.29 were turned into dose in silicon at the centre of an alumin
 - **Tests of the method.** On 58 published storm spectra it is right within 9.5 to 30 %, as required. Against GOES-18 in 14 storms it gives 0.76 of the dose behind 10 and 20 mm, within the mark, but 0.23 and 0.52 behind 2 and 5 mm. So doses are given for 10 and 20 mm only.
 - **The likely cause** is a filter for electrons that also drops slow protons. The two thick shields do not depend on it.
 - **Per pass adds almost nothing:** at most 0.067 % of the dose of the large test storms behind 10 mm and 0.107 % behind 20 mm, provided that the wider zone is closed over the South Atlantic.
-- **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. This holds for about 840 km only: at 525 km the belt map of §5.13 gives about a ninth of the belt's protons. In the worst year the storms studied bring 140 rad and the belt about 640.
-- **What limits this.** One point in a sphere, protons only, about 840 km, and total dose only. Single-event effects, a main reason to switch off, are not covered.
+- **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. This holds for about 840 km only: at 525 km the belt map of §5.13 gives about a tenth of the belt's protons and a published growth with height about a third (§5.34), so the median storm brings as much as about 1 to 4 belt days there. In the worst year the storms studied bring 140 rad and the belt about 640.
+- **What limits this.** One point in a sphere, protons only, about 840 km, and total dose only. Single-event effects, a main reason to switch off, are not covered; §5.34 tries those of protons.
 
 ### 5.33 A live trial, running *(added 2026-12-29)*
 
 ([`LIVE_TRIAL.md`](results/LIVE_TRIAL.md), DL-234)
 
 Every test above looked back. A scheduled job now saves NOAA's live readings and the prediction of the per-pass rule before a storm comes. Polar satellites will show afterwards whether it was right, by marks fixed beforehand. **There is no result yet,** and without a storm there will be none. It ends with the fifth storm that brings an hour of measured danger, or on 31 December 2027.
+
+### 5.34 Upsets by single protons *(added 2026-12-30)*
+
+([`PROTON_UPSETS.md`](results/PROTON_UPSETS.md), DL-236 and DL-237)
+
+The counts of §5.29 were turned into bit flips and crashes of eight real parts behind 10 and 20 mm of aluminium, with published cross-sections. **The question was whether a storm matters beside the radiation belt. It has no answer, because the check in orbit failed.**
+
+- **The failed check.** On 7 storm days the method gives 3.9 times (10 mm) and 2.5 times (20 mm) the extra flips that the recorders of OrbView-2 counted, in ordinary belt days. A factor of 2 was allowed. Thicker walls around the recorders would explain it, but their shield is not published.
+- **The other checks.** The weights are right on published spectra in all 16 cases. Against GOES-18, 15 of 16 cases are met. The FPGA's configuration memory behind 20 mm failed and gets no number.
+- **Upsets per storm.** In a typical large storm behind 10 mm, 64 and 31 bit flips in two commercial memories, about one or less in every other part, and 0.015 crashes of a Raspberry Pi. In July 2000 about 100 times as many.
+- **What limits this.** For three memories over 90 % of the upsets come from slow protons, where published methods differ by up to 12 times. Heavy ions, the reason that NASA names for CALIPSO's shutdowns, are not covered.
 
 ## 6. Negative results
 
