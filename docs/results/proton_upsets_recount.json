@@ -1,0 +1,436 @@
+{
+ "belt_e_fold_mev": 91.7,
+ "cases": {
+  "low_voltage_65nm 10": {
+   "median_storm": [
+    0.5431,
+    0.4954
+   ],
+   "july_2000": [
+    57.42,
+    51.59
+   ],
+   "ratio_median_min_max": [
+    1.106,
+    0.977,
+    1.113
+   ],
+   "slow_share_median_min_max": [
+    0.955,
+    0.918,
+    0.98
+   ],
+   "median_storm_grows_with_more_slow": [
+    3.81,
+    11.3
+   ]
+  },
+  "low_voltage_65nm 20": {
+   "median_storm": [
+    0.1516,
+    0.09588
+   ],
+   "july_2000": [
+    12.77,
+    7.325
+   ],
+   "ratio_median_min_max": [
+    1.678,
+    0.71,
+    1.789
+   ],
+   "slow_share_median_min_max": [
+    0.93,
+    0.877,
+    0.964
+   ],
+   "median_storm_grows_with_more_slow": [
+    3.82,
+    11.33
+   ]
+  },
+  "cypress_65nm 10": {
+   "median_storm": [
+    74.34,
+    68.4
+   ],
+   "july_2000": [
+    7784.0,
+    7030.0
+   ],
+   "ratio_median_min_max": [
+    1.102,
+    0.976,
+    1.107
+   ],
+   "slow_share_median_min_max": [
+    0.947,
+    0.887,
+    0.979
+   ],
+   "median_storm_grows_with_more_slow": [
+    1.0,
+    5.59
+   ]
+  },
+  "cypress_65nm 20": {
+   "median_storm": [
+    20.65,
+    13.43
+   ],
+   "july_2000": [
+    1750.0,
+    1056.0
+   ],
+   "ratio_median_min_max": [
+    1.586,
+    0.729,
+    1.673
+   ],
+   "slow_share_median_min_max": [
+    0.91,
+    0.826,
+    0.96
+   ],
+   "median_storm_grows_with_more_slow": [
+    1.0,
+    5.62
+   ]
+  },
+  "issi_40nm 10": {
+   "median_storm": [
+    35.97,
+    32.95
+   ],
+   "july_2000": [
+    3797.0,
+    3414.0
+   ],
+   "ratio_median_min_max": [
+    1.106,
+    0.985,
+    1.113
+   ],
+   "slow_share_median_min_max": [
+    0.961,
+    0.915,
+    0.985
+   ],
+   "median_storm_grows_with_more_slow": [
+    3.82,
+    11.33
+   ]
+  },
+  "issi_40nm 20": {
+   "median_storm": [
+    10.01,
+    6.407
+   ],
+   "july_2000": [
+    843.9,
+    496.1
+   ],
+   "ratio_median_min_max": [
+    1.629,
+    0.722,
+    1.73
+   ],
+   "slow_share_median_min_max": [
+    0.933,
+    0.867,
+    0.971
+   ],
+   "median_storm_grows_with_more_slow": [
+    3.83,
+    11.39
+   ]
+  },
+  "esa_monitor 10": {
+   "median_storm": [
+    1.295,
+    1.099
+   ],
+   "july_2000": [
+    112.0,
+    97.73
+   ],
+   "ratio_median_min_max": [
+    1.127,
+    0.901,
+    1.18
+   ],
+   "slow_share_median_min_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "esa_monitor 20": {
+   "median_storm": [
+    0.5417,
+    0.6323
+   ],
+   "july_2000": [
+    43.78,
+    51.69
+   ],
+   "ratio_median_min_max": [
+    0.846,
+    0.77,
+    0.864
+   ],
+   "slow_share_median_min_max": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "fpga_blockram_16nm 10": {
+   "median_storm": [
+    0.2592,
+    0.2101
+   ],
+   "july_2000": [
+    22.06,
+    18.03
+   ],
+   "ratio_median_min_max": [
+    1.194,
+    0.881,
+    1.236
+   ],
+   "slow_share_median_min_max": [
+    0.051,
+    0.025,
+    0.109
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "fpga_blockram_16nm 20": {
+   "median_storm": [
+    0.09956,
+    0.1044
+   ],
+   "july_2000": [
+    8.411,
+    8.539
+   ],
+   "ratio_median_min_max": [
+    0.981,
+    0.942,
+    0.989
+   ],
+   "slow_share_median_min_max": [
+    0.033,
+    0.016,
+    0.069
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "fpga_config_16nm 10": {
+   "median_storm": [
+    0.00514,
+    0.006812
+   ],
+   "july_2000": [
+    0.4037,
+    0.5569
+   ],
+   "ratio_median_min_max": [
+    0.744,
+    0.714,
+    1.159
+   ],
+   "slow_share_median_min_max": [
+    0.01,
+    0.003,
+    0.037
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "linux_pi_zero2 10": {
+   "median_storm": [
+    0.02181,
+    0.01869
+   ],
+   "july_2000": [
+    1.783,
+    1.433
+   ],
+   "ratio_median_min_max": [
+    1.221,
+    0.902,
+    1.245
+   ],
+   "slow_share_median_min_max": [
+    0.312,
+    0.196,
+    0.477
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "linux_pi_zero2 20": {
+   "median_storm": [
+    0.00587,
+    0.005605
+   ],
+   "july_2000": [
+    0.5637,
+    0.4943
+   ],
+   "ratio_median_min_max": [
+    1.122,
+    0.847,
+    1.163
+   ],
+   "slow_share_median_min_max": [
+    0.231,
+    0.14,
+    0.36
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "linux_imx8mp 10": {
+   "median_storm": [
+    0.002196,
+    0.00171
+   ],
+   "july_2000": [
+    0.175,
+    0.1345
+   ],
+   "ratio_median_min_max": [
+    1.276,
+    0.874,
+    1.303
+   ],
+   "slow_share_median_min_max": [
+    0.098,
+    0.057,
+    0.18
+   ],
+   "median_storm_grows_with_more_slow": []
+  },
+  "linux_imx8mp 20": {
+   "median_storm": [
+    0.000614,
+    0.0006027
+   ],
+   "july_2000": [
+    0.0594,
+    0.05222
+   ],
+   "ratio_median_min_max": [
+    1.115,
+    0.84,
+    1.153
+   ],
+   "slow_share_median_min_max": [
+    0.067,
+    0.039,
+    0.117
+   ],
+   "median_storm_grows_with_more_slow": []
+  }
+ },
+ "orbit": {
+  "10 mm": {
+   "median": 5.647,
+   "within_1.5_of_it": 5,
+   "median_with_the_belt_map": 7.467,
+   "days": {
+    "2000-07-14": 3.18,
+    "2000-07-15": 6.34,
+    "2000-11-09": 4.83,
+    "2001-04-15": 1.01,
+    "2001-09-25": 5.65,
+    "2001-11-05": 5.99,
+    "2001-11-06": 5.85
+   }
+  },
+  "20 mm": {
+   "median": 2.413,
+   "within_1.5_of_it": 6,
+   "median_with_the_belt_map": 3.189,
+   "days": {
+    "2000-07-14": 1.93,
+    "2000-07-15": 2.33,
+    "2000-11-09": 2.59,
+    "2001-04-15": 0.84,
+    "2001-09-25": 2.6,
+    "2001-11-05": 2.54,
+    "2001-11-06": 2.41
+   }
+  },
+  "30 mm": {
+   "median": 1.366,
+   "within_1.5_of_it": 6,
+   "median_with_the_belt_map": 1.749,
+   "days": {
+    "2000-07-14": 1.37,
+    "2000-07-15": 1.14,
+    "2000-11-09": 1.67,
+    "2001-04-15": 0.75,
+    "2001-09-25": 1.51,
+    "2001-11-05": 1.39,
+    "2001-11-06": 1.29
+   }
+  },
+  "40 mm": {
+   "median": 0.864,
+   "within_1.5_of_it": 7,
+   "median_with_the_belt_map": 1.143,
+   "days": {
+    "2000-07-14": 1.04,
+    "2000-07-15": 0.65,
+    "2000-11-09": 1.18,
+    "2001-04-15": 0.7,
+    "2001-09-25": 0.98,
+    "2001-11-05": 0.86,
+    "2001-11-06": 0.79
+   }
+  },
+  "60 mm": {
+   "median": 0.501,
+   "within_1.5_of_it": 6,
+   "median_with_the_belt_map": 0.663,
+   "days": {
+    "2000-07-14": 0.69,
+    "2000-07-15": 0.26,
+    "2000-11-09": 0.69,
+    "2001-04-15": 0.63,
+    "2001-09-25": 0.5,
+    "2001-11-05": 0.41,
+    "2001-11-06": 0.36
+   }
+  },
+  "80 mm": {
+   "median": 0.295,
+   "within_1.5_of_it": 2,
+   "median_with_the_belt_map": 0.392,
+   "days": {
+    "2000-07-14": 0.5,
+    "2000-07-15": 0.13,
+    "2000-11-09": 0.45,
+    "2001-04-15": 0.59,
+    "2001-09-25": 0.3,
+    "2001-11-05": 0.23,
+    "2001-11-06": 0.2
+   }
+  }
+ },
+ "left_out": [
+  "20010929",
+  "20040724",
+  "20040911"
+ ],
+ "belt_share_of_840_km": {
+  "525": 0.099,
+  "705": 0.447,
+  "807": 0.84,
+  "849": 1.046,
+  "840": 1.0
+ }
+}

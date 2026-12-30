@@ -1,0 +1,22 @@
+{
+  "git_commit": "f66111406aec8ccfea114eacc246f654e9f2b911",
+  "git_dirty": false,
+  "result": {
+    "marks": {
+      "10": {
+        "days": 7,
+        "median_ratio": 3.947,
+        "days_within": 5,
+        "L": false,
+        "D": true
+      },
+      "20": {
+        "days": 7,
+        "median_ratio": 2.547,
+        "days_within": 6,
+        "L": false,
+        "D": true
+      }
+    }
+  }
+}

@@ -225,3 +225,60 @@ def test_the_recorders_day_in_belt_days() -> None:
     assert one["flown_belt_days"] == pytest.approx(272 / (0.8 * 196), abs=1e-3)
     assert one["counts_belt_days"] == pytest.approx(9.5 ** (144 / 600), abs=1e-3)
     assert pu.lower(1305.0) == pytest.approx(9.5)
+
+
+RESULTS = pu.ps.ROOT / "docs" / "results"
+FAILED_G = ("fpga_config_16nm", 20.0)
+
+
+def test_the_recorded_marks() -> None:
+    r = pu.mark_r(sd.table(RESULTS / "proton_upsets_published.csv"))
+    assert all(v["met"] for v in r.values())
+    assert len(r) == 16
+    g = pu.mark_g(sd.table(RESULTS / "proton_upsets_goes.csv"))
+    assert [k for k, v in g.items() if not v["met"]] == ["fpga_config_16nm 20"]
+    assert g["fpga_config_16nm 20"]["median"] == pytest.approx(0.538)
+    o = pu.mark_orbit(sd.table(RESULTS / "proton_upsets_orbit.csv"))
+    assert [(o[z]["L"], o[z]["D"]) for z in ("10", "20")] == [(False, True)] * 2
+    assert [o[z]["median_ratio"] for z in ("10", "20")] == [3.947, 2.547]
+    assert [o[z]["days_within"] for z in ("10", "20")] == [5, 6]
+
+
+def test_the_recorded_upsets_are_those_that_the_marks_allow() -> None:
+    ok, belt = pu.allowed(RESULTS)
+    assert ALL - ok == {FAILED_G}
+    assert belt == set()
+    rows = sd.table(RESULTS / "proton_upsets_storms.csv")
+    assert {(r["part"], float(r["depth_mm"])) for r in rows} == ok
+    assert {r[k] for r in rows for k in ("belt_day", *(k for k in pu.KINDS if "belt" in k))} == {""}
+    by_day = sd.table(RESULTS / "proton_upsets_days.csv")
+    assert {(r["part"], float(r["depth_mm"])) for r in by_day} == ok
+    got = pu.read_upsets(rows)
+    assert got["cypress_65nm 10"]["median_storm_upsets"] == pytest.approx(63.82)
+    assert got["linux_pi_zero2 10"]["median_storm_upsets"] == pytest.approx(0.01477)
+    assert not [k for v in got.values() for k in v if "belt" in k or k == "worth"]
+
+
+def test_the_recorded_upsets_follow_from_the_recorded_counts() -> None:
+    meta = sd.json.loads((RESULTS / "proton_upsets_published_meta.json").read_text())
+    w = np.array(meta["result"]["weights"]["cypress_65nm 10"]["weights"])
+    counts_ = [r for r in sd.table(RESULTS / "powered_dose_choose.csv")
+               if r["storm"] == "20000712" and r["limit_pfu"] == "10.0"]  # fmt: skip
+    c = [np.mean([float(r["storm_counts"]) for r in counts_ if r["channel"] == k])
+         for k in sd.CHANNELS]  # fmt: skip
+    row = next(r for r in sd.table(RESULTS / "proton_upsets_storms.csv")
+               if (r["storm"], r["part"], r["depth_mm"], r["limit_pfu"])
+               == ("20000712", "cypress_65nm", "10.0", "10.0"))  # fmt: skip
+    want = float(sd.bands(np.array(c)) @ w) * 16777216
+    assert float(row["storm_counts"]) == pytest.approx(want, rel=1e-3)
+
+
+def test_the_second_count_is_separate_and_agrees_as_the_page_says() -> None:
+    code = (pu.ps.ROOT / "scripts" / "experiments" / "proton_upsets_recount.py").read_text()
+    assert "import proton_upsets" not in code
+    assert "shield_dose" not in code
+    x = sd.json.loads((RESULTS / "proton_upsets_recount.json").read_text())
+    ratio = {k: v["median_storm"][0] / v["median_storm"][1] for k, v in x["cases"].items()}
+    assert all(0.74 < v < 1.34 for k, v in ratio.items() if k.endswith(" 10"))
+    assert all(1.5 < ratio[f"{p} 20"] < 1.6 for p in SLOW)
+    assert [x["orbit"][f"{z} mm"]["median"] > 2 for z in (10, 20)] == [True, True]
