@@ -510,11 +510,24 @@ The checks of §5.10, §5.23 and §5.30 counted protons above 16 MeV. The limits
 
 NASA gave heavy ions as the reason for CALIPSO's shutdowns, and the per-pass rule was tested on protons only. **It is not shown to be safe for heavy ions.**
 
-- **By arithmetic,** solar iron that just gets through 10 mm of aluminium reaches 48 to 52° of invariant latitude, and the rule opens up to 53.8° on a polar orbit. Of this iron 1.4 to 12 % arrives in open time. Helium and oxygen that just get through do not; the guard of 120 s keeps them out, the margin of 5° alone would not.
+- **By arithmetic,** solar iron that just gets through 10 mm of aluminium reaches 48 to 52° of invariant latitude, and the rule opens up to 53.8° on a polar orbit. Of this iron 1.4 to 12 % arrives in open time (corrected in §5.38: 3.0 to 14 %). Helium and oxygen that just get through do not; the guard of 120 s keeps them out, the margin of 5° alone would not.
 - **By measurement the question stays open.** In 26 storms seen by SAMPEX no storm failed. All storms together meet the mark of 1 %, but one of 22 storms for thin walls and four of 10 for thick ones have too few ions to decide.
 - **The mark for thick walls that was met cannot be relied on.** Compared with the satellite ACE, the deep channel counts about 120 times too much in the hours with the most protons, probably protons that look like an ion.
 - **The amount is small as far as it can be estimated:** at most some tens of iron ions per cm² behind 10 mm in a large storm, beside about 190 from cosmic rays in 8 ordinary days of 2001 – 2003.
 - **What limits this.** Iron is not measured apart, the detector was on for a quarter of the open time, and the iron spectrum is carried on beyond what was measured.
+
+### 5.38 What a larger margin costs *(added 2026-12-30)*
+
+([`LARGER_MARGIN.md`](results/LARGER_MARGIN.md), DL-244 and DL-245)
+
+A payload that is switched off because of heavy ions cannot use today's rule (§5.37). Larger margins that would keep solar iron out by arithmetic were replayed on the 49 past storms. **This tests their cost, not their safety.**
+
+- **With a fifth of the limits every setting met its mark.** With 15.5° of margin, the setting that has a reserve for a moving edge, per pass gains 0.125 over the normal shutdown with an instant restart and 0.031 with 15 min (today 0.133 and 0.069).
+- **With the limits used so far, 12.5° and 15.5° failed.** With a 15-minute restart they gain 0.016 and 0.015 of the science, where 0.02 was needed. 10.5° met the mark with 0.022, but it has no reserve.
+- **A payload that always observes** keeps 77 % of today's gain with 15.5° and an instant restart, and about 48 % with 15 min.
+- **Ten full simulations** with 10.5° come within 0.007 of the best possible sharing (mark: 0.02).
+- **A correction to §5.37.** The guard in that arithmetic was 130 s, not the 120 s of the simulator. With 120 s, 3.0 to 14 % of the iron that just gets through 10 mm arrives in open time, and every margin that keeps it out is 0.5° larger.
+- **What limits this.** Where iron arrives is arithmetic for a quiet field, and that its edge moves like that of the protons is assumed.
 
 ### 5.40 The rule and the closed zone near the simulated height *(added 2026-12-30)*
 

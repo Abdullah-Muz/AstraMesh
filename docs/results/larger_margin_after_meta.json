@@ -1,0 +1,377 @@
+{
+  "experiment": "A closer look at the larger margins, after the marks (DL-245)",
+  "git_commit": "25f68c7fbc34eaf8c9c4560cef8b59f08fff3783",
+  "git_dirty": false,
+  "limits / 1, 0 min": {
+    "targets": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 0.001867,
+        "ci_lo": 0.000612,
+        "ci_hi": 0.003122,
+        "wilcoxon_p": 0.002522
+      }
+    },
+    "monitor": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.001892,
+        "ci_lo": 0.001501,
+        "ci_hi": 0.002283,
+        "wilcoxon_p": 0.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.001033,
+        "ci_lo": 0.000813,
+        "ci_hi": 0.001253,
+        "wilcoxon_p": 0.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 8e-05,
+        "ci_lo": -6.9e-05,
+        "ci_hi": 0.000228,
+        "wilcoxon_p": 0.144767
+      }
+    },
+    "m10 loses most": {
+      "20050114": 0.0405,
+      "20010922": 0.0386,
+      "20120305": 0.0351,
+      "20120121": 0.0344,
+      "20011102": 0.0319
+    },
+    "m10 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.27
+    },
+    "m10 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m12 loses most": {
+      "20050114": 0.0552,
+      "20010922": 0.0526,
+      "20120305": 0.0479,
+      "20120121": 0.0469,
+      "20011102": 0.0435
+    },
+    "m12 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.27
+    },
+    "m12 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m15 loses most": {
+      "20050114": 0.0772,
+      "20010922": 0.0736,
+      "20120305": 0.0671,
+      "20120121": 0.0656,
+      "20011102": 0.0609
+    },
+    "m15 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m15 below baseline": {
+      "targets": [],
+      "monitor": []
+    }
+  },
+  "limits / 1, 15 min": {
+    "targets": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.003018,
+        "ci_lo": 0.0018,
+        "ci_hi": 0.004237,
+        "wilcoxon_p": 3.8e-05
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 6.9e-05,
+        "ci_lo": -0.000179,
+        "ci_hi": 0.000318,
+        "wilcoxon_p": 0.785495
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 0.000433,
+        "ci_lo": -0.000459,
+        "ci_hi": 0.001324,
+        "wilcoxon_p": 0.341245
+      }
+    },
+    "monitor": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.001908,
+        "ci_lo": 0.001509,
+        "ci_hi": 0.002307,
+        "wilcoxon_p": 0.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.001024,
+        "ci_lo": 0.000806,
+        "ci_hi": 0.001243,
+        "wilcoxon_p": 0.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": -0.000157,
+        "ci_lo": -0.000291,
+        "ci_hi": -2.3e-05,
+        "wilcoxon_p": 0.045357
+      }
+    },
+    "m10 loses most": {
+      "20050114": 0.0408,
+      "20010922": 0.0386,
+      "20120305": 0.0352,
+      "20120121": 0.0344,
+      "20011102": 0.0319
+    },
+    "m10 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m10 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m12 loses most": {
+      "20050114": 0.0556,
+      "20010922": 0.0532,
+      "20120305": 0.048,
+      "20120121": 0.0469,
+      "20011102": 0.0435
+    },
+    "m12 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m12 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m15 loses most": {
+      "20050114": 0.0778,
+      "20010922": 0.0743,
+      "20120305": 0.0672,
+      "20120121": 0.0656,
+      "20011102": 0.0601
+    },
+    "m15 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.26
+    },
+    "m15 below baseline": {
+      "targets": [],
+      "monitor": []
+    }
+  },
+  "limits / 5, 0 min": {
+    "targets": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 0.002955,
+        "ci_lo": 0.001341,
+        "ci_hi": 0.004569,
+        "wilcoxon_p": 0.000846
+      }
+    },
+    "monitor": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.003455,
+        "ci_lo": 0.003014,
+        "ci_hi": 0.003897,
+        "wilcoxon_p": 0.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.001886,
+        "ci_lo": 0.001636,
+        "ci_hi": 0.002135,
+        "wilcoxon_p": 0.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 0.00022,
+        "ci_lo": 7.3e-05,
+        "ci_hi": 0.000368,
+        "wilcoxon_p": 0.003948
+      }
+    },
+    "m10 loses most": {
+      "20050114": 0.0504,
+      "20031031": 0.0474,
+      "20120305": 0.0472,
+      "20061205": 0.0468,
+      "20010922": 0.0464
+    },
+    "m10 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m10 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m12 loses most": {
+      "20050114": 0.0686,
+      "20031031": 0.0647,
+      "20120305": 0.0644,
+      "20061205": 0.0637,
+      "20010922": 0.0631
+    },
+    "m12 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m12 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m15 loses most": {
+      "20050114": 0.0959,
+      "20031031": 0.0905,
+      "20120305": 0.0901,
+      "20061205": 0.0891,
+      "20010922": 0.0884
+    },
+    "m15 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m15 below baseline": {
+      "targets": [],
+      "monitor": []
+    }
+  },
+  "limits / 5, 15 min": {
+    "targets": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.005386,
+        "ci_lo": 0.00365,
+        "ci_hi": 0.007122,
+        "wilcoxon_p": 2e-06
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.000288,
+        "ci_lo": -5.9e-05,
+        "ci_hi": 0.000635,
+        "wilcoxon_p": 0.168204
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": 0.000792,
+        "ci_lo": -0.000653,
+        "ci_hi": 0.002237,
+        "wilcoxon_p": 0.123869
+      }
+    },
+    "monitor": {
+      "m10 - g230": {
+        "n": 49,
+        "mean": 0.003459,
+        "ci_lo": 0.003016,
+        "ci_hi": 0.003902,
+        "wilcoxon_p": 0.0
+      },
+      "m12 - g260": {
+        "n": 49,
+        "mean": 0.001869,
+        "ci_lo": 0.001621,
+        "ci_hi": 0.002118,
+        "wilcoxon_p": 0.0
+      },
+      "m24 - g460": {
+        "n": 49,
+        "mean": -0.000322,
+        "ci_lo": -0.000525,
+        "ci_hi": -0.00012,
+        "wilcoxon_p": 0.006625
+      }
+    },
+    "m10 loses most": {
+      "20050114": 0.0504,
+      "20031031": 0.0476,
+      "20120305": 0.0473,
+      "20061205": 0.0469,
+      "20010922": 0.0463
+    },
+    "m10 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.29
+    },
+    "m10 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m12 loses most": {
+      "20050114": 0.0686,
+      "20031031": 0.0649,
+      "20120305": 0.0645,
+      "20061205": 0.0638,
+      "20010922": 0.0631
+    },
+    "m12 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.28
+    },
+    "m12 below baseline": {
+      "targets": [],
+      "monitor": []
+    },
+    "m15 loses most": {
+      "20050114": 0.0959,
+      "20031031": 0.0905,
+      "20120305": 0.0902,
+      "20061205": 0.0892,
+      "20010922": 0.0883
+    },
+    "m15 correlation of loss": {
+      "off_baseline_h": 1.0,
+      "sym_h_min_nt": 0.27
+    },
+    "m15 below baseline": {
+      "targets": [],
+      "monitor": []
+    }
+  }
+}
