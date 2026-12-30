@@ -1,0 +1,144 @@
+"""Where the danger lies that DL-241 found open at 10 MeV. Done with the result known: no marks.
+
+Runs the storms of ``ten_mev_check.py`` again with its own functions and keeps what the scoring adds
+up: every sample that counts as danger, by either estimate, where the rule lets a payload work
+(``ten_mev_open.csv``), and by storm, satellite, estimate and limit (``ten_mev_after.csv``):
+
+ low      danger measured and open if the estimate were a fifth too low (its value / 0.8),
+ trapped, no_p7, goes: open samples that only the electron rule sets aside, by the first reason that
+          holds, and ``near`` those of them within 8 deg of the believed edge (the margin is 5).
+
+The sums of the danger left open must equal the recorded table, or it stops.
+
+    uv run python scripts/experiments/ten_mev_open.py --out <dir of ten_mev_check.csv> --workers 4
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ten_mev_check as tm
+
+from astramesh.dynamics import field_latitude as fl
+
+NEAR_DEG, LOW = 8.0, 0.8
+BOX_LAT, BOX_LON = 61.0, (-116.0, 56.0)
+Array = np.ndarray
+Rows = list[dict[str, Any]]
+
+
+def box_grid(field: Any, height_km: float) -> fl.FieldLatitude:
+    """The grid of ``FieldLatitude.build`` where the check reads it: south of 20 deg S in the box of
+    the South Atlantic. Elsewhere NaN, which counts as not beyond L = 3."""
+    lat = np.arange(fl.LAT0_DEG, 90.0 + fl.DLAT_DEG / 2, fl.DLAT_DEG)
+    lon = np.arange(-180.0, 180.0 + fl.DLON_DEG / 2, fl.DLON_DEG)
+    la, lo = np.meshgrid(lat, lon, indexing="ij")
+    inside = (la <= BOX_LAT) & (lo >= BOX_LON[0]) & (lo <= BOX_LON[1])
+    south = np.full(la.shape, np.nan)
+    at = fl.position_km(-la[inside], lo[inside], height_km)
+    south[inside] = fl.latitude(field.b_and_l(at, fl.STEP_KM, fl.FAR_L)[1])
+    return fl.FieldLatitude(np.full(la.shape, np.nan), south)
+
+
+def reasons(n: dict[str, Array], pfu: Array, most: Array, estimate: str) -> dict[str, Array]:
+    """The parts of the electron rule, each without the samples of those before it."""
+    trapped = (n["side"] >= tm.SIDE_CPS) & (n["side"] > tm.SIDE_RATIO * n["up"])
+    goes = pfu > tm.GOES_TIMES * np.maximum(np.nan_to_num(most, nan=np.inf), tm.GOES_FLOOR)
+    if estimate == "B":  # there the telescopes only confirm
+        trapped = np.zeros(len(pfu), dtype=bool)
+    return {"trapped": trapped, "no_p7": ~trapped & ~goes, "goes": ~trapped & goes}
+
+
+def one(job: tuple[str, str]) -> tuple[Rows, Rows]:
+    kept: list[dict[str, Any]] = []
+    estimates, left_open = tm.estimates, tm.rf.left_open
+
+    def see(d: Any, lam: Array, use: Array, most: Array, quiet: Array) -> Any:
+        out = estimates(d, lam, use, most, quiet)
+        kept.append({"d": d, "lam": lam, "most": most, "net": tm.net(d, lam, quiet), "parts": []})
+        return out
+
+    def score(part: Any, rules: Any, limits: Any) -> Any:
+        kept[-1]["parts"].append(part[0])
+        return left_open(part, rules, limits)
+
+    with (
+        mock.patch.object(tm.rf.FieldLatitude, "build", box_grid),
+        mock.patch.object(tm, "estimates", see),
+        mock.patch.object(tm.rf, "left_open", score),
+    ):
+        rows = tm.one(job)
+    samples: Rows = []
+    limits = tm.SETS[job[0]]
+    for i, r in enumerate(rows):
+        k = kept[i // (2 * len(limits))]
+        e = tm.ESTIMATES.index(r["estimate"])
+        x, q = k["parts"][e], float(r["limit_pfu"])
+        free = tm.rf.works(x, tm.rf.TODAY)
+        below = x["seen"] - k["lam"]
+        low = x["use"] & (x["pfu"] >= LOW * q) & ~x["electrons"]
+        r["danger_low_s"], r["open_low_s"] = tm.wz.seconds(low), tm.wz.seconds(low & free)
+        aside = x["use"] & (x["pfu"] >= q) & x["electrons"] & free
+        for name, why in reasons(k["net"], x["pfu"], k["most"], r["estimate"]).items():
+            r[f"{name}_s"] = tm.wz.seconds(aside & why)
+            r[f"{name}_near_s"] = tm.wz.seconds(aside & why & (below <= NEAR_DEG))
+        if q > min(limits):
+            continue
+        for j in np.flatnonzero(x["use"] & (x["pfu"] >= q) & ~x["electrons"] & free):
+            other = k["parts"][1 - e]
+            samples.append({
+                "set": job[0], "storm": job[1], "satellite": r["satellite"], "used": r["used"],
+                "estimate": r["estimate"], "t_unix": round(float(k["d"]["t"][j])),
+                "lat": round(float(k["d"]["lat"][j]), 2), "lon": round(float(k["d"]["lon"][j]), 2),
+                "invariant_lat": round(float(k["lam"][j]), 2),
+                "below_edge_deg": round(float(below[j]), 2),
+                "pfu": round(float(x["pfu"][j]), 2), "other_pfu": round(float(other["pfu"][j]), 2),
+                "other_electrons": bool(other["electrons"][j]),
+                "goes_pfu": round(float(x["goes"][j]), 2),
+                "goes_hour_pfu": round(float(k["most"][j]), 2),
+                **{f"{c}_net_cps": round(float(k["net"][c][j]), 3)
+                   for c in ("up", "side", "p6", "p7")},
+            })  # fmt: skip
+    return rows, samples
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--workers", type=int, default=4)
+    args = ap.parse_args()
+    key = ("set", "storm", "satellite", "estimate", "limit_pfu")
+    told = {tuple(str(r[k]) for k in key): r for r in tm.recorded(args.out / "ten_mev_check.csv")}
+    jobs = [(k, s) for k in tm.SETS
+            for s in sorted(tm.rs.storms() if k == "recent" else tm.files_of(k))]  # fmt: skip
+    rows: Rows = []
+    samples: Rows = []
+    with ProcessPoolExecutor(args.workers) as ex:
+        for a, b in ex.map(one, jobs):
+            rows += a
+            samples += b
+    for r in rows:
+        t = told.pop(tuple(str(r[k]) for k in key))
+        for c in ("time_s", "cleared_s", "danger_s", "open_s", "danger_all_s", "open_all_s"):
+            if float(t[c]) != float(r[c]):
+                raise SystemExit(f"{[r[k] for k in key]}: {c} is {r[c]}, recorded {t[c]}")
+    if told:
+        raise SystemExit(f"{len(told)} recorded rows are missing")
+    keep = [*key, "used", *[c for c in rows[0] if c.endswith("_low_s")],
+            *[c for c in rows[0] if c.split("_")[0] in ("trapped", "no", "goes")]]  # fmt: skip
+    tm.save(args.out, "ten_mev_after", [{k: r[k] for k in keep} for r in rows],
+            {"after_the_result": True, "rows_equal_to_the_recorded": len(rows)})  # fmt: skip
+    tm.save(args.out, "ten_mev_open", samples, {"after_the_result": True, "samples": len(samples)})
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
