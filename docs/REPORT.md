@@ -62,6 +62,7 @@ Every external file is pinned by SHA-256 in [`DATASET_REGISTRY.md`](DATASET_REGI
 | DS-15 | NOAA POES and MetOp SEM-2 16-s protons (44 of those storms, 58 smaller ones; 54 satellite-days of 2000 – 2005) | danger-zone check (§5.10); radiation belt map and its safety mark (§5.13); both at lower limits (§5.23); test of a wider zone (§5.24) | as DS-13 |
 | DS-16 | NASA SAMPEX PET protons and orbit, 6 s (16 days, 2000 – 2003) | check of the belt map (§5.13) | no licence statement; open NASA data |
 | DS-17 | CALIPSO instrument status log (32 solar shutdowns, 2006 – 2023) | comparison with real shutdowns (§5.16) | no licence statement found; work of the US government |
+| DS-25 | SAMPEX PET protons of 19 – 500 MeV, 6 s, from Caltech (260 days, 1997 – 2003) | the rule and the closed zone at 450 – 690 km (§5.40) | no licence statement |
 
 **Data credits** (as each provider requests; [`DATASET_REGISTRY.md`](DATASET_REGISTRY.md)):
 
@@ -69,7 +70,7 @@ Every external file is pinned by SHA-256 in [`DATASET_REGISTRY.md`](DATASET_REGI
 - **OMNI 1-min** (DS-06, DS-09, DS-12, DS-14): Papitashvili, N. E. and King, J. H. (2020), OMNI 1-min Data [Data set], NASA SPDF, doi:10.48322/45bb-8792, accessed 2026-11-04, 2026-11-05, 2026-11-13 and 2026-12-25 (DS-14). **OMNI hourly (OMNI2)** (DS-10): Papitashvili, N. E. and King, J. H. (2020), OMNI Hourly Data [Data set], NASA SPDF, doi:10.48322/1shr-ht18, accessed 2026-11-10. The citation was confirmed on 2026-11-17 (DL-140); before that, this line said it was still to be confirmed. We acknowledge NASA/GSFC's Space Physics Data Facility's OMNIWeb service, and OMNI data.
 - **GOES-18:** we acknowledge NOAA NCEI and the GOES-R SEISS instrument team for the SGPS proton data.
 - **GOES-8 to GOES-15** (DS-13) **and NOAA POES and MetOp** (DS-15): we acknowledge NOAA NCEI.
-- **SAMPEX** (DS-16): we acknowledge NASA SPDF and the SAMPEX PET team.
+- **SAMPEX** (DS-16, DS-25): we acknowledge NASA SPDF, the SAMPEX Data Center at Caltech and the SAMPEX PET team.
 - **CALIPSO** (DS-17): instrument status pages of NASA Langley Research Center, read from the Internet Archive. NASA and the CALIPSO team are not involved in this project.
 
 *(Data credits added 2026-11-16, DL-136: the providers' requested citations were in the registry only.)*
@@ -514,6 +515,18 @@ NASA gave heavy ions as the reason for CALIPSO's shutdowns, and the per-pass rul
 - **The mark for thick walls that was met cannot be relied on.** Compared with the satellite ACE, the deep channel counts about 120 times too much in the hours with the most protons, probably protons that look like an ion.
 - **The amount is small as far as it can be estimated:** at most some tens of iron ions per cm² behind 10 mm in a large storm, beside about 190 from cosmic rays in 8 ordinary days of 2001 – 2003.
 - **What limits this.** Iron is not measured apart, the detector was on for a quarter of the open time, and the iron spectrum is carried on beyond what was measured.
+
+### 5.40 The rule and the closed zone near the simulated height *(added 2026-12-30)*
+
+([`LOW_HEIGHT_CHECK.md`](results/LOW_HEIGHT_CHECK.md), DL-248 and DL-249)
+
+Every check against real satellites was made at about 840 km; the formation flies at 525 km. The telescope PET on SAMPEX measured protons at 450 to 690 km, in 26 storms and on 68 quiet days of 1997 to 2003. **The strict mark failed; all others are met.**
+
+- **Strict mark, outside the South Atlantic:** at most 0.05 % of the danger may lie where work is allowed. By one of two readings it is 0.058 % at 10 pfu and 0.055 % at 200 pfu. Most of that is single proton counts and isolated readings after a gap, which the mark counts all the same.
+- **The per-pass rule holds** by the mark of 1 %: at most 0.06 % open in all, and 0.6 % on any storm.
+- **The wider zone of §5.24 holds near the belt:** at most 0.01 % of the danger is open, against 7 to 17 % with the belt map alone.
+- **The strongest hours are outside the marks.** For 287 h GOES read 1000 pfu or more, and no independent event tests the instrument's scale there. That time adds 27 to 33 s of open danger, of which 12 s, on 14 July 2000, are real storm protons 13° below the edge.
+- **What limits this.** One telescope that looks one way; its first validation failed and its scale was set again, on the polar caps of the same storms; danger above 10 MeV is carried down from 19 MeV.
 
 ## 6. Negative results
 

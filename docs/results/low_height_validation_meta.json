@@ -1,0 +1,263 @@
+{
+ "experiment": "The per-pass rule and the closed zone at 450 - 680 km (DL-248)",
+ "git_commit": "648a740f98788e7ee7473e393fba195d1cb8155f",
+ "git_dirty": false,
+ "result": {
+  "V1": {
+   "S 10": {
+    "passes": 765,
+    "median": 1.2569,
+    "within_2": 0.9006535947712418,
+    "met": true
+   },
+   "G 10": {
+    "passes": 765,
+    "median": 1.0231,
+    "within_2": 0.9568627450980393,
+    "met": true
+   },
+   "S 100": {
+    "passes": 34,
+    "median": 0.99695,
+    "within_2": 0.9705882352941176,
+    "met": true
+   },
+   "G 100": {
+    "passes": 34,
+    "median": 0.7923,
+    "within_2": 0.9705882352941176,
+    "met": true
+   },
+   "S 1000": {
+    "passes": 0,
+    "median": null,
+    "within_2": 0.0,
+    "met": false
+   },
+   "G 1000": {
+    "passes": 0,
+    "median": null,
+    "within_2": 0.0,
+    "met": false
+   }
+  },
+  "levels_left_out": [
+   [
+    1000.0,
+    1e+99
+   ]
+  ],
+  "V2": {
+   "N": {
+    "median": 1.0093,
+    "met": true
+   },
+   "N30": {
+    "median": 0.8694,
+    "met": true
+   }
+  },
+  "V3": {
+   "samples": 135969,
+   "share": {
+    "N": 0.0,
+    "S": 0.0
+   },
+   "met": true
+  },
+  "storms": {
+   "19971104": {
+    "passes": 99,
+    "median": 0.9512,
+    "used": true
+   },
+   "19980418": {
+    "passes": 70,
+    "median": 1.48235,
+    "used": true
+   },
+   "19980430": {
+    "passes": 49,
+    "median": 0.5461,
+    "used": true
+   },
+   "19980823": {
+    "passes": 102,
+    "median": 1.403,
+    "used": true
+   },
+   "19980928": {
+    "passes": 32,
+    "median": 1.3992499999999999,
+    "used": true
+   },
+   "19981112": {
+    "passes": 53,
+    "median": 1.2241,
+    "used": true
+   },
+   "20000712": {
+    "passes": 103,
+    "median": 1.3567,
+    "used": true
+   },
+   "20000910": {
+    "passes": 84,
+    "median": 0.7332000000000001,
+    "used": true
+   },
+   "20001107": {
+    "passes": 86,
+    "median": 1.0781,
+    "used": true
+   },
+   "20001124": {
+    "passes": 105,
+    "median": 1.084,
+    "used": true
+   },
+   "20010401": {
+    "passes": 80,
+    "median": 1.28865,
+    "used": true
+   },
+   "20010408": {
+    "passes": 96,
+    "median": 1.0610499999999998,
+    "used": true
+   },
+   "20010814": {
+    "passes": 57,
+    "median": 0.9597,
+    "used": true
+   },
+   "20010922": {
+    "passes": 83,
+    "median": 1.2301,
+    "used": true
+   },
+   "20010929": {
+    "passes": 108,
+    "median": 1.8794499999999998,
+    "used": true
+   },
+   "20011102": {
+    "passes": 95,
+    "median": 1.4825,
+    "used": true
+   },
+   "20011121": {
+    "passes": 82,
+    "median": 1.6657000000000002,
+    "used": true
+   },
+   "20011224": {
+    "passes": 111,
+    "median": 1.1894,
+    "used": true
+   },
+   "20020419": {
+    "passes": 120,
+    "median": 1.44345,
+    "used": true
+   },
+   "20020521": {
+    "passes": 48,
+    "median": 0.9763999999999999,
+    "used": true
+   },
+   "20020715": {
+    "passes": 75,
+    "median": 1.0513,
+    "used": true
+   },
+   "20020822": {
+    "passes": 83,
+    "median": 0.9214,
+    "used": true
+   },
+   "20020905": {
+    "passes": 24,
+    "median": 1.05885,
+    "used": true
+   },
+   "20021107": {
+    "passes": 37,
+    "median": 1.6934,
+    "used": true
+   },
+   "20031024": {
+    "passes": 93,
+    "median": 1.2029,
+    "used": true
+   },
+   "20031031": {
+    "passes": 106,
+    "median": 1.43,
+    "used": true
+   }
+  },
+  "quiet": [
+   {
+    "group": "quiet 1997",
+    "samples": 3084,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   },
+   {
+    "group": "quiet 1998",
+    "samples": 28360,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   },
+   {
+    "group": "quiet 2000",
+    "samples": 24102,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   },
+   {
+    "group": "quiet 2001",
+    "samples": 36861,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   },
+   {
+    "group": "quiet 2002",
+    "samples": 36992,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   },
+   {
+    "group": "quiet 2003",
+    "samples": 6570,
+    "N_10": 0,
+    "N_20": 0,
+    "N_40": 0,
+    "S_10": 0,
+    "S_20": 0,
+    "S_40": 0
+   }
+  ]
+ }
+}
