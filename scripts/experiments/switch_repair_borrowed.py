@@ -3,6 +3,8 @@
 It changes no rule and no mark. For the two repaired rules on the 76 test storms, at both budgets
 and restart times, from the recorded decisions made again: days with more switch-ons than budgeted,
 the most that a payload owes at the end of a day, and what is still owed at the end of the window.
+A storm on which no payload ever has more in a day than budgeted borrows nothing (``most_a_day`` in
+the table of the test), so only the others are repeated.
 
     uv run python scripts/experiments/switch_repair_borrowed.py --out <dir> --workers 3
 """
@@ -22,7 +24,6 @@ import lower_limits as ll
 import online_switching as on
 import past_storms_comparison as ps
 import recent_gain as rg
-import recent_storms as rs
 import restart_times as rt
 import switch_repair as sr
 from resumable import provenance, run_jobs
@@ -70,10 +71,16 @@ def main() -> None:
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     git, prov = ps.git_state(ps.ROOT), provenance(ps.ROOT, Path(__file__))
+    table = [r for r in rt._table("switch_repair_test.csv")
+             if r["case"] == sr.REPAIRED[r["measure"]]]  # fmt: skip
     known = {(r["storm"], int(r["warmup_s"]), r["measure"], r["case"], r["budget_per_day"]):
-             int(r["switch_ons"]) for r in rt._table("switch_repair_test.csv")}  # fmt: skip
-    rows: list[dict[str, Any]] = []
-    names = sorted([*rs.storms(), *ps.storms(ps.SMALL)])
+             int(r["switch_ons"]) for r in table}  # fmt: skip
+    names = sorted({r["storm"] for r in table if int(r["most_a_day"]) > int(r["budget_per_day"])})
+    rows: list[dict[str, Any]] = [
+        {"storm": r["storm"], "set": r["set"], "warmup_s": int(r["warmup_s"]),
+         "measure": r["measure"], "budget_per_day": int(r["budget_per_day"]),
+         "switch_ons": int(r["switch_ons"]), "days_over_budget": 0, "largest_debt": 0,
+         "owed_at_the_end": 0} for r in table if r["storm"] not in names]  # fmt: skip
     for _, got, _ in run_jobs(one, names, args.out, args.workers, prov):
         for r in got:
             key = (r["storm"], r["warmup_s"], r["measure"], sr.REPAIRED[r["measure"]])
