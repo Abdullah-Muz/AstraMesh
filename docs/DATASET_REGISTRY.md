@@ -554,6 +554,47 @@ partitions: "None: a check"
 caveats: "Read off figures 11 and 13. The recorders' shield and cross-section are not published, and ions flip bits too"
 ```
 
+### DS-22 — SAMPEX 6-s particle fluxes of all instruments, with orbit (1997 – 2003)
+
+```yaml
+id: DS-22
+name: "SAMPEX 6-second fluxes (LICA, HILT, MAST, PET) and orbit-attitude data"
+owner_provider: "NASA SPDF; instrument data from Caltech and the SAMPEX team"
+url: https://spdf.gsfc.nasa.gov/pub/data/sampex/combined_cdaweb/
+doi: null
+version_or_date: "v01 CDF files (November 2022), as served on 2026-12-30"
+retrieved_utc: "2026-12-30"
+retrieved_files: "2 files a day for 200 days (sha256 in configs/data/ions/sampex_files.csv)"
+license_terms: "No licence statement in the directory. NASA data, open"
+citation_required: "Acknowledge NASA SPDF and the SAMPEX team; description at https://izw1.caltech.edu/sampex/DataCenter/docs/intensities_6sec.html"
+sampling_interval: "6 s"
+units: "particles / (cm2 s sr MeV/n); energies are those of oxygen for Z >= 6"
+missingness_quality_flags: "-1e31 is fill. The flag for a saturated MAST converter is set on whole quiet days from 2001 and is not used"
+intended_experiment: "Heavy ions and the per-pass rule (DL-242)"
+partitions: "Test: 26 storms. Eight days outside them were opened for the format"
+caveats: "MAST gave no data for half of the time or more between 42 and 54 deg on the days looked at. The heavy-ion channels of HILT are empty on every day looked at. A MAST detector failed on 1 March 2000"
+```
+
+### DS-23 — Mean ionic charge of solar ions (SAMPEX / MAST, 1992 – 2000)
+
+```yaml
+id: DS-23
+name: "Mean ionic charge states in large SEP events"
+owner_provider: "A. Labrador, Caltech"
+url: https://izw1.caltech.edu/sampex/DataCenter/DATA/Qstates/
+doi: null
+version_or_date: "table of 30 August 2007"
+retrieved_utc: "2026-12-30"
+retrieved_files: "1 spreadsheet, not stored here"
+sha256: "0de07f461a116ae2b0d848ddecf05a6ca05960669a3d7286c657562de0c9b465"
+license_terms: "None stated"
+citation_required: "The papers named in its rows, see configs/data/ions/charge_states.csv"
+units: "elementary charges"
+intended_experiment: "Rigidity of ions behind a shield (DL-242)"
+partitions: "None: reference data"
+caveats: "Seven events; later ones are listed as pending"
+```
+
 ## Derived files committed to the repository (added 2026-11-16, DL-136)
 
 No raw external file is committed. The files below are derived from registered data and are committed, so each carries its sources' credit lines.
@@ -613,6 +654,7 @@ No raw external file is committed. The files below are derived from registered d
 | [`dose/storm_spectra.csv`](../configs/data/dose/storm_spectra.csv), [`dose/files.csv`](../configs/data/dose/files.csv) | DS-18, DS-19 | parameters of 58 published storm spectra (table 2 of the paper); sha256 of the NOAA and NIST tables | `scripts/experiments/shield_dose.py --fetch` (DL-232) | `8ba8262b94bb8568452bfcf41651ced7154dacc64669cbe85064d439f5546e2a`, `46e399b57ed65dacc37f6b506beee89f4656bee87cc25d55af67e31b4cc2e89e` | Koldobskiy et al. (2021), NOAA NCEI, NIST |
 | [`proton_upsets_published.csv`](results/proton_upsets_published.csv), [`proton_upsets_goes.csv`](results/proton_upsets_goes.csv), [`proton_upsets_orbit.csv`](results/proton_upsets_orbit.csv), [`proton_upsets_orbit_counts.csv`](results/proton_upsets_orbit_counts.csv), [`proton_upsets_storms.csv`](results/proton_upsets_storms.csv), [`proton_upsets_days.csv`](results/proton_upsets_days.csv), [`proton_upsets_recount.json`](results/proton_upsets_recount.json) | DS-08, DS-11, DS-15, DS-18, DS-19, DS-20, DS-21 | upsets by single protons: error of the weights on published spectra; polar caps against GOES-18; storm days against the recorders of OrbView-2, and the counts behind them; upsets by storm and limit; upsets on 8 storm days; the second count | `scripts/experiments/proton_upsets.py`, `scripts/experiments/proton_upsets_recount.py` (DL-237) | `86d0902c0c441e910708478b4661b51196a2e63165172440f775da5aa7201b3a`, `8becd9a85293f589dd78c8bb1fe1011fba3b0de67d014d707be2ff6bcd018bc9`, `44f7ed97b2002440fafc35ee79f68ab2c5a0f710dd594ad4bf89f9b4d1d95559`, `7820810a313212f2c30cb08182b66436c74261e35f8dace290bb3a74a6b47c58`, `622ed59b4056e6d7fcc3434b4ab326baf5c837cbb3c5c4817d3cdf2fd5cc0669`, `95255190c807a9127def66bea7037dfd3de3e3875f27f174eca0db71f6358ed7`, `c3ebab1ca3280c26ee9cd86fef10660164f1264e935e4ca9a1458352e2d1d87e` | POES and MetOp, OMNI, GOES, NIST, NOAA NCEI, the sources of DS-20 and DS-21 |
 | [`upsets/parts.csv`](../configs/data/upsets/parts.csv), [`upsets/cross_sections.csv`](../configs/data/upsets/cross_sections.csv), [`upsets/seastar_days.csv`](../configs/data/upsets/seastar_days.csv) | DS-20, DS-21 | the eight parts and where they were read; their cross-sections; bit flips of OrbView-2 by day | copied by hand (DL-236) | `d7337b9c65e109d029daab54c80a3f8060a535fdd132a60d1d5f09df20ca78e5`, `2acba6d3076c8be6f334b5ba8872c657cf8ca3ea58b07f4576d796cb10d24981`, `7cdcb5eba66647658819af87e00d365e582d8f8fa171857aadee6e03eeb9954c` | the sources of DS-20 and DS-21 |
+| [`ions/sampex_files.csv`](../configs/data/ions/sampex_files.csv), [`ions/charge_states.csv`](../configs/data/ions/charge_states.csv) | DS-22, DS-23 | names, sizes and sha256 of the SAMPEX files; mean charge of solar O and Fe by event | `scripts/experiments/ion_access.py --fetch`; copied by hand (DL-242) | `c8e71b8fca6c9b9ef6d3cabe8bf3ab8a524e243677e1143133911fb66bfe5014`, `82f67ee7c9431ad3ea771502ac9d0e36973c8a5b8204f4fbdf377d57b14eea30` | NASA SPDF, Caltech and the papers named in the file |
 | [`live_trial_rehearsal.csv`](results/live_trial_rehearsal.csv) | DS-07, DS-08, DS-11, DS-06, DS-09, DS-12, 2-s files of DL-228 | rehearsal of the live trial on the 14 storms of DL-229: danger measured and left open, by satellite, version and limit | `scripts/live/live_trial.py --rehearse` (DL-234) | `cac0d8d84a034fe8a9d4197aaf454aaabf7aede7dfea30adb7b82c7819950867` | NOAA NCEI, NASA OMNI |
 | [`recent_storms/polar_files.csv`](../configs/data/recent_storms/polar_files.csv) | DS-15 | names, sizes and sha256 of 534 2-s files, 2021 – 2026. **In 13 of them one MetOp holds the counts of the other for a time** (DL-229) | `scripts/experiments/recent_storms.py --fetch` (DL-228) | `c132e6448b9967f2edef338b72add0bea38f40b4d959fbdb1791a8a743b11f6e` | NOAA NCEI |
 | [`other_orbits.csv`](results/other_orbits.csv), [`other_orbits_full.csv`](results/other_orbits_full.csv) | as `past_storms/` | science, time off, unprotected hazard and typical clear stretch by orbit, storm, warm-up and protection; eight full runs | `scripts/experiments/other_orbits.py` (DL-205) | `d9cc062c2cf45fec24de2dbab9f762f21392b2695e66d988717137f276ab4674`, `081d719e0ca35109053e15ec53101c18c18b4e83bf9d81b74f9841ada3133d3e` | OMNI, GOES |
