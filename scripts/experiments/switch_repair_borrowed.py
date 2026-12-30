@@ -1,7 +1,7 @@
 """How often does the repair of ``switch_repair`` borrow a switch-on? (after the result of DL-246)
 
 It changes no rule and no mark. For the two repaired rules on the 76 test storms, at both budgets
-and restart times, from the recorded decisions made again: days with more switch-ons than the budget,
+and restart times, from the recorded decisions made again: days with more switch-ons than budgeted,
 the most that a payload owes at the end of a day, and what is still owed at the end of the window.
 
     uv run python scripts/experiments/switch_repair_borrowed.py --out <dir> --workers 3
