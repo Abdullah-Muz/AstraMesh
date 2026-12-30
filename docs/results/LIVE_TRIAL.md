@@ -13,7 +13,7 @@ It is also the first fair test of a repair. In [`RECENT_STORMS.md`](RECENT_STORM
 A scheduled job on GitHub reads two public feeds of NOAA and adds to the log:
 
 - **What NOAA said:** the protons above 10 MeV measured by GOES, and the storm index Dst of NOAA's Geospace model, each every 5 minutes, with the time at which the log first saw them.
-- **What the rule predicts:** the magnetic latitude below which a payload may work, and until when that holds. This is today's rule, with its margin of 5° and its guard time of 120 s.
+- **What the rule predicts:** the magnetic latitude below which a payload may work, and until when that holds. This is today's rule, with its margin of 5° and its guard time of 120 s. *(Added 2026-12-30, DL-250:)* the score against the satellites counts 8 samples of 16 s, 128 s. The marks stay as they are; the result with 112 s will be given beside them, without a mark.
 
 Nothing in the log is changed later. If NOAA corrects a value, a new line is added.
 

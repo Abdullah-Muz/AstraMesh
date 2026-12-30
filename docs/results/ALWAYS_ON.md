@@ -40,7 +40,7 @@ All science so far was counted as observations of 60 s over 16 regions. A monito
 | Daily map | instant | 0.687 | 0.881 | +0.194 [+0.163, +0.224] | 0.937 |
 | | 15 min | 0.684 | 0.776 | +0.092 [+0.078, +0.107] | |
 
-With the limits used so far the gains with an instant restart are +0.126, +0.083 and +0.090. Per pass is not worse on any storm, in any measure, at any restart time. The gain in observing time follows from the recorded time off and was known before the run; it has no mark.
+With the limits used so far the gains with an instant restart are +0.125, +0.083 and +0.090. Per pass is not worse on any storm, in any measure, at any restart time. The gain in observing time follows from the recorded time off and was known before the run; it has no mark.
 
 **With a budget,** a fifth of the limits, share of the gain that is kept:
 

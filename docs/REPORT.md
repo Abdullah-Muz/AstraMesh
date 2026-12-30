@@ -552,6 +552,7 @@ Every check against real satellites was made at about 840 km; the formation flie
 - **The wider zone of §5.24 holds near the belt:** at most 0.01 % of the danger is open, against 7 to 17 % with the belt map alone.
 - **The strongest hours are outside the marks.** For 287 h GOES read 1000 pfu or more, and no independent event tests the instrument's scale there. That time adds 27 to 33 s of open danger, of which 12 s, on 14 July 2000, are real storm protons 13° below the edge.
 - **What limits this.** One telescope that looks one way; its first validation failed and its scale was set again, on the polar caps of the same storms; danger above 10 MeV is carried down from 19 MeV.
+- **The guard in these checks** was up to 8 s longer than the simulator's 120 s, here and at 840 km. Repeated with a guard no longer than 120 s, no mark changes its verdict (DL-250).
 
 ## 6. Negative results
 

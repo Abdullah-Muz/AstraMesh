@@ -1,6 +1,8 @@
 # The per-pass rule on the storms of 2023 – 2026
 
 > **Status:** recorded 2026-12-29 from clean commit `2cfb1f4` (`git_dirty: false`); the choice on the old storms from `1161781`. Design and marks DL-228, outcome DL-229. **As registered, the test failed: marks A and S were missed, D was met, and N had no candidate.** The cause is not radiation. For up to 1 h 43 min at a time the archive's file of one MetOp satellite holds the counts of the other, which was somewhere else. **Without those stretches, found by the detector's voltage and not by its counts, 16 s of 369 h of measured danger lie where the rule lets a payload work, and A, S and D are all met.** That second result was obtained after the first was known. Owner review pending.
+>
+> **The guard here is 128 s, not 120 s** *(added 2026-12-30, DL-250)*. The check counts whole samples of 16 s and takes one more than fit, which makes the rule look slightly safer. Repeated with 112 s: 16 to 32 s are open instead of 16 s, once the exchanged data are removed, and no mark changes.
 
 ## Question
 

@@ -3,6 +3,8 @@
 > **Status:** recorded 2026-12-30 from clean commit `b498ced` (`git_dirty: false`), the validation from `648a740`, the first validation from `0bf94e0`, the look afterwards from `99beca2` and `15ba671`. Design and marks DL-248, outcome DL-249. **The strict mark failed: at limits of 10 and 200 pfu, by one of the two readings, 0.058 % and 0.055 % of the danger outside the South Atlantic lies where work is allowed; 0.05 % was the limit. All other marks are met.** Near the South Atlantic the wider zone leaves at most 0.01 % of the danger open, the belt map alone 7 to 17 %. Elsewhere the per-pass rule leaves at most 0.06 % open, where 1 % was allowed.
 >
 > **The strongest hours are outside these marks.** For 287 hours GOES read 1000 pfu or more. The scale of the instrument could not be tested at that level, because no other event reached it, so DL-248 lets this time count for nothing. What it shows is [below](#the-hours-above-1000-pfu), without a verdict: 27 to 33 more seconds open, 12 of them real storm protons.
+>
+> **The guard here is 126 s, not 120 s** *(added 2026-12-30, DL-250)*. The check counts whole samples of 6 s and takes one more than fit, which makes the rule look slightly safer. Repeated with 120 s: 0.0582 % is open at 10 pfu by reading G instead of 0.0575 %, everything else is the same within 0.0001 %, and no mark changes.
 
 ## Question
 
