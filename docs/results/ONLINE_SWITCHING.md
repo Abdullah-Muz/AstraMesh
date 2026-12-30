@@ -1,6 +1,8 @@
 # Few switch-ons, chosen on board
 
 > **Status:** recorded 2026-12-30 from clean commit `7f709e4` (`git_dirty: false`; test on 21 storms). Design and marks DL-235, outcome DL-238. **Three of four marks are met and one failed. With the full number of switch-ons, simple rules that know nothing of the future keep 98 to 99.8 % of what a choice with hindsight keeps. With half of them they do not hold up at a restart of 15 min: one rule keeps 86 % where 90 % was needed, and the other does worse than the conventional shutdown on one storm. Without contact between the satellites both rules fail: they keep 27 to 59 % of the gain. And simply using switch-ons until the day's are gone is mostly worse than not having per-pass protection at all.** Owner review pending.
+>
+> *(Added 2026-12-30:)* on 76 other storms a repair of the rules passed: a payload always switches on when the alarm is over, if need be with a switch-on of the next day. With half the switch-ons it keeps 0.96 to 0.99 of the gain with hindsight. The fixed turns tried below failed their test in one of four cases ([`SWITCH_REPAIR.md`](SWITCH_REPAIR.md), DL-247).
 
 ## Question
 

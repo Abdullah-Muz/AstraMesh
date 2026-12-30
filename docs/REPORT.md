@@ -516,6 +516,19 @@ NASA gave heavy ions as the reason for CALIPSO's shutdowns, and the per-pass rul
 - **The amount is small as far as it can be estimated:** at most some tens of iron ions per cm² behind 10 mm in a large storm, beside about 190 from cosmic rays in 8 ordinary days of 2001 – 2003.
 - **What limits this.** Iron is not measured apart, the detector was on for a quarter of the open time, and the iron spectrum is carried on beyond what was measured.
 
+### 5.39 The storms since 2023, and a repair of the switching rules *(added 2026-12-30)*
+
+([`RECENT_GAIN.md`](results/RECENT_GAIN.md), [`SWITCH_REPAIR.md`](results/SWITCH_REPAIR.md), DL-246 and DL-247)
+
+Two questions on storms that had no part in the answers so far.
+
+- **The gain holds on the 14 storms of July 2023 to January 2026, and it is smaller.** With a fifth of the limits per pass gains +0.093 [+0.060, +0.126], and +0.048 [+0.030, +0.066] with a restart of 15 min, 0.7 of the gain on the 49 older storms. With the original limits and 15 min it is +0.016 [+0.007, +0.024]. In the replay no storm is worse and no spacecraft is unprotected for longer. All four marks are met; 18 full simulations come within 0.012 of the best.
+- **Duration decides.** The gain follows the hours above 20 pfu (correlation 0.97, seen afterwards), not the peak. Two long storms of 208 and 374 pfu bring a third of it.
+- **The original limits with an instant restart were known** on 13 of these storms (§5.9) and have no mark. Four storms gain nothing there, and in the simulations two of them end 0.005 lower.
+- **The repair of §5.35 holds on 76 new storms.** A payload now always switches on when the alarm is over, if need be with a switch-on of the next day. With half the switch-ons the rules keep 0.961 to 0.986 of the gain with hindsight. The old rule for turns failed again there, with 0.886.
+- **One mark failed: turns fixed in advance, without any contact.** For few targets with 15 min they keep 0.936, where 0.95 was needed. One storm makes most of the difference; its alarm ended three times on one day, the fault that the repair removes, but the fixed turns do not have the repair.
+- **What limits this.** 14 recent storms, weaker than the older ones. 36 of the 76 storms carry the second result. A replay, protons only.
+
 ### 5.40 The rule and the closed zone near the simulated height *(added 2026-12-30)*
 
 ([`LOW_HEIGHT_CHECK.md`](results/LOW_HEIGHT_CHECK.md), DL-248 and DL-249)
