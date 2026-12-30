@@ -97,7 +97,8 @@ def rows(part: str, danger_h: float, open_s: float, **more: float) -> list[dict[
     )
     seen = more.get("seen", 80.0)
     return [
-        {"part": part, "group": "quiet 2001", "reading": r, "limit_pfu": lim, "zone": arm,
+        {"time": "marks", "part": part, "group": "quiet 2001", "reading": r, "limit_pfu": lim,
+         "zone": arm,
          "danger_s": danger_h * 3600, "open_s": left, "open_unseen_s": 0.0,
          "doubtful_open_s": more.get("doubt", 0.0), "edge_time_s": 100.0, "edge_seen_s": seen}
         for r in (*lh.READINGS[part], *((lh.TWICE,) if part == "B" else ()))
@@ -119,6 +120,8 @@ def test_the_marks() -> None:
     assert marks(rows("B", 100, 90), fine) == {
         "B1": "met", "B2": "met", "A": "met", "A strict": "met"}  # fmt: skip
     assert marks(rows("B", 100, 4000), fine)["B1"] == "failed"
+    left_out = [r | {"time": "all"} for r in rows("B", 100, 4000)]
+    assert marks(rows("B", 100, 90) + left_out, fine)["B1"] == "met"
     assert marks(rows("B", 10, 0), fine)["B1"] == "not decidable"  # too little danger
     assert marks(rows("B", 100, 0, seen=40.0), fine)["B1"] == "not decidable"  # edge not seen
     assert marks(rows("B", 100, 0, doubt=4000.0), fine)["B1"] == "not decidable"

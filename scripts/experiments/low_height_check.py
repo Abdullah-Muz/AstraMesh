@@ -61,6 +61,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache, partial
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +92,7 @@ LOW, NEXT = slice(0, 4), slice(4, 8)
 AT_LOW, AT_NEXT = (19.0 * 27.4) ** 0.5, (27.4 * 65.2) ** 0.5
 STEEPEST, SMOOTH = 5.0, 5
 STEP_S, GUARD = 6.0, int(polar.GUARD_S // 6.0) + 1
-HEIGHTS = np.arange(400.0, 751.0, 50.0)
+HEIGHTS = np.arange(450.0, 701.0, 50.0)
 ACROSS_DEG, ATTITUDE_OK = (60.0, 120.0), (0, 1, 100, 101)
 CAP_DEG = 72.0
 LIMITS = {"B": (10.0, 20.0, 40.0), "A": (10.0, 20.0, 50.0, 100.0, 200.0)}
@@ -400,7 +401,8 @@ def place(d: dict[str, Array], z: dict[str, Array], lam: Array) -> dict[str, Arr
 def score(job: tuple[str, str, list[dt.date]], pet: Path, orbit: Path,
           leave_out: tuple[tuple[float, float], ...] = ()) -> list[dict[str, Any]]:  # fmt: skip
     """All rows of one group: the days of one storm, or quiet days. ``leave_out``: levels at GOES
-    at which PET failed the validation; that time counts for nothing."""
+    at which PET failed the validation; that time counts for nothing in the marks. The rows with
+    ``time`` "all" keep it and are only reported."""
     group, kind, days = job
     d = join([read(pet, orbit, x) for x in days])
     z = Zone(float(d["t"][0])).at(d)
@@ -419,8 +421,12 @@ def score(job: tuple[str, str, list[dt.date]], pet: Path, orbit: Path,
     across = (d["pitch"] >= ACROSS_DEG[0]) & (d["pitch"] <= ACROSS_DEG[1]) & ~d["turned"]
     rim = z["box"] & (z["ell"] <= rb.ZONE_OUTER_L) & ~z["zone"] & (z["b"] <= 1.1 * z["weakest"])
     out = []
-    for part in ("B", "A") if kind == "storm" else ("B",):
-        use = sound & sure & (z["box"] if part == "B" else ~ia.in_box(d))
+    for time, part in product(("marks", "all"), ("B", "A") if kind == "storm" else ("B",)):
+        use = (
+            sound
+            & (sure if time == "marks" else True)
+            & (z["box"] if part == "B" else ~ia.in_box(d))
+        )
         for r in (*READINGS[part], *((TWICE,) if part == "B" else ())):
             value = np.isfinite(est[r]) & (across if part == "B" else True)
             seen = value & (d["flag"] == 0)
@@ -436,7 +442,7 @@ def score(job: tuple[str, str, list[dt.date]], pet: Path, orbit: Path,
                     edge = (rim if part == "B" else lam >= 48) & use & work
                     x["edge_time_s"] = float(edge.sum()) * STEP_S
                     x["edge_seen_s"] = float((edge & seen).sum()) * STEP_S
-                    out.append(x)
+                    out.append({"time": time, **x})
     return out
 
 
@@ -552,6 +558,7 @@ def worst_of(said: list[str]) -> str:
 def judge(rows: list[dict[str, Any]], before: dict[str, Any]) -> dict[str, Any]:
     """The marks of DL-248 from the table and the result of the validation, ``before``."""
     used = {g for g, v in before["storms"].items() if v["used"]}
+    rows = [r for r in rows if r["time"] == "marks"]
     res: dict[str, Any] = {}
     for part, arm in (("B", "zone"), ("A", "none")):
         for r in (*READINGS[part], *((TWICE,) if part == "B" else ())):
