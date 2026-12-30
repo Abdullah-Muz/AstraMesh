@@ -122,6 +122,18 @@ def test_spectra_cut_off_by_the_field() -> None:
     assert (r["B"] > 1.5).all()  # too high below the edge, never too low
 
 
+def test_the_reader_works_in_the_place_of_the_plain_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = "year mo dy hr mi second sslat sslon mepomp6 mepomp7 mepomp8 mep0p6 mep90p6"
+    text = f"{names}\n2003 10 29 1 2 3 70.0 10.0 5.0 4.0 3.0 2.0 1.0\n"
+    path = tmp_path / "poes_n15_20031029.txt"
+    path.write_text(text)
+    monkeypatch.setattr(tm.polar, "read", tm.read_text)
+    d = tm.polar.read(path)
+    assert (d["p6"][0], d["up"][0], d["side"][0]) == (5.0, 2.0, 1.0)
+
+
 def test_the_quality_of_a_satellite() -> None:
     assert tm.quality([1.0] * 5)["used"]
     assert not tm.quality([1.0] * 4)["used"]

@@ -46,7 +46,8 @@ Each result is given with these samples left out and with every count taken for 
  V3 moved to the four events above, chosen by GOES alone. They are still run (``V3_old_days``), but
  are no test. V1 and V2 do not depend on the repair and still fail: T is up to 45 % low where the
  field lets in protons from just 10 MeV, and too high beyond 40 MeV. B is never too low there. So T
- alone can never show that little is left open; both estimates must.
+ alone can never show that little is left open; both estimates must. *On the four events V3 and V4
+ were met.* But B is no strict upper value: in 20 % of those passes it is below 0.8 of GOES-16.
 
 *Quality in the storms:* a satellite is left out of a storm if its median ratio T / GOES over the
 caps, at GOES >= 10 pfu, lies outside 1/2 to 2, or if there are fewer than five such passes.
@@ -125,6 +126,7 @@ EVENTS = (("20220119", "20220120", "20220121"), ("20220327", "20220328", "202203
           ("20220826", "20220827", "20220828"), ("20230224", "20230225", "20230226"))  # fmt: skip
 GOES16_URL = ("https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/"
               "l2/data/sgps-l2-avg5m/")  # fmt: skip
+PLAIN_READ = polar.read  # ``one`` puts ``read_text`` in its place
 Array = np.ndarray
 Rows = list[dict[str, Any]]
 
@@ -132,7 +134,7 @@ Rows = list[dict[str, Any]]
 # -- reading ------------------------------------------------------------------------------------
 def read_text(path: Path) -> dict[str, Array]:
     """``polar.read`` with the telescopes that look up (``up``) and sideways (``side``)."""
-    d = polar.read(path)
+    d = PLAIN_READ(path)
     if len(d["t"]) == 0:
         return {**d, "up": np.zeros(0), "side": np.zeros(0)}
     with path.open() as f:
