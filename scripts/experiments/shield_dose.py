@@ -414,6 +414,30 @@ def read_doses(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def events(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Added after the result, no mark: the published spectra as a polar orbit collects them, next
+    to the large storms in whose 8 days they began. They cover about one day of an event."""
+    open_sky = access(ENERGY) * sky() / (4 * math.pi)
+    began = {p["event"]: (dt.datetime.strptime(p["date"], "%d-%b-%Y"), p) for p in table(SPECTRA)}
+    out = []
+    for s in sorted({r["storm"] for r in rows if r["set"] != "small"}):
+        first = dt.datetime.strptime(s, "%Y%m%d")
+        mine = {e: p for e, (day, p) in began.items() if 0 <= (day - first).days < 8}
+        if not mine:
+            continue
+        f = sum(np.maximum(-np.gradient(event_fluence(ENERGY, p), ENERGY), 0.0)
+                for p in mine.values()) * open_sky  # fmt: skip
+        for z in QUOTED_MM:
+            own = float(np.mean([float(r["storm_counts"]) for r in rows if r["storm"] == s
+                                 and float(r["limit_pfu"]) == 10.0 and r["set"] != "small"
+                                 and float(r["depth_mm"]) == z]))  # fmt: skip
+            known = float(integral(f * kernel(ENERGY, z)))
+            out.append({"storm": s, "events": " ".join(mine), "depth_mm": z,
+                        "published_rad": f"{known:.4g}", "counts_rad": f"{own:.4g}",
+                        "ratio": f"{own / known:.3f}"})  # fmt: skip
+    return out
+
+
 # -- files --------------------------------------------------------------------------------------
 def table(path: Path) -> list[dict[str, str]]:
     with path.open(newline="") as f:
@@ -505,6 +529,7 @@ def main() -> int:
     if args.dose:
         rows = doses()
         record("shield_dose_storms", rows, read_doses(rows))
+        ps._write(args.out / "shield_dose_events.csv", events(rows))
     return 0
 
 
