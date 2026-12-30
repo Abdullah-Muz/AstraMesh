@@ -83,6 +83,11 @@ def test_the_deep_channel_climbs_with_the_protons() -> None:
     steps = after.pileup(hours)["by_protons"]
     assert [s["o_93"] for s in steps] == [s["o_93"] for s in said["pileup"]["by_protons"]]
     assert steps[-1]["o_93"] > 100 > 40 * steps[-1]["o_21"]
+    grown = after.growth(hours)
+    assert grown == said["growth"]
+    assert (round(grown["o_27"], 2), round(grown["o_93"], 1)) == (1.25, 1.9)
+    assert sum(s["o_93"] > s["o_27"] for s in grown["storms"].values()) == 9
+    assert len(grown["storms"]) == 10
     low, high = (said["without_pileup"]["thick"][k] for k in ("low", "high"))
     assert low < -ia.SHARE_ALL < ia.SHARE_ALL < high
     assert said["without_pileup"]["thin"]["high"] < ia.SHARE_ALL

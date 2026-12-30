@@ -227,6 +227,23 @@ def pileup(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "by_storm": {str(s): ratio(storm == s) for s in np.unique(storm)}}  # fmt: skip
 
 
+def growth(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """MAST alone, without SIS: the power of the proton flux with which two channels grow, in hours
+    above 10 protons per (cm2 s sr MeV). Pairs of protons in one channel would give 2."""
+    p = np.array([r["protons_19_27"] for r in rows])
+    storm = np.array([r["storm"] for r in rows])
+
+    def power(m: Array, name: str) -> float:
+        y = np.array([r[f"mast_{name}"] for r in rows])[m]
+        return float(np.polyfit(np.log(p[m]), np.log(np.maximum(y, 1e-6)), 1)[0])
+
+    hot = p > 10
+    each = {str(s): {n: round(power(hot & (storm == s), n), 2) for n in ("o_27", "o_93")}
+            for s in np.unique(storm) if (hot & (storm == s)).sum() >= 15}  # fmt: skip
+    return {"hours": int(hot.sum()), "o_27": power(hot, "o_27"), "o_93": power(hot, "o_93"),
+            "storms": each}  # fmt: skip
+
+
 def without_pileup(meta: Path, by_storm: dict[str, dict[str, float]]) -> dict[str, Any]:
     """The all-storms interval if only as many ions had come near the poles as SIS saw: each
     storm's total divided by MAST over SIS (never below 1), the ions in open time left as they
@@ -441,6 +458,7 @@ def main() -> int:
     ia.write(a.out / "ion_access_keep_out.csv", keep_out())
     piled = pileup(rows)
     res = {"done": "after the marks were known", "unmeasured": fill(cells), "pileup": piled,
+           "growth": growth(rows),
            "without_pileup": without_pileup(a.out / "ion_access_meta.json", piled["by_storm"]),
            "real_field": real_field(a.data), "iron": facts}  # fmt: skip
     ia.save_meta(a.out / "ion_access_after_meta.json", res)
