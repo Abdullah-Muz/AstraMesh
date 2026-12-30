@@ -1,6 +1,8 @@
 # A real satellite's storm shutdowns beside per-pass protection
 
 > **Status:** 2026-12-26, DL-198, recorded from clean commit `645c6a3` (`git_dirty: false`). **CALIPSO's payload was off for 164.8 days in 27 solar proton events of 2006 – 2017. With an assumed limit of 10 pfu it was in danger for 22.2 of them (13 %). Switching back on once the flux had fallen would have kept 83 days, and per-pass protection a further 44. That further gain falls to 20 days with a warm-up of 15 min and to nothing with 30 min.** Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 > **Added 2026-12-27 (DL-206):** NASA's final report on the mission gives the limit. The laser was to be switched off above 10 pfu, and the payload computer above 1 pfu of protons over 100 MeV ([`PUBLISHED_RESTART_TIMES.md`](PUBLISHED_RESTART_TIMES.md#calipsos-documented-limits)). The 10 pfu called "assumed" below is therefore the documented value. No number changes.
 

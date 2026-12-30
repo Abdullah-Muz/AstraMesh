@@ -1,6 +1,8 @@
 # The storms with lower radiation limits
 
 > **Status:** recorded 2026-12-27 from clean commit `e3f8b44` (`git_dirty: false`; replay of 49 storms, 10 full simulations). Design and marks DL-200, outcome DL-201. **All marks are met. With limits near those at which a real payload was switched off, storms cost about twice as much science, per-pass protection gains about twice as much, and sharing work still wins.** Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 

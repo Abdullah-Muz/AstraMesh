@@ -251,7 +251,7 @@ A map of the inner belt was made from two polar satellites on days outside the t
 
 The 49 past storms were run again with a payload that cannot observe for 5, 15 or 30 min after each switch-on. The rule was published before the runs.
 
-- **Per-pass protection meets the rule at all three:** +0.055 [+0.040, +0.071], +0.029 [+0.021, +0.037] and +0.0007 [+0.0001, +0.0014], with no added unprotected hazard. *(Added 2026-12-30:)* the hazard here is protons. Solar iron fast enough to pass 10 mm of aluminium or more also arrives where the rule is open (derived in DL-242; the measured part is still to come).
+- **Per-pass protection meets the rule at all three:** +0.055 [+0.040, +0.071], +0.029 [+0.021, +0.037] and +0.0007 [+0.0001, +0.0014], with no added unprotected hazard. *(Added 2026-12-30:)* the hazard here is protons. The rule is not shown to be safe for heavy ions: solar iron fast enough to pass 10 mm of aluminium or more also arrives where it is open (§5.37).
 - **At 30 min nothing useful is left.** Most gaps between dangerous passes are then too short to use, and per pass becomes the baseline.
 - **What limits this.** Wear, energy and failures at switching are not modelled.
 
@@ -476,6 +476,18 @@ The counts of §5.29 were turned into bit flips and crashes of eight real parts 
 - **The other checks.** The weights are right on published spectra in all 16 cases. Against GOES-18, 15 of 16 cases are met. The FPGA's configuration memory behind 20 mm failed and gets no number.
 - **Upsets per storm.** In a typical large storm behind 10 mm, 64 and 31 bit flips in two commercial memories, about one or less in every other part, and 0.015 crashes of a Raspberry Pi. In July 2000 about 100 times as many.
 - **What limits this.** For three memories over 90 % of the upsets come from slow protons, where published methods differ by up to 12 times. Heavy ions, the reason that NASA names for CALIPSO's shutdowns, are not covered.
+
+### 5.37 Heavy ions and the per-pass rule *(added 2026-12-30)*
+
+([`HEAVY_IONS.md`](results/HEAVY_IONS.md), DL-242 and DL-243)
+
+NASA gave heavy ions as the reason for CALIPSO's shutdowns, and the per-pass rule was tested on protons only. **It is not shown to be safe for heavy ions.**
+
+- **By arithmetic,** solar iron that just gets through 10 mm of aluminium reaches 48 to 52° of invariant latitude, and the rule opens up to 53.8° on a polar orbit. Of this iron 1.4 to 12 % arrives in open time. Helium and oxygen that just get through do not; the guard of 120 s keeps them out, the margin of 5° alone would not.
+- **By measurement the question stays open.** In 26 storms seen by SAMPEX no storm failed. All storms together meet the mark of 1 %, but one of 22 storms for thin walls and four of 10 for thick ones have too few ions to decide.
+- **The mark for thick walls that was met cannot be relied on.** Compared with the satellite ACE, the deep channel counts about 120 times too much in the hours with the most protons, probably protons that look like an ion.
+- **The amount is small as far as it can be estimated:** at most some tens of iron ions per cm² behind 10 mm in a large storm, beside about 190 from cosmic rays in 8 ordinary days of 2001 – 2003.
+- **What limits this.** Iron is not measured apart, the detector was on for a quarter of the open time, and the iron spectrum is carried on beyond what was measured.
 
 ## 6. Negative results
 

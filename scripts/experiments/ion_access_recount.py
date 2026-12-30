@@ -123,7 +123,8 @@ def main() -> int:
             v = np.where(ok, ((np.where(x > 0, e, 0) * width) ** 2).sum(axis=1), 0.0)
             n = np.where((x > 0) & (e > 0), (x / np.where(e > 0, e, 1)) ** 2, 0).sum(axis=1)
             row = np.array([np.bincount(cell[hot], minlength=62),
-                            np.bincount(cell[ok], minlength=62), np.bincount(cell, y, 62), np.bincount(cell, v, 62),
+                            np.bincount(cell[ok], minlength=62),
+                            np.bincount(cell, y, 62), np.bincount(cell, v, 62),
                             np.bincount(cell, np.where(ok, n, 0), 62)])  # fmt: skip
             parts.setdefault((name, g), []).append(row)
 

@@ -1,6 +1,8 @@
 # Protons met with the power on
 
 > **Status:** recorded 2026-12-29 from clean commit `3ebb3bf` (`git_dirty: false`). Design and marks DL-226, outcome DL-227. **All three marks are met.** On 18 large storms that had no part in setting the marks, per-pass protection adds at most 0.13 % of a storm's protons to those met with the power on, and at most 1.35 % on any storm strong enough to count. That is less than the conventional shutdown itself lets through. **Over the South Atlantic this needs the wider closed zone:** without a zone, per pass adds 3.6 ordinary days of belt protons per storm at 10 pfu. These are counts, not dose. Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 
