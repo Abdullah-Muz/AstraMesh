@@ -5,8 +5,12 @@ up: every sample that counts as danger, by either estimate, where the rule lets 
 (``ten_mev_open.csv``), and by storm, satellite, estimate and limit (``ten_mev_after.csv``):
 
  low      danger measured and open if the estimate were a fifth too low (its value / 0.8),
+ west     the part in the strip just west of the box that leaves out the South Atlantic. On quiet
+          days 81 of the 84 samples that look like 10 pfu lie there (``ten_mev_quiet.csv``): it
+          is the inner radiation belt,
  trapped, no_p7, goes: open samples that only the electron rule sets aside, by the first reason that
-          holds, and ``near`` those of them within 8 deg of the believed edge (the margin is 5).
+          holds, and ``near`` those of them within 15 deg of the believed edge. Margin and guard
+          together leave nothing open closer than about 11.
 
 The sums of the danger left open must equal the recorded table, or it stops.
 
@@ -29,7 +33,8 @@ import ten_mev_check as tm
 
 from astramesh.dynamics import field_latitude as fl
 
-NEAR_DEG, LOW = 8.0, 0.8
+NEAR_DEG, LOW = 15.0, 0.8
+WEST_LAT, WEST_LON = (-25.0, 5.0), (-145.0, -115.0)
 BOX_LAT, BOX_LON = 61.0, (-116.0, 56.0)
 Array = np.ndarray
 Rows = list[dict[str, Any]]
@@ -46,6 +51,39 @@ def box_grid(field: Any, height_km: float) -> fl.FieldLatitude:
     at = fl.position_km(-la[inside], lo[inside], height_km)
     south[inside] = fl.latitude(field.b_and_l(at, fl.STEP_KM, fl.FAR_L)[1])
     return fl.FieldLatitude(np.full(la.shape, np.nan), south)
+
+
+def west(lat: Array, lon: Array) -> Array:
+    return np.asarray((lat >= WEST_LAT[0]) & (lat <= WEST_LAT[1])
+                      & (lon >= WEST_LON[0]) & (lon <= WEST_LON[1]))  # fmt: skip
+
+
+def quiet() -> Rows:
+    """The samples behind ``tm.quiet_days`` at 10 pfu, one by one."""
+    out: Rows = []
+    for p in tm.wz.pins(tm.mk.PINS):
+        name = p["file"].rsplit("/", 1)[1]
+        d = tm.read_text(tm.polar.RAW / name)
+        if len(d["t"]) == 0:
+            continue
+        lam = tm.polar.invariant_lat(d, float(d["t"][0]))
+        use = tm.polar.usable(d) & (d["up"] >= 0) & (d["side"] >= 0)
+        believed = np.full(len(lam), tm.polar.cutoffs(np.zeros(1))[0])
+        free = use & tm.polar.cleared(d["t"], lam, believed, tm.polar.MARGIN_DEG)
+        n = tm.net(d, lam, use)
+        found = tm.estimates(d, lam, use, np.full(len(lam), np.nan), use)
+        for e, (pfu, electrons) in found.items():
+            for j in np.flatnonzero(free & (pfu >= tm.SETS["small"][0]) & ~electrons):
+                out.append({
+                    "satellite": name.split("_")[1], "estimate": e,
+                    "t_unix": round(float(d["t"][j])), "lat": round(float(d["lat"][j]), 2),
+                    "lon": round(float(d["lon"][j]), 2), "invariant_lat": round(float(lam[j]), 2),
+                    "pfu": round(float(pfu[j]), 2),
+                    **{f"{c}_net_cps": round(float(n[c][j]), 3)
+                       for c in ("up", "side", "p6", "p7")},
+                    "west": bool(west(d["lat"][j], d["lon"][j])),
+                })  # fmt: skip
+    return out
 
 
 def reasons(n: dict[str, Array], pfu: Array, most: Array, estimate: str) -> dict[str, Array]:
@@ -86,7 +124,13 @@ def one(job: tuple[str, str]) -> tuple[Rows, Rows]:
         below = x["seen"] - k["lam"]
         low = x["use"] & (x["pfu"] >= LOW * q) & ~x["electrons"]
         r["danger_low_s"], r["open_low_s"] = tm.wz.seconds(low), tm.wz.seconds(low & free)
+        strip = west(k["d"]["lat"], k["d"]["lon"])
+        hot = x["use"] & (x["pfu"] >= q) & ~x["electrons"]
+        r["danger_west_s"], r["open_west_s"] = (tm.wz.seconds(v & strip) for v in (hot, hot & free))
+        r["danger_low_west_s"] = tm.wz.seconds(low & strip)
+        r["open_low_west_s"] = tm.wz.seconds(low & free & strip)
         aside = x["use"] & (x["pfu"] >= q) & x["electrons"] & free
+        r["aside_west_s"] = tm.wz.seconds(aside & strip)
         for name, why in reasons(k["net"], x["pfu"], k["most"], r["estimate"]).items():
             r[f"{name}_s"] = tm.wz.seconds(aside & why)
             r[f"{name}_near_s"] = tm.wz.seconds(aside & why & (below <= NEAR_DEG))
@@ -132,11 +176,18 @@ def main() -> int:
                 raise SystemExit(f"{[r[k] for k in key]}: {c} is {r[c]}, recorded {t[c]}")
     if told:
         raise SystemExit(f"{len(told)} recorded rows are missing")
-    keep = [*key, "used", *[c for c in rows[0] if c.endswith("_low_s")],
+    keep = [*key, "used", *[c for c in rows[0] if c.endswith(("_low_s", "_west_s"))],
             *[c for c in rows[0] if c.split("_")[0] in ("trapped", "no", "goes")]]  # fmt: skip
     tm.save(args.out, "ten_mev_after", [{k: r[k] for k in keep} for r in rows],
             {"after_the_result": True, "rows_equal_to_the_recorded": len(rows)})  # fmt: skip
     tm.save(args.out, "ten_mev_open", samples, {"after_the_result": True, "samples": len(samples)})
+    calm = quiet()
+    told_west = {
+        "after_the_result": True,
+        "samples": len(calm),
+        "west": sum(r["west"] for r in calm),
+    }
+    tm.save(args.out, "ten_mev_quiet", calm, told_west)
     return 0
 
 
