@@ -66,6 +66,7 @@ from astramesh.evaluation.manifest import git_state
 CONFIGS = ps.ROOT / "configs" / "data"
 PINS = CONFIGS / "recent_storms" / "polar_files.csv"
 DATA = polar.RAW / "2s"
+TRIALS = 20
 SATELLITES = ("metop01", "metop02", "metop03", "noaa15", "noaa18", "noaa19")
 #: storms prepared before there was a selection file: window start, series
 EARLIER = {
@@ -79,7 +80,8 @@ LIMITS = rf.CHOICE_PFU
 OLD = ("choose", "large", "small")
 STRONG_NT = -150.0
 LOOSE, STRICT = (0.01, 0.05), (rf.SHARE_ALL, rf.SHARE_STORM)  # share of all, of one storm
-#: chosen by ``--choose``; None until then
+#: chosen by ``--choose``. None: on the old storms no rule clears more time than today's without
+#: leaving more danger open, so there is no new rule to test and mark N has no candidate.
 NEXT: rf.Rule | None = None
 Array = np.ndarray
 Rows = list[dict[str, Any]]
@@ -117,7 +119,7 @@ def fetch() -> None:
 
     def one(job: tuple[str, str]) -> dict[str, Any] | None:
         path = DATA / job[1].rsplit("/", 1)[1]
-        for trial in range(4):
+        for trial in range(TRIALS):  # the archive is often busy (503)
             if path.exists():
                 break
             try:
@@ -126,21 +128,17 @@ def fetch() -> None:
                 part = path.with_suffix(".part")
                 part.write_bytes(data)
                 part.replace(path)
-            except urllib.error.HTTPError as e:
-                if e.code == 404:
+            except OSError as e:
+                if isinstance(e, urllib.error.HTTPError) and e.code == 404:
                     return None
-                if trial == 3:
+                if trial == TRIALS - 1:
                     raise
-                time.sleep(5 * (trial + 1))
-            except OSError:
-                if trial == 3:
-                    raise
-                time.sleep(5 * (trial + 1))
+                time.sleep(min(10 * (trial + 1), 60))
         return {"storm": job[0], "file": job[1], "bytes": path.stat().st_size,
                 "sha256": sha256(path)}  # fmt: skip
 
     jobs = wanted()
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:
         rows = [r for r in ex.map(one, jobs) if r is not None]
     PINS.parent.mkdir(parents=True, exist_ok=True)
     rf.write(PINS, rows)
