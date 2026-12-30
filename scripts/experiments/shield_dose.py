@@ -69,6 +69,7 @@ PROTON_MEV = 938.27209
 THRESHOLD_COLUMN = 6  # 2.5 MeV deposited, the detectors' nominal threshold
 ALTITUDE_KM, EARTH_KM = 840.0, 6371.0
 ENERGY = np.geomspace(10.0, 1000.0, 2401)  # MeV
+QUOTED_MM = (10.0, 20.0)  # mark G failed behind 2 and 5 mm: no dose is given there
 R_ERROR, R_SHARE = (0.1, 0.2, 0.3, 0.4), 0.9
 CAP_DEG, LEFT_OUT = 72.0, "n15"  # as in DL-228, where this satellite failed its check
 CONFIG = ps.ROOT / "configs" / "data" / "dose"
@@ -364,6 +365,8 @@ def doses() -> list[dict[str, Any]]:
             quiet = float(c["p8"]["quiet_days"])
             v["belt_day"] = dose("belt_quiet_counts") / quiet if quiet > 0 else np.full(4, np.nan)
             for k, z in enumerate(DEPTHS_MM):
+                if z not in QUOTED_MM:
+                    continue
                 out.append({"set": kind, "storm": storm, "satellite": sat, "limit_pfu": lim,
                             "depth_mm": z, "quiet_days": quiet,
                             **{n: f"{x[k]:.6g}" for n, x in v.items()}})  # fmt: skip
@@ -372,7 +375,7 @@ def doses() -> list[dict[str, Any]]:
 
 def read_doses(rows: list[dict[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    for z in DEPTHS_MM:
+    for z in QUOTED_MM:
         at = [r for r in rows if float(r["depth_mm"]) == z]
         one_limit = [r for r in at if float(r["limit_pfu"]) == 10.0]
         known = [r for r in one_limit if float(r["quiet_days"]) > 0]
