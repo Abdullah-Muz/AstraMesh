@@ -1,0 +1,3345 @@
+storm,set,warmup_s,measure,case,budget_per_day,kept,switch_ons,most_a_day,unprotected_hazard_s
+19980507,small,0,science,baseline,,1133,2,1,0
+19980507,small,0,science,due_best,2,1133,0,0,0
+19980507,small,0,science,due_best,4,1133,0,0,0
+19980507,small,0,science,"due_best, ends",2,1133,2,1,0
+19980507,small,0,science,"due_best, ends",4,1133,2,1,0
+19980507,small,0,science,fixed turns,2,1133,3,1,0
+19980507,small,0,science,fixed turns,4,1133,3,1,0
+19980507,small,0,science,hindsight,2,1133,0,,
+19980507,small,0,science,hindsight,4,1133,0,,
+19980507,small,0,science,per_pass,,1133,22,9,0
+19980507,small,0,science,quiet,,1133,0,0,3250
+19980507,small,0,team,baseline,,69060,2,1,0
+19980507,small,0,team,fixed turns,4,69060,7,3,0
+19980507,small,0,team,fixed turns,8,69060,7,3,0
+19980507,small,0,team,hindsight,4,69060,0,0,0
+19980507,small,0,team,hindsight,8,69060,13,8,0
+19980507,small,0,team,per_pass,,69060,22,9,0
+19980507,small,0,team,quiet,,69060,0,0,3250
+19980507,small,0,team,turns_keep,4,69060,0,0,0
+19980507,small,0,team,turns_keep,8,69060,0,0,0
+19980507,small,0,team,"turns_keep, ends",4,69060,2,1,0
+19980507,small,0,team,"turns_keep, ends",8,69060,2,1,0
+19980507,small,900,science,baseline,,1133,2,1,0
+19980507,small,900,science,due_best,2,1133,0,0,0
+19980507,small,900,science,due_best,4,1133,0,0,0
+19980507,small,900,science,"due_best, ends",2,1133,2,1,0
+19980507,small,900,science,"due_best, ends",4,1133,2,1,0
+19980507,small,900,science,fixed turns,2,1133,3,1,0
+19980507,small,900,science,fixed turns,4,1133,3,1,0
+19980507,small,900,science,hindsight,2,1133,0,,
+19980507,small,900,science,hindsight,4,1133,0,,
+19980507,small,900,science,per_pass,,1133,23,10,0
+19980507,small,900,science,quiet,,1133,0,0,3250
+19980507,small,900,team,baseline,,69060,2,1,0
+19980507,small,900,team,fixed turns,4,69060,7,3,0
+19980507,small,900,team,fixed turns,8,69060,7,3,0
+19980507,small,900,team,hindsight,4,69060,0,0,0
+19980507,small,900,team,hindsight,8,69060,13,8,0
+19980507,small,900,team,per_pass,,69060,23,10,0
+19980507,small,900,team,quiet,,69060,0,0,3250
+19980507,small,900,team,turns_keep,4,69060,0,0,0
+19980507,small,900,team,turns_keep,8,69060,0,0,0
+19980507,small,900,team,"turns_keep, ends",4,69060,2,1,0
+19980507,small,900,team,"turns_keep, ends",8,69060,2,1,0
+19980922,small,0,science,baseline,,1117,4,1,300
+19980922,small,0,science,due_best,2,1125,2,1,300
+19980922,small,0,science,due_best,4,1125,2,1,300
+19980922,small,0,science,"due_best, ends",2,1125,5,2,300
+19980922,small,0,science,"due_best, ends",4,1125,5,2,300
+19980922,small,0,science,fixed turns,2,1125,6,2,300
+19980922,small,0,science,fixed turns,4,1125,6,2,300
+19980922,small,0,science,hindsight,2,1125,3,,
+19980922,small,0,science,hindsight,4,1125,6,,
+19980922,small,0,science,per_pass,,1125,16,6,300
+19980922,small,0,science,quiet,,1137,0,0,7110
+19980922,small,0,team,baseline,,68310,4,1,300
+19980922,small,0,team,fixed turns,4,68704,7,2,300
+19980922,small,0,team,fixed turns,8,68704,7,2,300
+19980922,small,0,team,hindsight,4,68706,10,3,300
+19980922,small,0,team,hindsight,8,68706,16,6,300
+19980922,small,0,team,per_pass,,68706,16,6,300
+19980922,small,0,team,quiet,,69060,0,0,7110
+19980922,small,0,team,turns_keep,4,68703,4,1,300
+19980922,small,0,team,turns_keep,8,68703,4,1,300
+19980922,small,0,team,"turns_keep, ends",4,68704,7,2,300
+19980922,small,0,team,"turns_keep, ends",8,68704,7,2,300
+19980922,small,900,science,baseline,,1113,4,1,300
+19980922,small,900,science,due_best,2,1121,3,1,300
+19980922,small,900,science,due_best,4,1121,3,1,300
+19980922,small,900,science,"due_best, ends",2,1121,5,2,300
+19980922,small,900,science,"due_best, ends",4,1121,5,2,300
+19980922,small,900,science,fixed turns,2,1121,6,2,300
+19980922,small,900,science,fixed turns,4,1121,6,2,300
+19980922,small,900,science,hindsight,2,1121,3,,
+19980922,small,900,science,hindsight,4,1121,9,,
+19980922,small,900,science,per_pass,,1121,19,7,300
+19980922,small,900,science,quiet,,1137,0,0,7110
+19980922,small,900,team,baseline,,68220,4,1,300
+19980922,small,900,team,fixed turns,4,68414,7,2,300
+19980922,small,900,team,fixed turns,8,68414,7,2,300
+19980922,small,900,team,hindsight,4,68416,12,4,300
+19980922,small,900,team,hindsight,8,68416,19,7,300
+19980922,small,900,team,per_pass,,68416,19,7,300
+19980922,small,900,team,quiet,,69060,0,0,7110
+19980922,small,900,team,turns_keep,4,68343,4,1,300
+19980922,small,900,team,turns_keep,8,68343,4,1,300
+19980922,small,900,team,"turns_keep, ends",4,68414,7,2,300
+19980922,small,900,team,"turns_keep, ends",8,68414,7,2,300
+19981106,small,0,science,baseline,,1130,3,2,0
+19981106,small,0,science,due_best,2,1130,0,0,0
+19981106,small,0,science,due_best,4,1130,0,0,0
+19981106,small,0,science,"due_best, ends",2,1130,3,2,0
+19981106,small,0,science,"due_best, ends",4,1130,3,2,0
+19981106,small,0,science,fixed turns,2,1130,3,2,0
+19981106,small,0,science,fixed turns,4,1130,3,2,0
+19981106,small,0,science,hindsight,2,1130,1,,
+19981106,small,0,science,hindsight,4,1130,1,,
+19981106,small,0,science,per_pass,,1130,8,6,0
+19981106,small,0,science,quiet,,1130,0,0,0
+19981106,small,0,team,baseline,,69060,3,2,0
+19981106,small,0,team,fixed turns,4,69060,3,2,0
+19981106,small,0,team,fixed turns,8,69060,3,2,0
+19981106,small,0,team,hindsight,4,69060,2,2,0
+19981106,small,0,team,hindsight,8,69060,8,6,0
+19981106,small,0,team,per_pass,,69060,8,6,0
+19981106,small,0,team,quiet,,69060,0,0,0
+19981106,small,0,team,turns_keep,4,69060,0,0,0
+19981106,small,0,team,turns_keep,8,69060,0,0,0
+19981106,small,0,team,"turns_keep, ends",4,69060,3,2,0
+19981106,small,0,team,"turns_keep, ends",8,69060,3,2,0
+19981106,small,900,science,baseline,,1130,3,2,0
+19981106,small,900,science,due_best,2,1130,0,0,0
+19981106,small,900,science,due_best,4,1130,0,0,0
+19981106,small,900,science,"due_best, ends",2,1130,3,2,0
+19981106,small,900,science,"due_best, ends",4,1130,3,2,0
+19981106,small,900,science,fixed turns,2,1130,3,2,0
+19981106,small,900,science,fixed turns,4,1130,3,2,0
+19981106,small,900,science,hindsight,2,1130,0,,
+19981106,small,900,science,hindsight,4,1130,1,,
+19981106,small,900,science,per_pass,,1130,9,6,0
+19981106,small,900,science,quiet,,1130,0,0,0
+19981106,small,900,team,baseline,,69060,3,2,0
+19981106,small,900,team,fixed turns,4,69060,3,2,0
+19981106,small,900,team,fixed turns,8,69060,3,2,0
+19981106,small,900,team,hindsight,4,69060,3,3,0
+19981106,small,900,team,hindsight,8,69060,9,6,0
+19981106,small,900,team,per_pass,,69060,9,6,0
+19981106,small,900,team,quiet,,69060,0,0,0
+19981106,small,900,team,turns_keep,4,69060,0,0,0
+19981106,small,900,team,turns_keep,8,69060,0,0,0
+19981106,small,900,team,"turns_keep, ends",4,69060,3,2,0
+19981106,small,900,team,"turns_keep, ends",8,69060,3,2,0
+19990121,small,0,science,baseline,,1133,3,3,0
+19990121,small,0,science,due_best,2,1133,0,0,0
+19990121,small,0,science,due_best,4,1133,0,0,0
+19990121,small,0,science,"due_best, ends",2,1133,3,3,0
+19990121,small,0,science,"due_best, ends",4,1133,3,3,0
+19990121,small,0,science,fixed turns,2,1133,2,2,0
+19990121,small,0,science,fixed turns,4,1133,2,2,0
+19990121,small,0,science,hindsight,2,1133,0,,
+19990121,small,0,science,hindsight,4,1133,0,,
+19990121,small,0,science,per_pass,,1133,11,10,0
+19990121,small,0,science,quiet,,1133,0,0,2180
+19990121,small,0,team,baseline,,69060,3,3,0
+19990121,small,0,team,fixed turns,4,69060,5,4,0
+19990121,small,0,team,fixed turns,8,69060,6,6,0
+19990121,small,0,team,hindsight,4,69060,1,1,0
+19990121,small,0,team,hindsight,8,69060,1,1,0
+19990121,small,0,team,per_pass,,69060,11,10,0
+19990121,small,0,team,quiet,,69060,0,0,2180
+19990121,small,0,team,turns_keep,4,69060,0,0,0
+19990121,small,0,team,turns_keep,8,69060,0,0,0
+19990121,small,0,team,"turns_keep, ends",4,69060,3,3,0
+19990121,small,0,team,"turns_keep, ends",8,69060,3,3,0
+19990121,small,900,science,baseline,,1133,3,3,0
+19990121,small,900,science,due_best,2,1133,0,0,0
+19990121,small,900,science,due_best,4,1133,0,0,0
+19990121,small,900,science,"due_best, ends",2,1133,3,3,0
+19990121,small,900,science,"due_best, ends",4,1133,3,3,0
+19990121,small,900,science,fixed turns,2,1133,3,2,0
+19990121,small,900,science,fixed turns,4,1133,3,3,0
+19990121,small,900,science,hindsight,2,1133,0,,
+19990121,small,900,science,hindsight,4,1133,0,,
+19990121,small,900,science,per_pass,,1133,14,13,0
+19990121,small,900,science,quiet,,1133,0,0,2180
+19990121,small,900,team,baseline,,69060,3,3,0
+19990121,small,900,team,fixed turns,4,69060,5,4,0
+19990121,small,900,team,fixed turns,8,69060,6,6,0
+19990121,small,900,team,hindsight,4,69060,1,1,0
+19990121,small,900,team,hindsight,8,69060,1,1,0
+19990121,small,900,team,per_pass,,69060,14,13,0
+19990121,small,900,team,quiet,,69060,0,0,2180
+19990121,small,900,team,turns_keep,4,69060,0,0,0
+19990121,small,900,team,turns_keep,8,69060,0,0,0
+19990121,small,900,team,"turns_keep, ends",4,69060,3,3,0
+19990121,small,900,team,"turns_keep, ends",8,69060,3,3,0
+19990422,small,0,science,baseline,,1133,3,1,300
+19990422,small,0,science,due_best,2,1133,1,1,300
+19990422,small,0,science,due_best,4,1133,1,1,300
+19990422,small,0,science,"due_best, ends",2,1133,3,1,300
+19990422,small,0,science,"due_best, ends",4,1133,3,1,300
+19990422,small,0,science,fixed turns,2,1133,5,2,300
+19990422,small,0,science,fixed turns,4,1133,5,2,300
+19990422,small,0,science,hindsight,2,1133,1,,
+19990422,small,0,science,hindsight,4,1133,1,,
+19990422,small,0,science,per_pass,,1133,51,16,300
+19990422,small,0,science,quiet,,1133,0,0,28670
+19990422,small,0,team,baseline,,69060,3,1,300
+19990422,small,0,team,fixed turns,4,69060,14,4,300
+19990422,small,0,team,fixed turns,8,69060,14,4,300
+19990422,small,0,team,hindsight,4,69060,9,4,300
+19990422,small,0,team,hindsight,8,69060,15,7,300
+19990422,small,0,team,per_pass,,69060,51,16,300
+19990422,small,0,team,quiet,,69060,0,0,28670
+19990422,small,0,team,turns_keep,4,69060,0,0,300
+19990422,small,0,team,turns_keep,8,69060,0,0,300
+19990422,small,0,team,"turns_keep, ends",4,69060,3,1,300
+19990422,small,0,team,"turns_keep, ends",8,69060,3,1,300
+19990422,small,900,science,baseline,,1133,3,1,300
+19990422,small,900,science,due_best,2,1133,1,1,300
+19990422,small,900,science,due_best,4,1133,1,1,300
+19990422,small,900,science,"due_best, ends",2,1133,3,1,300
+19990422,small,900,science,"due_best, ends",4,1133,3,1,300
+19990422,small,900,science,fixed turns,2,1133,4,2,300
+19990422,small,900,science,fixed turns,4,1133,4,2,300
+19990422,small,900,science,hindsight,2,1133,1,,
+19990422,small,900,science,hindsight,4,1133,2,,
+19990422,small,900,science,per_pass,,1133,52,17,300
+19990422,small,900,science,quiet,,1133,0,0,28670
+19990422,small,900,team,baseline,,69060,3,1,300
+19990422,small,900,team,fixed turns,4,69060,14,4,300
+19990422,small,900,team,fixed turns,8,69060,14,4,300
+19990422,small,900,team,hindsight,4,69060,9,4,300
+19990422,small,900,team,hindsight,8,69060,15,7,300
+19990422,small,900,team,per_pass,,69060,52,17,300
+19990422,small,900,team,quiet,,69060,0,0,28670
+19990422,small,900,team,turns_keep,4,69060,0,0,300
+19990422,small,900,team,turns_keep,8,69060,0,0,300
+19990422,small,900,team,"turns_keep, ends",4,69060,3,1,300
+19990422,small,900,team,"turns_keep, ends",8,69060,3,1,300
+19990503,small,0,science,baseline,,1133,1,1,0
+19990503,small,0,science,due_best,2,1133,0,0,0
+19990503,small,0,science,due_best,4,1133,0,0,0
+19990503,small,0,science,"due_best, ends",2,1133,1,1,0
+19990503,small,0,science,"due_best, ends",4,1133,1,1,0
+19990503,small,0,science,fixed turns,2,1133,3,2,0
+19990503,small,0,science,fixed turns,4,1133,3,2,0
+19990503,small,0,science,hindsight,2,1133,0,,
+19990503,small,0,science,hindsight,4,1133,0,,
+19990503,small,0,science,per_pass,,1133,21,13,0
+19990503,small,0,science,quiet,,1133,0,0,5160
+19990503,small,0,team,baseline,,69060,1,1,0
+19990503,small,0,team,fixed turns,4,69060,6,4,0
+19990503,small,0,team,fixed turns,8,69060,6,4,0
+19990503,small,0,team,hindsight,4,69060,0,0,0
+19990503,small,0,team,hindsight,8,69060,8,8,0
+19990503,small,0,team,per_pass,,69060,21,13,0
+19990503,small,0,team,quiet,,69060,0,0,5160
+19990503,small,0,team,turns_keep,4,69060,0,0,0
+19990503,small,0,team,turns_keep,8,69060,0,0,0
+19990503,small,0,team,"turns_keep, ends",4,69060,1,1,0
+19990503,small,0,team,"turns_keep, ends",8,69060,1,1,0
+19990503,small,900,science,baseline,,1133,1,1,0
+19990503,small,900,science,due_best,2,1133,0,0,0
+19990503,small,900,science,due_best,4,1133,0,0,0
+19990503,small,900,science,"due_best, ends",2,1133,1,1,0
+19990503,small,900,science,"due_best, ends",4,1133,1,1,0
+19990503,small,900,science,fixed turns,2,1133,3,2,0
+19990503,small,900,science,fixed turns,4,1133,3,2,0
+19990503,small,900,science,hindsight,2,1133,0,,
+19990503,small,900,science,hindsight,4,1133,0,,
+19990503,small,900,science,per_pass,,1133,21,13,0
+19990503,small,900,science,quiet,,1133,0,0,5160
+19990503,small,900,team,baseline,,69060,1,1,0
+19990503,small,900,team,fixed turns,4,69060,6,4,0
+19990503,small,900,team,fixed turns,8,69060,6,4,0
+19990503,small,900,team,hindsight,4,69060,0,0,0
+19990503,small,900,team,hindsight,8,69060,8,8,0
+19990503,small,900,team,per_pass,,69060,21,13,0
+19990503,small,900,team,quiet,,69060,0,0,5160
+19990503,small,900,team,turns_keep,4,69060,0,0,0
+19990503,small,900,team,turns_keep,8,69060,0,0,0
+19990503,small,900,team,"turns_keep, ends",4,69060,1,1,0
+19990503,small,900,team,"turns_keep, ends",8,69060,1,1,0
+19990531,small,0,science,baseline,,971,11,2,40
+19990531,small,0,science,due_best,2,1032,17,2,0
+19990531,small,0,science,due_best,4,1044,16,3,0
+19990531,small,0,science,"due_best, ends",2,1041,23,3,40
+19990531,small,0,science,"due_best, ends",4,1044,24,3,40
+19990531,small,0,science,fixed turns,2,1008,29,2,40
+19990531,small,0,science,fixed turns,4,1044,33,3,40
+19990531,small,0,science,hindsight,2,1044,15,,
+19990531,small,0,science,hindsight,4,1044,17,,
+19990531,small,0,science,per_pass,,1044,267,29,40
+19990531,small,0,science,quiet,,1137,0,0,141200
+19990531,small,0,team,baseline,,58620,11,2,40
+19990531,small,0,team,fixed turns,4,61999,53,4,40
+19990531,small,0,team,fixed turns,8,64872,76,8,40
+19990531,small,0,team,hindsight,4,64727,37,4,0
+19990531,small,0,team,hindsight,8,64902,50,8,0
+19990531,small,0,team,per_pass,,64902,267,29,40
+19990531,small,0,team,quiet,,69060,0,0,141200
+19990531,small,0,team,turns_keep,4,63859,37,4,0
+19990531,small,0,team,turns_keep,8,64863,39,5,0
+19990531,small,0,team,"turns_keep, ends",4,64617,45,5,40
+19990531,small,0,team,"turns_keep, ends",8,64878,47,5,40
+19990531,small,900,science,baseline,,961,11,2,40
+19990531,small,900,science,due_best,2,1005,12,2,0
+19990531,small,900,science,due_best,4,1005,12,2,0
+19990531,small,900,science,"due_best, ends",2,1005,20,2,40
+19990531,small,900,science,"due_best, ends",4,1005,20,2,40
+19990531,small,900,science,fixed turns,2,988,27,2,40
+19990531,small,900,science,fixed turns,4,1005,28,3,40
+19990531,small,900,science,hindsight,2,1005,12,,
+19990531,small,900,science,hindsight,4,1005,30,,
+19990531,small,900,science,per_pass,,1005,272,30,40
+19990531,small,900,science,quiet,,1137,0,0,141200
+19990531,small,900,team,baseline,,58350,11,2,40
+19990531,small,900,team,fixed turns,4,59544,53,4,40
+19990531,small,900,team,fixed turns,8,61408,76,8,40
+19990531,small,900,team,hindsight,4,61331,38,4,0
+19990531,small,900,team,hindsight,8,61555,52,8,0
+19990531,small,900,team,per_pass,,61555,272,30,40
+19990531,small,900,team,quiet,,69060,0,0,141200
+19990531,small,900,team,turns_keep,4,60529,37,4,0
+19990531,small,900,team,turns_keep,8,61353,39,5,0
+19990531,small,900,team,"turns_keep, ends",4,61370,45,5,40
+19990531,small,900,team,"turns_keep, ends",8,61529,47,5,40
+20000216,small,0,science,baseline,,1136,1,1,0
+20000216,small,0,science,due_best,2,1136,0,0,0
+20000216,small,0,science,due_best,4,1136,0,0,0
+20000216,small,0,science,"due_best, ends",2,1136,1,1,0
+20000216,small,0,science,"due_best, ends",4,1136,1,1,0
+20000216,small,0,science,fixed turns,2,1136,1,1,0
+20000216,small,0,science,fixed turns,4,1136,1,1,0
+20000216,small,0,science,hindsight,2,1136,0,,
+20000216,small,0,science,hindsight,4,1136,0,,
+20000216,small,0,science,per_pass,,1136,6,6,0
+20000216,small,0,science,quiet,,1136,0,0,1990
+20000216,small,0,team,baseline,,69060,1,1,0
+20000216,small,0,team,fixed turns,4,69060,2,2,0
+20000216,small,0,team,fixed turns,8,69060,2,2,0
+20000216,small,0,team,hindsight,4,69060,0,0,0
+20000216,small,0,team,hindsight,8,69060,6,6,0
+20000216,small,0,team,per_pass,,69060,6,6,0
+20000216,small,0,team,quiet,,69060,0,0,1990
+20000216,small,0,team,turns_keep,4,69060,0,0,0
+20000216,small,0,team,turns_keep,8,69060,0,0,0
+20000216,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20000216,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20000216,small,900,science,baseline,,1136,1,1,0
+20000216,small,900,science,due_best,2,1136,0,0,0
+20000216,small,900,science,due_best,4,1136,0,0,0
+20000216,small,900,science,"due_best, ends",2,1136,1,1,0
+20000216,small,900,science,"due_best, ends",4,1136,1,1,0
+20000216,small,900,science,fixed turns,2,1136,1,1,0
+20000216,small,900,science,fixed turns,4,1136,1,1,0
+20000216,small,900,science,hindsight,2,1136,0,,
+20000216,small,900,science,hindsight,4,1136,0,,
+20000216,small,900,science,per_pass,,1136,6,6,0
+20000216,small,900,science,quiet,,1136,0,0,1990
+20000216,small,900,team,baseline,,69060,1,1,0
+20000216,small,900,team,fixed turns,4,69060,2,2,0
+20000216,small,900,team,fixed turns,8,69060,2,2,0
+20000216,small,900,team,hindsight,4,69060,0,0,0
+20000216,small,900,team,hindsight,8,69060,6,6,0
+20000216,small,900,team,per_pass,,69060,6,6,0
+20000216,small,900,team,quiet,,69060,0,0,1990
+20000216,small,900,team,turns_keep,4,69060,0,0,0
+20000216,small,900,team,turns_keep,8,69060,0,0,0
+20000216,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20000216,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20000402,small,0,science,baseline,,1094,4,1,0
+20000402,small,0,science,due_best,2,1110,4,1,0
+20000402,small,0,science,due_best,4,1110,4,1,0
+20000402,small,0,science,"due_best, ends",2,1110,7,2,0
+20000402,small,0,science,"due_best, ends",4,1110,7,2,0
+20000402,small,0,science,fixed turns,2,1110,10,2,0
+20000402,small,0,science,fixed turns,4,1110,13,4,0
+20000402,small,0,science,hindsight,2,1110,4,,
+20000402,small,0,science,hindsight,4,1110,9,,
+20000402,small,0,science,per_pass,,1110,110,31,0
+20000402,small,0,science,quiet,,1137,0,0,68080
+20000402,small,0,team,baseline,,65790,4,1,0
+20000402,small,0,team,fixed turns,4,67180,17,4,0
+20000402,small,0,team,fixed turns,8,67645,29,8,0
+20000402,small,0,team,hindsight,4,67652,22,4,0
+20000402,small,0,team,hindsight,8,67652,22,7,0
+20000402,small,0,team,per_pass,,67652,110,31,0
+20000402,small,0,team,quiet,,69060,0,0,68080
+20000402,small,0,team,turns_keep,4,67644,12,3,0
+20000402,small,0,team,turns_keep,8,67644,12,3,0
+20000402,small,0,team,"turns_keep, ends",4,67645,15,4,0
+20000402,small,0,team,"turns_keep, ends",8,67645,15,4,0
+20000402,small,900,science,baseline,,1091,4,1,0
+20000402,small,900,science,due_best,2,1099,3,1,0
+20000402,small,900,science,due_best,4,1099,3,1,0
+20000402,small,900,science,"due_best, ends",2,1099,6,2,0
+20000402,small,900,science,"due_best, ends",4,1099,6,2,0
+20000402,small,900,science,fixed turns,2,1099,8,2,0
+20000402,small,900,science,fixed turns,4,1099,10,3,0
+20000402,small,900,science,hindsight,2,1099,3,,
+20000402,small,900,science,hindsight,4,1099,6,,
+20000402,small,900,science,per_pass,,1099,111,30,0
+20000402,small,900,science,quiet,,1137,0,0,68080
+20000402,small,900,team,baseline,,65700,4,1,0
+20000402,small,900,team,fixed turns,4,66370,17,4,0
+20000402,small,900,team,fixed turns,8,66566,29,8,0
+20000402,small,900,team,hindsight,4,66573,18,4,0
+20000402,small,900,team,hindsight,8,66573,23,7,0
+20000402,small,900,team,per_pass,,66573,111,30,0
+20000402,small,900,team,quiet,,69060,0,0,68080
+20000402,small,900,team,turns_keep,4,66564,12,3,0
+20000402,small,900,team,turns_keep,8,66564,12,3,0
+20000402,small,900,team,"turns_keep, ends",4,66566,15,4,0
+20000402,small,900,team,"turns_keep, ends",8,66566,15,4,0
+20000605,small,0,science,baseline,,1001,8,1,0
+20000605,small,0,science,due_best,2,1052,11,2,0
+20000605,small,0,science,due_best,4,1052,11,2,0
+20000605,small,0,science,"due_best, ends",2,1052,17,2,0
+20000605,small,0,science,"due_best, ends",4,1052,17,2,0
+20000605,small,0,science,fixed turns,2,1002,22,2,0
+20000605,small,0,science,fixed turns,4,1052,23,3,0
+20000605,small,0,science,hindsight,2,1052,13,,
+20000605,small,0,science,hindsight,4,1052,17,,
+20000605,small,0,science,per_pass,,1052,219,31,0
+20000605,small,0,science,quiet,,1133,0,0,135950
+20000605,small,0,team,baseline,,60810,8,1,0
+20000605,small,0,team,fixed turns,4,64178,44,4,0
+20000605,small,0,team,fixed turns,8,65519,60,8,0
+20000605,small,0,team,hindsight,4,64753,33,4,0
+20000605,small,0,team,hindsight,8,65546,90,8,0
+20000605,small,0,team,per_pass,,65546,219,31,0
+20000605,small,0,team,quiet,,69060,0,0,135950
+20000605,small,0,team,turns_keep,4,64663,25,4,0
+20000605,small,0,team,turns_keep,8,65503,31,6,0
+20000605,small,0,team,"turns_keep, ends",4,64669,31,4,0
+20000605,small,0,team,"turns_keep, ends",8,65520,36,6,0
+20000605,small,900,science,baseline,,994,8,1,0
+20000605,small,900,science,due_best,2,1025,10,2,0
+20000605,small,900,science,due_best,4,1025,10,2,0
+20000605,small,900,science,"due_best, ends",2,1025,15,2,0
+20000605,small,900,science,"due_best, ends",4,1025,15,2,0
+20000605,small,900,science,fixed turns,2,982,19,2,0
+20000605,small,900,science,fixed turns,4,1025,20,3,0
+20000605,small,900,science,hindsight,2,1025,18,,
+20000605,small,900,science,hindsight,4,1025,14,,
+20000605,small,900,science,per_pass,,1025,221,30,0
+20000605,small,900,science,quiet,,1133,0,0,135950
+20000605,small,900,team,baseline,,60630,8,1,0
+20000605,small,900,team,fixed turns,4,62198,44,4,0
+20000605,small,900,team,fixed turns,8,62819,60,8,0
+20000605,small,900,team,hindsight,4,62503,36,4,0
+20000605,small,900,team,hindsight,8,62846,86,8,0
+20000605,small,900,team,per_pass,,62846,221,30,0
+20000605,small,900,team,quiet,,69060,0,0,135950
+20000605,small,900,team,turns_keep,4,62413,25,4,0
+20000605,small,900,team,turns_keep,8,62713,31,6,0
+20000605,small,900,team,"turns_keep, ends",4,62419,31,4,0
+20000605,small,900,team,"turns_keep, ends",8,62820,36,6,0
+20000720,small,0,science,baseline,,1140,3,1,0
+20000720,small,0,science,due_best,2,1140,0,0,0
+20000720,small,0,science,due_best,4,1140,0,0,0
+20000720,small,0,science,"due_best, ends",2,1140,3,1,0
+20000720,small,0,science,"due_best, ends",4,1140,3,1,0
+20000720,small,0,science,fixed turns,2,1140,4,1,0
+20000720,small,0,science,fixed turns,4,1140,4,1,0
+20000720,small,0,science,hindsight,2,1140,4,,
+20000720,small,0,science,hindsight,4,1140,4,,
+20000720,small,0,science,per_pass,,1140,19,13,0
+20000720,small,0,science,quiet,,1140,0,0,7190
+20000720,small,0,team,baseline,,69060,3,1,0
+20000720,small,0,team,fixed turns,4,69060,7,4,0
+20000720,small,0,team,fixed turns,8,69060,7,4,0
+20000720,small,0,team,hindsight,4,69060,6,2,0
+20000720,small,0,team,hindsight,8,69060,6,2,0
+20000720,small,0,team,per_pass,,69060,19,13,0
+20000720,small,0,team,quiet,,69060,0,0,7190
+20000720,small,0,team,turns_keep,4,69060,0,0,0
+20000720,small,0,team,turns_keep,8,69060,0,0,0
+20000720,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20000720,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20000720,small,900,science,baseline,,1140,3,1,0
+20000720,small,900,science,due_best,2,1140,0,0,0
+20000720,small,900,science,due_best,4,1140,0,0,0
+20000720,small,900,science,"due_best, ends",2,1140,3,1,0
+20000720,small,900,science,"due_best, ends",4,1140,3,1,0
+20000720,small,900,science,fixed turns,2,1140,3,1,0
+20000720,small,900,science,fixed turns,4,1140,3,1,0
+20000720,small,900,science,hindsight,2,1140,3,,
+20000720,small,900,science,hindsight,4,1140,4,,
+20000720,small,900,science,per_pass,,1140,21,13,0
+20000720,small,900,science,quiet,,1140,0,0,7190
+20000720,small,900,team,baseline,,69060,3,1,0
+20000720,small,900,team,fixed turns,4,69060,7,4,0
+20000720,small,900,team,fixed turns,8,69060,7,4,0
+20000720,small,900,team,hindsight,4,69060,8,3,0
+20000720,small,900,team,hindsight,8,69060,8,3,0
+20000720,small,900,team,per_pass,,69060,21,13,0
+20000720,small,900,team,quiet,,69060,0,0,7190
+20000720,small,900,team,turns_keep,4,69060,0,0,0
+20000720,small,900,team,turns_keep,8,69060,0,0,0
+20000720,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20000720,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20000726,small,0,science,baseline,,1144,7,3,0
+20000726,small,0,science,due_best,2,1144,2,1,0
+20000726,small,0,science,due_best,4,1144,2,1,0
+20000726,small,0,science,"due_best, ends",2,1144,7,3,0
+20000726,small,0,science,"due_best, ends",4,1144,7,3,0
+20000726,small,0,science,fixed turns,2,1144,7,2,0
+20000726,small,0,science,fixed turns,4,1144,7,3,0
+20000726,small,0,science,hindsight,2,1144,4,,
+20000726,small,0,science,hindsight,4,1144,4,,
+20000726,small,0,science,per_pass,,1144,15,11,0
+20000726,small,0,science,quiet,,1144,0,0,1750
+20000726,small,0,team,baseline,,69060,7,3,0
+20000726,small,0,team,fixed turns,4,69060,8,4,0
+20000726,small,0,team,fixed turns,8,69060,10,6,0
+20000726,small,0,team,hindsight,4,69060,4,2,0
+20000726,small,0,team,hindsight,8,69060,4,2,0
+20000726,small,0,team,per_pass,,69060,15,11,0
+20000726,small,0,team,quiet,,69060,0,0,1750
+20000726,small,0,team,turns_keep,4,69060,0,0,0
+20000726,small,0,team,turns_keep,8,69060,0,0,0
+20000726,small,0,team,"turns_keep, ends",4,69060,7,3,0
+20000726,small,0,team,"turns_keep, ends",8,69060,7,3,0
+20000726,small,900,science,baseline,,1144,6,2,0
+20000726,small,900,science,due_best,2,1144,2,1,0
+20000726,small,900,science,due_best,4,1144,2,1,0
+20000726,small,900,science,"due_best, ends",2,1144,7,3,0
+20000726,small,900,science,"due_best, ends",4,1144,7,3,0
+20000726,small,900,science,fixed turns,2,1144,7,2,0
+20000726,small,900,science,fixed turns,4,1144,7,3,0
+20000726,small,900,science,hindsight,2,1144,2,,
+20000726,small,900,science,hindsight,4,1144,6,,
+20000726,small,900,science,per_pass,,1144,19,11,0
+20000726,small,900,science,quiet,,1144,0,0,1750
+20000726,small,900,team,baseline,,69060,6,2,0
+20000726,small,900,team,fixed turns,4,69060,8,4,0
+20000726,small,900,team,fixed turns,8,69060,10,6,0
+20000726,small,900,team,hindsight,4,69060,8,4,0
+20000726,small,900,team,hindsight,8,69060,8,4,0
+20000726,small,900,team,per_pass,,69060,19,11,0
+20000726,small,900,team,quiet,,69060,0,0,1750
+20000726,small,900,team,turns_keep,4,69060,0,0,0
+20000726,small,900,team,turns_keep,8,69060,0,0,0
+20000726,small,900,team,"turns_keep, ends",4,69060,7,3,0
+20000726,small,900,team,"turns_keep, ends",8,69060,7,3,0
+20000809,small,0,science,baseline,,1134,1,1,300
+20000809,small,0,science,due_best,2,1134,0,0,300
+20000809,small,0,science,due_best,4,1134,0,0,300
+20000809,small,0,science,"due_best, ends",2,1134,1,1,300
+20000809,small,0,science,"due_best, ends",4,1134,1,1,300
+20000809,small,0,science,fixed turns,2,1134,2,2,300
+20000809,small,0,science,fixed turns,4,1134,2,2,300
+20000809,small,0,science,hindsight,2,1134,0,,
+20000809,small,0,science,hindsight,4,1134,3,,
+20000809,small,0,science,per_pass,,1134,3,3,300
+20000809,small,0,science,quiet,,1134,0,0,970
+20000809,small,0,team,baseline,,69060,1,1,300
+20000809,small,0,team,fixed turns,4,69060,2,2,300
+20000809,small,0,team,fixed turns,8,69060,2,2,300
+20000809,small,0,team,hindsight,4,69060,3,3,300
+20000809,small,0,team,hindsight,8,69060,3,3,300
+20000809,small,0,team,per_pass,,69060,3,3,300
+20000809,small,0,team,quiet,,69060,0,0,970
+20000809,small,0,team,turns_keep,4,69060,0,0,300
+20000809,small,0,team,turns_keep,8,69060,0,0,300
+20000809,small,0,team,"turns_keep, ends",4,69060,1,1,300
+20000809,small,0,team,"turns_keep, ends",8,69060,1,1,300
+20000809,small,900,science,baseline,,1134,1,1,300
+20000809,small,900,science,due_best,2,1134,0,0,300
+20000809,small,900,science,due_best,4,1134,0,0,300
+20000809,small,900,science,"due_best, ends",2,1134,1,1,300
+20000809,small,900,science,"due_best, ends",4,1134,1,1,300
+20000809,small,900,science,fixed turns,2,1134,2,2,300
+20000809,small,900,science,fixed turns,4,1134,2,2,300
+20000809,small,900,science,hindsight,2,1134,0,,
+20000809,small,900,science,hindsight,4,1134,3,,
+20000809,small,900,science,per_pass,,1134,3,3,300
+20000809,small,900,science,quiet,,1134,0,0,970
+20000809,small,900,team,baseline,,69060,1,1,300
+20000809,small,900,team,fixed turns,4,69060,2,2,300
+20000809,small,900,team,fixed turns,8,69060,2,2,300
+20000809,small,900,team,hindsight,4,69060,3,3,300
+20000809,small,900,team,hindsight,8,69060,3,3,300
+20000809,small,900,team,per_pass,,69060,3,3,300
+20000809,small,900,team,quiet,,69060,0,0,970
+20000809,small,900,team,turns_keep,4,69060,0,0,300
+20000809,small,900,team,turns_keep,8,69060,0,0,300
+20000809,small,900,team,"turns_keep, ends",4,69060,1,1,300
+20000809,small,900,team,"turns_keep, ends",8,69060,1,1,300
+20001014,small,0,science,baseline,,1140,1,1,350
+20001014,small,0,science,due_best,2,1140,0,0,350
+20001014,small,0,science,due_best,4,1140,0,0,350
+20001014,small,0,science,"due_best, ends",2,1140,1,1,350
+20001014,small,0,science,"due_best, ends",4,1140,1,1,350
+20001014,small,0,science,fixed turns,2,1140,3,2,350
+20001014,small,0,science,fixed turns,4,1140,3,2,350
+20001014,small,0,science,hindsight,2,1140,0,,
+20001014,small,0,science,hindsight,4,1140,0,,
+20001014,small,0,science,per_pass,,1140,26,17,350
+20001014,small,0,science,quiet,,1140,0,0,12800
+20001014,small,0,team,baseline,,69060,1,1,350
+20001014,small,0,team,fixed turns,4,69060,6,3,350
+20001014,small,0,team,fixed turns,8,69060,7,4,350
+20001014,small,0,team,hindsight,4,69060,0,0,350
+20001014,small,0,team,hindsight,8,69060,0,0,350
+20001014,small,0,team,per_pass,,69060,26,17,350
+20001014,small,0,team,quiet,,69060,0,0,12800
+20001014,small,0,team,turns_keep,4,69060,0,0,350
+20001014,small,0,team,turns_keep,8,69060,0,0,350
+20001014,small,0,team,"turns_keep, ends",4,69060,1,1,350
+20001014,small,0,team,"turns_keep, ends",8,69060,1,1,350
+20001014,small,900,science,baseline,,1140,1,1,350
+20001014,small,900,science,due_best,2,1140,0,0,350
+20001014,small,900,science,due_best,4,1140,0,0,350
+20001014,small,900,science,"due_best, ends",2,1140,1,1,350
+20001014,small,900,science,"due_best, ends",4,1140,1,1,350
+20001014,small,900,science,fixed turns,2,1140,1,1,350
+20001014,small,900,science,fixed turns,4,1140,1,1,350
+20001014,small,900,science,hindsight,2,1140,0,,
+20001014,small,900,science,hindsight,4,1140,0,,
+20001014,small,900,science,per_pass,,1140,26,16,350
+20001014,small,900,science,quiet,,1140,0,0,12800
+20001014,small,900,team,baseline,,69060,1,1,350
+20001014,small,900,team,fixed turns,4,69060,6,3,350
+20001014,small,900,team,fixed turns,8,69060,7,4,350
+20001014,small,900,team,hindsight,4,69060,0,0,350
+20001014,small,900,team,hindsight,8,69060,0,0,350
+20001014,small,900,team,per_pass,,69060,26,16,350
+20001014,small,900,team,quiet,,69060,0,0,12800
+20001014,small,900,team,turns_keep,4,69060,0,0,350
+20001014,small,900,team,turns_keep,8,69060,0,0,350
+20001014,small,900,team,"turns_keep, ends",4,69060,1,1,350
+20001014,small,900,team,"turns_keep, ends",8,69060,1,1,350
+20001023,small,0,science,baseline,,1134,1,1,0
+20001023,small,0,science,due_best,2,1134,0,0,0
+20001023,small,0,science,due_best,4,1134,0,0,0
+20001023,small,0,science,"due_best, ends",2,1134,1,1,0
+20001023,small,0,science,"due_best, ends",4,1134,1,1,0
+20001023,small,0,science,fixed turns,2,1134,3,2,0
+20001023,small,0,science,fixed turns,4,1134,3,3,0
+20001023,small,0,science,hindsight,2,1134,0,,
+20001023,small,0,science,hindsight,4,1134,0,,
+20001023,small,0,science,per_pass,,1134,21,16,0
+20001023,small,0,science,quiet,,1134,0,0,7080
+20001023,small,0,team,baseline,,69060,1,1,0
+20001023,small,0,team,fixed turns,4,69060,5,4,0
+20001023,small,0,team,fixed turns,8,69060,6,5,0
+20001023,small,0,team,hindsight,4,69060,0,0,0
+20001023,small,0,team,hindsight,8,69060,5,5,0
+20001023,small,0,team,per_pass,,69060,21,16,0
+20001023,small,0,team,quiet,,69060,0,0,7080
+20001023,small,0,team,turns_keep,4,69060,0,0,0
+20001023,small,0,team,turns_keep,8,69060,0,0,0
+20001023,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20001023,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20001023,small,900,science,baseline,,1134,1,1,0
+20001023,small,900,science,due_best,2,1134,0,0,0
+20001023,small,900,science,due_best,4,1134,0,0,0
+20001023,small,900,science,"due_best, ends",2,1134,1,1,0
+20001023,small,900,science,"due_best, ends",4,1134,1,1,0
+20001023,small,900,science,fixed turns,2,1134,3,2,0
+20001023,small,900,science,fixed turns,4,1134,3,3,0
+20001023,small,900,science,hindsight,2,1134,0,,
+20001023,small,900,science,hindsight,4,1134,0,,
+20001023,small,900,science,per_pass,,1134,21,17,0
+20001023,small,900,science,quiet,,1134,0,0,7080
+20001023,small,900,team,baseline,,69060,1,1,0
+20001023,small,900,team,fixed turns,4,69060,5,4,0
+20001023,small,900,team,fixed turns,8,69060,6,5,0
+20001023,small,900,team,hindsight,4,69060,4,4,0
+20001023,small,900,team,hindsight,8,69060,4,4,0
+20001023,small,900,team,per_pass,,69060,21,17,0
+20001023,small,900,team,quiet,,69060,0,0,7080
+20001023,small,900,team,turns_keep,4,69060,0,0,0
+20001023,small,900,team,turns_keep,8,69060,0,0,0
+20001023,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20001023,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20010126,small,0,science,baseline,,1089,4,1,0
+20010126,small,0,science,due_best,2,1109,4,1,0
+20010126,small,0,science,due_best,4,1109,4,1,0
+20010126,small,0,science,"due_best, ends",2,1109,7,2,0
+20010126,small,0,science,"due_best, ends",4,1109,7,2,0
+20010126,small,0,science,fixed turns,2,1109,10,2,0
+20010126,small,0,science,fixed turns,4,1109,11,3,0
+20010126,small,0,science,hindsight,2,1112,7,,
+20010126,small,0,science,hindsight,4,1112,8,,
+20010126,small,0,science,per_pass,,1112,107,30,0
+20010126,small,0,science,quiet,,1133,0,0,64480
+20010126,small,0,team,baseline,,66750,4,1,0
+20010126,small,0,team,fixed turns,4,67573,18,4,0
+20010126,small,0,team,fixed turns,8,68040,29,8,0
+20010126,small,0,team,hindsight,4,68047,23,4,0
+20010126,small,0,team,hindsight,8,68047,31,8,0
+20010126,small,0,team,per_pass,,68047,107,30,0
+20010126,small,0,team,quiet,,69060,0,0,64480
+20010126,small,0,team,turns_keep,4,68040,8,2,0
+20010126,small,0,team,turns_keep,8,68040,8,2,0
+20010126,small,0,team,"turns_keep, ends",4,68040,11,3,0
+20010126,small,0,team,"turns_keep, ends",8,68040,11,3,0
+20010126,small,900,science,baseline,,1085,4,1,0
+20010126,small,900,science,due_best,2,1097,2,1,0
+20010126,small,900,science,due_best,4,1097,2,1,0
+20010126,small,900,science,"due_best, ends",2,1097,5,2,0
+20010126,small,900,science,"due_best, ends",4,1097,5,2,0
+20010126,small,900,science,fixed turns,2,1097,8,2,0
+20010126,small,900,science,fixed turns,4,1097,9,3,0
+20010126,small,900,science,hindsight,2,1100,3,,
+20010126,small,900,science,hindsight,4,1100,4,,
+20010126,small,900,science,per_pass,,1100,107,30,0
+20010126,small,900,science,quiet,,1133,0,0,64480
+20010126,small,900,team,baseline,,66660,4,1,0
+20010126,small,900,team,fixed turns,4,67123,18,4,0
+20010126,small,900,team,fixed turns,8,67320,29,8,0
+20010126,small,900,team,hindsight,4,67327,21,4,0
+20010126,small,900,team,hindsight,8,67327,29,8,0
+20010126,small,900,team,per_pass,,67327,107,30,0
+20010126,small,900,team,quiet,,69060,0,0,64480
+20010126,small,900,team,turns_keep,4,67320,8,2,0
+20010126,small,900,team,turns_keep,8,67320,8,2,0
+20010126,small,900,team,"turns_keep, ends",4,67320,11,3,0
+20010126,small,900,team,"turns_keep, ends",8,67320,11,3,0
+20010426,small,0,science,baseline,,1137,4,1,1500
+20010426,small,0,science,due_best,2,1137,2,1,1500
+20010426,small,0,science,due_best,4,1137,2,1,1500
+20010426,small,0,science,"due_best, ends",2,1137,4,1,1500
+20010426,small,0,science,"due_best, ends",4,1137,4,1,1500
+20010426,small,0,science,fixed turns,2,1137,4,1,1500
+20010426,small,0,science,fixed turns,4,1137,4,1,1500
+20010426,small,0,science,hindsight,2,1137,4,,
+20010426,small,0,science,hindsight,4,1137,4,,
+20010426,small,0,science,per_pass,,1137,7,2,1500
+20010426,small,0,science,quiet,,1140,0,0,2470
+20010426,small,0,team,baseline,,68790,4,1,1500
+20010426,small,0,team,fixed turns,4,68950,4,1,1500
+20010426,small,0,team,fixed turns,8,68950,4,1,1500
+20010426,small,0,team,hindsight,4,68950,7,2,1500
+20010426,small,0,team,hindsight,8,68950,7,2,1500
+20010426,small,0,team,per_pass,,68950,7,2,1500
+20010426,small,0,team,quiet,,69060,0,0,2470
+20010426,small,0,team,turns_keep,4,68941,1,1,1500
+20010426,small,0,team,turns_keep,8,68941,1,1,1500
+20010426,small,0,team,"turns_keep, ends",4,68950,4,1,1500
+20010426,small,0,team,"turns_keep, ends",8,68950,4,1,1500
+20010426,small,900,science,baseline,,1137,4,1,1500
+20010426,small,900,science,due_best,2,1137,2,1,1500
+20010426,small,900,science,due_best,4,1137,2,1,1500
+20010426,small,900,science,"due_best, ends",2,1137,4,1,1500
+20010426,small,900,science,"due_best, ends",4,1137,4,1,1500
+20010426,small,900,science,fixed turns,2,1137,4,1,1500
+20010426,small,900,science,fixed turns,4,1137,4,1,1500
+20010426,small,900,science,hindsight,2,1137,3,,
+20010426,small,900,science,hindsight,4,1137,6,,
+20010426,small,900,science,per_pass,,1137,9,4,1500
+20010426,small,900,science,quiet,,1140,0,0,2470
+20010426,small,900,team,baseline,,68700,4,1,1500
+20010426,small,900,team,fixed turns,4,68860,4,1,1500
+20010426,small,900,team,fixed turns,8,68860,4,1,1500
+20010426,small,900,team,hindsight,4,68860,9,4,1500
+20010426,small,900,team,hindsight,8,68860,9,4,1500
+20010426,small,900,team,per_pass,,68860,9,4,1500
+20010426,small,900,team,quiet,,69060,0,0,2470
+20010426,small,900,team,turns_keep,4,68851,1,1,1500
+20010426,small,900,team,turns_keep,8,68851,1,1,1500
+20010426,small,900,team,"turns_keep, ends",4,68860,4,1,1500
+20010426,small,900,team,"turns_keep, ends",8,68860,4,1,1500
+20010505,small,0,science,baseline,,1133,4,2,0
+20010505,small,0,science,due_best,2,1133,1,1,0
+20010505,small,0,science,due_best,4,1133,1,1,0
+20010505,small,0,science,"due_best, ends",2,1133,4,2,0
+20010505,small,0,science,"due_best, ends",4,1133,4,2,0
+20010505,small,0,science,fixed turns,2,1133,8,2,0
+20010505,small,0,science,fixed turns,4,1133,10,4,0
+20010505,small,0,science,hindsight,2,1133,2,,
+20010505,small,0,science,hindsight,4,1133,3,,
+20010505,small,0,science,per_pass,,1133,81,31,0
+20010505,small,0,science,quiet,,1133,0,0,42630
+20010505,small,0,team,baseline,,69060,4,2,0
+20010505,small,0,team,fixed turns,4,69060,17,4,0
+20010505,small,0,team,fixed turns,8,69060,23,8,0
+20010505,small,0,team,hindsight,4,69060,6,3,0
+20010505,small,0,team,hindsight,8,69060,14,8,0
+20010505,small,0,team,per_pass,,69060,81,31,0
+20010505,small,0,team,quiet,,69060,0,0,42630
+20010505,small,0,team,turns_keep,4,69060,0,0,0
+20010505,small,0,team,turns_keep,8,69060,0,0,0
+20010505,small,0,team,"turns_keep, ends",4,69060,4,2,0
+20010505,small,0,team,"turns_keep, ends",8,69060,4,2,0
+20010505,small,900,science,baseline,,1133,4,2,0
+20010505,small,900,science,due_best,2,1133,1,1,0
+20010505,small,900,science,due_best,4,1133,1,1,0
+20010505,small,900,science,"due_best, ends",2,1133,4,2,0
+20010505,small,900,science,"due_best, ends",4,1133,4,2,0
+20010505,small,900,science,fixed turns,2,1133,8,2,0
+20010505,small,900,science,fixed turns,4,1133,9,4,0
+20010505,small,900,science,hindsight,2,1133,2,,
+20010505,small,900,science,hindsight,4,1133,3,,
+20010505,small,900,science,per_pass,,1133,83,31,0
+20010505,small,900,science,quiet,,1133,0,0,42630
+20010505,small,900,team,baseline,,69060,4,2,0
+20010505,small,900,team,fixed turns,4,69060,17,4,0
+20010505,small,900,team,fixed turns,8,69060,23,8,0
+20010505,small,900,team,hindsight,4,69060,6,3,0
+20010505,small,900,team,hindsight,8,69060,14,8,0
+20010505,small,900,team,per_pass,,69060,83,31,0
+20010505,small,900,team,quiet,,69060,0,0,42630
+20010505,small,900,team,turns_keep,4,69060,0,0,0
+20010505,small,900,team,turns_keep,8,69060,0,0,0
+20010505,small,900,team,"turns_keep, ends",4,69060,4,2,0
+20010505,small,900,team,"turns_keep, ends",8,69060,4,2,0
+20010613,small,0,science,baseline,,1137,4,2,590
+20010613,small,0,science,due_best,2,1137,0,0,590
+20010613,small,0,science,due_best,4,1137,0,0,590
+20010613,small,0,science,"due_best, ends",2,1137,4,2,590
+20010613,small,0,science,"due_best, ends",4,1137,4,2,590
+20010613,small,0,science,fixed turns,2,1137,8,2,590
+20010613,small,0,science,fixed turns,4,1137,10,4,590
+20010613,small,0,science,hindsight,2,1137,0,,
+20010613,small,0,science,hindsight,4,1137,1,,
+20010613,small,0,science,per_pass,,1137,71,31,590
+20010613,small,0,science,quiet,,1137,0,0,28710
+20010613,small,0,team,baseline,,69060,4,2,590
+20010613,small,0,team,fixed turns,4,69060,16,4,590
+20010613,small,0,team,fixed turns,8,69060,19,8,590
+20010613,small,0,team,hindsight,4,69060,0,0,590
+20010613,small,0,team,hindsight,8,69060,18,8,590
+20010613,small,0,team,per_pass,,69060,71,31,590
+20010613,small,0,team,quiet,,69060,0,0,28710
+20010613,small,0,team,turns_keep,4,69060,0,0,590
+20010613,small,0,team,turns_keep,8,69060,0,0,590
+20010613,small,0,team,"turns_keep, ends",4,69060,4,2,590
+20010613,small,0,team,"turns_keep, ends",8,69060,4,2,590
+20010613,small,900,science,baseline,,1137,3,1,590
+20010613,small,900,science,due_best,2,1137,0,0,590
+20010613,small,900,science,due_best,4,1137,0,0,590
+20010613,small,900,science,"due_best, ends",2,1137,4,2,590
+20010613,small,900,science,"due_best, ends",4,1137,4,2,590
+20010613,small,900,science,fixed turns,2,1137,6,2,590
+20010613,small,900,science,fixed turns,4,1137,8,4,590
+20010613,small,900,science,hindsight,2,1137,0,,
+20010613,small,900,science,hindsight,4,1137,1,,
+20010613,small,900,science,per_pass,,1137,70,30,590
+20010613,small,900,science,quiet,,1137,0,0,28710
+20010613,small,900,team,baseline,,69060,3,1,590
+20010613,small,900,team,fixed turns,4,69060,16,4,590
+20010613,small,900,team,fixed turns,8,69060,19,8,590
+20010613,small,900,team,hindsight,4,69060,0,0,590
+20010613,small,900,team,hindsight,8,69060,18,8,590
+20010613,small,900,team,per_pass,,69060,70,30,590
+20010613,small,900,team,quiet,,69060,0,0,28710
+20010613,small,900,team,turns_keep,4,69060,0,0,590
+20010613,small,900,team,turns_keep,8,69060,0,0,590
+20010613,small,900,team,"turns_keep, ends",4,69060,4,2,590
+20010613,small,900,team,"turns_keep, ends",8,69060,4,2,590
+20010808,small,0,science,baseline,,1133,1,1,0
+20010808,small,0,science,due_best,2,1133,0,0,0
+20010808,small,0,science,due_best,4,1133,0,0,0
+20010808,small,0,science,"due_best, ends",2,1133,1,1,0
+20010808,small,0,science,"due_best, ends",4,1133,1,1,0
+20010808,small,0,science,fixed turns,2,1133,1,1,0
+20010808,small,0,science,fixed turns,4,1133,1,1,0
+20010808,small,0,science,hindsight,2,1133,0,,
+20010808,small,0,science,hindsight,4,1133,0,,
+20010808,small,0,science,per_pass,,1133,11,11,0
+20010808,small,0,science,quiet,,1133,0,0,3280
+20010808,small,0,team,baseline,,69060,1,1,0
+20010808,small,0,team,fixed turns,4,69060,3,3,0
+20010808,small,0,team,fixed turns,8,69060,3,3,0
+20010808,small,0,team,hindsight,4,69060,0,0,0
+20010808,small,0,team,hindsight,8,69060,0,0,0
+20010808,small,0,team,per_pass,,69060,11,11,0
+20010808,small,0,team,quiet,,69060,0,0,3280
+20010808,small,0,team,turns_keep,4,69060,0,0,0
+20010808,small,0,team,turns_keep,8,69060,0,0,0
+20010808,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20010808,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20010808,small,900,science,baseline,,1133,1,1,0
+20010808,small,900,science,due_best,2,1133,0,0,0
+20010808,small,900,science,due_best,4,1133,0,0,0
+20010808,small,900,science,"due_best, ends",2,1133,1,1,0
+20010808,small,900,science,"due_best, ends",4,1133,1,1,0
+20010808,small,900,science,fixed turns,2,1133,1,1,0
+20010808,small,900,science,fixed turns,4,1133,1,1,0
+20010808,small,900,science,hindsight,2,1133,0,,
+20010808,small,900,science,hindsight,4,1133,0,,
+20010808,small,900,science,per_pass,,1133,12,12,0
+20010808,small,900,science,quiet,,1133,0,0,3280
+20010808,small,900,team,baseline,,69060,1,1,0
+20010808,small,900,team,fixed turns,4,69060,3,3,0
+20010808,small,900,team,fixed turns,8,69060,3,3,0
+20010808,small,900,team,hindsight,4,69060,0,0,0
+20010808,small,900,team,hindsight,8,69060,0,0,0
+20010808,small,900,team,per_pass,,69060,12,12,0
+20010808,small,900,team,quiet,,69060,0,0,3280
+20010808,small,900,team,turns_keep,4,69060,0,0,0
+20010808,small,900,team,turns_keep,8,69060,0,0,0
+20010808,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20010808,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20010913,small,0,science,baseline,,1136,1,1,130
+20010913,small,0,science,due_best,2,1136,0,0,130
+20010913,small,0,science,due_best,4,1136,0,0,130
+20010913,small,0,science,"due_best, ends",2,1136,1,1,130
+20010913,small,0,science,"due_best, ends",4,1136,1,1,130
+20010913,small,0,science,fixed turns,2,1136,1,1,130
+20010913,small,0,science,fixed turns,4,1136,1,1,130
+20010913,small,0,science,hindsight,2,1136,0,,
+20010913,small,0,science,hindsight,4,1136,0,,
+20010913,small,0,science,per_pass,,1136,6,6,130
+20010913,small,0,science,quiet,,1136,0,0,130
+20010913,small,0,team,baseline,,69060,1,1,130
+20010913,small,0,team,fixed turns,4,69060,2,2,130
+20010913,small,0,team,fixed turns,8,69060,2,2,130
+20010913,small,0,team,hindsight,4,69060,0,0,130
+20010913,small,0,team,hindsight,8,69060,6,6,130
+20010913,small,0,team,per_pass,,69060,6,6,130
+20010913,small,0,team,quiet,,69060,0,0,130
+20010913,small,0,team,turns_keep,4,69060,0,0,130
+20010913,small,0,team,turns_keep,8,69060,0,0,130
+20010913,small,0,team,"turns_keep, ends",4,69060,1,1,130
+20010913,small,0,team,"turns_keep, ends",8,69060,1,1,130
+20010913,small,900,science,baseline,,1136,1,1,130
+20010913,small,900,science,due_best,2,1136,0,0,130
+20010913,small,900,science,due_best,4,1136,0,0,130
+20010913,small,900,science,"due_best, ends",2,1136,1,1,130
+20010913,small,900,science,"due_best, ends",4,1136,1,1,130
+20010913,small,900,science,fixed turns,2,1136,1,1,130
+20010913,small,900,science,fixed turns,4,1136,1,1,130
+20010913,small,900,science,hindsight,2,1136,0,,
+20010913,small,900,science,hindsight,4,1136,0,,
+20010913,small,900,science,per_pass,,1136,6,6,130
+20010913,small,900,science,quiet,,1136,0,0,130
+20010913,small,900,team,baseline,,69060,1,1,130
+20010913,small,900,team,fixed turns,4,69060,2,2,130
+20010913,small,900,team,fixed turns,8,69060,2,2,130
+20010913,small,900,team,hindsight,4,69060,0,0,130
+20010913,small,900,team,hindsight,8,69060,6,6,130
+20010913,small,900,team,per_pass,,69060,6,6,130
+20010913,small,900,team,quiet,,69060,0,0,130
+20010913,small,900,team,turns_keep,4,69060,0,0,130
+20010913,small,900,team,turns_keep,8,69060,0,0,130
+20010913,small,900,team,"turns_keep, ends",4,69060,1,1,130
+20010913,small,900,team,"turns_keep, ends",8,69060,1,1,130
+20011017,small,0,science,baseline,,1140,5,2,600
+20011017,small,0,science,due_best,2,1140,1,1,600
+20011017,small,0,science,due_best,4,1140,1,1,600
+20011017,small,0,science,"due_best, ends",2,1140,5,2,600
+20011017,small,0,science,"due_best, ends",4,1140,5,2,600
+20011017,small,0,science,fixed turns,2,1140,6,2,600
+20011017,small,0,science,fixed turns,4,1140,6,2,600
+20011017,small,0,science,hindsight,2,1140,1,,
+20011017,small,0,science,hindsight,4,1140,6,,
+20011017,small,0,science,per_pass,,1140,38,7,600
+20011017,small,0,science,quiet,,1140,0,0,9780
+20011017,small,0,team,baseline,,69060,5,2,600
+20011017,small,0,team,fixed turns,4,69060,12,3,600
+20011017,small,0,team,fixed turns,8,69060,12,3,600
+20011017,small,0,team,hindsight,4,69060,15,4,600
+20011017,small,0,team,hindsight,8,69060,38,7,600
+20011017,small,0,team,per_pass,,69060,38,7,600
+20011017,small,0,team,quiet,,69060,0,0,9780
+20011017,small,0,team,turns_keep,4,69060,0,0,600
+20011017,small,0,team,turns_keep,8,69060,0,0,600
+20011017,small,0,team,"turns_keep, ends",4,69060,5,2,600
+20011017,small,0,team,"turns_keep, ends",8,69060,5,2,600
+20011017,small,900,science,baseline,,1140,5,2,600
+20011017,small,900,science,due_best,2,1140,1,1,600
+20011017,small,900,science,due_best,4,1140,1,1,600
+20011017,small,900,science,"due_best, ends",2,1140,5,2,600
+20011017,small,900,science,"due_best, ends",4,1140,5,2,600
+20011017,small,900,science,fixed turns,2,1140,6,2,600
+20011017,small,900,science,fixed turns,4,1140,6,2,600
+20011017,small,900,science,hindsight,2,1140,1,,
+20011017,small,900,science,hindsight,4,1140,6,,
+20011017,small,900,science,per_pass,,1140,40,7,600
+20011017,small,900,science,quiet,,1140,0,0,9780
+20011017,small,900,team,baseline,,69060,5,2,600
+20011017,small,900,team,fixed turns,4,69060,12,3,600
+20011017,small,900,team,fixed turns,8,69060,12,3,600
+20011017,small,900,team,hindsight,4,69060,15,4,600
+20011017,small,900,team,hindsight,8,69060,40,7,600
+20011017,small,900,team,per_pass,,69060,40,7,600
+20011017,small,900,team,quiet,,69060,0,0,9780
+20011017,small,900,team,turns_keep,4,69060,0,0,600
+20011017,small,900,team,turns_keep,8,69060,0,0,600
+20011017,small,900,team,"turns_keep, ends",4,69060,5,2,600
+20011017,small,900,team,"turns_keep, ends",8,69060,5,2,600
+20020108,small,0,science,baseline,,974,4,1,0
+20020108,small,0,science,due_best,2,1030,11,2,0
+20020108,small,0,science,due_best,4,1038,13,3,0
+20020108,small,0,science,"due_best, ends",2,1030,13,2,0
+20020108,small,0,science,"due_best, ends",4,1038,15,3,0
+20020108,small,0,science,fixed turns,2,1018,21,2,0
+20020108,small,0,science,fixed turns,4,1038,26,4,0
+20020108,small,0,science,hindsight,2,1030,11,,
+20020108,small,0,science,hindsight,4,1038,13,,
+20020108,small,0,science,per_pass,,1038,282,30,0
+20020108,small,0,science,quiet,,1134,0,0,184860
+20020108,small,0,team,baseline,,59550,4,1,0
+20020108,small,0,team,fixed turns,4,62246,38,4,0
+20020108,small,0,team,fixed turns,8,64743,72,8,0
+20020108,small,0,team,hindsight,4,62743,30,4,0
+20020108,small,0,team,hindsight,8,64926,52,8,0
+20020108,small,0,team,per_pass,,64934,282,30,0
+20020108,small,0,team,quiet,,69060,0,0,184860
+20020108,small,0,team,turns_keep,4,62706,21,4,0
+20020108,small,0,team,turns_keep,8,64903,35,8,0
+20020108,small,0,team,"turns_keep, ends",4,62710,24,4,0
+20020108,small,0,team,"turns_keep, ends",8,64907,38,8,0
+20020108,small,900,science,baseline,,956,4,1,0
+20020108,small,900,science,due_best,2,992,10,2,0
+20020108,small,900,science,due_best,4,992,10,2,0
+20020108,small,900,science,"due_best, ends",2,992,13,2,0
+20020108,small,900,science,"due_best, ends",4,992,13,2,0
+20020108,small,900,science,fixed turns,2,984,13,2,0
+20020108,small,900,science,fixed turns,4,992,17,4,0
+20020108,small,900,science,hindsight,2,992,17,,
+20020108,small,900,science,hindsight,4,992,13,,
+20020108,small,900,science,per_pass,,992,284,31,0
+20020108,small,900,science,quiet,,1134,0,0,184860
+20020108,small,900,team,baseline,,59190,4,1,0
+20020108,small,900,team,fixed turns,4,60511,38,4,0
+20020108,small,900,team,fixed turns,8,61568,72,8,0
+20020108,small,900,team,hindsight,4,60738,32,4,0
+20020108,small,900,team,hindsight,8,61661,53,8,0
+20020108,small,900,team,per_pass,,61669,284,31,0
+20020108,small,900,team,quiet,,69060,0,0,184860
+20020108,small,900,team,turns_keep,4,60703,21,4,0
+20020108,small,900,team,turns_keep,8,61640,35,8,0
+20020108,small,900,team,"turns_keep, ends",4,60704,24,4,0
+20020108,small,900,team,"turns_keep, ends",8,61641,38,8,0
+20020218,small,0,science,baseline,,1137,1,1,0
+20020218,small,0,science,due_best,2,1137,0,0,0
+20020218,small,0,science,due_best,4,1137,0,0,0
+20020218,small,0,science,"due_best, ends",2,1137,1,1,0
+20020218,small,0,science,"due_best, ends",4,1137,1,1,0
+20020218,small,0,science,fixed turns,2,1137,1,1,0
+20020218,small,0,science,fixed turns,4,1137,1,1,0
+20020218,small,0,science,hindsight,2,1137,1,,
+20020218,small,0,science,hindsight,4,1137,1,,
+20020218,small,0,science,per_pass,,1137,2,2,0
+20020218,small,0,science,quiet,,1137,0,0,0
+20020218,small,0,team,baseline,,69060,1,1,0
+20020218,small,0,team,fixed turns,4,69060,1,1,0
+20020218,small,0,team,fixed turns,8,69060,1,1,0
+20020218,small,0,team,hindsight,4,69060,2,2,0
+20020218,small,0,team,hindsight,8,69060,2,2,0
+20020218,small,0,team,per_pass,,69060,2,2,0
+20020218,small,0,team,quiet,,69060,0,0,0
+20020218,small,0,team,turns_keep,4,69060,0,0,0
+20020218,small,0,team,turns_keep,8,69060,0,0,0
+20020218,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20020218,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20020218,small,900,science,baseline,,1137,1,1,0
+20020218,small,900,science,due_best,2,1137,0,0,0
+20020218,small,900,science,due_best,4,1137,0,0,0
+20020218,small,900,science,"due_best, ends",2,1137,1,1,0
+20020218,small,900,science,"due_best, ends",4,1137,1,1,0
+20020218,small,900,science,fixed turns,2,1137,1,1,0
+20020218,small,900,science,fixed turns,4,1137,1,1,0
+20020218,small,900,science,hindsight,2,1137,1,,
+20020218,small,900,science,hindsight,4,1137,1,,
+20020218,small,900,science,per_pass,,1137,2,2,0
+20020218,small,900,science,quiet,,1137,0,0,0
+20020218,small,900,team,baseline,,69060,1,1,0
+20020218,small,900,team,fixed turns,4,69060,1,1,0
+20020218,small,900,team,fixed turns,8,69060,1,1,0
+20020218,small,900,team,hindsight,4,69060,2,2,0
+20020218,small,900,team,hindsight,8,69060,2,2,0
+20020218,small,900,team,per_pass,,69060,2,2,0
+20020218,small,900,team,quiet,,69060,0,0,0
+20020218,small,900,team,turns_keep,4,69060,0,0,0
+20020218,small,900,team,turns_keep,8,69060,0,0,0
+20020218,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20020218,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20020315,small,0,science,baseline,,1111,8,2,310
+20020315,small,0,science,due_best,2,1123,3,1,310
+20020315,small,0,science,due_best,4,1123,3,1,310
+20020315,small,0,science,"due_best, ends",2,1123,10,2,310
+20020315,small,0,science,"due_best, ends",4,1123,10,2,310
+20020315,small,0,science,fixed turns,2,1123,18,2,310
+20020315,small,0,science,fixed turns,4,1123,20,4,310
+20020315,small,0,science,hindsight,2,1123,8,,
+20020315,small,0,science,hindsight,4,1123,9,,
+20020315,small,0,science,per_pass,,1123,153,30,310
+20020315,small,0,science,quiet,,1144,0,0,70590
+20020315,small,0,team,baseline,,66900,8,2,310
+20020315,small,0,team,fixed turns,4,67920,32,4,310
+20020315,small,0,team,fixed turns,8,68076,41,7,310
+20020315,small,0,team,hindsight,4,68083,22,4,310
+20020315,small,0,team,hindsight,8,68083,29,8,310
+20020315,small,0,team,per_pass,,68083,153,30,310
+20020315,small,0,team,quiet,,69060,0,0,70590
+20020315,small,0,team,turns_keep,4,68076,8,2,310
+20020315,small,0,team,turns_keep,8,68076,8,2,310
+20020315,small,0,team,"turns_keep, ends",4,68076,15,3,310
+20020315,small,0,team,"turns_keep, ends",8,68076,15,3,310
+20020315,small,900,science,baseline,,1108,8,2,310
+20020315,small,900,science,due_best,2,1116,3,1,310
+20020315,small,900,science,due_best,4,1116,3,1,310
+20020315,small,900,science,"due_best, ends",2,1116,10,2,310
+20020315,small,900,science,"due_best, ends",4,1116,10,2,310
+20020315,small,900,science,fixed turns,2,1116,17,2,310
+20020315,small,900,science,fixed turns,4,1116,18,4,310
+20020315,small,900,science,hindsight,2,1116,8,,
+20020315,small,900,science,hindsight,4,1116,9,,
+20020315,small,900,science,per_pass,,1116,156,31,310
+20020315,small,900,science,quiet,,1144,0,0,70590
+20020315,small,900,team,baseline,,66810,8,2,310
+20020315,small,900,team,fixed turns,4,67290,32,4,310
+20020315,small,900,team,fixed turns,8,67356,41,7,310
+20020315,small,900,team,hindsight,4,67363,22,4,310
+20020315,small,900,team,hindsight,8,67363,21,8,310
+20020315,small,900,team,per_pass,,67363,156,31,310
+20020315,small,900,team,quiet,,69060,0,0,70590
+20020315,small,900,team,turns_keep,4,67356,8,2,310
+20020315,small,900,team,turns_keep,8,67356,8,2,310
+20020315,small,900,team,"turns_keep, ends",4,67356,15,3,310
+20020315,small,900,team,"turns_keep, ends",8,67356,15,3,310
+20020705,small,0,science,baseline,,1137,3,1,0
+20020705,small,0,science,due_best,2,1137,1,1,0
+20020705,small,0,science,due_best,4,1137,1,1,0
+20020705,small,0,science,"due_best, ends",2,1137,3,1,0
+20020705,small,0,science,"due_best, ends",4,1137,3,1,0
+20020705,small,0,science,fixed turns,2,1137,7,2,0
+20020705,small,0,science,fixed turns,4,1137,7,2,0
+20020705,small,0,science,hindsight,2,1137,1,,
+20020705,small,0,science,hindsight,4,1137,6,,
+20020705,small,0,science,per_pass,,1137,39,11,0
+20020705,small,0,science,quiet,,1137,0,0,11690
+20020705,small,0,team,baseline,,69060,3,1,0
+20020705,small,0,team,fixed turns,4,69060,12,3,0
+20020705,small,0,team,fixed turns,8,69060,12,3,0
+20020705,small,0,team,hindsight,4,69060,8,4,0
+20020705,small,0,team,hindsight,8,69060,18,5,0
+20020705,small,0,team,per_pass,,69060,39,11,0
+20020705,small,0,team,quiet,,69060,0,0,11690
+20020705,small,0,team,turns_keep,4,69060,0,0,0
+20020705,small,0,team,turns_keep,8,69060,0,0,0
+20020705,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20020705,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20020705,small,900,science,baseline,,1137,3,1,0
+20020705,small,900,science,due_best,2,1137,1,1,0
+20020705,small,900,science,due_best,4,1137,1,1,0
+20020705,small,900,science,"due_best, ends",2,1137,3,1,0
+20020705,small,900,science,"due_best, ends",4,1137,3,1,0
+20020705,small,900,science,fixed turns,2,1137,6,2,0
+20020705,small,900,science,fixed turns,4,1137,6,2,0
+20020705,small,900,science,hindsight,2,1137,1,,
+20020705,small,900,science,hindsight,4,1137,3,,
+20020705,small,900,science,per_pass,,1137,41,11,0
+20020705,small,900,science,quiet,,1137,0,0,11690
+20020705,small,900,team,baseline,,69060,3,1,0
+20020705,small,900,team,fixed turns,4,69060,12,3,0
+20020705,small,900,team,fixed turns,8,69060,12,3,0
+20020705,small,900,team,hindsight,4,69060,0,0,0
+20020705,small,900,team,hindsight,8,69060,20,5,0
+20020705,small,900,team,per_pass,,69060,41,11,0
+20020705,small,900,team,quiet,,69060,0,0,11690
+20020705,small,900,team,turns_keep,4,69060,0,0,0
+20020705,small,900,team,turns_keep,8,69060,0,0,0
+20020705,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20020705,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20020812,small,0,science,baseline,,1133,4,2,20
+20020812,small,0,science,due_best,2,1133,0,0,20
+20020812,small,0,science,due_best,4,1133,0,0,20
+20020812,small,0,science,"due_best, ends",2,1133,4,2,20
+20020812,small,0,science,"due_best, ends",4,1133,4,2,20
+20020812,small,0,science,fixed turns,2,1133,5,2,20
+20020812,small,0,science,fixed turns,4,1133,5,3,20
+20020812,small,0,science,hindsight,2,1133,2,,
+20020812,small,0,science,hindsight,4,1133,4,,
+20020812,small,0,science,per_pass,,1133,20,14,20
+20020812,small,0,science,quiet,,1133,0,0,3440
+20020812,small,0,team,baseline,,69060,4,2,20
+20020812,small,0,team,fixed turns,4,69060,7,4,20
+20020812,small,0,team,fixed turns,8,69060,8,5,20
+20020812,small,0,team,hindsight,4,69060,6,3,20
+20020812,small,0,team,hindsight,8,69060,6,3,20
+20020812,small,0,team,per_pass,,69060,20,14,20
+20020812,small,0,team,quiet,,69060,0,0,3440
+20020812,small,0,team,turns_keep,4,69060,0,0,20
+20020812,small,0,team,turns_keep,8,69060,0,0,20
+20020812,small,0,team,"turns_keep, ends",4,69060,4,2,20
+20020812,small,0,team,"turns_keep, ends",8,69060,4,2,20
+20020812,small,900,science,baseline,,1133,4,2,20
+20020812,small,900,science,due_best,2,1133,0,0,20
+20020812,small,900,science,due_best,4,1133,0,0,20
+20020812,small,900,science,"due_best, ends",2,1133,4,2,20
+20020812,small,900,science,"due_best, ends",4,1133,4,2,20
+20020812,small,900,science,fixed turns,2,1133,5,2,20
+20020812,small,900,science,fixed turns,4,1133,5,3,20
+20020812,small,900,science,hindsight,2,1133,2,,
+20020812,small,900,science,hindsight,4,1133,4,,
+20020812,small,900,science,per_pass,,1133,20,14,20
+20020812,small,900,science,quiet,,1133,0,0,3440
+20020812,small,900,team,baseline,,69060,4,2,20
+20020812,small,900,team,fixed turns,4,69060,7,4,20
+20020812,small,900,team,fixed turns,8,69060,8,5,20
+20020812,small,900,team,hindsight,4,69060,6,3,20
+20020812,small,900,team,hindsight,8,69060,6,3,20
+20020812,small,900,team,per_pass,,69060,20,14,20
+20020812,small,900,team,quiet,,69060,0,0,3440
+20020812,small,900,team,turns_keep,4,69060,0,0,20
+20020812,small,900,team,turns_keep,8,69060,0,0,20
+20020812,small,900,team,"turns_keep, ends",4,69060,4,2,20
+20020812,small,900,team,"turns_keep, ends",8,69060,4,2,20
+20030527,small,0,science,baseline,,1110,7,2,190
+20030527,small,0,science,due_best,2,1122,3,1,190
+20030527,small,0,science,due_best,4,1122,3,1,190
+20030527,small,0,science,"due_best, ends",2,1122,9,2,190
+20030527,small,0,science,"due_best, ends",4,1122,9,2,190
+20030527,small,0,science,fixed turns,2,1118,10,2,190
+20030527,small,0,science,fixed turns,4,1122,12,4,190
+20030527,small,0,science,hindsight,2,1122,6,,
+20030527,small,0,science,hindsight,4,1122,6,,
+20030527,small,0,science,per_pass,,1122,72,25,190
+20030527,small,0,science,quiet,,1140,0,0,37960
+20030527,small,0,team,baseline,,66540,7,2,190
+20030527,small,0,team,fixed turns,4,67559,18,4,190
+20030527,small,0,team,fixed turns,8,68030,23,8,190
+20030527,small,0,team,hindsight,4,68036,16,4,190
+20030527,small,0,team,hindsight,8,68036,23,7,190
+20030527,small,0,team,per_pass,,68036,72,25,190
+20030527,small,0,team,quiet,,69060,0,0,37960
+20030527,small,0,team,turns_keep,4,68022,10,3,190
+20030527,small,0,team,turns_keep,8,68022,10,3,190
+20030527,small,0,team,"turns_keep, ends",4,68029,16,4,190
+20030527,small,0,team,"turns_keep, ends",8,68029,16,4,190
+20030527,small,900,science,baseline,,1107,7,2,190
+20030527,small,900,science,due_best,2,1111,2,1,190
+20030527,small,900,science,due_best,4,1111,2,1,190
+20030527,small,900,science,"due_best, ends",2,1111,8,2,190
+20030527,small,900,science,"due_best, ends",4,1111,8,2,190
+20030527,small,900,science,fixed turns,2,1111,10,2,190
+20030527,small,900,science,fixed turns,4,1111,12,4,190
+20030527,small,900,science,hindsight,2,1111,4,,
+20030527,small,900,science,hindsight,4,1111,9,,
+20030527,small,900,science,per_pass,,1111,75,25,190
+20030527,small,900,science,quiet,,1140,0,0,37960
+20030527,small,900,team,baseline,,66450,7,2,190
+20030527,small,900,team,fixed turns,4,66929,18,4,190
+20030527,small,900,team,fixed turns,8,67171,23,8,190
+20030527,small,900,team,hindsight,4,67177,17,4,190
+20030527,small,900,team,hindsight,8,67178,26,8,190
+20030527,small,900,team,per_pass,,67178,75,25,190
+20030527,small,900,team,quiet,,69060,0,0,37960
+20030527,small,900,team,turns_keep,4,67122,10,3,190
+20030527,small,900,team,turns_keep,8,67122,10,3,190
+20030527,small,900,team,"turns_keep, ends",4,67170,16,4,190
+20030527,small,900,team,"turns_keep, ends",8,67170,16,4,190
+20030616,small,0,science,baseline,,1136,2,1,250
+20030616,small,0,science,due_best,2,1136,0,0,0
+20030616,small,0,science,due_best,4,1136,0,0,0
+20030616,small,0,science,"due_best, ends",2,1136,2,1,250
+20030616,small,0,science,"due_best, ends",4,1136,2,1,250
+20030616,small,0,science,fixed turns,2,1136,4,2,250
+20030616,small,0,science,fixed turns,4,1136,4,3,250
+20030616,small,0,science,hindsight,2,1136,1,,
+20030616,small,0,science,hindsight,4,1136,1,,
+20030616,small,0,science,per_pass,,1136,15,13,250
+20030616,small,0,science,quiet,,1136,0,0,6670
+20030616,small,0,team,baseline,,69060,2,1,250
+20030616,small,0,team,fixed turns,4,69060,5,4,250
+20030616,small,0,team,fixed turns,8,69060,5,4,250
+20030616,small,0,team,hindsight,4,69060,2,2,250
+20030616,small,0,team,hindsight,8,69060,2,2,250
+20030616,small,0,team,per_pass,,69060,15,13,250
+20030616,small,0,team,quiet,,69060,0,0,6670
+20030616,small,0,team,turns_keep,4,69060,0,0,0
+20030616,small,0,team,turns_keep,8,69060,0,0,0
+20030616,small,0,team,"turns_keep, ends",4,69060,2,1,250
+20030616,small,0,team,"turns_keep, ends",8,69060,2,1,250
+20030616,small,900,science,baseline,,1136,1,1,0
+20030616,small,900,science,due_best,2,1136,0,0,0
+20030616,small,900,science,due_best,4,1136,0,0,0
+20030616,small,900,science,"due_best, ends",2,1136,2,1,0
+20030616,small,900,science,"due_best, ends",4,1136,2,1,0
+20030616,small,900,science,fixed turns,2,1136,3,2,0
+20030616,small,900,science,fixed turns,4,1136,3,3,0
+20030616,small,900,science,hindsight,2,1136,0,,
+20030616,small,900,science,hindsight,4,1136,0,,
+20030616,small,900,science,per_pass,,1136,15,13,0
+20030616,small,900,science,quiet,,1136,0,0,6670
+20030616,small,900,team,baseline,,69060,1,1,0
+20030616,small,900,team,fixed turns,4,69060,5,4,0
+20030616,small,900,team,fixed turns,8,69060,5,4,0
+20030616,small,900,team,hindsight,4,69060,2,2,0
+20030616,small,900,team,hindsight,8,69060,2,2,0
+20030616,small,900,team,per_pass,,69060,15,13,0
+20030616,small,900,team,quiet,,69060,0,0,6670
+20030616,small,900,team,turns_keep,4,69060,0,0,0
+20030616,small,900,team,turns_keep,8,69060,0,0,0
+20030616,small,900,team,"turns_keep, ends",4,69060,2,1,0
+20030616,small,900,team,"turns_keep, ends",8,69060,2,1,0
+20031119,small,0,science,baseline,,1140,3,3,0
+20031119,small,0,science,due_best,2,1140,0,0,0
+20031119,small,0,science,due_best,4,1140,0,0,0
+20031119,small,0,science,"due_best, ends",2,1140,3,3,0
+20031119,small,0,science,"due_best, ends",4,1140,3,3,0
+20031119,small,0,science,fixed turns,2,1140,5,2,0
+20031119,small,0,science,fixed turns,4,1140,5,3,0
+20031119,small,0,science,hindsight,2,1140,0,,
+20031119,small,0,science,hindsight,4,1140,0,,
+20031119,small,0,science,per_pass,,1140,42,30,0
+20031119,small,0,science,quiet,,1140,0,0,5400
+20031119,small,0,team,baseline,,69060,3,3,0
+20031119,small,0,team,fixed turns,4,69060,8,3,0
+20031119,small,0,team,fixed turns,8,69060,12,7,0
+20031119,small,0,team,hindsight,4,69060,0,0,0
+20031119,small,0,team,hindsight,8,69060,12,6,0
+20031119,small,0,team,per_pass,,69060,42,30,0
+20031119,small,0,team,quiet,,69060,0,0,5400
+20031119,small,0,team,turns_keep,4,69060,0,0,0
+20031119,small,0,team,turns_keep,8,69060,0,0,0
+20031119,small,0,team,"turns_keep, ends",4,69060,3,3,0
+20031119,small,0,team,"turns_keep, ends",8,69060,3,3,0
+20031119,small,900,science,baseline,,1140,3,3,0
+20031119,small,900,science,due_best,2,1140,0,0,0
+20031119,small,900,science,due_best,4,1140,0,0,0
+20031119,small,900,science,"due_best, ends",2,1140,3,3,0
+20031119,small,900,science,"due_best, ends",4,1140,3,3,0
+20031119,small,900,science,fixed turns,2,1140,3,2,0
+20031119,small,900,science,fixed turns,4,1140,3,3,0
+20031119,small,900,science,hindsight,2,1140,0,,
+20031119,small,900,science,hindsight,4,1140,0,,
+20031119,small,900,science,per_pass,,1140,44,30,0
+20031119,small,900,science,quiet,,1140,0,0,5400
+20031119,small,900,team,baseline,,69060,3,3,0
+20031119,small,900,team,fixed turns,4,69060,8,3,0
+20031119,small,900,team,fixed turns,8,69060,12,7,0
+20031119,small,900,team,hindsight,4,69060,0,0,0
+20031119,small,900,team,hindsight,8,69060,5,5,0
+20031119,small,900,team,per_pass,,69060,44,30,0
+20031119,small,900,team,quiet,,69060,0,0,5400
+20031119,small,900,team,turns_keep,4,69060,0,0,0
+20031119,small,900,team,turns_keep,8,69060,0,0,0
+20031119,small,900,team,"turns_keep, ends",4,69060,3,3,0
+20031119,small,900,team,"turns_keep, ends",8,69060,3,3,0
+20040409,small,0,science,baseline,,1126,4,1,0
+20040409,small,0,science,due_best,2,1130,3,1,0
+20040409,small,0,science,due_best,4,1130,3,1,0
+20040409,small,0,science,"due_best, ends",2,1130,5,1,0
+20040409,small,0,science,"due_best, ends",4,1130,5,1,0
+20040409,small,0,science,fixed turns,2,1130,11,2,0
+20040409,small,0,science,fixed turns,4,1130,11,2,0
+20040409,small,0,science,hindsight,2,1130,2,,
+20040409,small,0,science,hindsight,4,1130,7,,
+20040409,small,0,science,per_pass,,1130,63,16,0
+20040409,small,0,science,quiet,,1136,0,0,27220
+20040409,small,0,team,baseline,,68820,4,1,0
+20040409,small,0,team,fixed turns,4,68945,18,4,0
+20040409,small,0,team,fixed turns,8,68945,19,4,0
+20040409,small,0,team,hindsight,4,68946,10,4,0
+20040409,small,0,team,hindsight,8,68946,10,4,0
+20040409,small,0,team,per_pass,,68946,63,16,0
+20040409,small,0,team,quiet,,69060,0,0,27220
+20040409,small,0,team,turns_keep,4,68939,2,1,0
+20040409,small,0,team,turns_keep,8,68939,2,1,0
+20040409,small,0,team,"turns_keep, ends",4,68946,5,1,0
+20040409,small,0,team,"turns_keep, ends",8,68946,5,1,0
+20040409,small,900,science,baseline,,1122,4,1,0
+20040409,small,900,science,due_best,2,1126,3,1,0
+20040409,small,900,science,due_best,4,1126,3,1,0
+20040409,small,900,science,"due_best, ends",2,1126,5,1,0
+20040409,small,900,science,"due_best, ends",4,1126,5,1,0
+20040409,small,900,science,fixed turns,2,1126,9,2,0
+20040409,small,900,science,fixed turns,4,1126,9,2,0
+20040409,small,900,science,hindsight,2,1126,2,,
+20040409,small,900,science,hindsight,4,1126,7,,
+20040409,small,900,science,per_pass,,1126,64,16,0
+20040409,small,900,science,quiet,,1136,0,0,27220
+20040409,small,900,team,baseline,,68730,4,1,0
+20040409,small,900,team,fixed turns,4,68855,18,4,0
+20040409,small,900,team,fixed turns,8,68855,19,4,0
+20040409,small,900,team,hindsight,4,68856,10,4,0
+20040409,small,900,team,hindsight,8,68856,10,4,0
+20040409,small,900,team,per_pass,,68856,64,16,0
+20040409,small,900,team,quiet,,69060,0,0,27220
+20040409,small,900,team,turns_keep,4,68759,2,1,0
+20040409,small,900,team,turns_keep,8,68759,2,1,0
+20040409,small,900,team,"turns_keep, ends",4,68856,5,1,0
+20040409,small,900,team,"turns_keep, ends",8,68856,5,1,0
+20040917,small,0,science,baseline,,1104,4,1,0
+20040917,small,0,science,due_best,2,1116,4,1,0
+20040917,small,0,science,due_best,4,1116,4,1,0
+20040917,small,0,science,"due_best, ends",2,1116,6,1,0
+20040917,small,0,science,"due_best, ends",4,1116,6,1,0
+20040917,small,0,science,fixed turns,2,1116,9,2,0
+20040917,small,0,science,fixed turns,4,1116,9,3,0
+20040917,small,0,science,hindsight,2,1116,4,,
+20040917,small,0,science,hindsight,4,1116,4,,
+20040917,small,0,science,per_pass,,1116,65,20,0
+20040917,small,0,science,quiet,,1140,0,0,33940
+20040917,small,0,team,baseline,,66840,4,1,0
+20040917,small,0,team,fixed turns,4,68070,18,4,0
+20040917,small,0,team,fixed turns,8,68070,19,5,0
+20040917,small,0,team,hindsight,4,68077,15,4,0
+20040917,small,0,team,hindsight,8,68077,26,5,0
+20040917,small,0,team,per_pass,,68077,65,20,0
+20040917,small,0,team,quiet,,69060,0,0,33940
+20040917,small,0,team,turns_keep,4,68063,10,2,0
+20040917,small,0,team,turns_keep,8,68063,10,2,0
+20040917,small,0,team,"turns_keep, ends",4,68070,13,3,0
+20040917,small,0,team,"turns_keep, ends",8,68070,13,3,0
+20040917,small,900,science,baseline,,1100,4,1,0
+20040917,small,900,science,due_best,2,1108,3,1,0
+20040917,small,900,science,due_best,4,1108,3,1,0
+20040917,small,900,science,"due_best, ends",2,1108,6,2,0
+20040917,small,900,science,"due_best, ends",4,1108,6,2,0
+20040917,small,900,science,fixed turns,2,1108,8,2,0
+20040917,small,900,science,fixed turns,4,1108,8,3,0
+20040917,small,900,science,hindsight,2,1108,6,,
+20040917,small,900,science,hindsight,4,1108,4,,
+20040917,small,900,science,per_pass,,1108,67,21,0
+20040917,small,900,science,quiet,,1140,0,0,33940
+20040917,small,900,team,baseline,,66750,4,1,0
+20040917,small,900,team,fixed turns,4,67340,18,4,0
+20040917,small,900,team,fixed turns,8,67340,19,5,0
+20040917,small,900,team,hindsight,4,67348,15,4,0
+20040917,small,900,team,hindsight,8,67348,27,5,0
+20040917,small,900,team,per_pass,,67348,67,21,0
+20040917,small,900,team,quiet,,69060,0,0,33940
+20040917,small,900,team,turns_keep,4,67253,10,2,0
+20040917,small,900,team,turns_keep,8,67253,10,2,0
+20040917,small,900,team,"turns_keep, ends",4,67340,13,3,0
+20040917,small,900,team,"turns_keep, ends",8,67340,13,3,0
+20041030,small,0,science,baseline,,1106,4,1,680
+20041030,small,0,science,due_best,2,1121,3,1,680
+20041030,small,0,science,due_best,4,1121,3,1,680
+20041030,small,0,science,"due_best, ends",2,1121,6,2,680
+20041030,small,0,science,"due_best, ends",4,1121,6,2,680
+20041030,small,0,science,fixed turns,2,1121,7,2,680
+20041030,small,0,science,fixed turns,4,1121,7,2,680
+20041030,small,0,science,hindsight,2,1121,2,,
+20041030,small,0,science,hindsight,4,1121,3,,
+20041030,small,0,science,per_pass,,1121,48,18,680
+20041030,small,0,science,quiet,,1133,0,0,25350
+20041030,small,0,team,baseline,,67260,4,1,680
+20041030,small,0,team,fixed turns,4,68395,14,4,680
+20041030,small,0,team,fixed turns,8,68395,16,6,680
+20041030,small,0,team,hindsight,4,68397,7,3,680
+20041030,small,0,team,hindsight,8,68397,10,6,680
+20041030,small,0,team,per_pass,,68397,48,18,680
+20041030,small,0,team,quiet,,69060,0,0,25350
+20041030,small,0,team,turns_keep,4,68389,7,2,680
+20041030,small,0,team,turns_keep,8,68389,7,2,680
+20041030,small,0,team,"turns_keep, ends",4,68393,10,3,680
+20041030,small,0,team,"turns_keep, ends",8,68393,10,3,680
+20041030,small,900,science,baseline,,1103,4,1,680
+20041030,small,900,science,due_best,2,1117,3,1,680
+20041030,small,900,science,due_best,4,1117,3,1,680
+20041030,small,900,science,"due_best, ends",2,1117,6,2,680
+20041030,small,900,science,"due_best, ends",4,1117,6,2,680
+20041030,small,900,science,fixed turns,2,1117,6,2,680
+20041030,small,900,science,fixed turns,4,1117,6,2,680
+20041030,small,900,science,hindsight,2,1117,3,,
+20041030,small,900,science,hindsight,4,1117,4,,
+20041030,small,900,science,per_pass,,1117,51,18,680
+20041030,small,900,science,quiet,,1133,0,0,25350
+20041030,small,900,team,baseline,,67170,4,1,680
+20041030,small,900,team,fixed turns,4,67774,14,4,680
+20041030,small,900,team,fixed turns,8,67774,16,6,680
+20041030,small,900,team,hindsight,4,67776,7,3,680
+20041030,small,900,team,hindsight,8,67776,11,7,680
+20041030,small,900,team,per_pass,,67776,51,18,680
+20041030,small,900,team,quiet,,69060,0,0,25350
+20041030,small,900,team,turns_keep,4,67759,7,2,680
+20041030,small,900,team,turns_keep,8,67759,7,2,680
+20041030,small,900,team,"turns_keep, ends",4,67772,10,3,680
+20041030,small,900,team,"turns_keep, ends",8,67772,10,3,680
+20050614,small,0,science,baseline,,1069,4,1,0
+20050614,small,0,science,due_best,2,1101,7,2,0
+20050614,small,0,science,due_best,4,1101,7,2,0
+20050614,small,0,science,"due_best, ends",2,1101,9,3,0
+20050614,small,0,science,"due_best, ends",4,1101,9,3,0
+20050614,small,0,science,fixed turns,2,1068,10,2,0
+20050614,small,0,science,fixed turns,4,1101,11,4,0
+20050614,small,0,science,hindsight,2,1101,7,,
+20050614,small,0,science,hindsight,4,1101,7,,
+20050614,small,0,science,per_pass,,1101,89,26,0
+20050614,small,0,science,quiet,,1140,0,0,52400
+20050614,small,0,team,baseline,,65490,4,1,0
+20050614,small,0,team,fixed turns,4,67359,18,4,0
+20050614,small,0,team,fixed turns,8,67435,25,7,0
+20050614,small,0,team,hindsight,4,67440,22,4,0
+20050614,small,0,team,hindsight,8,67445,27,8,0
+20050614,small,0,team,per_pass,,67445,89,26,0
+20050614,small,0,team,quiet,,69060,0,0,52400
+20050614,small,0,team,turns_keep,4,67428,14,4,0
+20050614,small,0,team,turns_keep,8,67428,14,4,0
+20050614,small,0,team,"turns_keep, ends",4,67435,17,5,0
+20050614,small,0,team,"turns_keep, ends",8,67435,17,5,0
+20050614,small,900,science,baseline,,1069,4,1,0
+20050614,small,900,science,due_best,2,1085,6,2,0
+20050614,small,900,science,due_best,4,1085,6,2,0
+20050614,small,900,science,"due_best, ends",2,1085,8,2,0
+20050614,small,900,science,"due_best, ends",4,1085,8,2,0
+20050614,small,900,science,fixed turns,2,1049,9,2,0
+20050614,small,900,science,fixed turns,4,1085,10,4,0
+20050614,small,900,science,hindsight,2,1085,6,,
+20050614,small,900,science,hindsight,4,1085,6,,
+20050614,small,900,science,per_pass,,1085,91,27,0
+20050614,small,900,science,quiet,,1140,0,0,52400
+20050614,small,900,team,baseline,,65400,4,1,0
+20050614,small,900,team,fixed turns,4,66189,18,4,0
+20050614,small,900,team,fixed turns,8,66259,25,7,0
+20050614,small,900,team,hindsight,4,66264,22,4,0
+20050614,small,900,team,hindsight,8,66269,27,8,0
+20050614,small,900,team,per_pass,,66270,91,27,0
+20050614,small,900,team,quiet,,69060,0,0,52400
+20050614,small,900,team,turns_keep,4,66168,14,4,0
+20050614,small,900,team,turns_keep,8,66168,14,4,0
+20050614,small,900,team,"turns_keep, ends",4,66259,17,5,0
+20050614,small,900,team,"turns_keep, ends",8,66259,17,5,0
+20050725,small,0,science,baseline,,1017,6,1,0
+20050725,small,0,science,due_best,2,1072,10,2,0
+20050725,small,0,science,due_best,4,1072,10,2,0
+20050725,small,0,science,"due_best, ends",2,1072,15,2,0
+20050725,small,0,science,"due_best, ends",4,1072,15,2,0
+20050725,small,0,science,fixed turns,2,1052,29,2,0
+20050725,small,0,science,fixed turns,4,1068,39,4,0
+20050725,small,0,science,hindsight,2,1072,10,,
+20050725,small,0,science,hindsight,4,1072,10,,
+20050725,small,0,science,per_pass,,1072,413,31,0
+20050725,small,0,science,quiet,,1144,0,0,269290
+20050725,small,0,team,baseline,,61920,6,1,0
+20050725,small,0,team,fixed turns,4,63532,58,4,0
+20050725,small,0,team,fixed turns,8,65893,105,8,0
+20050725,small,0,team,hindsight,4,65264,24,4,0
+20050725,small,0,team,hindsight,8,66069,40,8,0
+20050725,small,0,team,per_pass,,66071,413,31,0
+20050725,small,0,team,quiet,,69060,0,0,269290
+20050725,small,0,team,turns_keep,4,65252,20,4,0
+20050725,small,0,team,turns_keep,8,66048,25,6,0
+20050725,small,0,team,"turns_keep, ends",4,65252,25,4,0
+20050725,small,0,team,"turns_keep, ends",8,66048,30,6,0
+20050725,small,900,science,baseline,,1017,6,1,0
+20050725,small,900,science,due_best,2,1048,7,1,0
+20050725,small,900,science,due_best,4,1048,7,1,0
+20050725,small,900,science,"due_best, ends",2,1048,12,2,0
+20050725,small,900,science,"due_best, ends",4,1048,12,2,0
+20050725,small,900,science,fixed turns,2,1040,26,2,0
+20050725,small,900,science,fixed turns,4,1040,29,3,0
+20050725,small,900,science,hindsight,2,1048,7,,
+20050725,small,900,science,hindsight,4,1048,9,,
+20050725,small,900,science,per_pass,,1048,418,31,0
+20050725,small,900,science,quiet,,1144,0,0,269290
+20050725,small,900,team,baseline,,61830,6,1,0
+20050725,small,900,team,fixed turns,4,62597,58,4,0
+20050725,small,900,team,fixed turns,8,63698,105,8,0
+20050725,small,900,team,hindsight,4,63464,24,4,0
+20050725,small,900,team,hindsight,8,63819,40,8,0
+20050725,small,900,team,per_pass,,63821,418,31,0
+20050725,small,900,team,quiet,,69060,0,0,269290
+20050725,small,900,team,turns_keep,4,63452,20,4,0
+20050725,small,900,team,turns_keep,8,63798,25,6,0
+20050725,small,900,team,"turns_keep, ends",4,63452,25,4,0
+20050725,small,900,team,"turns_keep, ends",8,63798,30,6,0
+20051222,small,0,science,baseline,,1130,1,1,300
+20051222,small,0,science,due_best,2,1130,0,0,300
+20051222,small,0,science,due_best,4,1130,0,0,300
+20051222,small,0,science,"due_best, ends",2,1130,1,1,300
+20051222,small,0,science,"due_best, ends",4,1130,1,1,300
+20051222,small,0,science,fixed turns,2,1130,1,1,300
+20051222,small,0,science,fixed turns,4,1130,1,1,300
+20051222,small,0,science,hindsight,2,1130,1,,
+20051222,small,0,science,hindsight,4,1130,1,,
+20051222,small,0,science,per_pass,,1130,2,2,300
+20051222,small,0,science,quiet,,1130,0,0,300
+20051222,small,0,team,baseline,,69060,1,1,300
+20051222,small,0,team,fixed turns,4,69060,1,1,300
+20051222,small,0,team,fixed turns,8,69060,1,1,300
+20051222,small,0,team,hindsight,4,69060,2,2,300
+20051222,small,0,team,hindsight,8,69060,2,2,300
+20051222,small,0,team,per_pass,,69060,2,2,300
+20051222,small,0,team,quiet,,69060,0,0,300
+20051222,small,0,team,turns_keep,4,69060,0,0,300
+20051222,small,0,team,turns_keep,8,69060,0,0,300
+20051222,small,0,team,"turns_keep, ends",4,69060,1,1,300
+20051222,small,0,team,"turns_keep, ends",8,69060,1,1,300
+20051222,small,900,science,baseline,,1130,1,1,300
+20051222,small,900,science,due_best,2,1130,0,0,300
+20051222,small,900,science,due_best,4,1130,0,0,300
+20051222,small,900,science,"due_best, ends",2,1130,1,1,300
+20051222,small,900,science,"due_best, ends",4,1130,1,1,300
+20051222,small,900,science,fixed turns,2,1130,1,1,300
+20051222,small,900,science,fixed turns,4,1130,1,1,300
+20051222,small,900,science,hindsight,2,1130,1,,
+20051222,small,900,science,hindsight,4,1130,1,,
+20051222,small,900,science,per_pass,,1130,2,2,300
+20051222,small,900,science,quiet,,1130,0,0,300
+20051222,small,900,team,baseline,,69060,1,1,300
+20051222,small,900,team,fixed turns,4,69060,1,1,300
+20051222,small,900,team,fixed turns,8,69060,1,1,300
+20051222,small,900,team,hindsight,4,69060,2,2,300
+20051222,small,900,team,hindsight,8,69060,2,2,300
+20051222,small,900,team,per_pass,,69060,2,2,300
+20051222,small,900,team,quiet,,69060,0,0,300
+20051222,small,900,team,turns_keep,4,69060,0,0,300
+20051222,small,900,team,turns_keep,8,69060,0,0,300
+20051222,small,900,team,"turns_keep, ends",4,69060,1,1,300
+20051222,small,900,team,"turns_keep, ends",8,69060,1,1,300
+20100812,small,0,science,baseline,,1136,1,1,0
+20100812,small,0,science,due_best,2,1136,0,0,0
+20100812,small,0,science,due_best,4,1136,0,0,0
+20100812,small,0,science,"due_best, ends",2,1136,1,1,0
+20100812,small,0,science,"due_best, ends",4,1136,1,1,0
+20100812,small,0,science,fixed turns,2,1136,1,1,0
+20100812,small,0,science,fixed turns,4,1136,1,1,0
+20100812,small,0,science,hindsight,2,1136,1,,
+20100812,small,0,science,hindsight,4,1136,1,,
+20100812,small,0,science,per_pass,,1136,4,4,0
+20100812,small,0,science,quiet,,1136,0,0,630
+20100812,small,0,team,baseline,,69060,1,1,0
+20100812,small,0,team,fixed turns,4,69060,2,2,0
+20100812,small,0,team,fixed turns,8,69060,2,2,0
+20100812,small,0,team,hindsight,4,69060,4,4,0
+20100812,small,0,team,hindsight,8,69060,4,4,0
+20100812,small,0,team,per_pass,,69060,4,4,0
+20100812,small,0,team,quiet,,69060,0,0,630
+20100812,small,0,team,turns_keep,4,69060,0,0,0
+20100812,small,0,team,turns_keep,8,69060,0,0,0
+20100812,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20100812,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20100812,small,900,science,baseline,,1136,1,1,0
+20100812,small,900,science,due_best,2,1136,0,0,0
+20100812,small,900,science,due_best,4,1136,0,0,0
+20100812,small,900,science,"due_best, ends",2,1136,1,1,0
+20100812,small,900,science,"due_best, ends",4,1136,1,1,0
+20100812,small,900,science,fixed turns,2,1136,1,1,0
+20100812,small,900,science,fixed turns,4,1136,1,1,0
+20100812,small,900,science,hindsight,2,1136,1,,
+20100812,small,900,science,hindsight,4,1136,1,,
+20100812,small,900,science,per_pass,,1136,4,4,0
+20100812,small,900,science,quiet,,1136,0,0,630
+20100812,small,900,team,baseline,,69060,1,1,0
+20100812,small,900,team,fixed turns,4,69060,2,2,0
+20100812,small,900,team,fixed turns,8,69060,2,2,0
+20100812,small,900,team,hindsight,4,69060,4,4,0
+20100812,small,900,team,hindsight,8,69060,4,4,0
+20100812,small,900,team,per_pass,,69060,4,4,0
+20100812,small,900,team,quiet,,69060,0,0,630
+20100812,small,900,team,turns_keep,4,69060,0,0,0
+20100812,small,900,team,turns_keep,8,69060,0,0,0
+20100812,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20100812,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20110306,small,0,science,baseline,,1036,9,2,0
+20110306,small,0,science,due_best,2,1079,8,2,0
+20110306,small,0,science,due_best,4,1083,8,2,0
+20110306,small,0,science,"due_best, ends",2,1079,16,2,0
+20110306,small,0,science,"due_best, ends",4,1083,16,2,0
+20110306,small,0,science,fixed turns,2,1075,20,2,0
+20110306,small,0,science,fixed turns,4,1083,24,4,0
+20110306,small,0,science,hindsight,2,1083,11,,
+20110306,small,0,science,hindsight,4,1083,19,,
+20110306,small,0,science,per_pass,,1083,199,30,0
+20110306,small,0,science,quiet,,1140,0,0,109230
+20110306,small,0,team,baseline,,62520,9,2,0
+20110306,small,0,team,fixed turns,4,64129,35,4,0
+20110306,small,0,team,fixed turns,8,66224,57,8,0
+20110306,small,0,team,hindsight,4,65124,24,4,0
+20110306,small,0,team,hindsight,8,66239,40,8,0
+20110306,small,0,team,per_pass,,66242,199,30,0
+20110306,small,0,team,quiet,,69060,0,0,109230
+20110306,small,0,team,turns_keep,4,64916,16,4,0
+20110306,small,0,team,turns_keep,8,66223,24,6,0
+20110306,small,0,team,"turns_keep, ends",4,64916,24,4,0
+20110306,small,0,team,"turns_keep, ends",8,66224,32,6,0
+20110306,small,900,science,baseline,,1033,9,2,0
+20110306,small,900,science,due_best,2,1060,7,2,0
+20110306,small,900,science,due_best,4,1060,7,2,0
+20110306,small,900,science,"due_best, ends",2,1060,15,2,0
+20110306,small,900,science,"due_best, ends",4,1060,15,2,0
+20110306,small,900,science,fixed turns,2,1056,18,2,0
+20110306,small,900,science,fixed turns,4,1060,21,4,0
+20110306,small,900,science,hindsight,2,1060,7,,
+20110306,small,900,science,hindsight,4,1060,13,,
+20110306,small,900,science,per_pass,,1060,206,30,0
+20110306,small,900,science,quiet,,1140,0,0,109230
+20110306,small,900,team,baseline,,62430,9,2,0
+20110306,small,900,team,fixed turns,4,63139,35,4,0
+20110306,small,900,team,fixed turns,8,64073,57,8,0
+20110306,small,900,team,hindsight,4,63535,16,4,0
+20110306,small,900,team,hindsight,8,64087,42,8,0
+20110306,small,900,team,per_pass,,64091,206,30,0
+20110306,small,900,team,quiet,,69060,0,0,109230
+20110306,small,900,team,turns_keep,4,63476,16,4,0
+20110306,small,900,team,turns_keep,8,64063,24,6,0
+20110306,small,900,team,"turns_keep, ends",4,63476,24,4,0
+20110306,small,900,team,"turns_keep, ends",8,64073,32,6,0
+20110319,small,0,science,baseline,,1138,1,1,0
+20110319,small,0,science,due_best,2,1138,0,0,0
+20110319,small,0,science,due_best,4,1138,0,0,0
+20110319,small,0,science,"due_best, ends",2,1138,1,1,0
+20110319,small,0,science,"due_best, ends",4,1138,1,1,0
+20110319,small,0,science,fixed turns,2,1138,3,2,0
+20110319,small,0,science,fixed turns,4,1138,3,2,0
+20110319,small,0,science,hindsight,2,1138,0,,
+20110319,small,0,science,hindsight,4,1138,0,,
+20110319,small,0,science,per_pass,,1138,14,7,0
+20110319,small,0,science,quiet,,1138,0,0,4330
+20110319,small,0,team,baseline,,69060,1,1,0
+20110319,small,0,team,fixed turns,4,69060,4,2,0
+20110319,small,0,team,fixed turns,8,69060,4,2,0
+20110319,small,0,team,hindsight,4,69060,0,0,0
+20110319,small,0,team,hindsight,8,69060,14,7,0
+20110319,small,0,team,per_pass,,69060,14,7,0
+20110319,small,0,team,quiet,,69060,0,0,4330
+20110319,small,0,team,turns_keep,4,69060,0,0,0
+20110319,small,0,team,turns_keep,8,69060,0,0,0
+20110319,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20110319,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20110319,small,900,science,baseline,,1138,1,1,0
+20110319,small,900,science,due_best,2,1138,0,0,0
+20110319,small,900,science,due_best,4,1138,0,0,0
+20110319,small,900,science,"due_best, ends",2,1138,1,1,0
+20110319,small,900,science,"due_best, ends",4,1138,1,1,0
+20110319,small,900,science,fixed turns,2,1138,3,2,0
+20110319,small,900,science,fixed turns,4,1138,3,2,0
+20110319,small,900,science,hindsight,2,1138,0,,
+20110319,small,900,science,hindsight,4,1138,0,,
+20110319,small,900,science,per_pass,,1138,14,7,0
+20110319,small,900,science,quiet,,1138,0,0,4330
+20110319,small,900,team,baseline,,69060,1,1,0
+20110319,small,900,team,fixed turns,4,69060,4,2,0
+20110319,small,900,team,fixed turns,8,69060,4,2,0
+20110319,small,900,team,hindsight,4,69060,0,0,0
+20110319,small,900,team,hindsight,8,69060,14,7,0
+20110319,small,900,team,per_pass,,69060,14,7,0
+20110319,small,900,team,quiet,,69060,0,0,4330
+20110319,small,900,team,turns_keep,4,69060,0,0,0
+20110319,small,900,team,turns_keep,8,69060,0,0,0
+20110319,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20110319,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20110605,small,0,science,baseline,,1019,4,1,0
+20110605,small,0,science,due_best,2,1073,10,2,0
+20110605,small,0,science,due_best,4,1073,10,2,0
+20110605,small,0,science,"due_best, ends",2,1073,13,2,0
+20110605,small,0,science,"due_best, ends",4,1073,13,2,0
+20110605,small,0,science,fixed turns,2,1058,15,2,0
+20110605,small,0,science,fixed turns,4,1073,17,3,0
+20110605,small,0,science,hindsight,2,1073,9,,
+20110605,small,0,science,hindsight,4,1073,9,,
+20110605,small,0,science,per_pass,,1073,145,31,0
+20110605,small,0,science,quiet,,1136,0,0,84890
+20110605,small,0,team,baseline,,62400,4,1,0
+20110605,small,0,team,fixed turns,4,65283,28,4,0
+20110605,small,0,team,fixed turns,8,66321,40,8,0
+20110605,small,0,team,hindsight,4,66007,23,4,0
+20110605,small,0,team,hindsight,8,66336,34,8,0
+20110605,small,0,team,per_pass,,66336,145,31,0
+20110605,small,0,team,quiet,,69060,0,0,84890
+20110605,small,0,team,turns_keep,4,65975,23,4,0
+20110605,small,0,team,turns_keep,8,66310,25,5,0
+20110605,small,0,team,"turns_keep, ends",4,65979,26,4,0
+20110605,small,0,team,"turns_keep, ends",8,66314,28,5,0
+20110605,small,900,science,baseline,,1015,4,1,0
+20110605,small,900,science,due_best,2,1049,8,2,0
+20110605,small,900,science,due_best,4,1049,8,2,0
+20110605,small,900,science,"due_best, ends",2,1049,11,2,0
+20110605,small,900,science,"due_best, ends",4,1049,11,2,0
+20110605,small,900,science,fixed turns,2,1042,13,2,0
+20110605,small,900,science,fixed turns,4,1049,14,3,0
+20110605,small,900,science,hindsight,2,1049,8,,
+20110605,small,900,science,hindsight,4,1049,10,,
+20110605,small,900,science,per_pass,,1049,145,30,0
+20110605,small,900,science,quiet,,1136,0,0,84890
+20110605,small,900,team,baseline,,62310,4,1,0
+20110605,small,900,team,fixed turns,4,63663,28,4,0
+20110605,small,900,team,fixed turns,8,64161,40,8,0
+20110605,small,900,team,hindsight,4,64027,24,4,0
+20110605,small,900,team,hindsight,8,64176,35,8,0
+20110605,small,900,team,per_pass,,64176,145,30,0
+20110605,small,900,team,quiet,,69060,0,0,84890
+20110605,small,900,team,turns_keep,4,63905,23,4,0
+20110605,small,900,team,turns_keep,8,64060,25,5,0
+20110605,small,900,team,"turns_keep, ends",4,63999,26,4,0
+20110605,small,900,team,"turns_keep, ends",8,64154,28,5,0
+20110802,small,0,science,baseline,,879,7,1,540
+20110802,small,0,science,due_best,2,976,18,2,240
+20110802,small,0,science,due_best,4,992,22,3,240
+20110802,small,0,science,"due_best, ends",2,976,23,2,540
+20110802,small,0,science,"due_best, ends",4,992,27,3,540
+20110802,small,0,science,fixed turns,2,972,26,2,540
+20110802,small,0,science,fixed turns,4,988,29,3,540
+20110802,small,0,science,hindsight,2,980,18,,
+20110802,small,0,science,hindsight,4,992,24,,
+20110802,small,0,science,per_pass,,992,265,31,540
+20110802,small,0,science,quiet,,1133,0,0,175590
+20110802,small,0,team,baseline,,54030,7,1,540
+20110802,small,0,team,fixed turns,4,58425,44,4,540
+20110802,small,0,team,fixed turns,8,62518,69,8,540
+20110802,small,0,team,hindsight,4,59651,41,4,240
+20110802,small,0,team,hindsight,8,62847,69,8,240
+20110802,small,0,team,per_pass,,62857,265,31,540
+20110802,small,0,team,quiet,,69060,0,0,175590
+20110802,small,0,team,turns_keep,4,59450,34,4,240
+20110802,small,0,team,turns_keep,8,62813,54,8,240
+20110802,small,0,team,"turns_keep, ends",4,59457,40,4,540
+20110802,small,0,team,"turns_keep, ends",8,62820,60,8,540
+20110802,small,900,science,baseline,,879,7,1,540
+20110802,small,900,science,due_best,2,936,15,2,240
+20110802,small,900,science,due_best,4,940,16,3,240
+20110802,small,900,science,"due_best, ends",2,936,20,2,540
+20110802,small,900,science,"due_best, ends",4,940,21,3,540
+20110802,small,900,science,fixed turns,2,928,19,2,540
+20110802,small,900,science,fixed turns,4,936,22,3,540
+20110802,small,900,science,hindsight,2,940,20,,
+20110802,small,900,science,hindsight,4,940,17,,
+20110802,small,900,science,per_pass,,940,267,30,540
+20110802,small,900,science,quiet,,1133,0,0,175590
+20110802,small,900,team,baseline,,53940,7,1,540
+20110802,small,900,team,fixed turns,4,55988,44,4,540
+20110802,small,900,team,fixed turns,8,57921,69,8,540
+20110802,small,900,team,hindsight,4,56733,37,4,240
+20110802,small,900,team,hindsight,8,58072,73,8,240
+20110802,small,900,team,per_pass,,58080,267,30,540
+20110802,small,900,team,quiet,,69060,0,0,175590
+20110802,small,900,team,turns_keep,4,56390,34,4,240
+20110802,small,900,team,turns_keep,8,57953,54,8,240
+20110802,small,900,team,"turns_keep, ends",4,56480,40,4,540
+20110802,small,900,team,"turns_keep, ends",8,58043,60,8,540
+20110921,small,0,science,baseline,,1106,4,1,0
+20110921,small,0,science,due_best,2,1118,3,1,0
+20110921,small,0,science,due_best,4,1118,3,1,0
+20110921,small,0,science,"due_best, ends",2,1118,6,2,0
+20110921,small,0,science,"due_best, ends",4,1118,6,2,0
+20110921,small,0,science,fixed turns,2,1118,15,2,0
+20110921,small,0,science,fixed turns,4,1118,19,4,0
+20110921,small,0,science,hindsight,2,1118,3,,
+20110921,small,0,science,hindsight,4,1118,4,,
+20110921,small,0,science,per_pass,,1118,201,30,0
+20110921,small,0,science,quiet,,1136,0,0,109460
+20110921,small,0,team,baseline,,67140,4,1,0
+20110921,small,0,team,fixed turns,4,67712,32,4,0
+20110921,small,0,team,fixed turns,8,68291,53,8,0
+20110921,small,0,team,hindsight,4,68296,11,4,0
+20110921,small,0,team,hindsight,8,68296,22,8,0
+20110921,small,0,team,per_pass,,68296,201,30,0
+20110921,small,0,team,quiet,,69060,0,0,109460
+20110921,small,0,team,turns_keep,4,68288,8,2,0
+20110921,small,0,team,turns_keep,8,68288,8,2,0
+20110921,small,0,team,"turns_keep, ends",4,68289,11,3,0
+20110921,small,0,team,"turns_keep, ends",8,68289,11,3,0
+20110921,small,900,science,baseline,,1106,4,1,0
+20110921,small,900,science,due_best,2,1110,2,1,0
+20110921,small,900,science,due_best,4,1110,2,1,0
+20110921,small,900,science,"due_best, ends",2,1110,5,2,0
+20110921,small,900,science,"due_best, ends",4,1110,5,2,0
+20110921,small,900,science,fixed turns,2,1110,11,2,0
+20110921,small,900,science,fixed turns,4,1110,13,4,0
+20110921,small,900,science,hindsight,2,1110,2,,
+20110921,small,900,science,hindsight,4,1110,2,,
+20110921,small,900,science,per_pass,,1110,203,31,0
+20110921,small,900,science,quiet,,1136,0,0,109460
+20110921,small,900,team,baseline,,67050,4,1,0
+20110921,small,900,team,fixed turns,4,67352,32,4,0
+20110921,small,900,team,fixed turns,8,67661,53,8,0
+20110921,small,900,team,hindsight,4,67666,11,4,0
+20110921,small,900,team,hindsight,8,67666,21,7,0
+20110921,small,900,team,per_pass,,67666,203,31,0
+20110921,small,900,team,quiet,,69060,0,0,109460
+20110921,small,900,team,turns_keep,4,67568,8,2,0
+20110921,small,900,team,turns_keep,8,67568,8,2,0
+20110921,small,900,team,"turns_keep, ends",4,67659,11,3,0
+20110921,small,900,team,"turns_keep, ends",8,67659,11,3,0
+20111021,small,0,science,baseline,,1130,1,1,0
+20111021,small,0,science,due_best,2,1130,0,0,0
+20111021,small,0,science,due_best,4,1130,0,0,0
+20111021,small,0,science,"due_best, ends",2,1130,1,1,0
+20111021,small,0,science,"due_best, ends",4,1130,1,1,0
+20111021,small,0,science,fixed turns,2,1130,1,1,0
+20111021,small,0,science,fixed turns,4,1130,1,1,0
+20111021,small,0,science,hindsight,2,1130,0,,
+20111021,small,0,science,hindsight,4,1130,1,,
+20111021,small,0,science,per_pass,,1130,4,4,0
+20111021,small,0,science,quiet,,1130,0,0,1100
+20111021,small,0,team,baseline,,69060,1,1,0
+20111021,small,0,team,fixed turns,4,69060,2,2,0
+20111021,small,0,team,fixed turns,8,69060,2,2,0
+20111021,small,0,team,hindsight,4,69060,4,4,0
+20111021,small,0,team,hindsight,8,69060,4,4,0
+20111021,small,0,team,per_pass,,69060,4,4,0
+20111021,small,0,team,quiet,,69060,0,0,1100
+20111021,small,0,team,turns_keep,4,69060,0,0,0
+20111021,small,0,team,turns_keep,8,69060,0,0,0
+20111021,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20111021,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20111021,small,900,science,baseline,,1130,1,1,0
+20111021,small,900,science,due_best,2,1130,0,0,0
+20111021,small,900,science,due_best,4,1130,0,0,0
+20111021,small,900,science,"due_best, ends",2,1130,1,1,0
+20111021,small,900,science,"due_best, ends",4,1130,1,1,0
+20111021,small,900,science,fixed turns,2,1130,1,1,0
+20111021,small,900,science,fixed turns,4,1130,1,1,0
+20111021,small,900,science,hindsight,2,1130,0,,
+20111021,small,900,science,hindsight,4,1130,1,,
+20111021,small,900,science,per_pass,,1130,4,4,0
+20111021,small,900,science,quiet,,1130,0,0,1100
+20111021,small,900,team,baseline,,69060,1,1,0
+20111021,small,900,team,fixed turns,4,69060,2,2,0
+20111021,small,900,team,fixed turns,8,69060,2,2,0
+20111021,small,900,team,hindsight,4,69060,4,4,0
+20111021,small,900,team,hindsight,8,69060,4,4,0
+20111021,small,900,team,per_pass,,69060,4,4,0
+20111021,small,900,team,quiet,,69060,0,0,1100
+20111021,small,900,team,turns_keep,4,69060,0,0,0
+20111021,small,900,team,turns_keep,8,69060,0,0,0
+20111021,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20111021,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20111124,small,0,science,baseline,,993,4,1,140
+20111124,small,0,science,due_best,2,1063,11,2,140
+20111124,small,0,science,due_best,4,1063,11,2,140
+20111124,small,0,science,"due_best, ends",2,1063,14,3,140
+20111124,small,0,science,"due_best, ends",4,1063,14,3,140
+20111124,small,0,science,fixed turns,2,1063,15,2,140
+20111124,small,0,science,fixed turns,4,1063,16,4,140
+20111124,small,0,science,hindsight,2,1063,10,,
+20111124,small,0,science,hindsight,4,1063,15,,
+20111124,small,0,science,per_pass,,1063,171,30,140
+20111124,small,0,science,quiet,,1144,0,0,112670
+20111124,small,0,team,baseline,,60390,4,1,140
+20111124,small,0,team,fixed turns,4,63746,30,4,140
+20111124,small,0,team,fixed turns,8,65497,46,8,140
+20111124,small,0,team,hindsight,4,64864,28,4,140
+20111124,small,0,team,hindsight,8,65522,52,8,140
+20111124,small,0,team,per_pass,,65522,171,30,140
+20111124,small,0,team,quiet,,69060,0,0,112670
+20111124,small,0,team,turns_keep,4,64734,26,4,140
+20111124,small,0,team,turns_keep,8,65497,30,5,140
+20111124,small,0,team,"turns_keep, ends",4,64734,29,5,140
+20111124,small,0,team,"turns_keep, ends",8,65497,33,6,140
+20111124,small,900,science,baseline,,990,4,1,140
+20111124,small,900,science,due_best,2,1036,9,2,140
+20111124,small,900,science,due_best,4,1036,9,2,140
+20111124,small,900,science,"due_best, ends",2,1036,12,3,140
+20111124,small,900,science,"due_best, ends",4,1036,12,3,140
+20111124,small,900,science,fixed turns,2,1032,13,2,140
+20111124,small,900,science,fixed turns,4,1032,14,4,140
+20111124,small,900,science,hindsight,2,1036,9,,
+20111124,small,900,science,hindsight,4,1036,15,,
+20111124,small,900,science,per_pass,,1036,175,30,140
+20111124,small,900,science,quiet,,1144,0,0,112670
+20111124,small,900,team,baseline,,60300,4,1,140
+20111124,small,900,team,fixed turns,4,61880,30,4,140
+20111124,small,900,team,fixed turns,8,62680,46,8,140
+20111124,small,900,team,hindsight,4,62331,28,4,140
+20111124,small,900,team,hindsight,8,62771,45,8,140
+20111124,small,900,team,per_pass,,62771,175,30,140
+20111124,small,900,team,quiet,,69060,0,0,112670
+20111124,small,900,team,turns_keep,4,62394,26,4,140
+20111124,small,900,team,turns_keep,8,62746,30,5,140
+20111124,small,900,team,"turns_keep, ends",4,62394,29,5,140
+20111124,small,900,team,"turns_keep, ends",8,62746,33,6,140
+20120416,small,0,science,baseline,,1134,4,1,0
+20120416,small,0,science,due_best,2,1134,1,1,0
+20120416,small,0,science,due_best,4,1134,1,1,0
+20120416,small,0,science,"due_best, ends",2,1134,4,1,0
+20120416,small,0,science,"due_best, ends",4,1134,4,1,0
+20120416,small,0,science,fixed turns,2,1134,4,1,0
+20120416,small,0,science,fixed turns,4,1134,4,1,0
+20120416,small,0,science,hindsight,2,1134,4,,
+20120416,small,0,science,hindsight,4,1134,4,,
+20120416,small,0,science,per_pass,,1134,4,1,0
+20120416,small,0,science,quiet,,1134,0,0,0
+20120416,small,0,team,baseline,,68820,4,1,0
+20120416,small,0,team,fixed turns,4,68944,4,1,0
+20120416,small,0,team,fixed turns,8,68944,4,1,0
+20120416,small,0,team,hindsight,4,68944,4,1,0
+20120416,small,0,team,hindsight,8,68944,4,1,0
+20120416,small,0,team,per_pass,,68944,4,1,0
+20120416,small,0,team,quiet,,69060,0,0,0
+20120416,small,0,team,turns_keep,4,68944,1,1,0
+20120416,small,0,team,turns_keep,8,68944,1,1,0
+20120416,small,0,team,"turns_keep, ends",4,68944,4,1,0
+20120416,small,0,team,"turns_keep, ends",8,68944,4,1,0
+20120416,small,900,science,baseline,,1131,4,1,0
+20120416,small,900,science,due_best,2,1131,1,1,0
+20120416,small,900,science,due_best,4,1131,1,1,0
+20120416,small,900,science,"due_best, ends",2,1131,4,1,0
+20120416,small,900,science,"due_best, ends",4,1131,4,1,0
+20120416,small,900,science,fixed turns,2,1131,4,1,0
+20120416,small,900,science,fixed turns,4,1131,4,1,0
+20120416,small,900,science,hindsight,2,1131,4,,
+20120416,small,900,science,hindsight,4,1131,4,,
+20120416,small,900,science,per_pass,,1131,8,2,0
+20120416,small,900,science,quiet,,1134,0,0,0
+20120416,small,900,team,baseline,,68730,4,1,0
+20120416,small,900,team,fixed turns,4,68808,4,1,0
+20120416,small,900,team,fixed turns,8,68808,4,1,0
+20120416,small,900,team,hindsight,4,68809,8,2,0
+20120416,small,900,team,hindsight,8,68809,8,2,0
+20120416,small,900,team,per_pass,,68809,8,2,0
+20120416,small,900,team,quiet,,69060,0,0,0
+20120416,small,900,team,turns_keep,4,68808,1,1,0
+20120416,small,900,team,turns_keep,8,68808,1,1,0
+20120416,small,900,team,"turns_keep, ends",4,68808,4,1,0
+20120416,small,900,team,"turns_keep, ends",8,68808,4,1,0
+20120525,small,0,science,baseline,,1141,1,1,0
+20120525,small,0,science,due_best,2,1141,0,0,0
+20120525,small,0,science,due_best,4,1141,0,0,0
+20120525,small,0,science,"due_best, ends",2,1141,1,1,0
+20120525,small,0,science,"due_best, ends",4,1141,1,1,0
+20120525,small,0,science,fixed turns,2,1141,2,2,0
+20120525,small,0,science,fixed turns,4,1141,2,2,0
+20120525,small,0,science,hindsight,2,1141,0,,
+20120525,small,0,science,hindsight,4,1141,0,,
+20120525,small,0,science,per_pass,,1141,12,12,0
+20120525,small,0,science,quiet,,1141,0,0,4410
+20120525,small,0,team,baseline,,69060,1,1,0
+20120525,small,0,team,fixed turns,4,69060,3,3,0
+20120525,small,0,team,fixed turns,8,69060,3,3,0
+20120525,small,0,team,hindsight,4,69060,0,0,0
+20120525,small,0,team,hindsight,8,69060,0,0,0
+20120525,small,0,team,per_pass,,69060,12,12,0
+20120525,small,0,team,quiet,,69060,0,0,4410
+20120525,small,0,team,turns_keep,4,69060,0,0,0
+20120525,small,0,team,turns_keep,8,69060,0,0,0
+20120525,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20120525,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20120525,small,900,science,baseline,,1141,1,1,0
+20120525,small,900,science,due_best,2,1141,0,0,0
+20120525,small,900,science,due_best,4,1141,0,0,0
+20120525,small,900,science,"due_best, ends",2,1141,1,1,0
+20120525,small,900,science,"due_best, ends",4,1141,1,1,0
+20120525,small,900,science,fixed turns,2,1141,2,2,0
+20120525,small,900,science,fixed turns,4,1141,2,2,0
+20120525,small,900,science,hindsight,2,1141,0,,
+20120525,small,900,science,hindsight,4,1141,0,,
+20120525,small,900,science,per_pass,,1141,12,12,0
+20120525,small,900,science,quiet,,1141,0,0,4410
+20120525,small,900,team,baseline,,69060,1,1,0
+20120525,small,900,team,fixed turns,4,69060,3,3,0
+20120525,small,900,team,fixed turns,8,69060,3,3,0
+20120525,small,900,team,hindsight,4,69060,0,0,0
+20120525,small,900,team,hindsight,8,69060,0,0,0
+20120525,small,900,team,per_pass,,69060,12,12,0
+20120525,small,900,team,quiet,,69060,0,0,4410
+20120525,small,900,team,turns_keep,4,69060,0,0,0
+20120525,small,900,team,turns_keep,8,69060,0,0,0
+20120525,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20120525,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20120614,small,0,science,baseline,,1130,1,1,0
+20120614,small,0,science,due_best,2,1130,0,0,0
+20120614,small,0,science,due_best,4,1130,0,0,0
+20120614,small,0,science,"due_best, ends",2,1130,1,1,0
+20120614,small,0,science,"due_best, ends",4,1130,1,1,0
+20120614,small,0,science,fixed turns,2,1130,1,1,0
+20120614,small,0,science,fixed turns,4,1130,1,1,0
+20120614,small,0,science,hindsight,2,1130,0,,
+20120614,small,0,science,hindsight,4,1130,0,,
+20120614,small,0,science,per_pass,,1130,6,6,0
+20120614,small,0,science,quiet,,1130,0,0,2550
+20120614,small,0,team,baseline,,69060,1,1,0
+20120614,small,0,team,fixed turns,4,69060,2,2,0
+20120614,small,0,team,fixed turns,8,69060,2,2,0
+20120614,small,0,team,hindsight,4,69060,0,0,0
+20120614,small,0,team,hindsight,8,69060,6,6,0
+20120614,small,0,team,per_pass,,69060,6,6,0
+20120614,small,0,team,quiet,,69060,0,0,2550
+20120614,small,0,team,turns_keep,4,69060,0,0,0
+20120614,small,0,team,turns_keep,8,69060,0,0,0
+20120614,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20120614,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20120614,small,900,science,baseline,,1130,1,1,0
+20120614,small,900,science,due_best,2,1130,0,0,0
+20120614,small,900,science,due_best,4,1130,0,0,0
+20120614,small,900,science,"due_best, ends",2,1130,1,1,0
+20120614,small,900,science,"due_best, ends",4,1130,1,1,0
+20120614,small,900,science,fixed turns,2,1130,1,1,0
+20120614,small,900,science,fixed turns,4,1130,1,1,0
+20120614,small,900,science,hindsight,2,1130,0,,
+20120614,small,900,science,hindsight,4,1130,0,,
+20120614,small,900,science,per_pass,,1130,7,7,0
+20120614,small,900,science,quiet,,1130,0,0,2550
+20120614,small,900,team,baseline,,69060,1,1,0
+20120614,small,900,team,fixed turns,4,69060,2,2,0
+20120614,small,900,team,fixed turns,8,69060,2,2,0
+20120614,small,900,team,hindsight,4,69060,0,0,0
+20120614,small,900,team,hindsight,8,69060,7,7,0
+20120614,small,900,team,per_pass,,69060,7,7,0
+20120614,small,900,team,quiet,,69060,0,0,2550
+20120614,small,900,team,turns_keep,4,69060,0,0,0
+20120614,small,900,team,turns_keep,8,69060,0,0,0
+20120614,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20120614,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20120705,small,0,science,baseline,,1110,6,1,430
+20120705,small,0,science,due_best,2,1125,2,1,430
+20120705,small,0,science,due_best,4,1125,2,1,430
+20120705,small,0,science,"due_best, ends",2,1125,8,1,430
+20120705,small,0,science,"due_best, ends",4,1125,8,1,430
+20120705,small,0,science,fixed turns,2,1125,15,2,430
+20120705,small,0,science,fixed turns,4,1125,16,3,430
+20120705,small,0,science,hindsight,2,1125,6,,
+20120705,small,0,science,hindsight,4,1125,11,,
+20120705,small,0,science,per_pass,,1125,109,25,430
+20120705,small,0,science,quiet,,1137,0,0,56600
+20120705,small,0,team,baseline,,67620,6,1,430
+20120705,small,0,team,fixed turns,4,68445,28,4,430
+20120705,small,0,team,fixed turns,8,68445,32,7,430
+20120705,small,0,team,hindsight,4,68449,9,3,430
+20120705,small,0,team,hindsight,8,68449,39,6,430
+20120705,small,0,team,per_pass,,68449,109,25,430
+20120705,small,0,team,quiet,,69060,0,0,56600
+20120705,small,0,team,turns_keep,4,68446,5,2,430
+20120705,small,0,team,turns_keep,8,68446,5,2,430
+20120705,small,0,team,"turns_keep, ends",4,68446,11,2,430
+20120705,small,0,team,"turns_keep, ends",8,68446,11,2,430
+20120705,small,900,science,baseline,,1110,6,1,430
+20120705,small,900,science,due_best,2,1117,1,1,430
+20120705,small,900,science,due_best,4,1117,1,1,430
+20120705,small,900,science,"due_best, ends",2,1117,7,1,430
+20120705,small,900,science,"due_best, ends",4,1117,7,1,430
+20120705,small,900,science,fixed turns,2,1117,13,2,430
+20120705,small,900,science,fixed turns,4,1117,14,3,430
+20120705,small,900,science,hindsight,2,1117,7,,
+20120705,small,900,science,hindsight,4,1117,7,,
+20120705,small,900,science,per_pass,,1117,113,25,430
+20120705,small,900,science,quiet,,1137,0,0,56600
+20120705,small,900,team,baseline,,67620,6,1,430
+20120705,small,900,team,fixed turns,4,67995,28,4,430
+20120705,small,900,team,fixed turns,8,67995,32,7,430
+20120705,small,900,team,hindsight,4,67999,9,3,430
+20120705,small,900,team,hindsight,8,67999,41,7,430
+20120705,small,900,team,per_pass,,67999,113,25,430
+20120705,small,900,team,quiet,,69060,0,0,56600
+20120705,small,900,team,turns_keep,4,67996,5,2,430
+20120705,small,900,team,turns_keep,8,67996,5,2,430
+20120705,small,900,team,"turns_keep, ends",4,67996,11,2,430
+20120705,small,900,team,"turns_keep, ends",8,67996,11,2,430
+20120721,small,0,science,baseline,,1134,3,1,0
+20120721,small,0,science,due_best,2,1134,0,0,0
+20120721,small,0,science,due_best,4,1134,0,0,0
+20120721,small,0,science,"due_best, ends",2,1134,3,1,0
+20120721,small,0,science,"due_best, ends",4,1134,3,1,0
+20120721,small,0,science,fixed turns,2,1134,7,2,0
+20120721,small,0,science,fixed turns,4,1134,8,3,0
+20120721,small,0,science,hindsight,2,1134,0,,
+20120721,small,0,science,hindsight,4,1134,3,,
+20120721,small,0,science,per_pass,,1134,74,31,0
+20120721,small,0,science,quiet,,1134,0,0,12070
+20120721,small,0,team,baseline,,69060,3,1,0
+20120721,small,0,team,fixed turns,4,69060,15,4,0
+20120721,small,0,team,fixed turns,8,69060,20,7,0
+20120721,small,0,team,hindsight,4,69060,4,4,0
+20120721,small,0,team,hindsight,8,69060,4,4,0
+20120721,small,0,team,per_pass,,69060,74,31,0
+20120721,small,0,team,quiet,,69060,0,0,12070
+20120721,small,0,team,turns_keep,4,69060,0,0,0
+20120721,small,0,team,turns_keep,8,69060,0,0,0
+20120721,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20120721,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20120721,small,900,science,baseline,,1134,3,1,0
+20120721,small,900,science,due_best,2,1134,0,0,0
+20120721,small,900,science,due_best,4,1134,0,0,0
+20120721,small,900,science,"due_best, ends",2,1134,3,1,0
+20120721,small,900,science,"due_best, ends",4,1134,3,1,0
+20120721,small,900,science,fixed turns,2,1134,6,2,0
+20120721,small,900,science,fixed turns,4,1134,7,3,0
+20120721,small,900,science,hindsight,2,1134,0,,
+20120721,small,900,science,hindsight,4,1134,2,,
+20120721,small,900,science,per_pass,,1134,75,30,0
+20120721,small,900,science,quiet,,1134,0,0,12070
+20120721,small,900,team,baseline,,69060,3,1,0
+20120721,small,900,team,fixed turns,4,69060,15,4,0
+20120721,small,900,team,fixed turns,8,69060,20,7,0
+20120721,small,900,team,hindsight,4,69060,4,4,0
+20120721,small,900,team,hindsight,8,69060,4,4,0
+20120721,small,900,team,per_pass,,69060,75,30,0
+20120721,small,900,team,quiet,,69060,0,0,12070
+20120721,small,900,team,turns_keep,4,69060,0,0,0
+20120721,small,900,team,turns_keep,8,69060,0,0,0
+20120721,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20120721,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20120830,small,0,science,baseline,,1044,16,3,460
+20120830,small,0,science,due_best,2,1055,14,2,460
+20120830,small,0,science,due_best,4,1077,13,3,460
+20120830,small,0,science,"due_best, ends",2,1060,18,3,460
+20120830,small,0,science,"due_best, ends",4,1080,22,4,460
+20120830,small,0,science,fixed turns,2,1035,22,2,460
+20120830,small,0,science,fixed turns,4,1051,27,4,460
+20120830,small,0,science,hindsight,2,1077,16,,
+20120830,small,0,science,hindsight,4,1080,15,,
+20120830,small,0,science,per_pass,,1080,206,30,460
+20120830,small,0,science,quiet,,1137,0,0,102870
+20120830,small,0,team,baseline,,63510,16,3,460
+20120830,small,0,team,fixed turns,4,63070,43,4,460
+20120830,small,0,team,fixed turns,8,66691,61,8,460
+20120830,small,0,team,hindsight,4,66544,26,4,460
+20120830,small,0,team,hindsight,8,66708,48,8,460
+20120830,small,0,team,per_pass,,66708,206,30,460
+20120830,small,0,team,quiet,,69060,0,0,102870
+20120830,small,0,team,turns_keep,4,64869,28,4,460
+20120830,small,0,team,turns_keep,8,66660,25,5,460
+20120830,small,0,team,"turns_keep, ends",4,65882,30,5,460
+20120830,small,0,team,"turns_keep, ends",8,66693,35,6,460
+20120830,small,900,science,baseline,,1031,13,4,460
+20120830,small,900,science,due_best,2,1052,11,2,460
+20120830,small,900,science,due_best,4,1052,11,2,460
+20120830,small,900,science,"due_best, ends",2,1043,19,3,460
+20120830,small,900,science,"due_best, ends",4,1055,22,4,460
+20120830,small,900,science,fixed turns,2,991,20,2,200
+20120830,small,900,science,fixed turns,4,1025,23,4,460
+20120830,small,900,science,hindsight,2,1052,13,,
+20120830,small,900,science,hindsight,4,1055,12,,
+20120830,small,900,science,per_pass,,1055,205,31,460
+20120830,small,900,science,quiet,,1137,0,0,102870
+20120830,small,900,team,baseline,,63000,13,4,460
+20120830,small,900,team,fixed turns,4,61840,43,4,460
+20120830,small,900,team,fixed turns,8,64471,61,8,460
+20120830,small,900,team,hindsight,4,64346,25,4,460
+20120830,small,900,team,hindsight,8,64488,49,8,460
+20120830,small,900,team,per_pass,,64488,205,31,460
+20120830,small,900,team,quiet,,69060,0,0,102870
+20120830,small,900,team,turns_keep,4,62655,25,4,460
+20120830,small,900,team,turns_keep,8,64446,25,5,460
+20120830,small,900,team,"turns_keep, ends",4,64112,30,5,460
+20120830,small,900,team,"turns_keep, ends",8,64473,35,6,460
+20120926,small,0,science,baseline,,1140,3,1,0
+20120926,small,0,science,due_best,2,1140,0,0,0
+20120926,small,0,science,due_best,4,1140,0,0,0
+20120926,small,0,science,"due_best, ends",2,1140,3,1,0
+20120926,small,0,science,"due_best, ends",4,1140,3,1,0
+20120926,small,0,science,fixed turns,2,1140,5,2,0
+20120926,small,0,science,fixed turns,4,1140,5,3,0
+20120926,small,0,science,hindsight,2,1140,1,,
+20120926,small,0,science,hindsight,4,1140,1,,
+20120926,small,0,science,per_pass,,1140,25,15,0
+20120926,small,0,science,quiet,,1140,0,0,9260
+20120926,small,0,team,baseline,,69060,3,1,0
+20120926,small,0,team,fixed turns,4,69060,8,4,0
+20120926,small,0,team,fixed turns,8,69060,9,5,0
+20120926,small,0,team,hindsight,4,69060,0,0,0
+20120926,small,0,team,hindsight,8,69060,10,5,0
+20120926,small,0,team,per_pass,,69060,25,15,0
+20120926,small,0,team,quiet,,69060,0,0,9260
+20120926,small,0,team,turns_keep,4,69060,0,0,0
+20120926,small,0,team,turns_keep,8,69060,0,0,0
+20120926,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20120926,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20120926,small,900,science,baseline,,1140,3,1,0
+20120926,small,900,science,due_best,2,1140,0,0,0
+20120926,small,900,science,due_best,4,1140,0,0,0
+20120926,small,900,science,"due_best, ends",2,1140,3,1,0
+20120926,small,900,science,"due_best, ends",4,1140,3,1,0
+20120926,small,900,science,fixed turns,2,1140,5,2,0
+20120926,small,900,science,fixed turns,4,1140,5,3,0
+20120926,small,900,science,hindsight,2,1140,1,,
+20120926,small,900,science,hindsight,4,1140,1,,
+20120926,small,900,science,per_pass,,1140,25,15,0
+20120926,small,900,science,quiet,,1140,0,0,9260
+20120926,small,900,team,baseline,,69060,3,1,0
+20120926,small,900,team,fixed turns,4,69060,8,4,0
+20120926,small,900,team,fixed turns,8,69060,9,5,0
+20120926,small,900,team,hindsight,4,69060,0,0,0
+20120926,small,900,team,hindsight,8,69060,10,5,0
+20120926,small,900,team,per_pass,,69060,25,15,0
+20120926,small,900,team,quiet,,69060,0,0,9260
+20120926,small,900,team,turns_keep,4,69060,0,0,0
+20120926,small,900,team,turns_keep,8,69060,0,0,0
+20120926,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20120926,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20130314,small,0,science,baseline,,1137,1,1,0
+20130314,small,0,science,due_best,2,1137,0,0,0
+20130314,small,0,science,due_best,4,1137,0,0,0
+20130314,small,0,science,"due_best, ends",2,1137,1,1,0
+20130314,small,0,science,"due_best, ends",4,1137,1,1,0
+20130314,small,0,science,fixed turns,2,1137,3,2,0
+20130314,small,0,science,fixed turns,4,1137,3,3,0
+20130314,small,0,science,hindsight,2,1137,0,,
+20130314,small,0,science,hindsight,4,1137,0,,
+20130314,small,0,science,per_pass,,1137,20,13,0
+20130314,small,0,science,quiet,,1137,0,0,8620
+20130314,small,0,team,baseline,,69060,1,1,0
+20130314,small,0,team,fixed turns,4,69060,6,4,0
+20130314,small,0,team,fixed turns,8,69060,6,4,0
+20130314,small,0,team,hindsight,4,69060,0,0,0
+20130314,small,0,team,hindsight,8,69060,7,7,0
+20130314,small,0,team,per_pass,,69060,20,13,0
+20130314,small,0,team,quiet,,69060,0,0,8620
+20130314,small,0,team,turns_keep,4,69060,0,0,0
+20130314,small,0,team,turns_keep,8,69060,0,0,0
+20130314,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20130314,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20130314,small,900,science,baseline,,1137,1,1,0
+20130314,small,900,science,due_best,2,1137,0,0,0
+20130314,small,900,science,due_best,4,1137,0,0,0
+20130314,small,900,science,"due_best, ends",2,1137,1,1,0
+20130314,small,900,science,"due_best, ends",4,1137,1,1,0
+20130314,small,900,science,fixed turns,2,1137,3,2,0
+20130314,small,900,science,fixed turns,4,1137,3,3,0
+20130314,small,900,science,hindsight,2,1137,0,,
+20130314,small,900,science,hindsight,4,1137,0,,
+20130314,small,900,science,per_pass,,1137,20,13,0
+20130314,small,900,science,quiet,,1137,0,0,8620
+20130314,small,900,team,baseline,,69060,1,1,0
+20130314,small,900,team,fixed turns,4,69060,6,4,0
+20130314,small,900,team,fixed turns,8,69060,6,4,0
+20130314,small,900,team,hindsight,4,69060,0,0,0
+20130314,small,900,team,hindsight,8,69060,7,7,0
+20130314,small,900,team,per_pass,,69060,20,13,0
+20130314,small,900,team,quiet,,69060,0,0,8620
+20130314,small,900,team,turns_keep,4,69060,0,0,0
+20130314,small,900,team,turns_keep,8,69060,0,0,0
+20130314,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20130314,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20130513,small,0,science,baseline,,1140,5,1,170
+20130513,small,0,science,due_best,2,1140,0,0,170
+20130513,small,0,science,due_best,4,1140,0,0,170
+20130513,small,0,science,"due_best, ends",2,1140,5,1,170
+20130513,small,0,science,"due_best, ends",4,1140,5,1,170
+20130513,small,0,science,fixed turns,2,1140,21,2,170
+20130513,small,0,science,fixed turns,4,1140,25,4,170
+20130513,small,0,science,hindsight,2,1140,0,,
+20130513,small,0,science,hindsight,4,1140,4,,
+20130513,small,0,science,per_pass,,1140,248,31,170
+20130513,small,0,science,quiet,,1140,0,0,119440
+20130513,small,0,team,baseline,,69060,5,1,170
+20130513,small,0,team,fixed turns,4,69060,39,4,170
+20130513,small,0,team,fixed turns,8,69060,65,8,170
+20130513,small,0,team,hindsight,4,69060,0,0,170
+20130513,small,0,team,hindsight,8,69060,16,8,170
+20130513,small,0,team,per_pass,,69060,248,31,170
+20130513,small,0,team,quiet,,69060,0,0,119440
+20130513,small,0,team,turns_keep,4,69060,0,0,170
+20130513,small,0,team,turns_keep,8,69060,0,0,170
+20130513,small,0,team,"turns_keep, ends",4,69060,5,1,170
+20130513,small,0,team,"turns_keep, ends",8,69060,5,1,170
+20130513,small,900,science,baseline,,1140,5,1,170
+20130513,small,900,science,due_best,2,1140,0,0,170
+20130513,small,900,science,due_best,4,1140,0,0,170
+20130513,small,900,science,"due_best, ends",2,1140,5,1,170
+20130513,small,900,science,"due_best, ends",4,1140,5,1,170
+20130513,small,900,science,fixed turns,2,1140,18,2,170
+20130513,small,900,science,fixed turns,4,1140,20,3,170
+20130513,small,900,science,hindsight,2,1140,1,,
+20130513,small,900,science,hindsight,4,1140,4,,
+20130513,small,900,science,per_pass,,1140,248,31,170
+20130513,small,900,science,quiet,,1140,0,0,119440
+20130513,small,900,team,baseline,,69060,5,1,170
+20130513,small,900,team,fixed turns,4,69060,39,4,170
+20130513,small,900,team,fixed turns,8,69060,65,8,170
+20130513,small,900,team,hindsight,4,69060,0,0,170
+20130513,small,900,team,hindsight,8,69060,16,8,170
+20130513,small,900,team,per_pass,,69060,248,31,170
+20130513,small,900,team,quiet,,69060,0,0,119440
+20130513,small,900,team,turns_keep,4,69060,0,0,170
+20130513,small,900,team,turns_keep,8,69060,0,0,170
+20130513,small,900,team,"turns_keep, ends",4,69060,5,1,170
+20130513,small,900,team,"turns_keep, ends",8,69060,5,1,170
+20130621,small,0,science,baseline,,1126,1,1,0
+20130621,small,0,science,due_best,2,1126,0,0,0
+20130621,small,0,science,due_best,4,1126,0,0,0
+20130621,small,0,science,"due_best, ends",2,1126,1,1,0
+20130621,small,0,science,"due_best, ends",4,1126,1,1,0
+20130621,small,0,science,fixed turns,2,1126,4,2,0
+20130621,small,0,science,fixed turns,4,1126,4,3,0
+20130621,small,0,science,hindsight,2,1126,0,,
+20130621,small,0,science,hindsight,4,1126,0,,
+20130621,small,0,science,per_pass,,1126,18,13,0
+20130621,small,0,science,quiet,,1126,0,0,12290
+20130621,small,0,team,baseline,,69060,1,1,0
+20130621,small,0,team,fixed turns,4,69060,6,4,0
+20130621,small,0,team,fixed turns,8,69060,6,4,0
+20130621,small,0,team,hindsight,4,69060,0,0,0
+20130621,small,0,team,hindsight,8,69060,5,5,0
+20130621,small,0,team,per_pass,,69060,18,13,0
+20130621,small,0,team,quiet,,69060,0,0,12290
+20130621,small,0,team,turns_keep,4,69060,0,0,0
+20130621,small,0,team,turns_keep,8,69060,0,0,0
+20130621,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20130621,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20130621,small,900,science,baseline,,1126,1,1,0
+20130621,small,900,science,due_best,2,1126,0,0,0
+20130621,small,900,science,due_best,4,1126,0,0,0
+20130621,small,900,science,"due_best, ends",2,1126,1,1,0
+20130621,small,900,science,"due_best, ends",4,1126,1,1,0
+20130621,small,900,science,fixed turns,2,1126,4,2,0
+20130621,small,900,science,fixed turns,4,1126,4,3,0
+20130621,small,900,science,hindsight,2,1126,0,,
+20130621,small,900,science,hindsight,4,1126,0,,
+20130621,small,900,science,per_pass,,1126,19,14,0
+20130621,small,900,science,quiet,,1126,0,0,12290
+20130621,small,900,team,baseline,,69060,1,1,0
+20130621,small,900,team,fixed turns,4,69060,6,4,0
+20130621,small,900,team,fixed turns,8,69060,6,4,0
+20130621,small,900,team,hindsight,4,69060,0,0,0
+20130621,small,900,team,hindsight,8,69060,5,5,0
+20130621,small,900,team,per_pass,,69060,19,14,0
+20130621,small,900,team,quiet,,69060,0,0,12290
+20130621,small,900,team,turns_keep,4,69060,0,0,0
+20130621,small,900,team,turns_keep,8,69060,0,0,0
+20130621,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20130621,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20131226,small,0,science,baseline,,1130,3,1,0
+20131226,small,0,science,due_best,2,1130,0,0,0
+20131226,small,0,science,due_best,4,1130,0,0,0
+20131226,small,0,science,"due_best, ends",2,1130,3,1,0
+20131226,small,0,science,"due_best, ends",4,1130,3,1,0
+20131226,small,0,science,fixed turns,2,1130,6,2,0
+20131226,small,0,science,fixed turns,4,1130,6,3,0
+20131226,small,0,science,hindsight,2,1130,0,,
+20131226,small,0,science,hindsight,4,1130,1,,
+20131226,small,0,science,per_pass,,1130,33,14,0
+20131226,small,0,science,quiet,,1130,0,0,13030
+20131226,small,0,team,baseline,,69060,3,1,0
+20131226,small,0,team,fixed turns,4,69060,10,4,0
+20131226,small,0,team,fixed turns,8,69060,10,4,0
+20131226,small,0,team,hindsight,4,69060,7,3,0
+20131226,small,0,team,hindsight,8,69060,19,6,0
+20131226,small,0,team,per_pass,,69060,33,14,0
+20131226,small,0,team,quiet,,69060,0,0,13030
+20131226,small,0,team,turns_keep,4,69060,0,0,0
+20131226,small,0,team,turns_keep,8,69060,0,0,0
+20131226,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20131226,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20131226,small,900,science,baseline,,1130,3,1,0
+20131226,small,900,science,due_best,2,1130,0,0,0
+20131226,small,900,science,due_best,4,1130,0,0,0
+20131226,small,900,science,"due_best, ends",2,1130,3,1,0
+20131226,small,900,science,"due_best, ends",4,1130,3,1,0
+20131226,small,900,science,fixed turns,2,1130,5,2,0
+20131226,small,900,science,fixed turns,4,1130,5,2,0
+20131226,small,900,science,hindsight,2,1130,0,,
+20131226,small,900,science,hindsight,4,1130,1,,
+20131226,small,900,science,per_pass,,1130,33,15,0
+20131226,small,900,science,quiet,,1130,0,0,13030
+20131226,small,900,team,baseline,,69060,3,1,0
+20131226,small,900,team,fixed turns,4,69060,10,4,0
+20131226,small,900,team,fixed turns,8,69060,10,4,0
+20131226,small,900,team,hindsight,4,69060,4,2,0
+20131226,small,900,team,hindsight,8,69060,18,7,0
+20131226,small,900,team,per_pass,,69060,33,15,0
+20131226,small,900,team,quiet,,69060,0,0,13030
+20131226,small,900,team,turns_keep,4,69060,0,0,0
+20131226,small,900,team,turns_keep,8,69060,0,0,0
+20131226,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20131226,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20140218,small,0,science,baseline,,1130,3,1,590
+20140218,small,0,science,due_best,2,1130,0,0,590
+20140218,small,0,science,due_best,4,1130,0,0,590
+20140218,small,0,science,"due_best, ends",2,1130,3,1,590
+20140218,small,0,science,"due_best, ends",4,1130,3,1,590
+20140218,small,0,science,fixed turns,2,1130,7,2,590
+20140218,small,0,science,fixed turns,4,1130,7,2,590
+20140218,small,0,science,hindsight,2,1130,4,,
+20140218,small,0,science,hindsight,4,1130,4,,
+20140218,small,0,science,per_pass,,1130,36,13,590
+20140218,small,0,science,quiet,,1130,0,0,18900
+20140218,small,0,team,baseline,,69060,3,1,590
+20140218,small,0,team,fixed turns,4,69060,12,3,590
+20140218,small,0,team,fixed turns,8,69060,12,3,590
+20140218,small,0,team,hindsight,4,69060,4,2,590
+20140218,small,0,team,hindsight,8,69060,15,5,590
+20140218,small,0,team,per_pass,,69060,36,13,590
+20140218,small,0,team,quiet,,69060,0,0,18900
+20140218,small,0,team,turns_keep,4,69060,0,0,590
+20140218,small,0,team,turns_keep,8,69060,0,0,590
+20140218,small,0,team,"turns_keep, ends",4,69060,3,1,590
+20140218,small,0,team,"turns_keep, ends",8,69060,3,1,590
+20140218,small,900,science,baseline,,1130,3,1,590
+20140218,small,900,science,due_best,2,1130,0,0,590
+20140218,small,900,science,due_best,4,1130,0,0,590
+20140218,small,900,science,"due_best, ends",2,1130,3,1,590
+20140218,small,900,science,"due_best, ends",4,1130,3,1,590
+20140218,small,900,science,fixed turns,2,1130,6,2,590
+20140218,small,900,science,fixed turns,4,1130,6,2,590
+20140218,small,900,science,hindsight,2,1130,4,,
+20140218,small,900,science,hindsight,4,1130,6,,
+20140218,small,900,science,per_pass,,1130,38,13,590
+20140218,small,900,science,quiet,,1130,0,0,18900
+20140218,small,900,team,baseline,,69060,3,1,590
+20140218,small,900,team,fixed turns,4,69060,12,3,590
+20140218,small,900,team,fixed turns,8,69060,12,3,590
+20140218,small,900,team,hindsight,4,69060,6,3,590
+20140218,small,900,team,hindsight,8,69060,18,5,590
+20140218,small,900,team,per_pass,,69060,38,13,590
+20140218,small,900,team,quiet,,69060,0,0,18900
+20140218,small,900,team,turns_keep,4,69060,0,0,590
+20140218,small,900,team,turns_keep,8,69060,0,0,590
+20140218,small,900,team,"turns_keep, ends",4,69060,3,1,590
+20140218,small,900,team,"turns_keep, ends",8,69060,3,1,590
+20140416,small,0,science,baseline,,1014,6,2,0
+20140416,small,0,science,due_best,2,1064,10,2,0
+20140416,small,0,science,due_best,4,1067,11,2,0
+20140416,small,0,science,"due_best, ends",2,1064,13,2,0
+20140416,small,0,science,"due_best, ends",4,1067,14,2,0
+20140416,small,0,science,fixed turns,2,979,18,2,0
+20140416,small,0,science,fixed turns,4,1067,21,4,0
+20140416,small,0,science,hindsight,2,1067,11,,
+20140416,small,0,science,hindsight,4,1067,13,,
+20140416,small,0,science,per_pass,,1067,197,31,0
+20140416,small,0,science,quiet,,1136,0,0,125330
+20140416,small,0,team,baseline,,60450,6,2,0
+20140416,small,0,team,fixed turns,4,64169,37,4,0
+20140416,small,0,team,fixed turns,8,65308,53,8,0
+20140416,small,0,team,hindsight,4,64707,30,4,0
+20140416,small,0,team,hindsight,8,65505,62,8,0
+20140416,small,0,team,per_pass,,65505,197,31,0
+20140416,small,0,team,quiet,,69060,0,0,125330
+20140416,small,0,team,turns_keep,4,64605,31,4,0
+20140416,small,0,team,turns_keep,8,65474,32,6,0
+20140416,small,0,team,"turns_keep, ends",4,64614,34,4,0
+20140416,small,0,team,"turns_keep, ends",8,65483,35,6,0
+20140416,small,900,science,baseline,,1008,6,2,0
+20140416,small,900,science,due_best,2,1037,8,2,0
+20140416,small,900,science,due_best,4,1037,8,2,0
+20140416,small,900,science,"due_best, ends",2,1037,12,2,0
+20140416,small,900,science,"due_best, ends",4,1037,12,2,0
+20140416,small,900,science,fixed turns,2,983,15,2,0
+20140416,small,900,science,fixed turns,4,1037,16,3,0
+20140416,small,900,science,hindsight,2,1037,8,,
+20140416,small,900,science,hindsight,4,1037,17,,
+20140416,small,900,science,per_pass,,1037,198,30,0
+20140416,small,900,science,quiet,,1136,0,0,125330
+20140416,small,900,team,baseline,,60180,6,2,0
+20140416,small,900,team,fixed turns,4,61919,37,4,0
+20140416,small,900,team,fixed turns,8,62489,53,8,0
+20140416,small,900,team,hindsight,4,62249,31,4,0
+20140416,small,900,team,hindsight,8,62597,63,8,0
+20140416,small,900,team,per_pass,,62597,198,30,0
+20140416,small,900,team,quiet,,69060,0,0,125330
+20140416,small,900,team,turns_keep,4,62059,27,4,0
+20140416,small,900,team,turns_keep,8,62566,32,6,0
+20140416,small,900,team,"turns_keep, ends",4,62068,30,4,0
+20140416,small,900,team,"turns_keep, ends",8,62575,35,6,0
+20141031,small,0,science,baseline,,1134,1,1,0
+20141031,small,0,science,due_best,2,1134,0,0,0
+20141031,small,0,science,due_best,4,1134,0,0,0
+20141031,small,0,science,"due_best, ends",2,1134,1,1,0
+20141031,small,0,science,"due_best, ends",4,1134,1,1,0
+20141031,small,0,science,fixed turns,2,1134,2,1,0
+20141031,small,0,science,fixed turns,4,1134,2,1,0
+20141031,small,0,science,hindsight,2,1134,0,,
+20141031,small,0,science,hindsight,4,1134,0,,
+20141031,small,0,science,per_pass,,1134,5,5,0
+20141031,small,0,science,quiet,,1134,0,0,340
+20141031,small,0,team,baseline,,69060,1,1,0
+20141031,small,0,team,fixed turns,4,69060,2,1,0
+20141031,small,0,team,fixed turns,8,69060,2,1,0
+20141031,small,0,team,hindsight,4,69060,0,0,0
+20141031,small,0,team,hindsight,8,69060,5,5,0
+20141031,small,0,team,per_pass,,69060,5,5,0
+20141031,small,0,team,quiet,,69060,0,0,340
+20141031,small,0,team,turns_keep,4,69060,0,0,0
+20141031,small,0,team,turns_keep,8,69060,0,0,0
+20141031,small,0,team,"turns_keep, ends",4,69060,1,1,0
+20141031,small,0,team,"turns_keep, ends",8,69060,1,1,0
+20141031,small,900,science,baseline,,1134,1,1,0
+20141031,small,900,science,due_best,2,1134,0,0,0
+20141031,small,900,science,due_best,4,1134,0,0,0
+20141031,small,900,science,"due_best, ends",2,1134,1,1,0
+20141031,small,900,science,"due_best, ends",4,1134,1,1,0
+20141031,small,900,science,fixed turns,2,1134,2,1,0
+20141031,small,900,science,fixed turns,4,1134,2,1,0
+20141031,small,900,science,hindsight,2,1134,2,,
+20141031,small,900,science,hindsight,4,1134,3,,
+20141031,small,900,science,per_pass,,1134,6,4,0
+20141031,small,900,science,quiet,,1134,0,0,340
+20141031,small,900,team,baseline,,69060,1,1,0
+20141031,small,900,team,fixed turns,4,69060,2,1,0
+20141031,small,900,team,fixed turns,8,69060,2,1,0
+20141031,small,900,team,hindsight,4,69060,6,4,0
+20141031,small,900,team,hindsight,8,69060,6,4,0
+20141031,small,900,team,per_pass,,69060,6,4,0
+20141031,small,900,team,quiet,,69060,0,0,340
+20141031,small,900,team,turns_keep,4,69060,0,0,0
+20141031,small,900,team,turns_keep,8,69060,0,0,0
+20141031,small,900,team,"turns_keep, ends",4,69060,1,1,0
+20141031,small,900,team,"turns_keep, ends",8,69060,1,1,0
+20141221,small,0,science,baseline,,1136,1,1,300
+20141221,small,0,science,due_best,2,1136,0,0,300
+20141221,small,0,science,due_best,4,1136,0,0,300
+20141221,small,0,science,"due_best, ends",2,1136,1,1,300
+20141221,small,0,science,"due_best, ends",4,1136,1,1,300
+20141221,small,0,science,fixed turns,2,1136,1,1,300
+20141221,small,0,science,fixed turns,4,1136,1,1,300
+20141221,small,0,science,hindsight,2,1136,1,,
+20141221,small,0,science,hindsight,4,1136,1,,
+20141221,small,0,science,per_pass,,1136,2,2,300
+20141221,small,0,science,quiet,,1136,0,0,300
+20141221,small,0,team,baseline,,69060,1,1,300
+20141221,small,0,team,fixed turns,4,69060,1,1,300
+20141221,small,0,team,fixed turns,8,69060,1,1,300
+20141221,small,0,team,hindsight,4,69060,2,2,300
+20141221,small,0,team,hindsight,8,69060,2,2,300
+20141221,small,0,team,per_pass,,69060,2,2,300
+20141221,small,0,team,quiet,,69060,0,0,300
+20141221,small,0,team,turns_keep,4,69060,0,0,300
+20141221,small,0,team,turns_keep,8,69060,0,0,300
+20141221,small,0,team,"turns_keep, ends",4,69060,1,1,300
+20141221,small,0,team,"turns_keep, ends",8,69060,1,1,300
+20141221,small,900,science,baseline,,1136,1,1,300
+20141221,small,900,science,due_best,2,1136,0,0,300
+20141221,small,900,science,due_best,4,1136,0,0,300
+20141221,small,900,science,"due_best, ends",2,1136,1,1,300
+20141221,small,900,science,"due_best, ends",4,1136,1,1,300
+20141221,small,900,science,fixed turns,2,1136,1,1,300
+20141221,small,900,science,fixed turns,4,1136,1,1,300
+20141221,small,900,science,hindsight,2,1136,1,,
+20141221,small,900,science,hindsight,4,1136,1,,
+20141221,small,900,science,per_pass,,1136,2,2,300
+20141221,small,900,science,quiet,,1136,0,0,300
+20141221,small,900,team,baseline,,69060,1,1,300
+20141221,small,900,team,fixed turns,4,69060,1,1,300
+20141221,small,900,team,fixed turns,8,69060,1,1,300
+20141221,small,900,team,hindsight,4,69060,2,2,300
+20141221,small,900,team,hindsight,8,69060,2,2,300
+20141221,small,900,team,per_pass,,69060,2,2,300
+20141221,small,900,team,quiet,,69060,0,0,300
+20141221,small,900,team,turns_keep,4,69060,0,0,300
+20141221,small,900,team,turns_keep,8,69060,0,0,300
+20141221,small,900,team,"turns_keep, ends",4,69060,1,1,300
+20141221,small,900,team,"turns_keep, ends",8,69060,1,1,300
+20151027,small,0,science,baseline,,1133,3,1,0
+20151027,small,0,science,due_best,2,1133,1,1,0
+20151027,small,0,science,due_best,4,1133,1,1,0
+20151027,small,0,science,"due_best, ends",2,1133,3,1,0
+20151027,small,0,science,"due_best, ends",4,1133,3,1,0
+20151027,small,0,science,fixed turns,2,1133,3,1,0
+20151027,small,0,science,fixed turns,4,1133,3,1,0
+20151027,small,0,science,hindsight,2,1133,2,,
+20151027,small,0,science,hindsight,4,1133,2,,
+20151027,small,0,science,per_pass,,1133,31,17,0
+20151027,small,0,science,quiet,,1133,0,0,9910
+20151027,small,0,team,baseline,,69060,3,1,0
+20151027,small,0,team,fixed turns,4,69060,8,4,0
+20151027,small,0,team,fixed turns,8,69060,9,5,0
+20151027,small,0,team,hindsight,4,69060,0,0,0
+20151027,small,0,team,hindsight,8,69060,14,7,0
+20151027,small,0,team,per_pass,,69060,31,17,0
+20151027,small,0,team,quiet,,69060,0,0,9910
+20151027,small,0,team,turns_keep,4,69060,0,0,0
+20151027,small,0,team,turns_keep,8,69060,0,0,0
+20151027,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20151027,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20151027,small,900,science,baseline,,1133,3,1,0
+20151027,small,900,science,due_best,2,1133,1,1,0
+20151027,small,900,science,due_best,4,1133,1,1,0
+20151027,small,900,science,"due_best, ends",2,1133,3,1,0
+20151027,small,900,science,"due_best, ends",4,1133,3,1,0
+20151027,small,900,science,fixed turns,2,1133,3,1,0
+20151027,small,900,science,fixed turns,4,1133,3,1,0
+20151027,small,900,science,hindsight,2,1133,1,,
+20151027,small,900,science,hindsight,4,1133,3,,
+20151027,small,900,science,per_pass,,1133,34,18,0
+20151027,small,900,science,quiet,,1133,0,0,9910
+20151027,small,900,team,baseline,,69060,3,1,0
+20151027,small,900,team,fixed turns,4,69060,8,4,0
+20151027,small,900,team,fixed turns,8,69060,9,5,0
+20151027,small,900,team,hindsight,4,69060,0,0,0
+20151027,small,900,team,hindsight,8,69060,16,8,0
+20151027,small,900,team,per_pass,,69060,34,18,0
+20151027,small,900,team,quiet,,69060,0,0,9910
+20151027,small,900,team,turns_keep,4,69060,0,0,0
+20151027,small,900,team,turns_keep,8,69060,0,0,0
+20151027,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20151027,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20151231,small,0,science,baseline,,1144,3,1,370
+20151231,small,0,science,due_best,2,1144,1,1,370
+20151231,small,0,science,due_best,4,1144,1,1,370
+20151231,small,0,science,"due_best, ends",2,1144,3,1,370
+20151231,small,0,science,"due_best, ends",4,1144,3,1,370
+20151231,small,0,science,fixed turns,2,1144,4,2,370
+20151231,small,0,science,fixed turns,4,1144,4,2,370
+20151231,small,0,science,hindsight,2,1144,2,,
+20151231,small,0,science,hindsight,4,1144,2,,
+20151231,small,0,science,per_pass,,1144,13,9,370
+20151231,small,0,science,quiet,,1144,0,0,2660
+20151231,small,0,team,baseline,,69060,3,1,370
+20151231,small,0,team,fixed turns,4,69060,5,3,370
+20151231,small,0,team,fixed turns,8,69060,5,3,370
+20151231,small,0,team,hindsight,4,69060,4,2,370
+20151231,small,0,team,hindsight,8,69060,4,2,370
+20151231,small,0,team,per_pass,,69060,13,9,370
+20151231,small,0,team,quiet,,69060,0,0,2660
+20151231,small,0,team,turns_keep,4,69060,0,0,370
+20151231,small,0,team,turns_keep,8,69060,0,0,370
+20151231,small,0,team,"turns_keep, ends",4,69060,3,1,370
+20151231,small,0,team,"turns_keep, ends",8,69060,3,1,370
+20151231,small,900,science,baseline,,1144,3,1,370
+20151231,small,900,science,due_best,2,1144,1,1,370
+20151231,small,900,science,due_best,4,1144,1,1,370
+20151231,small,900,science,"due_best, ends",2,1144,3,1,370
+20151231,small,900,science,"due_best, ends",4,1144,3,1,370
+20151231,small,900,science,fixed turns,2,1144,4,2,370
+20151231,small,900,science,fixed turns,4,1144,4,2,370
+20151231,small,900,science,hindsight,2,1144,2,,
+20151231,small,900,science,hindsight,4,1144,2,,
+20151231,small,900,science,per_pass,,1144,13,9,370
+20151231,small,900,science,quiet,,1144,0,0,2660
+20151231,small,900,team,baseline,,69060,3,1,370
+20151231,small,900,team,fixed turns,4,69060,5,3,370
+20151231,small,900,team,fixed turns,8,69060,5,3,370
+20151231,small,900,team,hindsight,4,69060,4,2,370
+20151231,small,900,team,hindsight,8,69060,4,2,370
+20151231,small,900,team,per_pass,,69060,13,9,370
+20151231,small,900,team,quiet,,69060,0,0,2660
+20151231,small,900,team,turns_keep,4,69060,0,0,370
+20151231,small,900,team,turns_keep,8,69060,0,0,370
+20151231,small,900,team,"turns_keep, ends",4,69060,3,1,370
+20151231,small,900,team,"turns_keep, ends",8,69060,3,1,370
+20170712,small,0,science,baseline,,1134,3,1,0
+20170712,small,0,science,due_best,2,1134,1,1,0
+20170712,small,0,science,due_best,4,1134,1,1,0
+20170712,small,0,science,"due_best, ends",2,1134,3,1,0
+20170712,small,0,science,"due_best, ends",4,1134,3,1,0
+20170712,small,0,science,fixed turns,2,1134,7,2,0
+20170712,small,0,science,fixed turns,4,1134,8,3,0
+20170712,small,0,science,hindsight,2,1134,1,,
+20170712,small,0,science,hindsight,4,1134,4,,
+20170712,small,0,science,per_pass,,1134,53,21,0
+20170712,small,0,science,quiet,,1134,0,0,22960
+20170712,small,0,team,baseline,,69060,3,1,0
+20170712,small,0,team,fixed turns,4,69060,13,4,0
+20170712,small,0,team,fixed turns,8,69060,16,6,0
+20170712,small,0,team,hindsight,4,69060,4,2,0
+20170712,small,0,team,hindsight,8,69060,14,5,0
+20170712,small,0,team,per_pass,,69060,53,21,0
+20170712,small,0,team,quiet,,69060,0,0,22960
+20170712,small,0,team,turns_keep,4,69060,0,0,0
+20170712,small,0,team,turns_keep,8,69060,0,0,0
+20170712,small,0,team,"turns_keep, ends",4,69060,3,1,0
+20170712,small,0,team,"turns_keep, ends",8,69060,3,1,0
+20170712,small,900,science,baseline,,1134,3,1,0
+20170712,small,900,science,due_best,2,1134,1,1,0
+20170712,small,900,science,due_best,4,1134,1,1,0
+20170712,small,900,science,"due_best, ends",2,1134,3,1,0
+20170712,small,900,science,"due_best, ends",4,1134,3,1,0
+20170712,small,900,science,fixed turns,2,1134,7,2,0
+20170712,small,900,science,fixed turns,4,1134,7,2,0
+20170712,small,900,science,hindsight,2,1134,1,,
+20170712,small,900,science,hindsight,4,1134,4,,
+20170712,small,900,science,per_pass,,1134,53,21,0
+20170712,small,900,science,quiet,,1134,0,0,22960
+20170712,small,900,team,baseline,,69060,3,1,0
+20170712,small,900,team,fixed turns,4,69060,13,4,0
+20170712,small,900,team,fixed turns,8,69060,16,6,0
+20170712,small,900,team,hindsight,4,69060,4,2,0
+20170712,small,900,team,hindsight,8,69060,14,5,0
+20170712,small,900,team,per_pass,,69060,53,21,0
+20170712,small,900,team,quiet,,69060,0,0,22960
+20170712,small,900,team,turns_keep,4,69060,0,0,0
+20170712,small,900,team,turns_keep,8,69060,0,0,0
+20170712,small,900,team,"turns_keep, ends",4,69060,3,1,0
+20170712,small,900,team,"turns_keep, ends",8,69060,3,1,0
+20230716,recent,0,science,baseline,,930,8,1,470
+20230716,recent,0,science,due_best,2,1006,15,2,470
+20230716,recent,0,science,due_best,4,1010,16,3,470
+20230716,recent,0,science,"due_best, ends",2,1006,21,3,470
+20230716,recent,0,science,"due_best, ends",4,1010,22,3,470
+20230716,recent,0,science,fixed turns,2,998,23,2,470
+20230716,recent,0,science,fixed turns,4,1010,26,4,470
+20230716,recent,0,science,hindsight,2,1006,16,,
+20230716,recent,0,science,hindsight,4,1010,23,,
+20230716,recent,0,science,per_pass,,1010,228,30,470
+20230716,recent,0,science,quiet,,1133,0,0,152830
+20230716,recent,0,team,baseline,,56670,8,1,470
+20230716,recent,0,team,fixed turns,4,60609,36,4,470
+20230716,recent,0,team,fixed turns,8,63673,62,8,470
+20230716,recent,0,team,hindsight,4,61652,38,4,470
+20230716,recent,0,team,hindsight,8,63702,67,8,470
+20230716,recent,0,team,per_pass,,63708,228,30,470
+20230716,recent,0,team,quiet,,69060,0,0,152830
+20230716,recent,0,team,turns_keep,4,61474,32,4,470
+20230716,recent,0,team,turns_keep,8,63671,45,8,470
+20230716,recent,0,team,"turns_keep, ends",4,61475,39,5,470
+20230716,recent,0,team,"turns_keep, ends",8,63672,52,8,470
+20230716,recent,900,science,baseline,,930,8,1,470
+20230716,recent,900,science,due_best,2,970,12,2,470
+20230716,recent,900,science,due_best,4,970,12,2,470
+20230716,recent,900,science,"due_best, ends",2,970,18,2,470
+20230716,recent,900,science,"due_best, ends",4,970,18,2,470
+20230716,recent,900,science,fixed turns,2,966,19,2,470
+20230716,recent,900,science,fixed turns,4,970,20,3,470
+20230716,recent,900,science,hindsight,2,970,13,,
+20230716,recent,900,science,hindsight,4,970,16,,
+20230716,recent,900,science,per_pass,,970,228,30,470
+20230716,recent,900,science,quiet,,1133,0,0,152830
+20230716,recent,900,team,baseline,,56580,8,1,470
+20230716,recent,900,team,fixed turns,4,58269,36,4,470
+20230716,recent,900,team,fixed turns,8,59713,62,8,470
+20230716,recent,900,team,hindsight,4,58862,38,4,470
+20230716,recent,900,team,hindsight,8,59742,67,8,470
+20230716,recent,900,team,per_pass,,59748,228,30,470
+20230716,recent,900,team,quiet,,69060,0,0,152830
+20230716,recent,900,team,turns_keep,4,58594,32,4,470
+20230716,recent,900,team,turns_keep,8,59621,45,8,470
+20230716,recent,900,team,"turns_keep, ends",4,58685,39,5,470
+20230716,recent,900,team,"turns_keep, ends",8,59712,52,8,470
+20230727,recent,0,science,baseline,,980,4,1,0
+20230727,recent,0,science,due_best,2,1047,12,2,0
+20230727,recent,0,science,due_best,4,1047,12,2,0
+20230727,recent,0,science,"due_best, ends",2,1047,14,2,0
+20230727,recent,0,science,"due_best, ends",4,1047,14,2,0
+20230727,recent,0,science,fixed turns,2,1032,15,2,0
+20230727,recent,0,science,fixed turns,4,1047,18,4,0
+20230727,recent,0,science,hindsight,2,1047,12,,
+20230727,recent,0,science,hindsight,4,1047,13,,
+20230727,recent,0,science,per_pass,,1047,191,30,0
+20230727,recent,0,science,quiet,,1140,0,0,134610
+20230727,recent,0,team,baseline,,59190,4,1,0
+20230727,recent,0,team,fixed turns,4,62392,29,4,0
+20230727,recent,0,team,fixed turns,8,64945,50,8,0
+20230727,recent,0,team,hindsight,4,63363,27,4,0
+20230727,recent,0,team,hindsight,8,64965,48,8,0
+20230727,recent,0,team,per_pass,,64971,191,30,0
+20230727,recent,0,team,quiet,,69060,0,0,134610
+20230727,recent,0,team,turns_keep,4,63260,26,4,0
+20230727,recent,0,team,turns_keep,8,64942,36,7,0
+20230727,recent,0,team,"turns_keep, ends",4,63267,29,4,0
+20230727,recent,0,team,"turns_keep, ends",8,64949,39,7,0
+20230727,recent,900,science,baseline,,977,4,1,0
+20230727,recent,900,science,due_best,2,1012,10,2,0
+20230727,recent,900,science,due_best,4,1012,10,2,0
+20230727,recent,900,science,"due_best, ends",2,1012,12,2,0
+20230727,recent,900,science,"due_best, ends",4,1012,12,2,0
+20230727,recent,900,science,fixed turns,2,1005,11,2,0
+20230727,recent,900,science,fixed turns,4,1012,13,4,0
+20230727,recent,900,science,hindsight,2,1012,10,,
+20230727,recent,900,science,hindsight,4,1012,10,,
+20230727,recent,900,science,per_pass,,1012,195,30,0
+20230727,recent,900,science,quiet,,1140,0,0,134610
+20230727,recent,900,team,baseline,,59100,4,1,0
+20230727,recent,900,team,fixed turns,4,60511,29,4,0
+20230727,recent,900,team,fixed turns,8,61714,50,8,0
+20230727,recent,900,team,hindsight,4,61032,28,4,0
+20230727,recent,900,team,hindsight,8,61734,49,8,0
+20230727,recent,900,team,per_pass,,61740,195,30,0
+20230727,recent,900,team,quiet,,69060,0,0,134610
+20230727,recent,900,team,turns_keep,4,60920,26,4,0
+20230727,recent,900,team,turns_keep,8,61702,36,7,0
+20230727,recent,900,team,"turns_keep, ends",4,60935,29,4,0
+20230727,recent,900,team,"turns_keep, ends",8,61717,39,7,0
+20240127,recent,0,science,baseline,,1087,4,1,430
+20240127,recent,0,science,due_best,2,1103,4,1,430
+20240127,recent,0,science,due_best,4,1103,4,1,430
+20240127,recent,0,science,"due_best, ends",2,1103,7,1,430
+20240127,recent,0,science,"due_best, ends",4,1103,7,1,430
+20240127,recent,0,science,fixed turns,2,1103,10,2,430
+20240127,recent,0,science,fixed turns,4,1103,10,2,430
+20240127,recent,0,science,hindsight,2,1103,8,,
+20240127,recent,0,science,hindsight,4,1103,9,,
+20240127,recent,0,science,per_pass,,1103,94,23,430
+20240127,recent,0,science,quiet,,1136,0,0,60680
+20240127,recent,0,team,baseline,,65640,4,1,430
+20240127,recent,0,team,fixed turns,4,66769,20,4,430
+20240127,recent,0,team,fixed turns,8,67583,27,6,430
+20240127,recent,0,team,hindsight,4,67589,23,4,430
+20240127,recent,0,team,hindsight,8,67590,31,8,430
+20240127,recent,0,team,per_pass,,67590,94,23,430
+20240127,recent,0,team,quiet,,69060,0,0,60680
+20240127,recent,0,team,turns_keep,4,67570,13,4,430
+20240127,recent,0,team,turns_keep,8,67570,13,4,430
+20240127,recent,0,team,"turns_keep, ends",4,67579,16,4,430
+20240127,recent,0,team,"turns_keep, ends",8,67579,16,4,430
+20240127,recent,900,science,baseline,,1087,4,1,430
+20240127,recent,900,science,due_best,2,1095,3,1,430
+20240127,recent,900,science,due_best,4,1095,3,1,430
+20240127,recent,900,science,"due_best, ends",2,1095,6,1,430
+20240127,recent,900,science,"due_best, ends",4,1095,6,1,430
+20240127,recent,900,science,fixed turns,2,1095,8,2,430
+20240127,recent,900,science,fixed turns,4,1095,8,2,430
+20240127,recent,900,science,hindsight,2,1095,7,,
+20240127,recent,900,science,hindsight,4,1095,13,,
+20240127,recent,900,science,per_pass,,1095,95,22,430
+20240127,recent,900,science,quiet,,1136,0,0,60680
+20240127,recent,900,team,baseline,,65550,4,1,430
+20240127,recent,900,team,fixed turns,4,66049,20,4,430
+20240127,recent,900,team,fixed turns,8,66413,27,6,430
+20240127,recent,900,team,hindsight,4,66419,25,4,430
+20240127,recent,900,team,hindsight,8,66420,26,5,430
+20240127,recent,900,team,per_pass,,66420,95,22,430
+20240127,recent,900,team,quiet,,69060,0,0,60680
+20240127,recent,900,team,turns_keep,4,66400,13,4,430
+20240127,recent,900,team,turns_keep,8,66400,13,4,430
+20240127,recent,900,team,"turns_keep, ends",4,66409,16,4,430
+20240127,recent,900,team,"turns_keep, ends",8,66409,16,4,430
+20240208,recent,0,science,baseline,,648,8,1,900
+20240208,recent,0,science,due_best,2,845,35,2,900
+20240208,recent,0,science,due_best,4,857,38,3,900
+20240208,recent,0,science,"due_best, ends",2,845,40,2,900
+20240208,recent,0,science,"due_best, ends",4,857,43,3,900
+20240208,recent,0,science,fixed turns,2,752,45,2,900
+20240208,recent,0,science,fixed turns,4,853,51,3,900
+20240208,recent,0,science,hindsight,2,841,33,,
+20240208,recent,0,science,hindsight,4,857,47,,
+20240208,recent,0,science,per_pass,,857,549,31,900
+20240208,recent,0,science,quiet,,1136,0,0,363300
+20240208,recent,0,team,baseline,,40500,8,1,900
+20240208,recent,0,team,fixed turns,4,49500,81,4,900
+20240208,recent,0,team,fixed turns,8,56484,138,8,900
+20240208,recent,0,team,hindsight,4,52236,81,4,900
+20240208,recent,0,team,hindsight,8,57236,126,8,900
+20240208,recent,0,team,per_pass,,57259,549,31,900
+20240208,recent,0,team,quiet,,69060,0,0,363300
+20240208,recent,0,team,turns_keep,4,52086,72,4,900
+20240208,recent,0,team,turns_keep,8,57167,103,8,900
+20240208,recent,0,team,"turns_keep, ends",4,52093,77,4,900
+20240208,recent,0,team,"turns_keep, ends",8,57180,108,8,900
+20240208,recent,900,science,baseline,,639,8,1,900
+20240208,recent,900,science,due_best,2,755,29,2,900
+20240208,recent,900,science,due_best,4,755,29,2,900
+20240208,recent,900,science,"due_best, ends",2,755,34,2,900
+20240208,recent,900,science,"due_best, ends",4,755,34,2,900
+20240208,recent,900,science,fixed turns,2,743,36,2,900
+20240208,recent,900,science,fixed turns,4,755,40,3,900
+20240208,recent,900,science,hindsight,2,755,29,,
+20240208,recent,900,science,hindsight,4,755,40,,
+20240208,recent,900,science,per_pass,,755,553,31,900
+20240208,recent,900,science,quiet,,1136,0,0,363300
+20240208,recent,900,team,baseline,,40230,8,1,900
+20240208,recent,900,team,fixed turns,4,44483,81,4,900
+20240208,recent,900,team,fixed turns,8,47597,138,8,900
+20240208,recent,900,team,hindsight,4,45855,83,4,900
+20240208,recent,900,team,hindsight,8,47991,125,8,900
+20240208,recent,900,team,per_pass,,48012,553,31,900
+20240208,recent,900,team,quiet,,69060,0,0,363300
+20240208,recent,900,team,turns_keep,4,45606,72,4,900
+20240208,recent,900,team,turns_keep,8,47897,103,8,900
+20240208,recent,900,team,"turns_keep, ends",4,45636,77,4,900
+20240208,recent,900,team,"turns_keep, ends",8,47933,108,8,900
+20240321,recent,0,science,baseline,,873,4,1,800
+20240321,recent,0,science,due_best,2,969,17,2,800
+20240321,recent,0,science,due_best,4,977,19,3,800
+20240321,recent,0,science,"due_best, ends",2,969,20,2,800
+20240321,recent,0,science,"due_best, ends",4,977,22,3,800
+20240321,recent,0,science,fixed turns,2,953,21,2,800
+20240321,recent,0,science,fixed turns,4,977,25,4,800
+20240321,recent,0,science,hindsight,2,969,17,,
+20240321,recent,0,science,hindsight,4,977,20,,
+20240321,recent,0,science,per_pass,,977,270,31,800
+20240321,recent,0,science,quiet,,1136,0,0,215500
+20240321,recent,0,team,baseline,,52620,4,1,800
+20240321,recent,0,team,fixed turns,4,57795,42,4,800
+20240321,recent,0,team,fixed turns,8,61340,71,8,800
+20240321,recent,0,team,hindsight,4,59426,45,4,800
+20240321,recent,0,team,hindsight,8,61677,67,8,800
+20240321,recent,0,team,per_pass,,61692,270,31,800
+20240321,recent,0,team,quiet,,69060,0,0,215500
+20240321,recent,0,team,turns_keep,4,59378,43,4,800
+20240321,recent,0,team,turns_keep,8,61642,58,8,800
+20240321,recent,0,team,"turns_keep, ends",4,59381,46,4,800
+20240321,recent,0,team,"turns_keep, ends",8,61645,61,8,800
+20240321,recent,900,science,baseline,,873,4,1,800
+20240321,recent,900,science,due_best,2,925,14,2,800
+20240321,recent,900,science,due_best,4,925,14,2,800
+20240321,recent,900,science,"due_best, ends",2,925,17,2,800
+20240321,recent,900,science,"due_best, ends",4,925,17,2,800
+20240321,recent,900,science,fixed turns,2,917,17,2,800
+20240321,recent,900,science,fixed turns,4,925,19,3,800
+20240321,recent,900,science,hindsight,2,925,14,,
+20240321,recent,900,science,hindsight,4,925,23,,
+20240321,recent,900,science,per_pass,,925,270,30,800
+20240321,recent,900,science,quiet,,1136,0,0,215500
+20240321,recent,900,team,baseline,,52530,4,1,800
+20240321,recent,900,team,fixed turns,4,54755,42,4,800
+20240321,recent,900,team,fixed turns,8,56230,71,8,800
+20240321,recent,900,team,hindsight,4,55619,46,4,800
+20240321,recent,900,team,hindsight,8,56458,68,8,800
+20240321,recent,900,team,per_pass,,56472,270,30,800
+20240321,recent,900,team,quiet,,69060,0,0,215500
+20240321,recent,900,team,turns_keep,4,55508,43,4,800
+20240321,recent,900,team,turns_keep,8,56422,58,8,800
+20240321,recent,900,team,"turns_keep, ends",4,55511,46,4,800
+20240321,recent,900,team,"turns_keep, ends",8,56425,61,8,800
+20240508,recent,0,science,baseline,,785,10,2,300
+20240508,recent,0,science,due_best,2,918,30,2,300
+20240508,recent,0,science,due_best,4,926,32,3,300
+20240508,recent,0,science,"due_best, ends",2,921,33,2,300
+20240508,recent,0,science,"due_best, ends",4,929,35,3,300
+20240508,recent,0,science,fixed turns,2,869,40,2,300
+20240508,recent,0,science,fixed turns,4,925,46,4,300
+20240508,recent,0,science,hindsight,2,921,30,,
+20240508,recent,0,science,hindsight,4,929,45,,
+20240508,recent,0,science,per_pass,,929,460,31,300
+20240508,recent,0,science,quiet,,1136,0,0,397720
+20240508,recent,0,team,baseline,,47970,10,2,300
+20240508,recent,0,team,fixed turns,4,54342,77,4,300
+20240508,recent,0,team,fixed turns,8,58714,121,8,300
+20240508,recent,0,team,hindsight,4,56095,66,4,300
+20240508,recent,0,team,hindsight,8,58856,112,8,300
+20240508,recent,0,team,per_pass,,58867,460,31,300
+20240508,recent,0,team,quiet,,69060,0,0,397720
+20240508,recent,0,team,turns_keep,4,55599,57,4,300
+20240508,recent,0,team,turns_keep,8,58783,78,8,300
+20240508,recent,0,team,"turns_keep, ends",4,55626,62,4,300
+20240508,recent,0,team,"turns_keep, ends",8,58817,83,8,300
+20240508,recent,900,science,baseline,,768,10,2,300
+20240508,recent,900,science,due_best,2,844,24,2,300
+20240508,recent,900,science,due_best,4,844,24,2,300
+20240508,recent,900,science,"due_best, ends",2,844,27,2,300
+20240508,recent,900,science,"due_best, ends",4,844,27,2,300
+20240508,recent,900,science,fixed turns,2,804,29,2,300
+20240508,recent,900,science,fixed turns,4,836,31,3,300
+20240508,recent,900,science,hindsight,2,844,23,,
+20240508,recent,900,science,hindsight,4,844,47,,
+20240508,recent,900,science,per_pass,,844,463,30,300
+20240508,recent,900,science,quiet,,1136,0,0,397720
+20240508,recent,900,team,baseline,,47280,10,2,300
+20240508,recent,900,team,fixed turns,4,49886,77,4,300
+20240508,recent,900,team,fixed turns,8,51558,121,8,300
+20240508,recent,900,team,hindsight,4,50709,67,4,300
+20240508,recent,900,team,hindsight,8,51711,113,8,300
+20240508,recent,900,team,per_pass,,51723,463,30,300
+20240508,recent,900,team,quiet,,69060,0,0,397720
+20240508,recent,900,team,turns_keep,4,50295,50,4,300
+20240508,recent,900,team,turns_keep,8,51319,64,8,300
+20240508,recent,900,team,"turns_keep, ends",4,50322,55,4,300
+20240508,recent,900,team,"turns_keep, ends",8,51346,69,8,300
+20240606,recent,0,science,baseline,,960,8,2,440
+20240606,recent,0,science,due_best,2,1032,13,2,440
+20240606,recent,0,science,due_best,4,1036,14,3,440
+20240606,recent,0,science,"due_best, ends",2,1032,19,2,440
+20240606,recent,0,science,"due_best, ends",4,1036,20,3,440
+20240606,recent,0,science,fixed turns,2,1020,20,2,440
+20240606,recent,0,science,fixed turns,4,1036,26,4,440
+20240606,recent,0,science,hindsight,2,1032,15,,
+20240606,recent,0,science,hindsight,4,1036,18,,
+20240606,recent,0,science,per_pass,,1036,224,31,440
+20240606,recent,0,science,quiet,,1144,0,0,140630
+20240606,recent,0,team,baseline,,58140,8,2,440
+20240606,recent,0,team,fixed turns,4,62088,37,4,440
+20240606,recent,0,team,fixed turns,8,64407,61,7,440
+20240606,recent,0,team,hindsight,4,62994,32,4,440
+20240606,recent,0,team,hindsight,8,64430,51,8,440
+20240606,recent,0,team,per_pass,,64430,224,31,440
+20240606,recent,0,team,quiet,,69060,0,0,140630
+20240606,recent,0,team,turns_keep,4,62879,30,4,440
+20240606,recent,0,team,turns_keep,8,64403,39,7,440
+20240606,recent,0,team,"turns_keep, ends",4,62886,37,5,440
+20240606,recent,0,team,"turns_keep, ends",8,64410,46,7,440
+20240606,recent,900,science,baseline,,953,7,2,440
+20240606,recent,900,science,due_best,2,997,10,2,440
+20240606,recent,900,science,due_best,4,997,10,2,440
+20240606,recent,900,science,"due_best, ends",2,997,16,2,440
+20240606,recent,900,science,"due_best, ends",4,997,16,2,440
+20240606,recent,900,science,fixed turns,2,989,17,2,440
+20240606,recent,900,science,fixed turns,4,993,20,3,440
+20240606,recent,900,science,hindsight,2,997,11,,
+20240606,recent,900,science,hindsight,4,997,22,,
+20240606,recent,900,science,per_pass,,997,231,30,440
+20240606,recent,900,science,quiet,,1144,0,0,140630
+20240606,recent,900,team,baseline,,58050,7,2,440
+20240606,recent,900,team,fixed turns,4,59783,37,4,440
+20240606,recent,900,team,fixed turns,8,60885,61,7,440
+20240606,recent,900,team,hindsight,4,60336,32,4,440
+20240606,recent,900,team,hindsight,8,60963,54,8,440
+20240606,recent,900,team,per_pass,,60963,231,30,440
+20240606,recent,900,team,quiet,,69060,0,0,140630
+20240606,recent,900,team,turns_keep,4,60179,30,4,440
+20240606,recent,900,team,turns_keep,8,60893,39,7,440
+20240606,recent,900,team,"turns_keep, ends",4,60228,37,5,440
+20240606,recent,900,team,"turns_keep, ends",8,60942,46,7,440
+20241007,recent,0,science,baseline,,892,4,1,0
+20241007,recent,0,science,due_best,2,984,16,2,0
+20241007,recent,0,science,due_best,4,995,18,3,0
+20241007,recent,0,science,"due_best, ends",2,987,19,3,0
+20241007,recent,0,science,"due_best, ends",4,995,21,3,0
+20241007,recent,0,science,fixed turns,2,965,19,2,0
+20241007,recent,0,science,fixed turns,4,992,23,4,0
+20241007,recent,0,science,hindsight,2,983,19,,
+20241007,recent,0,science,hindsight,4,995,22,,
+20241007,recent,0,science,per_pass,,995,230,30,0
+20241007,recent,0,science,quiet,,1136,0,0,189260
+20241007,recent,0,team,baseline,,54300,4,1,0
+20241007,recent,0,team,fixed turns,4,58268,33,4,0
+20241007,recent,0,team,fixed turns,8,62374,60,8,0
+20241007,recent,0,team,hindsight,4,59490,36,4,0
+20241007,recent,0,team,hindsight,8,62435,68,8,0
+20241007,recent,0,team,per_pass,,62446,230,30,0
+20241007,recent,0,team,quiet,,69060,0,0,189260
+20241007,recent,0,team,turns_keep,4,59415,32,4,0
+20241007,recent,0,team,turns_keep,8,62401,53,8,0
+20241007,recent,0,team,"turns_keep, ends",4,59415,35,4,0
+20241007,recent,0,team,"turns_keep, ends",8,62408,56,8,0
+20241007,recent,900,science,baseline,,892,4,1,0
+20241007,recent,900,science,due_best,2,932,11,2,0
+20241007,recent,900,science,due_best,4,935,12,2,0
+20241007,recent,900,science,"due_best, ends",2,932,14,2,0
+20241007,recent,900,science,"due_best, ends",4,935,15,2,0
+20241007,recent,900,science,fixed turns,2,928,15,2,0
+20241007,recent,900,science,fixed turns,4,932,16,3,0
+20241007,recent,900,science,hindsight,2,935,13,,
+20241007,recent,900,science,hindsight,4,935,27,,
+20241007,recent,900,science,per_pass,,935,231,31,0
+20241007,recent,900,science,quiet,,1136,0,0,189260
+20241007,recent,900,team,baseline,,54210,4,1,0
+20241007,recent,900,team,fixed turns,4,56018,33,4,0
+20241007,recent,900,team,fixed turns,8,57694,60,8,0
+20241007,recent,900,team,hindsight,4,56580,39,4,0
+20241007,recent,900,team,hindsight,8,57747,71,8,0
+20241007,recent,900,team,per_pass,,57759,231,31,0
+20241007,recent,900,team,quiet,,69060,0,0,189260
+20241007,recent,900,team,turns_keep,4,56535,32,4,0
+20241007,recent,900,team,turns_keep,8,57668,51,7,0
+20241007,recent,900,team,"turns_keep, ends",4,56535,35,4,0
+20241007,recent,900,team,"turns_keep, ends",8,57668,54,7,0
+20241025,recent,0,science,baseline,,519,5,1,0
+20241025,recent,0,science,due_best,2,740,36,2,0
+20241025,recent,0,science,due_best,4,782,46,3,0
+20241025,recent,0,science,"due_best, ends",2,746,40,3,0
+20241025,recent,0,science,"due_best, ends",4,782,49,3,0
+20241025,recent,0,science,fixed turns,2,706,41,2,0
+20241025,recent,0,science,fixed turns,4,779,55,4,0
+20241025,recent,0,science,hindsight,2,746,36,,
+20241025,recent,0,science,hindsight,4,782,48,,
+20241025,recent,0,science,per_pass,,782,607,31,0
+20241025,recent,0,science,quiet,,1133,0,0,437590
+20241025,recent,0,team,baseline,,32070,5,1,0
+20241025,recent,0,team,fixed turns,4,42737,75,4,0
+20241025,recent,0,team,fixed turns,8,53044,149,8,0
+20241025,recent,0,team,hindsight,4,44880,83,4,0
+20241025,recent,0,team,hindsight,8,53747,153,8,0
+20241025,recent,0,team,per_pass,,53781,607,31,0
+20241025,recent,0,team,quiet,,69060,0,0,437590
+20241025,recent,0,team,turns_keep,4,44654,75,4,0
+20241025,recent,0,team,turns_keep,8,53680,131,8,0
+20241025,recent,0,team,"turns_keep, ends",4,44654,78,4,0
+20241025,recent,0,team,"turns_keep, ends",8,53681,134,8,0
+20241025,recent,900,science,baseline,,516,5,1,0
+20241025,recent,900,science,due_best,2,651,32,2,0
+20241025,recent,900,science,due_best,4,655,34,3,0
+20241025,recent,900,science,"due_best, ends",2,651,35,2,0
+20241025,recent,900,science,"due_best, ends",4,655,37,3,0
+20241025,recent,900,science,fixed turns,2,630,35,2,0
+20241025,recent,900,science,fixed turns,4,652,40,4,0
+20241025,recent,900,science,hindsight,2,651,32,,
+20241025,recent,900,science,hindsight,4,655,35,,
+20241025,recent,900,science,per_pass,,655,612,31,0
+20241025,recent,900,science,quiet,,1133,0,0,437590
+20241025,recent,900,team,baseline,,31890,5,1,0
+20241025,recent,900,team,fixed turns,4,36887,75,4,0
+20241025,recent,900,team,fixed turns,8,41558,149,8,0
+20241025,recent,900,team,hindsight,4,37914,83,4,0
+20241025,recent,900,team,hindsight,8,41901,147,8,0
+20241025,recent,900,team,per_pass,,41936,612,31,0
+20241025,recent,900,team,quiet,,69060,0,0,437590
+20241025,recent,900,team,turns_keep,4,37814,75,4,0
+20241025,recent,900,team,turns_keep,8,41800,131,8,0
+20241025,recent,900,team,"turns_keep, ends",4,37814,78,4,0
+20241025,recent,900,team,"turns_keep, ends",8,41835,134,8,0
+20241119,recent,0,science,baseline,,995,4,1,600
+20241119,recent,0,science,due_best,2,1054,10,2,600
+20241119,recent,0,science,due_best,4,1058,11,3,600
+20241119,recent,0,science,"due_best, ends",2,1054,13,3,600
+20241119,recent,0,science,"due_best, ends",4,1058,14,3,600
+20241119,recent,0,science,fixed turns,2,1046,12,2,600
+20241119,recent,0,science,fixed turns,4,1058,14,4,600
+20241119,recent,0,science,hindsight,2,1054,17,,
+20241119,recent,0,science,hindsight,4,1058,12,,
+20241119,recent,0,science,per_pass,,1058,134,30,600
+20241119,recent,0,science,quiet,,1136,0,0,92390
+20241119,recent,0,team,baseline,,60990,4,1,600
+20241119,recent,0,team,fixed turns,4,64027,23,4,600
+20241119,recent,0,team,fixed turns,8,65729,37,8,600
+20241119,recent,0,team,hindsight,4,64622,26,4,600
+20241119,recent,0,team,hindsight,8,65751,59,8,600
+20241119,recent,0,team,per_pass,,65751,134,30,600
+20241119,recent,0,team,quiet,,69060,0,0,92390
+20241119,recent,0,team,turns_keep,4,64532,21,4,600
+20241119,recent,0,team,turns_keep,8,65728,29,6,600
+20241119,recent,0,team,"turns_keep, ends",4,64532,24,5,600
+20241119,recent,0,team,"turns_keep, ends",8,65729,32,7,600
+20241119,recent,900,science,baseline,,995,4,1,600
+20241119,recent,900,science,due_best,2,1026,8,2,600
+20241119,recent,900,science,due_best,4,1026,8,2,600
+20241119,recent,900,science,"due_best, ends",2,1026,11,3,600
+20241119,recent,900,science,"due_best, ends",4,1026,11,3,600
+20241119,recent,900,science,fixed turns,2,1022,10,2,600
+20241119,recent,900,science,fixed turns,4,1026,11,4,600
+20241119,recent,900,science,hindsight,2,1026,9,,
+20241119,recent,900,science,hindsight,4,1026,10,,
+20241119,recent,900,science,per_pass,,1026,137,30,600
+20241119,recent,900,science,quiet,,1136,0,0,92390
+20241119,recent,900,team,baseline,,60900,4,1,600
+20241119,recent,900,team,fixed turns,4,62336,23,4,600
+20241119,recent,900,team,fixed turns,8,63126,37,8,600
+20241119,recent,900,team,hindsight,4,62579,27,4,600
+20241119,recent,900,team,hindsight,8,63216,56,8,600
+20241119,recent,900,team,per_pass,,63219,137,30,600
+20241119,recent,900,team,quiet,,69060,0,0,92390
+20241119,recent,900,team,turns_keep,4,62642,21,4,600
+20241119,recent,900,team,turns_keep,8,63118,29,6,600
+20241119,recent,900,team,"turns_keep, ends",4,62642,24,5,600
+20241119,recent,900,team,"turns_keep, ends",8,63197,32,7,600
+20250330,recent,0,science,baseline,,973,6,1,120
+20250330,recent,0,science,due_best,2,1024,13,2,0
+20250330,recent,0,science,due_best,4,1044,14,3,0
+20250330,recent,0,science,"due_best, ends",2,1040,16,3,120
+20250330,recent,0,science,"due_best, ends",4,1044,17,3,120
+20250330,recent,0,science,fixed turns,2,1005,18,2,0
+20250330,recent,0,science,fixed turns,4,1037,20,4,0
+20250330,recent,0,science,hindsight,2,1040,12,,
+20250330,recent,0,science,hindsight,4,1044,28,,
+20250330,recent,0,science,per_pass,,1044,194,30,120
+20250330,recent,0,science,quiet,,1137,0,0,124120
+20250330,recent,0,team,baseline,,59370,6,1,120
+20250330,recent,0,team,fixed turns,4,62633,35,4,120
+20250330,recent,0,team,fixed turns,8,65072,52,8,120
+20250330,recent,0,team,hindsight,4,63474,28,4,120
+20250330,recent,0,team,hindsight,8,65092,63,8,120
+20250330,recent,0,team,per_pass,,65094,194,30,120
+20250330,recent,0,team,quiet,,69060,0,0,124120
+20250330,recent,0,team,turns_keep,4,63283,25,4,120
+20250330,recent,0,team,turns_keep,8,65057,36,7,120
+20250330,recent,0,team,"turns_keep, ends",4,63290,29,4,120
+20250330,recent,0,team,"turns_keep, ends",8,65068,40,7,120
+20250330,recent,900,science,baseline,,966,5,1,0
+20250330,recent,900,science,due_best,2,1005,12,2,0
+20250330,recent,900,science,due_best,4,1005,12,2,0
+20250330,recent,900,science,"due_best, ends",2,1005,15,2,0
+20250330,recent,900,science,"due_best, ends",4,1005,15,2,0
+20250330,recent,900,science,fixed turns,2,981,15,2,0
+20250330,recent,900,science,fixed turns,4,1002,17,4,0
+20250330,recent,900,science,hindsight,2,1005,17,,
+20250330,recent,900,science,hindsight,4,1005,23,,
+20250330,recent,900,science,per_pass,,1005,195,30,0
+20250330,recent,900,science,quiet,,1137,0,0,124120
+20250330,recent,900,team,baseline,,59190,5,1,0
+20250330,recent,900,team,fixed turns,4,60765,35,4,0
+20250330,recent,900,team,fixed turns,8,61912,52,8,0
+20250330,recent,900,team,hindsight,4,61177,28,4,0
+20250330,recent,900,team,hindsight,8,61966,63,8,0
+20250330,recent,900,team,per_pass,,61968,195,30,0
+20250330,recent,900,team,quiet,,69060,0,0,124120
+20250330,recent,900,team,turns_keep,4,61095,25,4,0
+20250330,recent,900,team,turns_keep,8,61879,36,7,0
+20250330,recent,900,team,"turns_keep, ends",4,61095,29,4,0
+20250330,recent,900,team,"turns_keep, ends",8,61941,40,7,0
+20250530,recent,0,science,baseline,,1027,9,3,580
+20250530,recent,0,science,due_best,2,1059,11,2,0
+20250530,recent,0,science,due_best,4,1074,9,3,0
+20250530,recent,0,science,"due_best, ends",2,1074,16,4,580
+20250530,recent,0,science,"due_best, ends",4,1074,16,4,580
+20250530,recent,0,science,fixed turns,2,1051,16,2,580
+20250530,recent,0,science,fixed turns,4,1074,19,4,580
+20250530,recent,0,science,hindsight,2,1074,15,,
+20250530,recent,0,science,hindsight,4,1074,15,,
+20250530,recent,0,science,per_pass,,1074,145,30,580
+20250530,recent,0,science,quiet,,1134,0,0,95620
+20250530,recent,0,team,baseline,,62100,9,3,580
+20250530,recent,0,team,fixed turns,4,63702,29,4,580
+20250530,recent,0,team,fixed turns,8,65931,43,8,580
+20250530,recent,0,team,hindsight,4,65068,22,4,0
+20250530,recent,0,team,hindsight,8,65946,44,8,0
+20250530,recent,0,team,per_pass,,65946,145,30,580
+20250530,recent,0,team,quiet,,69060,0,0,95620
+20250530,recent,0,team,turns_keep,4,63575,22,4,0
+20250530,recent,0,team,turns_keep,8,65924,26,6,0
+20250530,recent,0,team,"turns_keep, ends",4,65045,27,6,580
+20250530,recent,0,team,"turns_keep, ends",8,65931,33,8,580
+20250530,recent,900,science,baseline,,1027,9,3,580
+20250530,recent,900,science,due_best,2,1037,8,2,0
+20250530,recent,900,science,due_best,4,1050,7,3,0
+20250530,recent,900,science,"due_best, ends",2,1050,14,3,580
+20250530,recent,900,science,"due_best, ends",4,1050,14,3,580
+20250530,recent,900,science,fixed turns,2,1050,14,2,580
+20250530,recent,900,science,fixed turns,4,1050,16,4,580
+20250530,recent,900,science,hindsight,2,1050,10,,
+20250530,recent,900,science,hindsight,4,1050,11,,
+20250530,recent,900,science,per_pass,,1050,148,30,580
+20250530,recent,900,science,quiet,,1134,0,0,95620
+20250530,recent,900,team,baseline,,61920,9,3,580
+20250530,recent,900,team,fixed turns,4,61947,29,4,580
+20250530,recent,900,team,fixed turns,8,63609,43,8,580
+20250530,recent,900,team,hindsight,4,63271,22,4,0
+20250530,recent,900,team,hindsight,8,63669,45,8,0
+20250530,recent,900,team,per_pass,,63669,148,30,580
+20250530,recent,900,team,quiet,,69060,0,0,95620
+20250530,recent,900,team,turns_keep,4,61775,22,4,0
+20250530,recent,900,team,turns_keep,8,63584,26,6,0
+20250530,recent,900,team,"turns_keep, ends",4,63245,27,6,580
+20250530,recent,900,team,"turns_keep, ends",8,63653,33,8,580
+20251109,recent,0,science,baseline,,865,11,2,860
+20251109,recent,0,science,due_best,2,968,19,2,260
+20251109,recent,0,science,due_best,4,980,22,3,260
+20251109,recent,0,science,"due_best, ends",2,968,27,2,860
+20251109,recent,0,science,"due_best, ends",4,980,30,3,860
+20251109,recent,0,science,fixed turns,2,952,33,2,860
+20251109,recent,0,science,fixed turns,4,976,36,4,860
+20251109,recent,0,science,hindsight,2,972,21,,
+20251109,recent,0,science,hindsight,4,980,25,,
+20251109,recent,0,science,per_pass,,980,319,31,860
+20251109,recent,0,science,quiet,,1136,0,0,256090
+20251109,recent,0,team,baseline,,53550,11,2,860
+20251109,recent,0,team,fixed turns,4,57904,58,4,860
+20251109,recent,0,team,fixed turns,8,61072,87,8,860
+20251109,recent,0,team,hindsight,4,59523,48,4,260
+20251109,recent,0,team,hindsight,8,61567,80,8,260
+20251109,recent,0,team,per_pass,,61575,319,31,860
+20251109,recent,0,team,quiet,,69060,0,0,256090
+20251109,recent,0,team,turns_keep,4,59271,40,4,260
+20251109,recent,0,team,turns_keep,8,61532,56,8,260
+20251109,recent,0,team,"turns_keep, ends",4,59271,50,4,860
+20251109,recent,0,team,"turns_keep, ends",8,61532,66,8,860
+20251109,recent,900,science,baseline,,861,11,2,860
+20251109,recent,900,science,due_best,2,912,14,2,260
+20251109,recent,900,science,due_best,4,912,14,2,260
+20251109,recent,900,science,"due_best, ends",2,912,23,2,860
+20251109,recent,900,science,"due_best, ends",4,912,23,2,860
+20251109,recent,900,science,fixed turns,2,904,25,2,860
+20251109,recent,900,science,fixed turns,4,908,26,3,860
+20251109,recent,900,science,hindsight,2,916,17,,
+20251109,recent,900,science,hindsight,4,916,34,,
+20251109,recent,900,science,per_pass,,916,325,30,860
+20251109,recent,900,science,quiet,,1136,0,0,256090
+20251109,recent,900,team,baseline,,53460,11,2,860
+20251109,recent,900,team,fixed turns,4,55202,58,4,860
+20251109,recent,900,team,fixed turns,8,56390,87,8,860
+20251109,recent,900,team,hindsight,4,55994,49,4,260
+20251109,recent,900,team,hindsight,8,56616,76,8,260
+20251109,recent,900,team,per_pass,,56625,325,30,860
+20251109,recent,900,team,quiet,,69060,0,0,256090
+20251109,recent,900,team,turns_keep,4,55759,40,4,260
+20251109,recent,900,team,turns_keep,8,56580,56,8,260
+20251109,recent,900,team,"turns_keep, ends",4,55759,50,4,860
+20251109,recent,900,team,"turns_keep, ends",8,56580,66,8,860
+20260117,recent,0,science,baseline,,833,6,2,150
+20260117,recent,0,science,due_best,2,940,19,2,150
+20260117,recent,0,science,due_best,4,956,23,3,150
+20260117,recent,0,science,"due_best, ends",2,940,23,2,150
+20260117,recent,0,science,"due_best, ends",4,956,27,3,150
+20260117,recent,0,science,fixed turns,2,916,22,2,150
+20260117,recent,0,science,fixed turns,4,956,30,4,150
+20260117,recent,0,science,hindsight,2,940,18,,
+20260117,recent,0,science,hindsight,4,956,22,,
+20260117,recent,0,science,per_pass,,956,327,31,150
+20260117,recent,0,science,quiet,,1133,0,0,267130
+20260117,recent,0,team,baseline,,50700,6,2,150
+20260117,recent,0,team,fixed turns,4,55352,45,4,150
+20260117,recent,0,team,fixed turns,8,59878,82,8,150
+20260117,recent,0,team,hindsight,4,56250,42,4,150
+20260117,recent,0,team,hindsight,8,60340,74,8,150
+20260117,recent,0,team,per_pass,,60367,327,31,150
+20260117,recent,0,team,quiet,,69060,0,0,267130
+20260117,recent,0,team,turns_keep,4,56203,37,4,150
+20260117,recent,0,team,turns_keep,8,60300,66,8,150
+20260117,recent,0,team,"turns_keep, ends",4,56219,41,4,150
+20260117,recent,0,team,"turns_keep, ends",8,60316,70,8,150
+20260117,recent,900,science,baseline,,829,6,2,150
+20260117,recent,900,science,due_best,2,884,15,2,150
+20260117,recent,900,science,due_best,4,884,15,2,150
+20260117,recent,900,science,"due_best, ends",2,884,19,2,150
+20260117,recent,900,science,"due_best, ends",4,884,19,2,150
+20260117,recent,900,science,fixed turns,2,872,16,2,150
+20260117,recent,900,science,fixed turns,4,884,19,4,150
+20260117,recent,900,science,hindsight,2,884,17,,
+20260117,recent,900,science,hindsight,4,884,19,,
+20260117,recent,900,science,per_pass,,884,329,31,150
+20260117,recent,900,science,quiet,,1133,0,0,267130
+20260117,recent,900,team,baseline,,50520,6,2,150
+20260117,recent,900,team,fixed turns,4,52590,45,4,150
+20260117,recent,900,team,fixed turns,8,54236,82,8,150
+20260117,recent,900,team,hindsight,4,53054,44,4,150
+20260117,recent,900,team,hindsight,8,54469,77,8,150
+20260117,recent,900,team,per_pass,,54495,329,31,150
+20260117,recent,900,team,quiet,,69060,0,0,267130
+20260117,recent,900,team,turns_keep,4,52873,37,4,150
+20260117,recent,900,team,turns_keep,8,54360,66,8,150
+20260117,recent,900,team,"turns_keep, ends",4,52956,41,4,150
+20260117,recent,900,team,"turns_keep, ends",8,54443,70,8,150
