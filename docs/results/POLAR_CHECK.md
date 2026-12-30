@@ -48,6 +48,7 @@ Negative means nearer the equator than the model, which is the dangerous directi
 - **The South Atlantic Anomaly is outside this check.** A real spacecraft would have to handle it separately. *(Added 2026-12-26: [`RADIATION_BELT.md`](RADIATION_BELT.md) does, DL-191.)*
 - **Limits of 50 pfu and more only.** *(Added 2026-12-27:)* [`LOW_LIMIT_BELT.md`](LOW_LIMIT_BELT.md) repeats mark A at 10, 20 and 40 pfu, where it is met too (DL-210).
 - **The edge comes from a tilted dipole.** *(Added 2026-12-29:)* the real field cuts its scatter by 41 % on half of the storms, but a tighter rule built on it failed its safety mark ([`REAL_FIELD_MAP.md`](REAL_FIELD_MAP.md), DL-225).
+- **Storms up to 2014 only.** *(Added 2026-12-29:)* [`RECENT_STORMS.md`](RECENT_STORMS.md) tests 14 storms of 2023 – 2026. It failed as registered, because the archive had filed counts under the wrong satellite; without them the rule leaves 16 s of 369 h open (DL-229).
 - **16-s averages** along the track of a few satellites: short or narrow events between them are not seen.
 
 ## Added after the result

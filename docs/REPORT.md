@@ -424,6 +424,18 @@ The other sections count time above a flux limit. This one counts protons above 
 - **On smaller storms the answer is weaker.** They had no mark. At 10 pfu the upper value is 1.5 % above 35 MeV and 6.4 % above 70 MeV, because the same noise is set against far fewer protons.
 - **What limits this.** Counts are not dose: no shield, part or damage is modelled. The early warm-up of §5.26, which powers payloads inside the danger zone, is not covered.
 
+### 5.30 The storms of 2023 – 2026 against polar satellites *(added 2026-12-29)*
+
+([`RECENT_STORMS.md`](results/RECENT_STORMS.md), DL-228 and DL-229)
+
+Per-pass protection was tested on 14 storms whose satellite files had not been opened, with marks fixed beforehand. **Two of the three marks that could be tested failed as registered.**
+
+- **As registered,** 0.18 to 1.26 % of the measured danger lay where the rule works; 1 % was allowed, and 0.05 % by the stricter mark. In strong magnetic disturbance it was at most 0.42 %, within its mark.
+- **The cause was in the archive.** For up to 1 h 43 min the file of one MetOp satellite holds the counts of the other. The bias voltage of the detectors shows which satellite they belong to.
+- **Without the misfiled counts** 16 s of 369 h are left open, one corrupted value, and 0 s in strong disturbance. All three marks are then met. The filter uses no count, but it was written with the failure known.
+- **No less cautious rule was found:** on the 102 old storms none of 90 clears more time without leaving more danger open.
+- **What limits this.** Half of the counts are set aside as electrons. Counting them all as protons, nothing is left open in May 2024, November 2025 and January 2026.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
