@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
 import real_field_map as rf  # type: ignore[import-not-found,unused-ignore]
 import recent_storms as rs  # type: ignore[import-not-found,unused-ignore]
@@ -53,6 +55,17 @@ def test_the_choice_leaves_no_more_open_than_today() -> None:
     assert next(iter(res)) == "field|6|60"
     assert today in res
     assert "field|5|60" not in res
+
+
+def test_the_voltage_tells_the_two_metops_apart() -> None:
+    t = np.arange(0.0, 1000.0, 16.0)
+    read_t = np.arange(0.0, 1000.0, 32.0)
+    volts = np.where((read_t > 300) & (read_t < 500), 649.23, 645.21)
+    volts[read_t == 800] = -1.0  # no reading
+    gone = t[rs.foreign(t, read_t, volts, "m01")]
+    assert (gone.min(), gone.max()) == (256.0, 544.0)  # readings at 320 to 480 s, 64 s around
+    assert not rs.foreign(t, read_t, volts, "n18").any()
+    assert rs.foreign(t, read_t, np.full(len(read_t), 645.21), "m03").all()
 
 
 def marks(left: float, strong_left: float, next_left: float, more: float = 500.0) -> dict[str, Any]:

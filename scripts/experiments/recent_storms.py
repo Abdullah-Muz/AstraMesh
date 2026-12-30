@@ -30,8 +30,15 @@ Marks, set before any satellite file of the 14 storms was opened:
     measured then lies where today's rule works, at each limit with 1 h of it.
  N  The rule chosen on the old storms meets the standard of S, and clears more time than today's.
 
-    uv run python scripts/experiments/recent_storms.py --fetch                       # 0.8 GB
-    uv run python scripts/experiments/recent_storms.py --out <dir> --check | --choose | --test
+*After the result* (``--own``). The test failed A and S on counts that the archive filed under the
+wrong satellite: for up to 1 h 43 min the file of one MetOp holds the counts of the other, with its
+own place. The bias voltage of the omnidirectional detectors tells the two apart (``BIAS_V``).
+``--own`` repeats the test without the samples within ``NEAR_S`` of a reading of the other's
+voltage. It looks at no count. It was added with the result known and replaces no mark.
+
+    uv run python scripts/experiments/recent_storms.py --fetch                       # 0.6 GB
+    uv run python scripts/experiments/recent_storms.py --out <dir> --check
+    (and --choose, --test, --own)
 """
 
 from __future__ import annotations
@@ -50,6 +57,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
+import h5py
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
@@ -83,6 +91,8 @@ LOOSE, STRICT = (0.01, 0.05), (rf.SHARE_ALL, rf.SHARE_STORM)  # share of all, of
 #: chosen by ``--choose``. None: on the old storms no rule clears more time than today's without
 #: leaving more danger open, so there is no new rule to test and mark N has no candidate.
 NEXT: rf.Rule | None = None
+BIAS_V = {"m01": 645.21, "m03": 649.23}  # of the omnidirectional detectors
+NEAR_S = 64.0  # two frames of the instrument
 Array = np.ndarray
 Rows = list[dict[str, Any]]
 
@@ -157,6 +167,44 @@ def files(group: str) -> dict[str, list[str]]:
     return out
 
 
+def foreign(t: Array, read_t: Array, volts: Array, satellite: str) -> Array:
+    """Samples near a voltage reading that is closer to the other MetOp's than to its own."""
+    if satellite not in BIAS_V:
+        return np.zeros(len(t), dtype=bool)
+    own = BIAS_V[satellite]
+    other = next(v for s, v in BIAS_V.items() if s != satellite)
+    at = np.sort(read_t[(volts > 0) & (np.abs(volts - other) < np.abs(volts - own))])
+    near = np.searchsorted(at, t + NEAR_S, "right") - np.searchsorted(at, t - NEAR_S, "left")
+    return np.asarray(near > 0)
+
+
+def read_own(path: Path) -> dict[str, Array]:
+    """``polar_later_storms.read_raw`` without what belongs to the other MetOp."""
+    d = later.read_raw(path)
+    with h5py.File(path) as f:
+        read_t, volts = (np.asarray(f[k][:], dtype=float) for k in ("time", "mep_omni_biase_V"))
+    keep = ~foreign(d["t"], read_t / 1e3, volts, path.name.split("_")[1])
+    return {k: v[keep] for k, v in d.items()}
+
+
+def swapped() -> Rows:
+    """Time dropped by ``read_own``, by file."""
+    out = []
+    for p in wz.pins(PINS):
+        name = p["file"].rsplit("/", 1)[1]
+        if name.split("_")[1] not in BIAS_V:
+            continue
+        d, own = later.read_raw(DATA / name)["t"], read_own(DATA / name)["t"]
+        gone = np.setdiff1d(d, own)
+        if len(gone):
+            first, last = (
+                f"{dt.datetime.fromtimestamp(x, dt.UTC):%H:%M:%S}" for x in gone[[0, -1]]
+            )
+            out.append({"group": p["storm"], "file": name, "first_utc": first, "last_utc": last,
+                        "seconds": len(gone) * polar.SAMPLE_S})  # fmt: skip
+    return out
+
+
 # -- the detectors ----------------------------------------------------------------------------
 def cap_rates(name: str) -> dict[str, float] | None:
     """Mean count rates over the polar caps on one day; None if there are too few samples."""
@@ -203,7 +251,7 @@ def old_storm(kind: str, storm: str) -> Rows:
     return [{"set": kind, "storm": storm, **r} for r in rf.left_open(tr, grid(), LIMITS)]
 
 
-def new_storm(storm: str) -> dict[str, Rows]:
+def new_storm(storm: str, read: Any = later.read_raw) -> dict[str, Rows]:
     """By satellite: danger measured and left open, always and in strong disturbance."""
     from astramesh.forecast.replay import StormSeries
 
@@ -219,7 +267,7 @@ def new_storm(storm: str) -> dict[str, Rows]:
         return kept[0]
 
     with (
-        mock.patch.object(polar, "read", later.read_raw),
+        mock.patch.object(polar, "read", read),
         mock.patch.object(polar, "RAW", DATA),
         mock.patch.object(rf.FieldLatitude, "build", once),
     ):
@@ -241,7 +289,9 @@ def strong(ser: Any, t: Array) -> Array:
 
 def one(job: tuple[str, str]) -> dict[str, Rows]:
     kind, storm = job
-    return new_storm(storm) if kind == "new" else {"rows": old_storm(kind, storm)}
+    if kind in ("new", "own"):
+        return new_storm(storm, read_own if kind == "own" else later.read_raw)
+    return {"rows": old_storm(kind, storm)}
 
 
 # -- reading ----------------------------------------------------------------------------------
@@ -317,7 +367,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--workers", type=int, default=8)
     what = ap.add_mutually_exclusive_group(required=True)
-    for k in ("fetch", "check", "choose", "test"):
+    for k in ("fetch", "check", "choose", "test", "own"):
         what.add_argument(f"--{k}", action="store_true")
     args = ap.parse_args()
     if args.fetch:
@@ -330,7 +380,7 @@ def main() -> int:
     if args.check:
         name, res = "recent_storms_check", check()
     else:
-        jobs = ([("new", s) for s in storms()] if args.test else
+        jobs = ([("own" if args.own else "new", s) for s in storms()] if args.test or args.own else
                 [(k, s) for k in OLD for s in sorted(rf.files_of(k))])  # fmt: skip
         got: dict[str, Rows] = {"rows": [], "crossings": []}
         for job, r, _ in run_jobs(one, jobs, args.out, args.workers,
@@ -344,8 +394,11 @@ def main() -> int:
             name, res = "recent_storms_choice", choose(got["rows"])
             tables[name] = [r for r in got["rows"] if r["rule"] in res]
         else:
-            name, res = "recent_storms", read_test(got["rows"], got["crossings"], check()["used"])
-            tables = {name: got["rows"], "recent_storms_crossings": got["crossings"]}
+            name = "recent_storms_own" if args.own else "recent_storms"
+            res = read_test(got["rows"], got["crossings"], check()["used"])
+            tables = {name: got["rows"], f"{name}_crossings": got["crossings"]}
+            if args.own:
+                tables["recent_storms_swapped"] = swapped()
     for k, v in tables.items():
         rf.write(args.out / f"{k}.csv", v)
     meta = {"git_commit": git["commit"], "git_dirty": git["dirty"], "next": NEXT, "result": res}
