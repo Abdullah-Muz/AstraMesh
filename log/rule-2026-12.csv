@@ -1,0 +1,2 @@
+run_utc,flux_time_utc,flux_pfu,dst_time_utc,dst_nt,open_below_deg,valid_until,alarm_10,alarm_20,alarm_50,alarm_100,alarm_200,commit
+2026-12-30T03:49:04Z,2026-12-30T03:35:00Z,0.22672,2026-12-30T03:40:00Z,-33.1,58.468,2026-12-30T06:45:00Z,0,0,0,0,0,d6fc2eaa963a
