@@ -1,0 +1,40 @@
+{
+  "experiment": "Full simulations of recent storms (DL-246)",
+  "git_commit": "5997bf29dcadd863eaabad21547b020270a2e152",
+  "git_dirty": false,
+  "n_runs": 19,
+  "below_best": {
+    "20230716|5|0|baseline": 0.0,
+    "20230716|5|0|per_pass": 0.0,
+    "20230716|5|900|baseline": 0.0,
+    "20230716|5|900|per_pass": 0.0,
+    "20240208|1|0|baseline": 0.0,
+    "20240208|1|0|per_pass": 0.0079,
+    "20240321|5|0|baseline": 0.0,
+    "20240321|5|0|per_pass": 0.0,
+    "20240321|5|900|baseline": 0.0,
+    "20240321|5|900|per_pass": 0.0,
+    "20241025|5|0|baseline": 0.0,
+    "20241025|5|0|per_pass": 0.0053,
+    "20241025|5|900|baseline": 0.0,
+    "20241025|5|900|per_pass": 0.0053,
+    "20251109|5|0|baseline": 0.0,
+    "20251109|5|0|per_pass": 0.0026,
+    "20251109|5|900|baseline": 0.0026,
+    "20251109|5|900|per_pass": 0.0123
+  },
+  "payload_steps_in_protected_modes": 0,
+  "C": true,
+  "simulated_original_limits": {
+    "n": 14,
+    "baseline": 0.924,
+    "per_pass": 0.953,
+    "gain": {
+      "n": 14,
+      "mean": 0.029013,
+      "ci_lo": 0.010554,
+      "ci_hi": 0.047473,
+      "wilcoxon_p": 0.004742
+    }
+  }
+}

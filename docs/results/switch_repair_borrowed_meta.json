@@ -1,0 +1,135 @@
+{
+  "experiment": "Borrowed switch-ons (after DL-246)",
+  "git_commit": "ef0d123af0fac4cfe83acd7fd2e8c1b7040c1b5d",
+  "git_dirty": false,
+  "cases": {
+    "recent|science|0|2": {
+      "storms": 14,
+      "storms_that_borrow": 6,
+      "days_over_budget": 10,
+      "largest_debt": 2,
+      "owed_at_the_end": 0,
+      "switch_ons": 308
+    },
+    "recent|science|0|4": {
+      "storms": 14,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 337
+    },
+    "recent|science|15|2": {
+      "storms": 14,
+      "storms_that_borrow": 2,
+      "days_over_budget": 6,
+      "largest_debt": 1,
+      "owed_at_the_end": 0,
+      "switch_ons": 261
+    },
+    "recent|science|15|4": {
+      "storms": 14,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 264
+    },
+    "recent|team|0|4": {
+      "storms": 14,
+      "storms_that_borrow": 4,
+      "days_over_budget": 9,
+      "largest_debt": 2,
+      "owed_at_the_end": 0,
+      "switch_ons": 590
+    },
+    "recent|team|0|8": {
+      "storms": 14,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 836
+    },
+    "recent|team|15|4": {
+      "storms": 14,
+      "storms_that_borrow": 4,
+      "days_over_budget": 9,
+      "largest_debt": 2,
+      "owed_at_the_end": 0,
+      "switch_ons": 583
+    },
+    "recent|team|15|8": {
+      "storms": 14,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 820
+    },
+    "small|science|0|2": {
+      "storms": 62,
+      "storms_that_borrow": 7,
+      "days_over_budget": 9,
+      "largest_debt": 2,
+      "owed_at_the_end": 0,
+      "switch_ons": 341
+    },
+    "small|science|0|4": {
+      "storms": 62,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 353
+    },
+    "small|science|15|2": {
+      "storms": 62,
+      "storms_that_borrow": 5,
+      "days_over_budget": 7,
+      "largest_debt": 2,
+      "owed_at_the_end": 0,
+      "switch_ons": 318
+    },
+    "small|science|15|4": {
+      "storms": 62,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 322
+    },
+    "small|team|0|4": {
+      "storms": 62,
+      "storms_that_borrow": 4,
+      "days_over_budget": 5,
+      "largest_debt": 1,
+      "owed_at_the_end": 0,
+      "switch_ons": 537
+    },
+    "small|team|0|8": {
+      "storms": 62,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 603
+    },
+    "small|team|15|4": {
+      "storms": 62,
+      "storms_that_borrow": 4,
+      "days_over_budget": 5,
+      "largest_debt": 1,
+      "owed_at_the_end": 0,
+      "switch_ons": 533
+    },
+    "small|team|15|8": {
+      "storms": 62,
+      "storms_that_borrow": 0,
+      "days_over_budget": 0,
+      "largest_debt": 0,
+      "owed_at_the_end": 0,
+      "switch_ons": 603
+    }
+  }
+}

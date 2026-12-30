@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import json
+import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -88,3 +90,45 @@ def test_full_simulations_are_held_against_the_best() -> None:
     assert res["simulated_original_limits"]["n"] == 14
     full[2]["utility_dup_charged"] = 87
     assert rg.summarize_full(full, rows)["C"] is False
+
+
+def _number(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+    return [{k: int(v) if k in ("divisor", "warmup_s") else v for k, v in r.items()} for r in rows]
+
+
+def test_the_recorded_replay_decides_the_marks() -> None:
+    rows = _number(rg.rt._table("recent_gain.csv"))
+    assert len(rows) == 14 * 2 * 2 * 2
+    assert {r["storm"] for r in rows} == set(rg.facts())
+    assert rg.problems(rows) == []  # the thirteen known storms as in the first test
+    res = rg.summarize(rows)
+    assert res["marks"] == {"G": True, "Z": True, "W": True}
+    gain = {k: round(v["gain"]["mean"], 3) for k, v in res["recent"].items()}
+    assert gain == {"1|0": 0.031, "1|15": 0.016, "5|0": 0.093, "5|15": 0.048}
+    assert not any(v["storms_worse"] or v["more_unprotected"] for v in res["recent"].values())
+    assert sum(x == 0 for x in res["recent"]["1|0"]["by_storm"].values()) == 4
+    meta = json.loads((rg.rt.RESULTS / "recent_gain_meta.json").read_text())
+    assert (meta["marks"], meta["recent"]) == (res["marks"], res["recent"])
+
+
+def test_the_recorded_simulations_decide_mark_c() -> None:
+    full = _number(rg.rt._table("recent_gain_full.csv"))
+    done = {(r["storm"], r["divisor"], r["warmup_s"] // 60, r["arm"]) for r in full}
+    assert done == set(rg.full_jobs())
+    res = rg.summarize_full(full, _number(rg.rt._table("recent_gain.csv")))
+    assert res["C"] is True
+    meta = json.loads((rg.rt.RESULTS / "recent_gain_full_meta.json").read_text())
+    assert meta["below_best"] == res["below_best"]
+
+
+def test_the_gain_follows_the_duration_of_a_storm() -> None:
+    res = rg.by_case(_number(rg.rt._table("recent_gain.csv")))["5|0"]["by_storm"]
+    hours, peak = [], []
+    for s in res:
+        ser = json.loads((rg.ps.ROOT / rg.facts()[s]["series_file"]).read_text())
+        flux = [x for x in ser["truth_flux_pfu"] if x is not None]
+        hours.append(sum(x >= 20 for x in flux) * ser["step_s"] / 3600)
+        peak.append(max(flux))
+    assert round(statistics.correlation(list(res.values()), hours), 2) == 0.97
+    assert statistics.correlation(list(res.values()), peak) < 0.2
+    assert round(statistics.fmean(hours)) == 49

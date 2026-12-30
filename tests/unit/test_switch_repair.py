@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -11,6 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
 import switch_repair as sr  # type: ignore[import-not-found,unused-ignore]
+import switch_repair_borrowed as sb  # type: ignore[import-not-found,unused-ignore]
 
 on = sr.on
 DAY, HOUR = 8640, 360
@@ -146,3 +149,46 @@ def test_a_storm_without_any_alarm_changes_nothing() -> None:
         _, ready, count = on.fly(v, sr.CANDIDATES[kind][name], 1, 90)
         assert ready.all()
         assert count == 0
+
+
+def _recorded(name: str) -> list[dict[str, Any]]:
+    whole = ("warmup_s", "kept", "switch_ons", "unprotected_hazard_s", "most_a_day")
+    return [{k: int(v) if k in whole and v else v for k, v in r.items()}
+            for r in sr.rt._table(name)]  # fmt: skip
+
+
+def test_the_recorded_test_decides_the_marks() -> None:
+    rows = _recorded("switch_repair_test.csv")
+    assert {(r["storm"], r["set"]) for r in rows} == {
+        *((s, "recent") for s in sr.rs.storms()), *((s, "small") for s in sr.ps.storms(sr.ps.SMALL))
+    }  # fmt: skip
+    assert sr.problems(rows) == []
+    res = sr.summarize(rows)
+    assert [res["marks"][k] for k in "LPHT"] == [True, True, True, False]
+    failed = [(c, k) for c, v in res["marks"]["by_case"].items() for k, ok in v.items() if not ok]
+    assert failed == [("science|15", "T")]
+    assert res["all"]["science|15|4"]["fixed turns"]["share_of_hindsight"] == 0.9359
+    half = {m: res["all"][f"{m}|15|{b}"] for m, b in (("science", 2), ("team", 4))}
+    share = [half[m][sr.REPAIRED[m]]["share_of_hindsight"] for m in half]
+    assert share == [0.9809, 0.9611]
+    assert half["team"]["turns_keep"]["share_of_hindsight"] == 0.8858
+    assert half["team"]["turns_keep"]["storms_below_baseline"] == 2
+    meta = json.loads((sr.rt.RESULTS / "switch_repair_test_meta.json").read_text())
+    assert (meta["marks"], meta["all"]) == (res["marks"], res["all"])
+
+
+def test_borrowed_switch_ons_as_recorded() -> None:
+    assert sb.debt([5, 1, 0, 2], 2) == (1, 3, 0)
+    assert sb.debt([0, 3, 2, 3], 2) == (2, 2, 2)
+    rows = sr.rt._table("switch_repair_borrowed.csv")
+    assert len(rows) == 76 * 8
+    assert len({r["storm"] for r in rows if r["days_over_budget"] != "0"}) == 14
+
+
+def test_the_recount_agrees() -> None:
+    script = sr.ps.ROOT / "scripts" / "experiments" / "dl246_recount.py"
+    out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True,
+                         check=True).stdout.splitlines()  # fmt: skip
+    a, b = (next(x for x in out if x.startswith(f"part {p}:")) for p in "AB")
+    assert a == "part A: {'G': True, 'Z': True, 'W': True, 'C': True}"
+    assert b == "part B: {'L': True, 'P': True, 'H': True, 'T': False}"
