@@ -112,7 +112,7 @@ The table is made by the published script with `--candidates`. It shows how the 
 
 ## Limits
 
-- **Heights.** The satellites flew at 807 – 870 km, the formation at 525 km. The zone is drawn for each height from the field, but it is tested only at the first.
+- **Heights.** The satellites flew at 807 – 870 km, the formation at 525 km. The zone is drawn for each height from the field, but it is tested only at the first. *(Added 2026-12-30, DL-249:)* it is now tested near the second. Against SAMPEX at 450 to 690 km the zone holds for protons above 19 MeV and carried down to 10 MeV: it leaves 52 s of 215 to 237 h of measured danger open at 10 pfu, the map alone 15 to 29 h ([`LOW_HEIGHT_CHECK.md`](LOW_HEIGHT_CHECK.md)). Time with 1000 pfu or more at GOES is outside that mark.
 - **Smaller storms.** The test storms peak below 100 pfu. On larger ones the zone was seen only on storms that helped to choose it.
 - **The zone is nearly bound to hold for trapped particles,** because they cannot be elsewhere for long. The test shows that little else is there.
 - **Mostly replay.** The science of the 49 storms is that of the best assignment. Full simulations cover five of them, without a warm-up; the cost in quiet weeks comes from the replay alone. One of 16 targets lies in the map's zone; another set would give another cost.

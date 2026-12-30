@@ -15,9 +15,9 @@
 
     $P --pet <dir> --orbit <dir> --out <dir> --again              (seconds, from the tables above)
 
-    $P --pet <dir> --orbit <dir> --out <dir> --again      (seconds, from the tables above)
-change with height within single days, how many open readings are one proton count, and which bands
-counted in the lone high ones, with the readings before and after.
+It stops if its sums differ from the recorded table. With --again it adds what the first look asked:
+the change with height within single days, how many open readings are one proton count, and which
+bands counted in the lone high ones, with the readings before and after.
 """
 
 from __future__ import annotations

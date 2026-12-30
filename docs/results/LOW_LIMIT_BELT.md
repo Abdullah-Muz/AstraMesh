@@ -93,7 +93,7 @@ So the gap is mostly one of the belt map, not of the per-pass rule, but **per pa
 
 ## Limits
 
-- **Heights.** The satellites flew at 807 – 870 km, the formation at 525 km. How much of the trapped radiation in question reaches 525 km is not measured here.
+- **Heights.** The satellites flew at 807 – 870 km, the formation at 525 km. How much of the trapped radiation in question reaches 525 km is not measured here. *(Added 2026-12-30, DL-249:)* SAMPEX measured it at 450 to 690 km: there too the belt map alone leaves 7 to 17 % of the danger near the South Atlantic open at limits of 10 to 40 pfu, and the wider zone closes it ([`LOW_HEIGHT_CHECK.md`](LOW_HEIGHT_CHECK.md)).
 - **The upper value of the flux is used** near the belt, and flux is not dose.
 - **44 of the 49 storms** have satellite files.
 - **One target of 16 lies in the belt.** Another set of targets would give another cost.
