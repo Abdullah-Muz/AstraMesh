@@ -12,6 +12,7 @@ from astramesh.agents.supervisor import Supervisor, SupervisorSettings
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
 import online_switching_fallback as fb  # type: ignore[import-not-found,unused-ignore]
+import online_switching_hours as hours  # type: ignore[import-not-found,unused-ignore]
 import online_switching_sim as sim  # type: ignore[import-not-found,unused-ignore]
 
 STEP = 10 * 10**9
@@ -61,3 +62,8 @@ def test_fixed_turns_give_every_pass_to_one_spacecraft() -> None:
     assert (turns.allowed[:4000][clear].sum(axis=1) == 1).all()
     with pytest.raises(PermissionError, match="test storm"):
         fb.one("20010401")
+
+
+def test_switch_ons_are_used_up_until_the_day_ends() -> None:
+    power = np.array([1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0], dtype=bool)[:, None]
+    assert hours.spent(power, 8, 2)[:, 0].tolist() == [False] * 5 + [True] * 3 + [False] * 4
