@@ -108,7 +108,7 @@ def test_recorded_fixed_turns_are_from_building_storms_only() -> None:
 def test_recorded_worst_storms_lose_after_a_returning_alarm() -> None:
     for case in _meta("worst")["cases"]:
         alarm = case["alarm_h"][case["highest_limit"]]
-        lost = case["team_off_where_baseline_on_h"]
-        first, last = alarm[-2][1], alarm[-1]
-        assert first < last[0] < last[1] < lost[-1][0]
-        assert lost[-1][1] % 24 < 1.2  # until the day ends
+        start, end = max(case["team_off_where_baseline_on_h"], key=lambda x: x[1] - x[0])
+        day = 24 * (start // 24)
+        assert sum(day < b <= start for _, b in alarm) >= 2  # the alarm had ended twice that day
+        assert end - start > 2

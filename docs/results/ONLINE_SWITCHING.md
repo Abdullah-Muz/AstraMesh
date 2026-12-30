@@ -63,7 +63,7 @@ Per-pass protection switches a payload on about 99 times per storm with low radi
 
 ## Why mark L failed
 
-*Looked at after the result.* On the worst storms the same thing happened. The alarm of the satellite with the highest limit ended, **came back for one to four hours, and ended again.** Each end costs a switch-on, and by then the day's were gone. The payload stayed off until midnight although nothing was dangerous any more. The baseline simply switched on.
+*Looked at after the result.* On the worst storms the same thing happened. The alarm of the satellite with the highest limit ended, **came back, and ended again on the same day.** Each end costs a switch-on, and by then the day's were gone. The payload stayed off for hours, mostly until midnight, although its alarm was over. The baseline simply switched on.
 
 | Storm | Rule, 15 min | Kept, against hindsight | Alarm of that satellite, hours from the start | The team was off without need |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ Per-pass protection switches a payload on about 99 times per storm with low radi
 | Aug 2005 | `turns_keep`, 4 a day | 0.789 against 0.826; baseline 0.787 | ended at 84.7 h, back at 87.2 – 89.2 h | 89.4 – 96.2 h |
 | 31 Oct 2003 | `turns_keep`, 4 a day | 0.525 against 0.558; baseline 0.463 | ended at 159.4 h, back at 160.2 – 161.4 h | 161.7 – 168.2 h |
 
-A day ends at 96 h and at 168 h. `turns_keep` keeps one switch-on back, which covers one end of an alarm but not two. `due_best` keeps none. With the full number there are enough left for this. On the worst storms for mark E (August and September 2001, October 2003) the loss is about half a percent of a week.
+It was the same in April, August and December 2001. These three and the last two of the table make up 73 % of what `turns_keep` loses against hindsight at 15 min. A day ends at 96 h and at 168 h. `turns_keep` keeps one switch-on back, which covers one end of an alarm but not two. `due_best` keeps none. With the full number there are enough left for this. On the worst storms for mark E (August and September 2001, October 2003) the loss is about half a percent of a week.
 
 No rule is changed because of this. A repair, such as not counting the switch-on at the end of an alarm, would have to be tested on other storms.
 
