@@ -76,7 +76,7 @@ The line takes the edge as an angle on the ground. The same field line lies clos
 
 ## What the satellites add
 
-On these small storms the satellites measured danger in only 7, 4 and 1 % of the time at or above 10, 20 and 40 pfu at GOES. By geometry alone they were poleward of the mean edge for about 30 %. So on many passes there was less radiation than the rule assumes. A shutdown that knew this could have saved 0.77 of the time at 10 pfu with a 15-minute restart. The rule describes a protection that trusts the GOES reading and keeps its margins. It does not say how much danger there is.
+On these small storms the satellites measured danger in only 7, 4 and 1 % of the time at or above 10, 20 and 40 pfu at GOES. By geometry alone they were poleward of the mean edge for about 30 %. Most of this difference is the channel: the satellites counted protons above 16 MeV, the limits are for protons above 10 MeV. Put to 10 MeV with the detector for more than 6.9 MeV, the flux over the polar caps was 0.95 of that at GOES in the median (0.5 to 1.6 in nine of ten passes), and at or above 10, 20 and 40 pfu in 0.89, 0.81 and 0.57 of the passes. A shutdown that followed the channel above 16 MeV could have saved 0.77 of the time at 10 pfu with a 15-minute restart. The rule describes a protection that trusts the GOES reading and keeps its margins. It does not say how much danger there is.
 
 ## What follows
 

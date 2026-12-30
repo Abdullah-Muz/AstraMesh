@@ -1,6 +1,6 @@
 # From proton counts to radiation dose behind aluminium
 
-> **Status:** recorded 2026-12-29 from clean commits `326fb46` (tests of the method) and `46960c5` (doses) (`git_dirty: false`). Design and marks DL-232, outcome DL-233. **The test on published storm spectra is met at all four thicknesses. The comparison with a second instrument, GOES-18, failed behind 2 and 5 mm of aluminium and is met behind 10 and 20 mm. So doses are given for 10 and 20 mm only.** There, per-pass protection adds at most 0.07 % and 0.11 % of a large storm's dose to what arrives with the power on. A typical large storm brings less dose than one ordinary day in the radiation belt over the South Atlantic. Owner review pending.
+> **Status:** recorded 2026-12-29 from clean commits `326fb46` (tests of the method) and `46960c5` (doses) (`git_dirty: false`). Design and marks DL-232, outcome DL-233. **The test on published storm spectra is met at all four thicknesses. The comparison with a second instrument, GOES-18, failed behind 2 and 5 mm of aluminium and is met behind 10 and 20 mm. So doses are given for 10 and 20 mm only.** There, per-pass protection adds at most 0.07 % and 0.11 % of a large storm's dose to what arrives with the power on. A typical large storm brings less dose than one ordinary day in the radiation belt over the South Atlantic at the height of these satellites, about 840 km, but not at the 525 km of the simulated formation (point 3). Owner review pending.
 
 ## Question
 
@@ -71,7 +71,7 @@ Behind 10 and 20 mm, at the satellites' height of about 840 km, in rad in silico
 
 1. **Counting dose instead of protons changes nothing for per pass on large storms.** It adds less than the conventional shutdown itself lets through, at both thicknesses and every limit. This was bound to follow from the counts.
 2. **Over the South Atlantic it still needs the wider closed zone.** Without a zone, per pass at 10 pfu would add 6.0 rad per storm behind 10 mm and 4.5 rad behind 20 mm with the power on. Behind 20 mm that is twice the storm itself. With the wider zone it adds nothing.
-3. **Behind 10 mm or more, most large storms are not a matter of total dose.** 28 of the 44 bring less than one ordinary belt day behind 10 mm, and 34 of 44 behind 20 mm. Four storms (July and November 2000, November 2001, October 2003) bring 70 % of the dose of all 44.
+3. **Behind 10 mm or more, most large storms are not a matter of total dose.** 28 of the 44 bring less than one ordinary belt day behind 10 mm, and 34 of 44 behind 20 mm. Four storms (July and November 2000, November 2001, October 2003) bring 70 % of the dose of all 44. *(Corrected 2026-12-30, DL-239:)* **this comparison holds for about 840 km only.** At the 525 km of the simulated formation the belt map gives a tenth of the belt's protons. A belt day is then about 0.2 rad behind 10 mm, the median large storm outweighs about 4 of them, and only 13 or 14 of the 44 storms stay below one.
 4. **In the worst year the storms add about a fifth** to the belt's dose behind 10 mm, and less than a tenth behind 20 mm.
 5. **Small storms** bring little, but the added share is less certain: up to 2.5 % and 4.8 % at 10 pfu, mostly noise, as in [`POWERED_DOSE.md`](POWERED_DOSE.md).
 
@@ -79,7 +79,7 @@ Behind 10 and 20 mm, at the satellites' height of about 840 km, in rad in silico
 
 ## What this means for a user
 
-- **Total dose is a weak reason to switch off** for a payload behind 10 mm or more. Switching off keeps no proton out, and the belt brings more in a year than the storms do. The reasons that remain are upsets and noise from single particles while powered, which this page does not measure.
+- **Total dose is a weak reason to switch off** for a payload behind 10 mm or more at about 840 km. Switching off keeps no proton out, and the belt brings more in a year than the storms do. The reasons that remain are upsets and noise from single particles while powered, which this page does not measure.
 - **Behind a thin shield nothing is claimed here.** Storm protons are mostly slow, so a storm weighs more there.
 
 ## Limits

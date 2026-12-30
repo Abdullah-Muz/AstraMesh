@@ -1,6 +1,6 @@
 # AstraMesh: decentralised science operations and storm protection in a simulated four-spacecraft formation
 
-**Technical report** · Abdullah Muzher · 2026-11-16, storm results updated 2026-12-24 (DL-163), 47 further storms added 2026-12-25 (DL-176) · Phase 6 increment 5 (DL-128) · licensed CC BY 4.0
+**Technical report** · Abdullah Muzher · 2026-11-16, storm results updated 2026-12-24 (DL-163), later sections carry their own dates · Phase 6 increment 5 (DL-128) · licensed CC BY 4.0
 
 > **What this is.** AstraMesh is an independent spacecraft-autonomy research project. Every result about the formation is a **simulation** result: the spacecraft, tasks, links and payload tolerances are synthetic, and the radiation hazard is a model. The storms that drive it are **measured** (proton flux from GOES-18, and from GOES-8 to GOES-15 for the storms of 1997 – 2017, with OMNI geomagnetic data). Some results are scored against or compared with real measurements instead: an anomaly-detection benchmark on **real** OPS-SAT telemetry (§5.3), the skill of proton-flux forecasts scored against **measured** flux (§5.4), the check of the danger zone against polar satellites (§5.10), the radiation belt map with its SAMPEX comparison (§5.13), both at lower limits (§5.23), a wider zone over the South Atlantic (§5.24), and the logged shutdowns of a real satellite (§5.16). Nothing here is flight software, a real constellation or a flight-validated system, and no novelty is claimed.
 >
@@ -12,7 +12,7 @@ We built a reproducible simulation of a four-spacecraft formation in low Earth o
 
 Fault-aware reallocation (CBBA with a health timeout, and a rule-based redistribution) keeps 0.998 to 1.000 of the observable science on average when one or two spacecraft are lost, where a static schedule keeps 0.81 or 0.68. In storms, task reconciliation between spacecraft is what protects science: removing it costs 5.9 – 6.0 % of quiet-period utility on six held-out storms, with intervals that exclude zero. This rests on the spacecraft having different radiation limits: with equal limits, sharing gains almost nothing in a storm (§5.9). The protection supervisor as a whole costs about 12 % of the science on those storms; none of its forecast, look-ahead and hysteresis has a cost that can be told apart from zero on those storms, and each prevents unprotected hazard on some of them.
 
-The two candidate methods we proposed for coordinating protection across the formation, a forecast-based task handover and a shorter pass-following protection, were frozen after tuning and did not improve on the baseline, either on their Phase 5 test storms (May 2024 and four training-period storms) or on six later storms that no method had seen. We report this negative result and trace the remaining baseline losses, on the storms we diagnosed, to orbital geometry, data latency at sharp onsets, and an ownership-split defect in one baseline. A fix for that defect recovered the lost tasks on the storms used to develop it, was neutral on two test storms where there was nothing to recover, and fails where spacecraft that share tasks cannot hear each other. *(Added 2026-12-25.)* On 47 further storms of 1997 – 2017, chosen by rule and run once with pass marks fixed beforehand, sharing work keeps 0.072 more of the science than a static schedule (again with different limits), and a third method, protection only around the dangerous passes, adds 0.060 [0.043, 0.078] without extra unprotected hazard inside the model. That gain assumes instruments that restart at once: it is 0.029 with a 15 min warm-up and almost nothing at 30 min (§5.14, DL-192). §5.9 also gives the values for 49 storms. An independent cross-check against Basilisk agrees with AstraMesh's two-body, J2 and drag propagation to 0.22 mm and 8 cm over 8 days.
+The two candidate methods we proposed for coordinating protection across the formation, a forecast-based task handover and a shorter pass-following protection, were frozen after tuning and did not improve on the baseline, either on their Phase 5 test storms (May 2024 and four training-period storms) or on six later storms that no method had seen. We report this negative result and trace the remaining baseline losses, on the storms we diagnosed, to orbital geometry, data latency at sharp onsets, and an ownership-split defect in one baseline. A fix for that defect recovered the lost tasks on the storms used to develop it, was neutral on two test storms where there was nothing to recover, and fails where spacecraft that share tasks cannot hear each other. *(Added 2026-12-25.)* On 47 further storms of 1997 – 2017, chosen by rule and run once with pass marks fixed beforehand, sharing work keeps 0.072 more of the science than a static schedule (again with different limits, and with the baseline protection; about 0.04 with the third method), and a third method, protection only around the dangerous passes, adds 0.060 [0.043, 0.078] without extra unprotected hazard inside the model. That gain assumes instruments that restart at once: it is 0.029 with a 15 min warm-up and almost nothing at 30 min (§5.14, DL-192). §5.9 also gives the values for 49 storms. An independent cross-check against Basilisk agrees with AstraMesh's two-body, J2 and drag propagation to 0.22 mm and 8 cm over 8 days.
 
 ## 1. Question and hypotheses
 
@@ -197,10 +197,10 @@ A 52 s video, [`astramesh_demo_mar2024.mp4`](media/astramesh_demo_mar2024.mp4), 
 
 All 47 qualifying storm windows of 1997 – 2017 were run once, with B3 + timeout and the static schedule. No method, setting or forecast was made with them, and both rules were published before the runs. *(Added 2026-12-25, DL-182: NOAA's list had missed April 2001. With its two storms the differences below are +0.075 [+0.062, +0.087] and +0.060 [+0.043, +0.076] on 49 storms, and both rules still hold.)*
 
-- **Sharing work holds.** B3 + timeout retains 0.849 and B0 0.777: +0.072 [+0.060, +0.085], higher on every storm.
+- **Sharing work holds.** B3 + timeout retains 0.849 and B0 0.777: +0.072 [+0.060, +0.085], higher on every storm. This is with the baseline protection; with per-pass protection the lead is about 0.04.
 - **It holds because the limits differ** *(added 2026-12-26, DL-194)*. In a replay of the 49 storms with the baseline protection and four spacecraft, the best possible sharing minus the fixed schedule is +0.075 of the science with the limits used here (100 / 100 / 50 / 200 pfu) and +0.0001 with equal limits (100 pfu for all). Spacecraft with equal limits switch off almost together, so no peer is left to take the work. §5.17 has the study.
 - **Protection only around the dangerous passes is better than the baseline by its rule.** Under B3 + timeout it adds +0.060 [+0.043, +0.078] and no unprotected hazard on any spacecraft, also with a cutoff 3° off. The gain is +0.107 on the 22 storms that peak at 1 000 pfu or more and +0.019 on the others.
-- **What limits this.** The supervisor and the hazard use the same access model, so an error of that model larger than the 5° margin would not show. Each payload is switched off 55 times per storm on average, which costs nothing in the model (§5.14 adds a cost). The option stays off by default.
+- **What limits this.** The supervisor and the hazard use the same access model, so an error of that model larger than the 5° margin and the 120 s guard time would not show. Each payload is switched off 55 times per storm on average, which costs nothing in the model (§5.14 adds a cost). The option stays off by default.
 
 ### 5.10 The danger zone against polar satellites *(added 2026-12-25)*
 
@@ -209,7 +209,7 @@ All 47 qualifying storm windows of 1997 – 2017 were run once, with B3 + timeou
 The per-pass rule was applied to the tracks of six NOAA and MetOp satellites that measured protons above 16 MeV during 44 of the past storms. Both pass marks were published before the analysis.
 
 - **The region that the rule clears was safe.** Of 1 150 satellite-hours measured at or above 50 pfu, 176 s lay in it (mark: at most 1 %).
-- **The model's edge missed its mark.** It is right in the median (+0.28°), but 5 % of the crossings lie more than 5.12° nearer the equator (mark: 5°). The 5° margin and the 120 s guard are what makes the rule safe. Below −150 nT the model errs on the safe side by 3.2° in the median.
+- **The model's edge missed its mark.** It is right in the median (+0.28°), but 5 % of the crossings lie more than 5.12° nearer the equator (mark: 5°). The 5° margin and the 120 s guard are what makes the rule safe, and neither is enough alone: with the margin but no guard, more than 1 % of the danger measured at 10 pfu would be left open (checked after the fact, DL-239). Below −150 nT the model errs on the safe side by 3.2° in the median.
 - **What limits this.** Satellites at about 840 km, 16-s averages, no South Atlantic Anomaly. On 29 October 2003 protons reached 15° below the edge for 80 s as the storm struck, which a rule based on SYM-H cannot see.
 
 ### 5.11 How much a better rule could keep *(added 2026-12-25)*
@@ -283,7 +283,7 @@ NASA's CALIPSO flew in low polar orbit, and its public log gives the times at wh
 The formation was lengthened to 8 and 12 spacecraft, so that its ends never hear each other. A replay of the 49 past storms gives the advantage that sharing could reach; 30 full simulations on five of them show whether the spacecraft reach it. Both marks were fixed before the runs, and both are met at both sizes.
 
 - **Coordination holds.** The simulated science is at most 0.0079 below the best assignment (mark: 0.02), without duplicates. The shortfalls equal those with four spacecraft on the same storms.
-- **Sharing still wins:** +0.075 over the static schedule at both sizes, [+0.063, +0.087] with 8 and [+0.063, +0.088] with 12.
+- **Sharing still wins** with the baseline protection: +0.075 over the static schedule at both sizes, [+0.063, +0.087] with 8 and [+0.063, +0.088] with 12.
 - **More spacecraft add almost no science here,** because all pass the same targets, while the messages grow with the fleet.
 - **The advantage still rests on different limits.** With equal limits it is about 0 at every size.
 - **What limits this.** One plane and spacing, 16 regions far apart, five storms in full simulation, one seed and no faults.
@@ -296,7 +296,7 @@ CALIPSO's payload was typically switched off near 21 pfu (§5.16), below all the
 
 - **Storms then cost more.** With 20 / 20 / 10 / 40 pfu, the main case, the baseline keeps 0.683 of the science instead of 0.851.
 - **Per-pass protection gains more:** +0.133 [+0.112, +0.154] instead of +0.062 (both for the best possible sharing), with no more unprotected hazard on any spacecraft. It avoids about 42 % of the loss at every set of limits.
-- **Sharing work still wins,** +0.088 [+0.074, +0.103] over the static schedule in the main case.
+- **Sharing work still wins,** +0.088 [+0.074, +0.103] over the static schedule in the main case with the baseline protection, and +0.052 with per-pass protection.
 - **Ten full simulations** of the main case on five storms come within 0.0053 of the best assignment.
 - **What limits this.** Restarts are free (§5.19 adds a warm-up), the radiation belt is left out, and the danger zone was checked at 50 pfu and more only (§5.23 adds both). The storms were chosen for peaks of 100 pfu or more, so the yearly cost of §5.15 cannot be carried over (§5.22 adds the smaller storms and the year).
 
@@ -434,7 +434,7 @@ Per-pass protection was tested on 14 storms whose satellite files had not been o
 - **The cause was in the archive.** For up to 1 h 43 min the file of one MetOp satellite holds the counts of the other. The bias voltage of the detectors shows which satellite they belong to.
 - **Without the misfiled counts** 16 s of 369 h are left open, one corrupted value, and 0 s in strong disturbance. All three marks are then met. The filter uses no count, but it was written with the failure known.
 - **No less cautious rule was found:** on the 102 old storms none of 90 clears more time without leaving more danger open.
-- **What limits this.** Half of the counts are set aside as electrons. Counting them all as protons, nothing is left open in May 2024, November 2025 and January 2026.
+- **What limits this.** Half of the counts are set aside as electrons. Counting them all as protons, nothing is left open in May 2024, November 2025 and January 2026, but 4 400 s of 690 h are in the other storms: 0.18 % at 10 pfu to 0.57 % at 200, and 1.4 to 25.8 % in the storm of 30 May 2025. The marks would then fail, mostly through NOAA-18 in its last days.
 
 ### 5.31 A payload that observes all the time *(added 2026-12-29)*
 
@@ -457,7 +457,7 @@ The counts of §5.29 were turned into dose in silicon at the centre of an alumin
 - **Tests of the method.** On 58 published storm spectra it is right within 9.5 to 30 %, as required. Against GOES-18 in 14 storms it gives 0.76 of the dose behind 10 and 20 mm, within the mark, but 0.23 and 0.52 behind 2 and 5 mm. So doses are given for 10 and 20 mm only.
 - **The likely cause** is a filter for electrons that also drops slow protons. The two thick shields do not depend on it.
 - **Per pass adds almost nothing:** at most 0.067 % of the dose of the large test storms behind 10 mm and 0.107 % behind 20 mm, provided that the wider zone is closed over the South Atlantic.
-- **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. In the worst year the storms studied bring 140 rad and the belt about 640.
+- **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. This holds for about 840 km only: at 525 km the belt map of §5.13 gives about a ninth of the belt's protons. In the worst year the storms studied bring 140 rad and the belt about 640.
 - **What limits this.** One point in a sphere, protons only, about 840 km, and total dose only. Single-event effects, a main reason to switch off, are not covered.
 
 ### 5.33 A live trial, running *(added 2026-12-29)*

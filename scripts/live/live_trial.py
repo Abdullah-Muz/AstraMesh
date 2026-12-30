@@ -65,6 +65,7 @@ PUSH_S = 300  # a line counts from this long after its run
 STORM_PFU, QUIET_H, MAX_DAYS = 10.0, 24, 10
 LOOSE_H, STRICT_H = 1.0, 10.0  # danger needed to read a mark: one sample is 16 s
 ALARM_STEP_S = 300
+DAY_END_S = 600  # a finished file reaches this close to the end of its day
 PINS = ROOT / "configs/data/live_trial/polar_files.csv"
 FIELDS = {
     "protons": ["time_utc", "flux_pfu", "seen_utc"],
@@ -354,8 +355,20 @@ def rehearse(storm: str) -> Rows:
 
 
 # -- files and output -------------------------------------------------------------------------
-def fetch(storm: dict[str, Any]) -> dict[str, list[str]]:
-    """The satellite files of a storm, pinned the first time they are read."""
+def ends_early(path: Path) -> bool:
+    """Whether a day's file stops before its day does: the archive fills it as the day goes on."""
+    import h5py
+
+    with h5py.File(path) as f:
+        last = float(f["time"][-1]) / 1e3
+    return last % 86400 < 86400 - DAY_END_S
+
+
+def fetch(storm: dict[str, Any], partial: bool = False) -> dict[str, list[str]]:
+    """The satellite files of a storm, pinned the first time they are read.
+
+    Nothing is pinned while a file is missing or ends early, unless ``partial`` says that the
+    archive will not add to it."""
     import urllib.error
     import urllib.request
 
@@ -366,6 +379,7 @@ def fetch(storm: dict[str, Any]) -> dict[str, list[str]]:
     pins = wz.pins(PINS) if PINS.exists() else []
     if not any(p["storm"] == storm["storm"] for p in pins):
         rs.DATA.mkdir(parents=True, exist_ok=True)
+        short = []
         for d in days(storm):
             for sat in ("metop01", "metop03"):
                 file = f"{d:%Y}/{sat}/poes_{sat[0]}{sat[-2:]}_{d:%Y%m%d}_raw.nc"
@@ -375,12 +389,18 @@ def fetch(storm: dict[str, Any]) -> dict[str, list[str]]:
                         path.write_bytes(r.read())
                 except urllib.error.HTTPError as e:
                     if e.code == 404:
-                        print("not in the archive:", file)
+                        short.append(f"not in the archive: {file}")
                         continue
                     raise
+                if ends_early(path):
+                    short.append(f"ends early: {file}")
                 size, digest = str(path.stat().st_size), rs.sha256(path)
                 pins.append({"storm": storm["storm"], "file": file, "bytes": size,
                              "sha256": digest})  # fmt: skip
+        for line in short:
+            print(line)
+        if short and not partial:
+            raise SystemExit("nothing is pinned or scored: try again later, or --partial")
         PINS.parent.mkdir(parents=True, exist_ok=True)
         wz.write(PINS, pins)
     with mock.patch.object(rs, "PINS", PINS):
@@ -405,6 +425,7 @@ def main() -> int:
     ap.add_argument("--log", type=Path)
     ap.add_argument("--storms", action="store_true")
     ap.add_argument("--score", type=Path)
+    ap.add_argument("--partial", action="store_true", help="score files that will not be completed")
     ap.add_argument("--rehearse", type=Path)
     ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
@@ -432,7 +453,7 @@ def main() -> int:
             if s["closed"]:
                 own = days(s)
                 start = sw.unix_ns(f"{own[0]}T00:00:00Z")
-                rows += score(s["storm"], start, len(own), args.log, fetch(s))
+                rows += score(s["storm"], start, len(own), args.log, fetch(s, args.partial))
         if not rows:
             print("no storm to score yet")
             return 0
@@ -440,11 +461,13 @@ def main() -> int:
         return 0
     try:
         feeds = sw.fetch(sw.PROTONS), sw.fetch(DST)
-        now = int(dt.datetime.now(dt.UTC).timestamp()) * S
-        line = log_once(args.log, *feeds, now, os.environ.get("GITHUB_SHA", "local")[:12])
-    except (sw.FeedError, ValueError, KeyError, TypeError) as e:
+    except sw.FeedError as e:
         print(f"NOAA data not available: {e!r}", file=sys.stderr)
         return sw.NO_DATA
+    # A feed that arrives but cannot be read must fail the job: a changed format would otherwise
+    # stop the log without anyone noticing, and NOAA keeps 7 days.
+    now = int(dt.datetime.now(dt.UTC).timestamp()) * S
+    line = log_once(args.log, *feeds, now, os.environ.get("GITHUB_SHA", "local")[:12])
     print(json.dumps(line))
     if line["alarm_10"]:
         print("::warning::storm: the measured flux has reached 10 pfu")

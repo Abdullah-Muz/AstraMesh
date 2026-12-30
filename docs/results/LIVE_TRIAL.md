@@ -58,6 +58,10 @@ All marks would be met. The danger measured is that of DL-229 for the same satel
 - **No science is computed,** only safety.
 - **GitHub may stop the job:** it does so after 60 days without activity in the repository. NOAA's feeds reach back 7 days, so a longer gap loses data for good.
 
+## Repairs
+
+- **2026-12-30 (DL-239), before any storm:** an audit found two faults in the program around the rule. A file that the archive was still filling could be scored as if it were whole; now nothing is scored until both satellites' files reach the end of each day, unless told that the archive will not add to them. And a change in the format of NOAA's feeds would have ended the log without an error; now the job fails visibly. The rule, the marks, the scoring and what is logged are unchanged.
+
 ## Reproduce
 
     git worktree add ../trial live-trial
