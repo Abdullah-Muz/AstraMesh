@@ -83,6 +83,7 @@ Before any storm was scored, the estimates were compared with GOES-16 over the p
 ## Limits
 
 - **62 of the 199 pairs of a small storm and a satellite are left out** by the quality rule fixed beforehand, 46 because fewer than five cap passes had 10 pfu, 16 because the estimate read less than half of GOES. **16 of the 58 small storms are left out entirely.** **With them mark A would fail on the small storms:** the share over all of them stays below 0.5 %, but the storm of 21 October 2011 alone would have 11 to 12 % open at 10 pfu, where 5 % is allowed. Nearly all of that is the strip as well (400 of 432 s and 720 of 720 s).
+- **73 of the 1 580 satellite files of the small storms were not used,** because earlier studies had already read them. This touches 12 storms and cost three of them their comparison over the caps. With every file, counted afterwards by the second implementation and not recorded as a table, 13 storms are left out and no verdict changes: at 20 pfu T leaves 0.112 % open and B 1.86 % on the storm of 21 July 2012.
 - **A factor of 2** is all that the validation shows for one pass, on four weak events.
 - **What could decide the open cases:** a map of the belt at 840 km that reaches to 150° W would remove the strip beforehand. An instrument that tells protons from electrons, or a proton telescope with a larger opening, would settle the counts near the edge. The live trial cannot: its marks are for protons above 16 MeV.
 - As before: about 840 km and not the simulated height, 16-s averages, the South Atlantic left out below L = 3.
