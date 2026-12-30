@@ -453,12 +453,13 @@ caveats: "Written by operators for data users. It gives no limit in pfu and no r
 
 ### Live feeds of the storm watch (added 2026-12-25)
 
-`scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. On the public page the visitor's browser requests both directly from NOAA (DL-178). They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. The public page shows their values. Terms read on 2026-12-25:
+`scripts/live/storm_watch.py` (DL-172, DL-173) reads two feeds from https://services.swpc.noaa.gov/. On the public page the visitor's browser requests both directly from NOAA (DL-178). They change all the time, so they are not pinned, nothing is stored in the repository, and no study may use them. *(Changed 2026-12-29, DL-234:)* the live trial saves NOAA's own two feeds on the branch `live-trial` and will be scored with them. The Kyoto Dst is still neither stored nor used in a study. The public page shows their values. Terms read on 2026-12-25:
 
 | Feed | Provider | Terms |
 |---|---|---|
 | `json/goes/primary/integral-protons-7-day.json`: GOES protons ≥ 10 MeV, 5 min | NOAA SWPC, part of the National Weather Service | NWS [disclaimer](https://www.weather.gov/disclaimer): "in the public domain, unless specifically noted otherwise"; do not claim it as your own, imply an endorsement, or change its content and present it as official |
 | `products/kyoto-dst.json`: real-time (quicklook) Dst, 1 h | World Data Center for Geomagnetism, Kyoto, passed on by NOAA SWPC | WDC Kyoto [real-time page](https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/index.html): "These data are only for non-commercial purpose", for monitoring, diagnostics and forecasting. [General rules](https://wdc.kugi.kyoto-u.ac.jp/wdc/Sec3.html): acknowledge the data suppliers and the WDC; for real-time data, "please contact our staff" "before using those in publications and presentations". Index: doi:10.17593/14515-74000 |
+| `json/geospace/geospace_dst_7_day.json`: Dst computed by the Geospace model from the solar wind, 1 min, about 20 min ahead; only for the live trial (added 2026-12-29) | NOAA SWPC, part of the National Weather Service | As the first row |
 
 **Open for the owner:** whether the public page or a talk that shows it counts as a "presentation" is not settled here. One e-mail to the WDC would settle it. The March 2024 replay uses OMNI's SYM-H and not this feed.
 

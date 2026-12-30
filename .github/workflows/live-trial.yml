@@ -1,0 +1,65 @@
+name: Live trial log
+
+# Saves what NOAA's live feeds say and what the per-pass rule predicts from them, before any storm
+# (DL-234). Each run adds lines to the branch live-trial, which holds data only; main is never
+# written to. GitHub may start runs late or skip them, and stops schedules after 60 days without
+# repository activity. Every prediction carries its own end, so a late run cannot make it unsafe.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/live/live_trial.py
+      - .github/workflows/live-trial.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-trial
+  cancel-in-progress: false
+
+jobs:
+  log:
+    if: github.repository == 'Abdullah-Muz/AstraMesh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+          enable-cache: true
+
+      - name: Install locked environment
+        run: uv sync --locked --no-dev
+
+      # After the environment, so that no installation step runs with the write token on disk.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: live-trial
+          path: trial
+
+      - name: Add to the log
+        run: |
+          code=0
+          uv run --locked --no-dev python scripts/live/live_trial.py --log trial/log || code=$?
+          if [ "$code" = 75 ]; then
+            echo "::warning::NOAA data not available; nothing is logged"
+            exit 0
+          elif [ "$code" != 0 ]; then
+            exit "$code"
+          fi
+          git -C trial config user.name "github-actions[bot]"
+          git -C trial config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C trial add log
+          git -C trial commit -q -m "Log $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -C trial push origin HEAD:live-trial

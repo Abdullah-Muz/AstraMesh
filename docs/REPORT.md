@@ -460,6 +460,12 @@ The counts of §5.29 were turned into dose in silicon at the centre of an alumin
 - **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. In the worst year the storms studied bring 140 rad and the belt about 640.
 - **What limits this.** One point in a sphere, protons only, about 840 km, and total dose only. Single-event effects, a main reason to switch off, are not covered.
 
+### 5.33 A live trial, running *(added 2026-12-29)*
+
+([`LIVE_TRIAL.md`](results/LIVE_TRIAL.md), DL-234)
+
+Every test above looked back. A scheduled job now saves NOAA's live readings and the prediction of the per-pass rule before a storm comes. Polar satellites will show afterwards whether it was right, by marks fixed beforehand. **There is no result yet,** and without a storm there will be none. It ends with the fifth storm that brings an hour of measured danger, or on 31 December 2027.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

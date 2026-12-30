@@ -55,7 +55,7 @@ Per-pass protection was checked against polar satellites on storms up to 2014 an
 
 ## Limits
 
-- **The good result came second.** The filter was written after the failure, by someone who knew which passes caused it. It rests on a voltage and not on counts, but it was not registered, and only storms not yet recorded can confirm it.
+- **The good result came second.** The filter was written after the failure, by someone who knew which passes caused it. It rests on a voltage and not on counts, but it was not registered, and only storms not yet recorded can confirm it. A live trial now waits for them ([`LIVE_TRIAL.md`](LIVE_TRIAL.md), DL-234).
 - **Half of the counts are set aside as electrons,** 320 h at 10 pfu, because few of them exceed 35 MeV. Storms with a soft spectrum lose real protons this way: January 2026 keeps 4 of 33 h. Counting all of them as protons, nothing is left open in May 2024, November 2025 and January 2026. In the other storms 4 400 s are left open at 10 pfu, mostly near L = 3 at the South Atlantic, where [`WIDER_ZONE.md`](WIDER_ZONE.md) closes a zone, and on NOAA-18 in its last days.
 - **The last two storms rest on the two MetOps alone.**
 - **Other users of these files** may meet the same mix-up. The project's 2-s files of 2013 – 2017 (MetOp-01 and MetOp-02) show none. The older text files carry no voltage and could not be checked this way.
