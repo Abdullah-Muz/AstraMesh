@@ -1,6 +1,8 @@
 # What if the magnetic reading fails?
 
 > **Status:** recorded 2026-12-25 from clean commit `0ae6185` (`git_dirty: false`). Design and marks DL-187, one correction DL-188, outcome DL-189. **By the marks set before the run: per-pass protection stays better than the baseline in every case tested. It adds unprotected danger, in the model, only when the reading is an hour or more late or stuck at an old value. Without any reading it adds none.** Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 

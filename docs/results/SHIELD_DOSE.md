@@ -1,6 +1,8 @@
 # From proton counts to radiation dose behind aluminium
 
 > **Status:** recorded 2026-12-29 from clean commits `326fb46` (tests of the method) and `46960c5` (doses) (`git_dirty: false`). Design and marks DL-232, outcome DL-233. **The test on published storm spectra is met at all four thicknesses. The comparison with a second instrument, GOES-18, failed behind 2 and 5 mm of aluminium and is met behind 10 and 20 mm. So doses are given for 10 and 20 mm only.** There, per-pass protection adds at most 0.07 % and 0.11 % of a large storm's dose to what arrives with the power on. A typical large storm brings less dose than one ordinary day in the radiation belt over the South Atlantic at the height of these satellites, about 840 km, but not at the 525 km of the simulated formation (point 3). Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 

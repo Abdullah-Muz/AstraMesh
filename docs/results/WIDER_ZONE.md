@@ -1,6 +1,8 @@
 # A wider closed zone over the South Atlantic
 
 > **Status:** recorded 2026-12-28 from clean commit `ed3d08e` (`git_dirty: false`). Design and marks DL-211, outcome DL-212. **All four marks are met. On 58 storms that had no part in its design, a zone drawn from the magnetic field leaves 48 s of the danger measured near the belt open at 10 pfu, where the belt map alone leaves 46 896 s. Closed only during an alarm, it takes 0.003 of the gain of per-pass protection and costs nothing in quiet weeks.** Fifteen full simulations on five storms agree (DL-215, DL-216, commit `37c13a2`). Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 

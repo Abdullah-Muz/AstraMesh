@@ -1,0 +1,16 @@
+# Mean ionic charge of solar ions by event, measured with SAMPEX / MAST by the geomagnetic cutoff. Copied from
+# https://izw1.caltech.edu/sampex/DataCenter/DATA/Qstates/Charge_States_table_for_SDC_070830.xls (Caltech, 2007)
+# up: upper error, down: lower error. Events listed as "pending" there are left out.
+onset,ion,charge,up,down,source
+1992-10-30,O,6.9,0.2,0.2,Leske et al. 1995
+1992-10-30,Fe,15.6,0.8,0.8,Leske et al. 1995
+1992-11-02,O,7.0,0.2,0.2,Leske et al. 1995
+1992-11-02,Fe,14.7,0.9,0.9,Leske et al. 1995
+1997-11-06,Fe,19.6,2.1,2.7,Mazur et al. 1999
+1998-08-25,O,6.6,0.3,0.3,Larson et al. 1999
+1998-09-30,O,7.5,0.3,0.3,Larson et al. 1999
+1998-09-30,Fe,20.7,1.2,1.2,Larson et al. 1999
+1998-11-14,O,7.9,0.3,0.3,Larson et al. 1999
+1998-11-14,Fe,19.2,1.3,1.3,Larson et al. 1999
+2000-07-14,O,7.2,0.6,0.5,Leske et al. 2001 (AIP 598)
+2000-07-14,Fe,13.7,1.7,1.6,Leske et al. 2001 (AIP 598)

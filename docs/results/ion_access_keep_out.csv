@@ -1,0 +1,20 @@
+wanted,charge,by,margin_deg,guard_s,highest_open_deg,open_time
+as it is,,,5.0,120.0,53.8,0.5813
+none that just gets through,13.7,margin,10.5,120.0,48.0,0.5127
+none that just gets through,13.7,guard,5.0,230.0,48.1,0.5039
+"1 % of all, E^-5",13.7,margin,12.5,120.0,45.9,0.4872
+"1 % of all, E^-5",13.7,guard,5.0,260.0,46.5,0.4828
+"1 % of all, E^-3",13.7,margin,24.0,120.0,34.5,0.3447
+"1 % of all, E^-3",13.7,guard,5.0,460.0,36.1,0.3422
+none that just gets through,20.7,margin,6.5,120.0,52.2,0.5622
+none that just gets through,20.7,guard,5.0,150.0,52.2,0.5602
+"1 % of all, E^-5",20.7,margin,8.0,120.0,50.6,0.5438
+"1 % of all, E^-5",20.7,guard,5.0,170.0,51.2,0.5461
+"1 % of all, E^-3",20.7,margin,15.5,120.0,42.9,0.4503
+"1 % of all, E^-3",20.7,guard,5.0,310.0,43.9,0.4476
+none that just gets through,26.0,margin,5.0,120.0,53.8,0.5813
+none that just gets through,26.0,guard,5.0,120.0,53.8,0.5813
+"1 % of all, E^-5",26.0,margin,5.5,120.0,53.2,0.575
+"1 % of all, E^-5",26.0,guard,5.0,130.0,53.3,0.5743
+"1 % of all, E^-3",26.0,margin,12.0,120.0,46.5,0.4935
+"1 % of all, E^-3",26.0,guard,5.0,250.0,47.1,0.4898
