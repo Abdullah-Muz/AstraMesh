@@ -1,0 +1,11 @@
+{
+  "experiment": "Full simulations with a margin of 10.5 deg (DL-244)",
+  "git_commit": "25f68c7fbc34eaf8c9c4560cef8b59f08fff3783",
+  "git_dirty": false,
+  "n_runs": 10,
+  "largest_shortfall": 0.007061,
+  "equal": 5,
+  "n": 10,
+  "problems": [],
+  "C": true
+}

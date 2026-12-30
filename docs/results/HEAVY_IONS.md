@@ -1,6 +1,8 @@
 # Heavy ions and the per-pass rule
 
 > **Status:** recorded 2026-12-30 from clean commits `75654a6` (marks), `18b8496` (recount) and `03d4cb4` (closer look; `git_dirty: false`). Design and marks DL-242, outcome DL-243. **The per-pass rule is not shown to be safe for heavy ions.** Two things are known. *By arithmetic,* solar iron that gets through 10 mm of aluminium or more reaches latitudes where the rule has a payload on. *By measurement,* the test on 26 storms stays **open** for both groups of ions: no storm failed, but in single storms the counts are too few to decide. **One mark that was met cannot be relied on:** beside another satellite, most of what the deep channel counts near the poles in the strongest storms is probably not ions. The amount of iron is small beside cosmic rays, as far as it can be estimated. Owner review pending.
+>
+> **Correction (DL-245):** the guard in the arithmetic of this page reaches one sample of 10 s too far, 130 s instead of the simulator's 120 s. With 120 s the rule opens up to 54.3°, not 53.8°, and 3.0 – 14 % of the iron that just gets through 10 mm arrives in open time, not 1.4 – 12 %. All shares for iron behind each wall are in [`larger_margin_step.csv`](larger_margin_step.csv). The margins that keep iron out become 0.5° larger. The tables below are left as recorded. The verdicts of the test with SAMPEX do not change. The amounts of iron were not computed again.
 
 ## Question
 
@@ -107,6 +109,8 @@ Arithmetic only, for the same orbit in a quiet field. **No new rule is proposed 
 | None that just gets through | 13.7 | 10.5° | 230 s | 50 – 51 % |
 | At most 1 % of all, spectrum E⁻⁵ | 13.7 | 12.5° | 260 s | 48 – 49 % |
 | At most 1 % of all, spectrum E⁻³ | 13.7 | 24° | 460 s | 34 % |
+
+**What such a margin costs** was tested afterwards on the 49 past storms ([`LARGER_MARGIN.md`](LARGER_MARGIN.md), DL-245). With a fifth of the limits it is still worth having. With the limits used so far and a 15-minute restart, the setting with a reserve is not.
 
 ## What this means for a user
 
