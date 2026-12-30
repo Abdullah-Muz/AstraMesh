@@ -1,0 +1,969 @@
+{
+  "experiment": "A payload that observes all the time (DL-230)",
+  "git_commit": "7a023f995705c2e8f5081c6c2ac24af546516100",
+  "git_dirty": false,
+  "n_storms": 49,
+  "battery_min": 0.757,
+  "storage_used_max": 0.8632,
+  "by_divisor": {
+    "1": {
+      "danger_only": {
+        "monitor": 0.944,
+        "team": 0.9631,
+        "map": 0.9717
+      },
+      "by_warmup_min": {
+        "0": {
+          "monitor": {
+            "baseline": 0.7759,
+            "per_pass": 0.9014,
+            "gain": {
+              "n": 49,
+              "mean": 0.125492,
+              "ci_lo": 0.100366,
+              "ci_hi": 0.150619,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.8514,
+            "per_pass": 0.9347,
+            "gain": {
+              "n": 49,
+              "mean": 0.083262,
+              "ci_lo": 0.06072,
+              "ci_hi": 0.105804,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.8543,
+            "per_pass": 0.9445,
+            "gain": {
+              "n": 49,
+              "mean": 0.090203,
+              "ci_lo": 0.065936,
+              "ci_hi": 0.11447,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.6,
+            "per_pass": 54.8
+          }
+        },
+        "5": {
+          "monitor": {
+            "baseline": 0.7751,
+            "per_pass": 0.8775,
+            "gain": {
+              "n": 49,
+              "mean": 0.102393,
+              "ci_lo": 0.082017,
+              "ci_hi": 0.122769,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.8507,
+            "per_pass": 0.9187,
+            "gain": {
+              "n": 49,
+              "mean": 0.067994,
+              "ci_lo": 0.049693,
+              "ci_hi": 0.086295,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.8536,
+            "per_pass": 0.9286,
+            "gain": {
+              "n": 49,
+              "mean": 0.074967,
+              "ci_lo": 0.054902,
+              "ci_hi": 0.095031,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 55.0
+          }
+        },
+        "10": {
+          "monitor": {
+            "baseline": 0.7744,
+            "per_pass": 0.8535,
+            "gain": {
+              "n": 49,
+              "mean": 0.079171,
+              "ci_lo": 0.063546,
+              "ci_hi": 0.094795,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.8502,
+            "per_pass": 0.9028,
+            "gain": {
+              "n": 49,
+              "mean": 0.05262,
+              "ci_lo": 0.038552,
+              "ci_hi": 0.066688,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.8531,
+            "per_pass": 0.9106,
+            "gain": {
+              "n": 49,
+              "mean": 0.057531,
+              "ci_lo": 0.042152,
+              "ci_hi": 0.07291,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 55.1
+          }
+        },
+        "15": {
+          "monitor": {
+            "baseline": 0.7736,
+            "per_pass": 0.8295,
+            "gain": {
+              "n": 49,
+              "mean": 0.05588,
+              "ci_lo": 0.044998,
+              "ci_hi": 0.066762,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.8495,
+            "per_pass": 0.8867,
+            "gain": {
+              "n": 49,
+              "mean": 0.037178,
+              "ci_lo": 0.027337,
+              "ci_hi": 0.047019,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.8525,
+            "per_pass": 0.895,
+            "gain": {
+              "n": 49,
+              "mean": 0.042563,
+              "ci_lo": 0.031285,
+              "ci_hi": 0.05384,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 55.3
+          }
+        },
+        "20": {
+          "monitor": {
+            "baseline": 0.7727,
+            "per_pass": 0.8053,
+            "gain": {
+              "n": 49,
+              "mean": 0.032566,
+              "ci_lo": 0.026355,
+              "ci_hi": 0.038777,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.8487,
+            "per_pass": 0.8704,
+            "gain": {
+              "n": 49,
+              "mean": 0.02172,
+              "ci_lo": 0.016054,
+              "ci_hi": 0.027386,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.8517,
+            "per_pass": 0.8771,
+            "gain": {
+              "n": 49,
+              "mean": 0.025344,
+              "ci_lo": 0.018702,
+              "ci_hi": 0.031987,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 54.9
+          }
+        },
+        "25": {
+          "monitor": {
+            "baseline": 0.7719,
+            "per_pass": 0.7821,
+            "gain": {
+              "n": 49,
+              "mean": 0.010187,
+              "ci_lo": 0.008346,
+              "ci_hi": 0.012028,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "team": {
+            "baseline": 0.848,
+            "per_pass": 0.855,
+            "gain": {
+              "n": 49,
+              "mean": 0.007014,
+              "ci_lo": 0.005257,
+              "ci_hi": 0.00877,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "map": {
+            "baseline": 0.8511,
+            "per_pass": 0.8596,
+            "gain": {
+              "n": 49,
+              "mean": 0.008433,
+              "ci_lo": 0.006265,
+              "ci_hi": 0.010602,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 48.3
+          }
+        },
+        "30": {
+          "monitor": {
+            "baseline": 0.7708,
+            "per_pass": 0.7718,
+            "gain": {
+              "n": 49,
+              "mean": 0.000998,
+              "ci_lo": 0.00078,
+              "ci_hi": 0.001217,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "team": {
+            "baseline": 0.8468,
+            "per_pass": 0.8476,
+            "gain": {
+              "n": 49,
+              "mean": 0.00073,
+              "ci_lo": 0.000406,
+              "ci_hi": 0.001055,
+              "wilcoxon_p": 4e-06,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "map": {
+            "baseline": 0.85,
+            "per_pass": 0.8508,
+            "gain": {
+              "n": 49,
+              "mean": 0.00081,
+              "ci_lo": 0.00048,
+              "ci_hi": 0.00114,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 2.0
+          }
+        }
+      },
+      "longest_useful_warmup_min": {
+        "monitor": 20,
+        "team": 20,
+        "map": 20
+      },
+      "team_by_latitude": {
+        "0_30": {
+          "danger_only": 1.0,
+          "baseline": 0.8514,
+          "per_pass": 0.9999
+        },
+        "30_60": {
+          "danger_only": 0.9901,
+          "baseline": 0.8513,
+          "per_pass": 0.9489
+        },
+        "60_90": {
+          "danger_only": 0.8964,
+          "baseline": 0.8515,
+          "per_pass": 0.8521
+        }
+      },
+      "lead_of_sharing_baseline": {
+        "n": 49,
+        "mean": 0.075484,
+        "ci_lo": 0.062889,
+        "ci_hi": 0.08808,
+        "wilcoxon_p": 0.0
+      }
+    },
+    "5": {
+      "danger_only": {
+        "monitor": 0.8942,
+        "team": 0.9182,
+        "map": 0.9368
+      },
+      "by_warmup_min": {
+        "0": {
+          "monitor": {
+            "baseline": 0.5924,
+            "per_pass": 0.8216,
+            "gain": {
+              "n": 49,
+              "mean": 0.229193,
+              "ci_lo": 0.200466,
+              "ci_hi": 0.25792,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.6815,
+            "per_pass": 0.8612,
+            "gain": {
+              "n": 49,
+              "mean": 0.179765,
+              "ci_lo": 0.151425,
+              "ci_hi": 0.208104,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.6869,
+            "per_pass": 0.8807,
+            "gain": {
+              "n": 49,
+              "mean": 0.19376,
+              "ci_lo": 0.163189,
+              "ci_hi": 0.224332,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 99.2
+          }
+        },
+        "5": {
+          "monitor": {
+            "baseline": 0.5915,
+            "per_pass": 0.7784,
+            "gain": {
+              "n": 49,
+              "mean": 0.186874,
+              "ci_lo": 0.163547,
+              "ci_hi": 0.2102,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.6804,
+            "per_pass": 0.8272,
+            "gain": {
+              "n": 49,
+              "mean": 0.146833,
+              "ci_lo": 0.123816,
+              "ci_hi": 0.16985,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.6858,
+            "per_pass": 0.8472,
+            "gain": {
+              "n": 49,
+              "mean": 0.161365,
+              "ci_lo": 0.136042,
+              "ci_hi": 0.186688,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.5,
+            "per_pass": 99.3
+          }
+        },
+        "10": {
+          "monitor": {
+            "baseline": 0.5905,
+            "per_pass": 0.735,
+            "gain": {
+              "n": 49,
+              "mean": 0.144453,
+              "ci_lo": 0.126531,
+              "ci_hi": 0.162374,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.6793,
+            "per_pass": 0.7931,
+            "gain": {
+              "n": 49,
+              "mean": 0.113764,
+              "ci_lo": 0.09609,
+              "ci_hi": 0.131438,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.6847,
+            "per_pass": 0.809,
+            "gain": {
+              "n": 49,
+              "mean": 0.124212,
+              "ci_lo": 0.104742,
+              "ci_hi": 0.143682,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 99.5
+          }
+        },
+        "15": {
+          "monitor": {
+            "baseline": 0.5894,
+            "per_pass": 0.6913,
+            "gain": {
+              "n": 49,
+              "mean": 0.101902,
+              "ci_lo": 0.089359,
+              "ci_hi": 0.114445,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.6782,
+            "per_pass": 0.7588,
+            "gain": {
+              "n": 49,
+              "mean": 0.080584,
+              "ci_lo": 0.068209,
+              "ci_hi": 0.09296,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.6836,
+            "per_pass": 0.776,
+            "gain": {
+              "n": 49,
+              "mean": 0.092387,
+              "ci_lo": 0.078043,
+              "ci_hi": 0.106731,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 99.8
+          }
+        },
+        "20": {
+          "monitor": {
+            "baseline": 0.5885,
+            "per_pass": 0.6478,
+            "gain": {
+              "n": 49,
+              "mean": 0.05925,
+              "ci_lo": 0.05198,
+              "ci_hi": 0.066521,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "team": {
+            "baseline": 0.6771,
+            "per_pass": 0.7244,
+            "gain": {
+              "n": 49,
+              "mean": 0.047304,
+              "ci_lo": 0.040133,
+              "ci_hi": 0.054474,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "map": {
+            "baseline": 0.6824,
+            "per_pass": 0.7377,
+            "gain": {
+              "n": 49,
+              "mean": 0.055231,
+              "ci_lo": 0.046754,
+              "ci_hi": 0.063708,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": true
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 99.2
+          }
+        },
+        "25": {
+          "monitor": {
+            "baseline": 0.5875,
+            "per_pass": 0.6055,
+            "gain": {
+              "n": 49,
+              "mean": 0.018057,
+              "ci_lo": 0.015707,
+              "ci_hi": 0.020407,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "team": {
+            "baseline": 0.6763,
+            "per_pass": 0.6915,
+            "gain": {
+              "n": 49,
+              "mean": 0.015165,
+              "ci_lo": 0.012836,
+              "ci_hi": 0.017493,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "map": {
+            "baseline": 0.6817,
+            "per_pass": 0.7002,
+            "gain": {
+              "n": 49,
+              "mean": 0.018482,
+              "ci_lo": 0.01557,
+              "ci_hi": 0.021394,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 87.7
+          }
+        },
+        "30": {
+          "monitor": {
+            "baseline": 0.5868,
+            "per_pass": 0.5878,
+            "gain": {
+              "n": 49,
+              "mean": 0.001075,
+              "ci_lo": 0.000862,
+              "ci_hi": 0.001288,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "team": {
+            "baseline": 0.6756,
+            "per_pass": 0.6767,
+            "gain": {
+              "n": 49,
+              "mean": 0.00115,
+              "ci_lo": 0.000834,
+              "ci_hi": 0.001465,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "map": {
+            "baseline": 0.6809,
+            "per_pass": 0.6822,
+            "gain": {
+              "n": 49,
+              "mean": 0.001263,
+              "ci_lo": 0.000923,
+              "ci_hi": 0.001604,
+              "wilcoxon_p": 0.0,
+              "worse": 0,
+              "useful": false
+            }
+          },
+          "switch_ons_per_spacecraft": {
+            "baseline": 1.4,
+            "per_pass": 2.4
+          }
+        }
+      },
+      "longest_useful_warmup_min": {
+        "monitor": 20,
+        "team": 20,
+        "map": 20
+      },
+      "team_by_latitude": {
+        "0_30": {
+          "danger_only": 1.0,
+          "baseline": 0.6814,
+          "per_pass": 0.9999
+        },
+        "30_60": {
+          "danger_only": 0.9794,
+          "baseline": 0.6812,
+          "per_pass": 0.894
+        },
+        "60_90": {
+          "danger_only": 0.7692,
+          "baseline": 0.6819,
+          "per_pass": 0.6831
+        }
+      },
+      "lead_of_sharing_baseline": {
+        "n": 49,
+        "mean": 0.089033,
+        "ci_lo": 0.074639,
+        "ci_hi": 0.103428,
+        "wilcoxon_p": 0.0
+      }
+    }
+  },
+  "budget": {
+    "own_0": {
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.007489,
+          "ci_lo": 0.0059,
+          "ci_hi": 0.009078,
+          "wilcoxon_p": 0.0,
+          "worse": 4,
+          "useful": false
+        },
+        "share_of_gain": 0.033
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.019986,
+          "ci_lo": 0.017943,
+          "ci_hi": 0.022028,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": false
+        },
+        "share_of_gain": 0.087
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.041126,
+          "ci_lo": 0.037072,
+          "ci_hi": 0.045181,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.179
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.080017,
+          "ci_lo": 0.071826,
+          "ci_hi": 0.088209,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.349
+      },
+      "16": {
+        "gain": {
+          "n": 49,
+          "mean": 0.145225,
+          "ci_lo": 0.129018,
+          "ci_hi": 0.161431,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.634
+      }
+    },
+    "turns_0": {
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.031202,
+          "ci_lo": 0.026665,
+          "ci_hi": 0.035739,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.174
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.065251,
+          "ci_lo": 0.056926,
+          "ci_hi": 0.073576,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.363
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.118256,
+          "ci_lo": 0.101833,
+          "ci_hi": 0.134679,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.658
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.179495,
+          "ci_lo": 0.151213,
+          "ci_hi": 0.207778,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.998
+      },
+      "16": {
+        "gain": {
+          "n": 49,
+          "mean": 0.179765,
+          "ci_lo": 0.151425,
+          "ci_hi": 0.208104,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 1.0
+      }
+    },
+    "own_15": {
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.00326,
+          "ci_lo": 0.00207,
+          "ci_hi": 0.004451,
+          "wilcoxon_p": 2e-06,
+          "worse": 6,
+          "useful": false
+        },
+        "share_of_gain": 0.032
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.009899,
+          "ci_lo": 0.008894,
+          "ci_hi": 0.010903,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": false
+        },
+        "share_of_gain": 0.097
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.019894,
+          "ci_lo": 0.017944,
+          "ci_hi": 0.021843,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": false
+        },
+        "share_of_gain": 0.195
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.037962,
+          "ci_lo": 0.034125,
+          "ci_hi": 0.0418,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.373
+      },
+      "16": {
+        "gain": {
+          "n": 49,
+          "mean": 0.0669,
+          "ci_lo": 0.059571,
+          "ci_hi": 0.074228,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.657
+      }
+    },
+    "turns_15": {
+      "1": {
+        "gain": {
+          "n": 49,
+          "mean": 0.01432,
+          "ci_lo": 0.011753,
+          "ci_hi": 0.016887,
+          "wilcoxon_p": 0.0,
+          "worse": 3,
+          "useful": false
+        },
+        "share_of_gain": 0.178
+      },
+      "2": {
+        "gain": {
+          "n": 49,
+          "mean": 0.030878,
+          "ci_lo": 0.026946,
+          "ci_hi": 0.034809,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.383
+      },
+      "4": {
+        "gain": {
+          "n": 49,
+          "mean": 0.054474,
+          "ci_lo": 0.047079,
+          "ci_hi": 0.061868,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.676
+      },
+      "8": {
+        "gain": {
+          "n": 49,
+          "mean": 0.080313,
+          "ci_lo": 0.067994,
+          "ci_hi": 0.092633,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 0.997
+      },
+      "16": {
+        "gain": {
+          "n": 49,
+          "mean": 0.080584,
+          "ci_lo": 0.068209,
+          "ci_hi": 0.09296,
+          "wilcoxon_p": 0.0,
+          "worse": 0,
+          "useful": true
+        },
+        "share_of_gain": 1.0
+      }
+    }
+  },
+  "P": true,
+  "F": false,
+  "C": true
+}

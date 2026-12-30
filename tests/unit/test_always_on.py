@@ -108,3 +108,36 @@ def test_the_marks(kept: float) -> None:
     res = ao.summarize(rows)
     assert (res["P"], res["F"], res["C"]) == (True, kept > 0.9, kept > 0.9)
     assert res["by_divisor"]["5"]["longest_useful_warmup_min"]["map"] == 20
+
+
+def test_the_recorded_storms_decide_the_marks() -> None:
+    rows = ao.rt._table("always_on.csv")
+    assert len(rows) == 49 * (1 + 2 + 2 * 7 * 2 + 2 * 5 * 2)
+    res = ao.summarize(rows)
+    assert (res["P"], res["F"], res["C"]) == (True, False, True)
+    share = {k: [v[str(b)]["share_of_gain"] for b in ao.BUDGETS] for k, v in res["budget"].items()}
+    assert share["own_0"] == [0.033, 0.087, 0.179, 0.349, 0.634]
+    assert share["turns_0"] == [0.174, 0.363, 0.658, 0.998, 1.0]
+    main = res["by_divisor"]["5"]
+    assert main["longest_useful_warmup_min"] == {"monitor": 20, "team": 20, "map": 20}
+    assert main["team_by_latitude"]["60_90"]["per_pass"] == 0.6831
+    gains = [main["by_warmup_min"]["0"][m]["gain"]["mean"] for m in ao.MEASURES]
+    assert [round(g, 3) for g in gains] == [0.229, 0.18, 0.194]
+
+
+def test_the_recorded_time_on_is_that_of_the_restart_study() -> None:
+    known = {
+        (r["storm"], r["divisor"], r["warmup_s"], r["arm"]): sum(
+            ao.json.loads(r["protected_s"]).values()
+        )
+        for r in ao.rt._table("restart_times.csv")
+    }
+    rows = ao.rt._table("always_on.csv")
+    total = {r["storm"]: int(r["monitor"]) for r in rows if r["arm"] == "quiet"}
+    seen = 0
+    for r in rows:
+        if r["arm"] in ao.ll.ARMS and not r["choice"]:
+            off = 10.0 * (total[r["storm"]] - int(r["monitor"]))
+            assert off == known[r["storm"], r["divisor"], r["warmup_s"], r["arm"]]
+            seen += 1
+    assert seen == 49 * 2 * 7 * 2

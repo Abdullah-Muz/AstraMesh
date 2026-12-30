@@ -53,7 +53,7 @@ All with a fifth of the radiation limits (20 / 20 / 10 / 40 pfu), as in [`LOWER_
 
 - **Switch on for an observation, not for a clear track.** With an instant restart the payload can wait until its next observation is due. That needs no forecast beyond the present rule and costs no science. A slow payload must know its next observation one warm-up ahead; that was not simulated.
 - **Wear is then a weaker argument against per-pass protection** for payloads with few targets: some ten switch-ons a storm instead of a hundred.
-- **It does not help a payload that observes all the time,** such as a monitor or a mapper. There every clear stretch has something to observe, and each one left out is lost.
+- **It does not help a payload that observes all the time,** such as a monitor or a mapper. There every clear stretch has something to observe, and each one left out is lost. *(Added 2026-12-29:)* [`ALWAYS_ON.md`](ALWAYS_ON.md) counts such a payload: 4 a day keep 18 % of its gain, but four satellites that see the same ground can take turns and keep 99.8 % with 8 a day each (DL-231).
 
 ## Limits
 

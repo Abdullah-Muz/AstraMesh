@@ -436,6 +436,18 @@ Per-pass protection was tested on 14 storms whose satellite files had not been o
 - **No less cautious rule was found:** on the 102 old storms none of 90 clears more time without leaving more danger open.
 - **What limits this.** Half of the counts are set aside as electrons. Counting them all as protons, nothing is left open in May 2024, November 2025 and January 2026.
 
+### 5.31 A payload that observes all the time *(added 2026-12-29)*
+
+([`ALWAYS_ON.md`](results/ALWAYS_ON.md), DL-230 and DL-231)
+
+The 49 past storms were counted again for a payload that observes whenever it is on, with a fifth of the limits. **Two of three marks are met; the one on few switch-ons failed.**
+
+- **Per pass is worth more to it.** It keeps 0.822 of its observing time instead of 0.592. The time with at least one of the four payloads on rises from 0.681 to 0.861, and a daily map of the ground from 0.687 to 0.881. With a restart of 15 min about half of the gain is left; the longest useful restart is 20 min.
+- **Few switch-ons are not enough.** Four a day keep 18 % of the gain in observing time, where they kept all of the science with few targets (§5.27).
+- **Taking turns helps a close formation.** With at most 8 a day each, chosen together, the team keeps 99.8 % of its gain with 26 switch-ons per spacecraft and storm instead of 99.
+- **The poles gain nothing.** Below 30° of latitude per pass removes the loss; above 60° it gains 0.001.
+- **What limits this.** A count on the replay, not a simulation. The turns know the whole storm. The radiation belt is left out, and all observing time is worth the same.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
