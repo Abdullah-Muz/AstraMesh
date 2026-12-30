@@ -1,6 +1,8 @@
 # Does the storm danger zone match real satellites?
 
 > **Status:** recorded 2026-12-25 from clean commit `c11c659` (`git_dirty: false`). Design and pass marks DL-180, outcome DL-181. **Verdicts by the rules fixed before the analysis: (A) the region that per-pass protection clears is safe: passed. (B) the model's edge is where the measured one is: failed, by 0.12° in one of its two parts.** Owner review pending.
+>
+> *(Added 2026-12-30:)* what this page says about unprotected radiation holds for **protons**. The per-pass rule is not shown to be safe for heavy ions: solar iron behind 10 mm of aluminium or more reaches latitudes where it is open ([`HEAVY_IONS.md`](HEAVY_IONS.md), DL-243).
 
 ## Question
 
