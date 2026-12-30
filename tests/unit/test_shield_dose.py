@@ -118,3 +118,37 @@ def test_the_kernel_agrees_with_shieldose2() -> None:
 @needs_tables
 def test_the_files_are_the_pinned_ones() -> None:
     sd.check_pins()
+
+
+RESULTS = sd.ps.ROOT / "docs" / "results"
+
+
+def test_the_recorded_marks() -> None:
+    r = sd.mark_r(sd.table(RESULTS / "shield_dose_published.csv"))
+    assert all(v["met"] and v["share_within"] == 1 for v in r.values())
+    g = sd.mark_g(sd.table(RESULTS / "shield_dose_goes.csv"))
+    assert [g[k]["met"] for k in ("2", "5", "10", "20")] == [False, False, True, True]
+    assert [round(g[k]["median"], 2) for k in ("2", "5", "10", "20")] == [0.23, 0.52, 0.76, 0.76]
+
+
+def test_no_dose_is_given_where_the_comparison_failed() -> None:
+    rows = sd.table(RESULTS / "shield_dose_storms.csv")
+    assert {r["depth_mm"] for r in rows} == {"10.0", "20.0"}
+
+
+def test_the_recorded_doses_follow_from_the_recorded_counts() -> None:
+    meta = sd.json.loads((RESULTS / "shield_dose_published_meta.json").read_text())
+    w = np.array(meta["result"]["weights"]["10"]["weights"])
+    case = ("20000712", "n15", "10.0")
+    recorded = sd.table(RESULTS / "powered_dose_choose.csv")
+    mine = [r for r in recorded if (r["storm"], r["satellite"], r["limit_pfu"]) == case]
+    counts = {r["channel"]: float(r["storm_counts"]) for r in mine}
+    want = sd.bands(np.array([counts[c] for c in sd.CHANNELS])) @ w
+    rows = sd.table(RESULTS / "shield_dose_storms.csv")
+    got = next(r for r in rows if (r["storm"], r["satellite"], r["limit_pfu"], r["depth_mm"])
+               == ("20000712", "n15", "10.0", "10.0"))  # fmt: skip
+    assert float(got["storm_counts"]) == pytest.approx(want, rel=1e-4)
+    res = sd.read_doses(rows)["10"]
+    assert (res["largest_storm"], res["worst_year"]) == ("20000712", "2000")
+    assert res["large_storm_median_rad"] == pytest.approx(0.7345)
+    assert res["shares"]["large 10"]["added_generous"] == pytest.approx(0.000673)

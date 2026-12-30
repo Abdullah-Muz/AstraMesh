@@ -422,7 +422,7 @@ The other sections count time above a flux limit. This one counts protons above 
 - **Per pass adds almost nothing away from the South Atlantic:** at most 0.13 % of the storms' protons, an upper value that is mostly noise. The conventional shutdown lets through 0.12 to 4.5 % itself, more at every energy and limit.
 - **Over the South Atlantic it needs a closed zone.** Without one it adds 3.6 ordinary belt days per storm at 10 pfu, almost three times what a large storm brings above 70 MeV. With the wider zone of §5.24 closed during alarms it adds none.
 - **On smaller storms the answer is weaker.** They had no mark. At 10 pfu the upper value is 1.5 % above 35 MeV and 6.4 % above 70 MeV, because the same noise is set against far fewer protons.
-- **What limits this.** Counts are not dose: no shield, part or damage is modelled. The early warm-up of §5.26, which powers payloads inside the danger zone, is not covered.
+- **What limits this.** Counts are not dose; §5.32 gives the dose behind thick shields. No part or damage is modelled. The early warm-up of §5.26, which powers payloads inside the danger zone, is not covered.
 
 ### 5.30 The storms of 2023 – 2026 against polar satellites *(added 2026-12-29)*
 
@@ -448,6 +448,18 @@ The 49 past storms were counted again for a payload that observes whenever it is
 - **The poles gain nothing.** Below 30° of latitude per pass removes the loss; above 60° it gains 0.001.
 - **What limits this.** A count on the replay, not a simulation. The turns know the whole storm. The radiation belt is left out, and all observing time is worth the same.
 
+### 5.32 From proton counts to dose behind aluminium *(added 2026-12-29)*
+
+([`SHIELD_DOSE.md`](results/SHIELD_DOSE.md), DL-232 and DL-233)
+
+The counts of §5.29 were turned into dose in silicon at the centre of an aluminium sphere. The method is that of NIST's SHIELDOSE-2 and agrees with it within 7 %. **One of two marks failed for thin shields.**
+
+- **Tests of the method.** On 58 published storm spectra it is right within 9.5 to 30 %, as required. Against GOES-18 in 14 storms it gives 0.76 of the dose behind 10 and 20 mm, within the mark, but 0.23 and 0.52 behind 2 and 5 mm. So doses are given for 10 and 20 mm only.
+- **The likely cause** is a filter for electrons that also drops slow protons. The two thick shields do not depend on it.
+- **Per pass adds almost nothing:** at most 0.067 % of the dose of the large test storms behind 10 mm and 0.107 % behind 20 mm, provided that the wider zone is closed over the South Atlantic.
+- **Most large storms are small in dose.** The median one brings 0.73 rad behind 10 mm, an ordinary day in the belt 1.7. In the worst year the storms studied bring 140 rad and the belt about 640.
+- **What limits this.** One point in a sphere, protons only, about 840 km, and total dose only. Single-event effects, a main reason to switch off, are not covered.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
@@ -472,7 +484,7 @@ From [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md). Each row was drafted by the
 
 ## 8. Limitations
 
-- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13, §5.23, §5.24 and §5.29). Nothing here is a radiation or flight-safety result.
+- **Simulation only.** Synthetic spacecraft, tasks, links, faults and tolerances; a modelled hazard (GEO proxy flux, centred-dipole cutoff with a SYM-H shift measured only to about −150 nT, no shielding or local time; the South Atlantic Anomaly only in §5.13, §5.23, §5.24, §5.29 and §5.32). Nothing here is a radiation or flight-safety result.
 - **One formation design:** four spacecraft in one plane, mostly 20 km apart; spreads tested on one storm. Fleets of 8 and 12 were tested in storms only, in one train (§5.17), and every fault result is for four. A count without a planner suggests that sharing work across different orbits would add little in storms *(added 2026-12-24; [`ORBIT_MIX_CHECK.md`](results/ORBIT_MIX_CHECK.md))*.
 - **Small storm samples** (except §5.9 and §5.11 – §5.15, 47 or 49 storms, and §5.10, 44): n = 1 – 6 storms per comparison (one for May 2024, the spread runs and the S11 replay; two for the re-sync test), one under GOES v3-0-3; seeds change neither utility nor hazard. Intervals are wide, and modest gains are not excluded.
 - **Untested or unrun:** H4's with / without supervisor comparison on manoeuvres; health uncertainty and manoeuvre feasibility in storm scenarios; the tight-schedule scenario (density could not create one, DL-096); RL (dropped, DL-105); low-thrust optimisation (deferred, DL-077). *(Updated 2026-12-22: S06, and the supervisor comparison on three fault scenarios, were listed here and have since been run, §5.2. Updated 2026-12-23: so have B1 and B2 on storms and the supervisor comparison on storms, §5.6. Reports that are wrong in the other direction, unhealthy when healthy, are untested.)*

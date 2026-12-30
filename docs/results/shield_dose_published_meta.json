@@ -1,0 +1,74 @@
+{
+  "git_commit": "326fb46f493f14d7efa3c2c21f18fe854627b566",
+  "git_dirty": false,
+  "result": {
+    "weights": {
+      "2": {
+        "weights": [
+          2.8763923228319867e-06,
+          2.1328247151839867e-06,
+          1.7867812971925403e-07
+        ],
+        "largest_error": 0.0777,
+        "worst": "energy 200 MeV, orbit"
+      },
+      "5": {
+        "weights": [
+          8.208350735221585e-08,
+          3.2229229814985445e-06,
+          1.1100258800893092e-07
+        ],
+        "largest_error": 0.1516,
+        "worst": "power 6"
+      },
+      "10": {
+        "weights": [
+          0.0,
+          8.337584853196293e-07,
+          4.974633766560328e-07
+        ],
+        "largest_error": 0.2729,
+        "worst": "energy 25 MeV, orbit"
+      },
+      "20": {
+        "weights": [
+          0.0,
+          7.245242904684681e-08,
+          5.243146085179817e-07
+        ],
+        "largest_error": 0.3701,
+        "worst": "energy 25 MeV"
+      }
+    },
+    "R": {
+      "2": {
+        "allowed_error": 0.1,
+        "share_within": 1.0,
+        "median_error": 0.0405,
+        "largest_error": 0.0954,
+        "met": true
+      },
+      "5": {
+        "allowed_error": 0.2,
+        "share_within": 1.0,
+        "median_error": 0.0475,
+        "largest_error": 0.151,
+        "met": true
+      },
+      "10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "median_error": 0.1594,
+        "largest_error": 0.2531,
+        "met": true
+      },
+      "20": {
+        "allowed_error": 0.4,
+        "share_within": 1.0,
+        "median_error": 0.1852,
+        "largest_error": 0.2992,
+        "met": true
+      }
+    }
+  }
+}

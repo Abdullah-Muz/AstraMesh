@@ -51,11 +51,11 @@ Belt protons met with the power on, in ordinary belt days per satellite and stor
 
 ## Limits
 
-- **Counts are not dose.** No shield, no part and no damage is modelled, and nothing here says how much the power matters for any real part.
+- **Counts are not dose.** No shield, no part and no damage is modelled, and nothing here says how much the power matters for any real part. *(Added 2026-12-29:)* [`SHIELD_DOSE.md`](SHIELD_DOSE.md) turns the counts into dose behind 10 and 20 mm of aluminium: the shares stay as small (DL-233).
 - **Mark W leaves out weak storms:** 1, 4 and 7 of the 18 at 16, 35 and 70 MeV have fewer than 10⁶ counts. Their upper values reach 1.2 %, 3.1 % and 52 %. Together their plain sums are below 0, so this is noise over a small total, but an excess of that size could not be ruled out on them one by one.
 - **Mark B is nearly bound to hold,** because the wider zone was drawn to cover the belt. It shows that the zone does so for energetic protons as well.
 - **The large test storms were seen before** as danger times above 16 MeV (DL-181, DL-225). Their counts above 35 and 70 MeV were new.
-- **Above 16 MeV,** counts that only electrons can explain are left out, by the filter of [`POLAR_CHECK.md`](POLAR_CHECK.md).
+- **Above 16 MeV,** counts that only electrons can explain are left out, by the filter of [`POLAR_CHECK.md`](POLAR_CHECK.md). *(Added 2026-12-29:)* a comparison with GOES-18 shows that it also drops real protons in storms of slow protons, so the counts above 16 MeV are too low there. Those above 35 and 70 MeV are not affected (DL-233).
 - **Height.** The satellites flew at 807 – 870 km, the formation at 525 km, where the belt is weaker.
 - **An early warm-up is not covered.** There the payload is powered inside the danger zone on purpose ([`EARLY_WARMUP.md`](EARLY_WARMUP.md)), so these shares do not apply to it.
 

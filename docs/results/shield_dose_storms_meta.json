@@ -1,0 +1,224 @@
+{
+  "git_commit": "46960c5bef3153be768dd22421abf779c697facc",
+  "git_dirty": false,
+  "result": {
+    "10": {
+      "belt_day_rad": 1.749,
+      "large_storm_mean_rad": 8.731,
+      "large_storm_median_rad": 0.7345,
+      "largest_storm": "20000712",
+      "largest_storm_rad": 76.75,
+      "small_storm_mean_rad": 0.1318,
+      "worst_year": "2000",
+      "worst_year_storms_rad": 140.4,
+      "belt_year_rad": 638.2,
+      "shares": {
+        "large 10": {
+          "conventional": 0.001175,
+          "added": 2.5e-05,
+          "added_generous": 0.000673,
+          "belt_conventional_rad_per_storm": 6.656845910714286,
+          "belt_added_none_rad_per_storm": 6.049707678571429,
+          "belt_added_alarm_rad_per_storm": -0.00012190196625
+        },
+        "large 20": {
+          "conventional": 0.002745,
+          "added": 6e-05,
+          "added_generous": 0.000591,
+          "belt_conventional_rad_per_storm": 7.861349821428571,
+          "belt_added_none_rad_per_storm": 4.845480714285714,
+          "belt_added_alarm_rad_per_storm": -9.554237747321428e-05
+        },
+        "large 40": {
+          "conventional": 0.004826,
+          "added": 7.8e-05,
+          "added_generous": 0.00054,
+          "belt_conventional_rad_per_storm": 8.52962017857143,
+          "belt_added_none_rad_per_storm": 4.177455089285714,
+          "belt_added_alarm_rad_per_storm": -7.738832613928572e-05
+        },
+        "large 50": {
+          "conventional": 0.006058,
+          "added": 8.3e-05,
+          "added_generous": 0.000523,
+          "belt_conventional_rad_per_storm": 8.774181964285715,
+          "belt_added_none_rad_per_storm": 3.9329599285714285,
+          "belt_added_alarm_rad_per_storm": -7.214942833928572e-05
+        },
+        "large 100": {
+          "conventional": 0.012809,
+          "added": 0.0001,
+          "added_generous": 0.000461,
+          "belt_conventional_rad_per_storm": 9.594526071428572,
+          "belt_added_none_rad_per_storm": 3.1130049992857143,
+          "belt_added_alarm_rad_per_storm": -5.6821183642857144e-05
+        },
+        "large 200": {
+          "conventional": 0.030868,
+          "added": 0.000113,
+          "added_generous": 0.000356,
+          "belt_conventional_rad_per_storm": 10.692403214285715,
+          "belt_added_none_rad_per_storm": 2.0183224464285714,
+          "belt_added_alarm_rad_per_storm": -3.8123941678571424e-05
+        },
+        "small 10": {
+          "conventional": 0.499038,
+          "added": -0.000979,
+          "added_generous": 0.024688,
+          "belt_conventional_rad_per_storm": 11.217699341708542,
+          "belt_added_none_rad_per_storm": 2.051171394381427,
+          "belt_added_alarm_rad_per_storm": -3.4200595011055276e-05
+        },
+        "small 20": {
+          "conventional": 0.658018,
+          "added": 0.000621,
+          "added_generous": 0.013871,
+          "belt_conventional_rad_per_storm": 12.173454065326633,
+          "belt_added_none_rad_per_storm": 1.0976286731685427,
+          "belt_added_alarm_rad_per_storm": -1.6926258885427134e-05
+        },
+        "small 40": {
+          "conventional": 0.777603,
+          "added": 0.001126,
+          "added_generous": 0.006514,
+          "belt_conventional_rad_per_storm": 12.832286175879396,
+          "belt_added_none_rad_per_storm": 0.438945156708191,
+          "belt_added_alarm_rad_per_storm": -7.434672462311558e-06
+        },
+        "small 50": {
+          "conventional": 0.832816,
+          "added": 0.001174,
+          "added_generous": 0.004793,
+          "belt_conventional_rad_per_storm": 12.957724417085428,
+          "belt_added_none_rad_per_storm": 0.3135255472361809,
+          "belt_added_alarm_rad_per_storm": -5.356096165829145e-06
+        },
+        "small 100": {
+          "conventional": 0.998474,
+          "added": 1.1e-05,
+          "added_generous": 0.000144,
+          "belt_conventional_rad_per_storm": 13.26091612562814,
+          "belt_added_none_rad_per_storm": 0.010383427698810552,
+          "belt_added_alarm_rad_per_storm": 3.7682361809045226e-09
+        },
+        "small 200": {
+          "conventional": 1.0,
+          "added": 0.0,
+          "added_generous": 0.0,
+          "belt_conventional_rad_per_storm": 13.271301201005024,
+          "belt_added_none_rad_per_storm": 0.0,
+          "belt_added_alarm_rad_per_storm": 0.0
+        }
+      }
+    },
+    "20": {
+      "belt_day_rad": 1.307,
+      "large_storm_mean_rad": 2.137,
+      "large_storm_median_rad": 0.1832,
+      "largest_storm": "20000712",
+      "largest_storm_rad": 19.07,
+      "small_storm_mean_rad": 0.01889,
+      "worst_year": "2000",
+      "worst_year_storms_rad": 36.13,
+      "belt_year_rad": 477.2,
+      "shares": {
+        "large 10": {
+          "conventional": 0.001566,
+          "added": -0.000337,
+          "added_generous": 0.001067,
+          "belt_conventional_rad_per_storm": 4.974842589285714,
+          "belt_added_none_rad_per_storm": 4.525741964285714,
+          "belt_added_alarm_rad_per_storm": -0.0001031568442857143
+        },
+        "large 20": {
+          "conventional": 0.002934,
+          "added": -0.000207,
+          "added_generous": 0.000913,
+          "belt_conventional_rad_per_storm": 5.879273214285715,
+          "belt_added_none_rad_per_storm": 3.62146125,
+          "belt_added_alarm_rad_per_storm": -7.678728980357144e-05
+        },
+        "large 40": {
+          "conventional": 0.005528,
+          "added": -0.000137,
+          "added_generous": 0.000818,
+          "belt_conventional_rad_per_storm": 6.376030714285714,
+          "belt_added_none_rad_per_storm": 3.1248614464285716,
+          "belt_added_alarm_rad_per_storm": -6.358934569642857e-05
+        },
+        "large 50": {
+          "conventional": 0.007572,
+          "added": -0.000116,
+          "added_generous": 0.000785,
+          "belt_conventional_rad_per_storm": 6.562392678571428,
+          "belt_added_none_rad_per_storm": 2.9385391428571426,
+          "belt_added_alarm_rad_per_storm": -6.123905352142857e-05
+        },
+        "large 100": {
+          "conventional": 0.016383,
+          "added": -4.5e-05,
+          "added_generous": 0.00067,
+          "belt_conventional_rad_per_storm": 7.16828375,
+          "belt_added_none_rad_per_storm": 2.3327973537499997,
+          "belt_added_alarm_rad_per_storm": -4.815169680357143e-05
+        },
+        "large 200": {
+          "conventional": 0.039664,
+          "added": 1.3e-05,
+          "added_generous": 0.000476,
+          "belt_conventional_rad_per_storm": 7.997405535714286,
+          "belt_added_none_rad_per_storm": 1.5057814464285715,
+          "belt_added_alarm_rad_per_storm": -2.9408314875e-05
+        },
+        "small 10": {
+          "conventional": 0.320241,
+          "added": -0.004317,
+          "added_generous": 0.04827,
+          "belt_conventional_rad_per_storm": 8.3797738040201,
+          "belt_added_none_rad_per_storm": 1.5296520387060302,
+          "belt_added_alarm_rad_per_storm": -2.3001503985427134e-05
+        },
+        "small 20": {
+          "conventional": 0.548747,
+          "added": -0.002412,
+          "added_generous": 0.026197,
+          "belt_conventional_rad_per_storm": 9.090424105527639,
+          "belt_added_none_rad_per_storm": 0.8207182879724623,
+          "belt_added_alarm_rad_per_storm": -1.3135034296482413e-05
+        },
+        "small 40": {
+          "conventional": 0.698317,
+          "added": 6.2e-05,
+          "added_generous": 0.011268,
+          "belt_conventional_rad_per_storm": 9.584500738693468,
+          "belt_added_none_rad_per_storm": 0.326747100360201,
+          "belt_added_alarm_rad_per_storm": -4.486243462311558e-06
+        },
+        "small 50": {
+          "conventional": 0.776081,
+          "added": 0.000176,
+          "added_generous": 0.007748,
+          "belt_conventional_rad_per_storm": 9.67860475879397,
+          "belt_added_none_rad_per_storm": 0.23264914291457287,
+          "belt_added_alarm_rad_per_storm": -2.894019984924623e-06
+        },
+        "small 100": {
+          "conventional": 0.999227,
+          "added": 5.8e-05,
+          "added_generous": 0.000285,
+          "belt_conventional_rad_per_storm": 9.903983502512563,
+          "belt_added_none_rad_per_storm": 0.007290808411256282,
+          "belt_added_alarm_rad_per_storm": -4.8424994974874376e-08
+        },
+        "small 200": {
+          "conventional": 1.0,
+          "added": 0.0,
+          "added_generous": 0.0,
+          "belt_conventional_rad_per_storm": 9.91127516080402,
+          "belt_added_none_rad_per_storm": 0.0,
+          "belt_added_alarm_rad_per_storm": 0.0
+        }
+      }
+    }
+  }
+}
