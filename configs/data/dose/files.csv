@@ -1,0 +1,9 @@
+file,source,bytes,sha256
+DS-18/sem2_omni_p6_proton_above.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,7224,c38380d43a3d8747d39d1ab0a5ea3a491b0a43a4c1b48767b4a95c101fd7c320
+DS-18/sem2_omni_p6_proton_below.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,3612,b633250028662d5d3a49e34fe970160c16a82b552290849c800233c3146c5857
+DS-18/sem2_omni_p7_proton_above.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,6321,b902e6eee6f3938a3a717437f93dd3bde7095e741a29f8179efaeec9ba55ffa0
+DS-18/sem2_omni_p7_proton_below.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,3612,7ec3e135affc5a6d47a4ecf5c0b3d3c3ec90d54f5989453d48452b4941cca916
+DS-18/sem2_omni_p8_proton_above.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,5547,0df2992d4b52550765a81c065f1877ba2ae0e5d13c84b65aef710dc7cf368441
+DS-18/sem2_omni_p8_proton_below.txt,https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/,3612,d7d382a9a668041f5a0a678fb67ee1baaa3c4244cfd318740cb5af1de923543a
+DS-19/pstar_al.html,https://physics.nist.gov/cgi-bin/Star/ap_table.pl,36012,4773760692421d948680f4a7dda716c4ddcb9a953a4447aeefa9e1116564616f
+DS-19/pstar_si.html,https://physics.nist.gov/cgi-bin/Star/ap_table.pl,36010,dbb0cdcad64a6aa5a9157c1a3f3175018e318b7c83049473afbcfdb160e74f0c

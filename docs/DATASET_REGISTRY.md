@@ -470,6 +470,44 @@ Not yet started. GloTEC and COSMIC-2 are left out of Phase 4 (DL-071, approved 2
 - **CelesTrak GP:** general-perturbations elements are not exact inertial truth; prefer OMM over TLE-only. CelesTrak links its own usage policy; read it before any download.
 - **COSMIC-2:** multiple processing levels (podTc2 absolute TEC is level 1b; ionPrf electron density is level 2); suggested citation "UCAR COSMIC Program, 2019: COSMIC-2 Data Products, doi:10.5065/T353-C093"; no licence text found on the data page yet. Check dependency with GloTEC (which assimilates it).
 
+### DS-18 — NOAA response curves of the SEM-2 omnidirectional proton detectors
+
+```yaml
+id: DS-18
+name: "SEM-2 MEPED omnidirectional detector response functions, version 3"
+owner_provider: "T. E. Cayton (LANL, retired) and J. Rodriguez (CIRES / NOAA NCEI)"
+url: https://data.ngdc.noaa.gov/instruments/solar-space-observing/particle-detectors/sem/poes/doc/sem2_docs/sem2_omni_response/
+doi: null
+version_or_date: "8 December 2023, updated 5 August 2024"
+retrieved_utc: "2026-12-29"
+retrieved_files: "6 text files: protons from above and below, channels P6, P7, P8 (sha256 in configs/data/dose/files.csv)"
+license_terms: "None stated. The authors' note says that they are shared with the user community"
+citation_required: "Rodriguez and Cayton (2024), and NOAA NCEI"
+units: "MeV; cm2 sr, for deposited-energy thresholds of 2.0 to 3.0 MeV"
+intended_experiment: "Dose from the counts of DS-15 (DL-232)"
+partitions: "None: an instrument description"
+caveats: "Modelled, not measured. Not in the repository; the script fetches it"
+```
+
+### DS-19 — NIST PSTAR stopping powers and ranges of protons
+
+```yaml
+id: DS-19
+name: "NIST Standard Reference Database 124, PSTAR: aluminium and silicon"
+owner_provider: "NIST"
+url: https://physics.nist.gov/PhysRefData/Star/Text/PSTAR.html
+doi: null
+version_or_date: "As served on 2026-12-29, default energies (1 keV - 10 GeV)"
+retrieved_utc: "2026-12-29"
+retrieved_files: "2 tables (sha256 of their numbers in configs/data/dose/files.csv)"
+license_terms: "NIST Standard Reference Data, copyright of the US Secretary of Commerce; not redistributed here"
+citation_required: "Berger, Coursey, Zucker and Chang, NIST SRD 124"
+units: "MeV; MeV cm2/g; g/cm2"
+intended_experiment: "Dose behind aluminium (DL-232)"
+partitions: "None: reference data"
+caveats: "Not in the repository; the script fetches it"
+```
+
 ## Derived files committed to the repository (added 2026-11-16, DL-136)
 
 No raw external file is committed. The files below are derived from registered data and are committed, so each carries its sources' credit lines.
