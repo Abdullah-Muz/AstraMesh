@@ -12,8 +12,10 @@ simulated height of 525 km. Its telescope PET sorts protons by energy loss into 
  A  Elsewhere, in the storms: how much of the measured danger lies where the rule lets a payload
     work?
 
-*Scale.* On the development days PET reads 0.54 of GOES above 19 MeV and 0.51 above 30, near both
-poles. The limits are on GOES's scale, so PET is multiplied by 1.85. That raises the danger.
+*Scale.* The limits are on GOES's scale and PET reads lower, so it is multiplied by 1.40: over the
+polar caps of the 26 storms (2 081 passes) it reads 0.71 of GOES above 19 MeV. A first factor, 1.85
+from two weak events on the development days, failed the validation (DL-248). The second factor is
+tested on other events: all 44 days outside the storms on which GOES was at 10 pfu or more for 6 h.
 
 *Flux above 10 MeV.* PET starts at 19 MeV. Three readings of the same counts:
 
@@ -34,9 +36,9 @@ for all the time spent there. Open time in cells without a measurement is report
 
     P="uv run --no-project --with cdflib==1.3.17 --with numpy --with scipy --with pydantic \
        --with pyyaml python scripts/experiments/low_height_check.py"         (with PYTHONPATH=src)
-    $P --fetch --pet <dir>                                   # 90 MB from Caltech
+    $P --fetch --pet <dir> --orbit <dir>                     # 0.5 GB from Caltech
     $P --pet <dir> --orbit <dir> --out <dir> --dev           # the 16 days that DL-190 had read
-    $P --pet <dir> --orbit <dir> --out <dir> --validate      # polar caps against GOES, false alarms
+    $P --pet <dir> --orbit <dir> --out <dir> --validate      # polar caps against GOES, other events
     $P --pet <dir> --orbit <dir> --out <dir> --test          # the marks
 
 ``--orbit``: the orbit files of ``ion_access.py --fetch`` (DS-22). Marks and what follows from each:
@@ -51,12 +53,13 @@ import datetime as dt
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import zipfile
 from collections import defaultdict
 from collections.abc import Iterable
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
 from typing import Any
@@ -75,6 +78,7 @@ from astramesh.dynamics.geomagnetic import decimal_year
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = ROOT / "configs" / "data" / "low_height" / "pet_files.csv"
+PLACE_PINS = PINS.with_name("place_files.csv")
 URL = "https://izw1.caltech.edu/sampex/DataCenter/DATA/PETProtonsAlphas/Protons"
 Array = np.ndarray
 #: days that DL-190 read; they are used to develop this script and are no part of the test
@@ -93,7 +97,15 @@ CAP_DEG = 72.0
 LIMITS = {"B": (10.0, 20.0, 40.0), "A": (10.0, 20.0, 50.0, 100.0, 200.0)}
 READINGS = {"B": ("N", "S"), "A": ("S", "G")}
 TWICE = "N2"  # N doubled: B with a reading that may be half of the truth
-SCALE = 1.85  # PET to GOES, from the polar caps on the development days (61 passes)
+SCALE = 1.40  # PET to GOES above 19 MeV, over the polar caps in the 26 storms (1.85 / 1.3206)
+#: events outside the storms, by GOES alone (6 h at 10 pfu or more), for the second validation
+CHECK = """1999-04-25 1999-06-02 1999-06-03 1999-06-04 1999-06-05 2000-06-07 2000-06-08 2000-06-11
+2000-07-22 2000-10-16 2000-10-26 2001-01-29 2001-03-29 2001-03-30 2001-03-31 2001-04-16 2001-04-17
+2001-04-18 2001-04-19 2001-04-20 2001-05-08 2001-06-15 2001-06-16 2001-11-19 2001-11-20 2002-01-01
+2002-01-02 2002-01-03 2002-01-04 2002-01-11 2002-01-12 2002-01-13 2002-01-15 2002-01-16 2002-04-17
+2002-07-07 2002-07-23 2002-07-24 2002-07-25 2002-07-26 2003-05-29 2003-05-31 2003-12-03
+2004-04-11"""
+PLACES = "https://izw1.caltech.edu/sampex/DataCenter/DATA/PSSet/Text"
 # -- marks
 SHARE, WORST, STORM_H = 0.01, 0.05, 1.0
 STRICT = (0.0005, 0.01)
@@ -116,7 +128,8 @@ def dev_days() -> list[dt.date]:
 def fetch(pet: Path) -> None:
     pet.mkdir(parents=True, exist_ok=True)
     rows = []
-    for day in sorted({d for _, _, d in ia.plan()} | set(dev_days())):
+    every = {d for _, _, d in ia.plan()} | set(dev_days()) | set(check_days())
+    for day in sorted(every):
         for k in "1234":
             f = pet / f"pp0{k}{tag(day)}.zip"
             if not f.exists():
@@ -128,6 +141,78 @@ def fetch(pet: Path) -> None:
                              "sha256": hashlib.sha256(body).hexdigest()})  # fmt: skip
     ia.write(PINS, rows)
     print(len(rows), "files,", sum(r["bytes"] for r in rows) / 1e6, "MB")
+
+
+def check_days() -> list[dt.date]:
+    return [dt.date.fromisoformat(x) for x in CHECK.split()]
+
+
+def events() -> list[tuple[str, str, list[dt.date]]]:
+    """The days of ``CHECK`` as events: days at most two apart belong together."""
+    out: list[list[dt.date]] = []
+    for d in check_days():
+        if out and (d - out[-1][-1]).days <= 2:
+            out[-1].append(d)
+        else:
+            out.append([d])
+    return [(f"event {x[0]}", "check", x) for x in out]
+
+
+def fetch_places(orbit: Path) -> None:
+    """Place and pointing on the days of ``CHECK``: Caltech's files hold 27 days, so only the part
+    around each day is asked for. Kept: second, radius, longitude, latitude, pitch, flag."""
+
+    def curl(*a: str) -> bytes:
+        return subprocess.run(["curl", "-sf", "--retry", "3", "-A", "table-download/1.0", *a],
+                              capture_output=True, check=True).stdout  # fmt: skip
+
+    orbit.mkdir(parents=True, exist_ok=True)
+    index = curl(f"{PLACES}/").decode()
+    files = {m[1]: (m[0], m[2]) for m in
+             re.findall(r'href="(PSSet_6sec_(\d{7})_(\d{7})\.txt(?:\.zip)?)"', index)}  # fmt: skip
+
+    def one(day: dt.date) -> dict[str, Any]:
+        first = max(k for k in files if k <= tag(day))
+        name, last = files[first]
+        n = [dt.date(int(x[:4]), 1, 1) + dt.timedelta(int(x[4:]) - 1) for x in (first, last)]
+        if name.endswith(".zip"):
+            with zipfile.ZipFile(io.BytesIO(curl(f"{PLACES}/{name}"))) as z:
+                text = z.read(z.namelist()[0]).decode()
+        else:
+            head = curl("-I", f"{PLACES}/{name}").decode()
+            size = int(re.findall(r"(?i)content-length: (\d+)", head)[-1])
+            part = size / ((n[1] - n[0]).days + 1)
+            a = max(0, int(((day - n[0]).days - 0.5) * part))
+            text = curl(
+                "-r", f"{a}-{min(size, int(a + 2 * part)) - 1}", f"{PLACES}/{name}"
+            ).decode()
+        want = [f"{day.year}", f"{day.timetuple().tm_yday:03d}"]
+        got = [w for w in map(str.split, text.splitlines()) if len(w) == 72 and w[:2] == want]
+        body = "".join(",".join(w[k] for k in (2, 6, 7, 8, 68, 71)) + "\n" for w in got)
+        (orbit / f"places_{tag(day)}.csv").write_text(body)
+        return {"file": f"places_{tag(day)}.csv", "bytes": len(body),
+                "sha256": hashlib.sha256(body.encode()).hexdigest()}  # fmt: skip
+
+    with ThreadPoolExecutor(4) as ex:
+        ia.write(PLACE_PINS, list(ex.map(one, check_days())))
+
+
+def places(orbit: Path, day: dt.date) -> dict[str, Array] | None:
+    """Second of day, place [km, deg], pitch angle and attitude flag of one day."""
+    import cdflib
+
+    path, own = orbit / ia.file_name("orbit-attitude_6s", day), orbit / f"places_{tag(day)}.csv"
+    names = ("s", "r_km", "lon", "lat", "pitch", "attitude")
+    if path.exists():
+        o = cdflib.CDF(path)
+        geo = o.varget("GEO_Sphr_Pos")
+        parts = [o.varget("Sec_of_day"), geo[:, 0], geo[:, 1], geo[:, 2], o.varget("Pitch"),
+                 o.varget("Att_Flag")]  # fmt: skip
+        return {k: v.astype(float) for k, v in zip(names, parts, strict=True)}
+    if not own.exists():
+        return None
+    x = np.array([y.split(",") for y in checked(own, pinned(PLACE_PINS)).decode().split()], float)
+    return dict(zip(names, x.T, strict=True))
 
 
 def pinned(path: Path) -> dict[str, str]:
@@ -157,27 +242,22 @@ def bands(texts: Iterable[str]) -> tuple[Array, Array, Array]:
 
 
 def read(pet: Path, orbit: Path, day: dt.date) -> dict[str, Array] | None:
-    import cdflib
-
     zips = [pet / f"pp0{k}{tag(day)}.zip" for k in "1234"]
-    path = orbit / ia.file_name("orbit-attitude_6s", day)
-    if not (path.exists() and all(z.exists() for z in zips)):
+    o = places(orbit, day)
+    if o is None or not all(z.exists() for z in zips):
         return None
     texts = []
     for z in zips:
         with zipfile.ZipFile(io.BytesIO(checked(z, pinned(PINS)))) as a:
             texts.append(a.read(a.namelist()[0]).decode("ascii"))
     s, flag, j = bands(texts)
-    o = cdflib.CDF(path)
-    at = o.varget("Sec_of_day").astype(float)
-    i = np.clip(np.searchsorted(at, s), 1, len(at) - 1)
-    i = i - (s - at[i - 1] < at[i] - s)
-    near = np.abs(at[i] - s) <= STEP_S
-    geo = o.varget("GEO_Sphr_Pos")[i].astype(float)
+    i = np.clip(np.searchsorted(o["s"], s), 1, len(o["s"]) - 1)
+    i = i - (s - o["s"][i - 1] < o["s"][i] - s)
+    near = np.abs(o["s"][i] - s) <= STEP_S
     start = dt.datetime.combine(day, dt.time(), dt.UTC).timestamp()
-    d = {"t": start + s, "r_km": geo[:, 0], "lon": (geo[:, 1] + 180) % 360 - 180, "lat": geo[:, 2],
-         "pitch": o.varget("Pitch")[i].astype(float), "flag": flag, "j": j,
-         "turned": ~np.isin(o.varget("Att_Flag")[i], ATTITUDE_OK)}  # fmt: skip
+    d = {"t": start + s, "r_km": o["r_km"][i], "lon": (o["lon"][i] + 180) % 360 - 180,
+         "lat": o["lat"][i], "pitch": o["pitch"][i], "flag": flag, "j": j,
+         "turned": ~np.isin(o["attitude"][i], ATTITUDE_OK)}  # fmt: skip
     return {k: v[near] for k, v in d.items()}
 
 
@@ -403,7 +483,10 @@ def alarms(job: tuple[str, str, list[dt.date]], pet: Path, orbit: Path) -> dict[
     }
 
 
-def weigh_validation(rows: list[dict[str, Any]], quiet: list[dict[str, Any]]) -> dict[str, Any]:
+def weigh_validation(rows: list[dict[str, Any]], quiet: list[dict[str, Any]],
+                     storms: list[dict[str, Any]]) -> dict[str, Any]:  # fmt: skip
+    """V1 and V2 from ``rows``, the passes in other events; V3 from quiet days; from ``storms``, the
+    passes in the test storms, only which of them can be used."""
     level = np.array([float(r["goes_pfu"]) for r in rows])
     x = {k: np.array([float(r[f"{k}_ratio"]) for r in rows]) for k in ("S", "G", "N", "N30")}
 
@@ -426,8 +509,8 @@ def weigh_validation(rows: list[dict[str, Any]], quiet: list[dict[str, Any]]) ->
     n = sum(int(q["samples"]) for q in quiet)
     v3 = {k: sum(int(q[f"{k}_10"]) for q in quiet) / max(n, 1) for k in ("N", "S")}
     used = {}
-    for g in sorted({r["group"] for r in rows}):
-        own = [float(r["S_ratio"]) for r in rows if r["group"] == g]
+    for g in sorted({r["group"] for r in storms}):
+        own = [float(r["S_ratio"]) for r in storms if r["group"] == g]
         used[g] = {"passes": len(own), "median": float(np.median(own)),
                    "used": len(own) >= CAPS_MIN and 0.5 <= float(np.median(own)) <= 2}  # fmt: skip
     lost = [
@@ -543,6 +626,7 @@ def main() -> None:
     a = ap.parse_args()
     if a.fetch:
         fetch(a.pet)
+        fetch_places(a.orbit)
         return
     a.out.mkdir(parents=True, exist_ok=True)
     jobs = groups()
@@ -551,13 +635,15 @@ def main() -> None:
                 for y in (2000, 2002, 2003)]  # fmt: skip
     with ProcessPoolExecutor(a.workers) as ex:
         if a.dev or a.validate:
-            storms = jobs if a.dev else [j for j in jobs if j[1] == "storm"]
-            seen = [r for x in ex.map(partial(caps, pet=a.pet, orbit=a.orbit), storms) for r in x]
+            storms = [j for j in jobs if j[1] == "storm"]
+            look = partial(caps, pet=a.pet, orbit=a.orbit)
+            seen = [r for x in ex.map(look, jobs if a.dev else events()) for r in x]
+            of_test = [r for x in ex.map(look, storms) for r in x]
             quiet = list(ex.map(partial(alarms, pet=a.pet, orbit=a.orbit),
                                 [j for j in jobs if j[1] == "quiet"]))  # fmt: skip
             name = "low_height_dev" if a.dev else "low_height_validation"
-            ia.write(a.out / f"{name}.csv", seen)
-            res = weigh_validation(seen, quiet) | {"quiet": quiet}
+            ia.write(a.out / f"{name}.csv", seen + of_test)
+            res = weigh_validation(seen, quiet, of_test) | {"quiet": quiet}
             save(a.out, name, res)
             print(json.dumps({k: res[k] for k in ("V1", "V2", "V3", "storms")}, indent=1))
         if a.dev or a.test:

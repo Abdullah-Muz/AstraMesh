@@ -148,6 +148,10 @@ def test_the_development_days_are_no_part_of_the_test() -> None:
     with (root / "ions" / "sampex_files.csv").open() as f:
         test = {r["file"].split("_")[-2] for r in csv.DictReader(f)}
     dev = {str(n) for n in lh.DEV}
-    assert len(pet) == 216
+    check = {lh.tag(d) for d in lh.check_days()}
+    assert len(pet) == 216 + 44
+    assert check <= pet
+    assert not {f"{d:%Y%m%d}" for d in lh.check_days()} & (test | dev)
+    assert sum(len(d) for _, _, d in lh.events()) == 44
     assert len(test) == 200
     assert not dev & test
