@@ -1,6 +1,6 @@
 # Live trial: predictions saved before the storm
 
-> **Status:** started 2026-12-29, **no result yet**. Design and marks DL-234. The log is on the branch [`live-trial`](https://github.com/Abdullah-Muz/AstraMesh/tree/live-trial). It ends with the fifth storm that brings an hour of measured danger, or on 31 December 2027. Owner review pending.
+> **Status:** started 2026-12-30 at 03:49 UTC, **no result yet**. Design and marks DL-234, committed before the first prediction (`d6fc2ea`). The log is on the branch [`live-trial`](https://github.com/Abdullah-Muz/AstraMesh/tree/live-trial). It ends with the fifth storm that brings an hour of measured danger, or on 31 December 2027. Owner review pending.
 
 ## Question
 
@@ -40,7 +40,15 @@ Reported without a mark: the danger before the storm alarm, which every kind of 
 
 The whole path, from the feeds to the marks, was run on the 14 storms of 2023 – 2026 with their recorded flux and magnetic index in place of the live feeds. **This tests the machinery and not the rule,** which had met these storms before.
 
-It met every mark when it was first run, on an earlier version that used hourly means. The recorded run follows from a clean commit.
+Recorded from clean commit `d6fc2ea` ([`live_trial_rehearsal.csv`](live_trial_rehearsal.csv)), MetOp-01 and MetOp-03 together. Danger left open, of 209.5 h measured at 10 pfu and 160.6 h at 20 pfu:
+
+| Version | 10 pfu | 20 pfu | 50 pfu and more | Time cleared for work |
+|---|---|---|---|---|
+| Live | 0 s | 0 s | 0 s | 47 % |
+| Committed, a run every hour | 32 s | 16 s | 0 s | 46 % |
+| Committed, three runs a day | 0 s | 0 s | 0 s | 36 % |
+
+All marks would be met. The danger measured is that of DL-229 for the same satellites, to the second. Fewer runs make the committed version more cautious, because the predictions expire: it loses working time and not safety. Before the storm alarm, 448 s of danger at 10 pfu and 960 s at 20 pfu were met, by any kind of shutdown. With the counts that look like electrons, the live version leaves 1 568 s open at 10 pfu, as [`RECENT_STORMS.md`](RECENT_STORMS.md) discusses.
 
 ## Limits
 
