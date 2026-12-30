@@ -15,11 +15,14 @@ up: every sample that counts as danger, by either estimate, where the rule lets 
 The sums of the danger left open must equal the recorded table, or it stops.
 
     uv run python scripts/experiments/ten_mev_open.py --out <dir of ten_mev_check.csv> --workers 4
+    uv run python scripts/experiments/ten_mev_open.py --out <dir> --zone        # then, 1 worker
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -32,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ten_mev_check as tm
 
 from astramesh.dynamics import field_latitude as fl
+from astramesh.dynamics import radiation_belt as rb
 
 NEAR_DEG, LOW = 15.0, 0.8
 WEST_LAT, WEST_LON = (-25.0, 5.0), (-145.0, -115.0)
@@ -154,11 +158,46 @@ def one(job: tuple[str, str]) -> tuple[Rows, Rows]:
     return rows, samples
 
 
+def in_zone(samples: Rows, heights: tuple[float, ...] = (840.0, 525.0)) -> dict[str, Any]:
+    """How many of the open samples nearer the equator than 30 deg lie in the wider closed zone of
+    DL-212: by its definition anywhere on Earth, and as coded, which ends at 120 deg W."""
+    by: dict[int, list[tuple[float, float]]] = {}
+    for r in samples:
+        if str(r["used"]) == "True" and float(r["invariant_lat"]) < 30:
+            year = dt.datetime.fromtimestamp(int(r["t_unix"]), dt.UTC).year
+            by.setdefault(year, []).append((float(r["lat"]), float(r["lon"])))
+    out = {f"{h:g}_km": {"samples": 0, "in_zone": 0, "in_zone_as_coded": 0} for h in heights}
+    for year, places in sorted(by.items()):
+        lat, lon = np.array(places).T
+        field = rb.Field.load(tm.mk.IGRF, year + 0.5)
+        foot = rb.weakest_at_foot(field)
+        box = ((lat >= rb.BOX_LAT[0]) & (lat <= rb.BOX_LAT[1])
+               & (lon >= rb.BOX_LON[0]) & (lon <= rb.BOX_LON[1]))  # fmt: skip
+        for h in heights:
+            hit = rb.trapped(
+                *field.b_and_l(fl.position_km(lat, lon, h), fl.STEP_KM, fl.FAR_L), foot
+            )
+            own = out[f"{h:g}_km"]
+            for k, v in (("samples", len(lat)), ("in_zone", hit.sum()),
+                         ("in_zone_as_coded", (hit & box).sum())):  # fmt: skip
+                own[k] += int(v)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--zone", action="store_true", help="only place the open samples in the zone")
     args = ap.parse_args()
+    if args.zone:
+        git = tm.git_state(tm.ps.ROOT)
+        found = in_zone(tm.recorded(args.out / "ten_mev_open.csv"))
+        meta = {"git_commit": git["commit"], "git_dirty": git["dirty"], "after_the_result": True,
+                "result": found}  # fmt: skip
+        (args.out / "ten_mev_zone_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+        print(json.dumps(found, indent=1))
+        return 0
     key = ("set", "storm", "satellite", "estimate", "limit_pfu")
     told = {tuple(str(r[k]) for k in key): r for r in tm.recorded(args.out / "ten_mev_check.csv")}
     jobs = [(k, s) for k in tm.SETS
