@@ -98,7 +98,8 @@ def test_recorded_naive_loses_its_hours_with_no_switch_ons_left() -> None:
 def test_recorded_fixed_turns_are_from_building_storms_only() -> None:
     with (RESULTS / "online_switching_fallback.csv").open(newline="") as f:
         storms = {r["storm"] for r in csv.DictReader(f)}
-    assert len(storms) == 28 and all(int(s[:4]) % 2 == 0 for s in storms)
+    assert len(storms) == 28
+    assert all(int(s[:4]) % 2 == 0 for s in storms)
     share = {k: v["share_of_gain"] for k, v in _meta("fallback")["cases"].items()}
     assert [share[k] for k in ("science|0|4", "science|15|4", "team|0|8", "team|15|8")] == [
         0.989, 0.98, 0.969, 0.96]  # fmt: skip

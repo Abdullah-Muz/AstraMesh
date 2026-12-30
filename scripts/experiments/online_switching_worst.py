@@ -1,6 +1,7 @@
 """What happened on the storms that break mark L of DL-235 (after the result)
 
-For the worst storm of each case with half the budget: when each spacecraft's alarm was up, when
+For the worst storm of ``due_best`` and the five worst of ``turns_keep``, with half the budget and
+a restart of 15 min: when each spacecraft's alarm was up, when
 the payload with the highest limit was powered, and when the team was off although the baseline had
 a payload on. In hours from the start of the window; a day is 24 h from there.
 
@@ -22,7 +23,8 @@ import online_switching as on
 import past_storms_comparison as ps
 
 WARMUP_MIN = 15
-WORST = (("20150620", "due_best"), ("20050821", "turns_keep"), ("20031031", "turns_keep"))
+WORST = (("20150620", "due_best"), ("20050821", "turns_keep"), ("20031031", "turns_keep"),
+         ("20010408", "turns_keep"), ("20011224", "turns_keep"), ("20010814", "turns_keep"))  # fmt: skip
 
 
 def spans(x: np.ndarray, step_s: int) -> list[list[float]]:
