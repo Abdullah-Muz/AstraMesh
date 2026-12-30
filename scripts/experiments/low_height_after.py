@@ -13,7 +13,11 @@
 
     $P --pet <dir> --orbit <dir> --out <dir>         (as in low_height_check.py, after --test)
 
-It stops if its sums differ from the recorded table.
+    $P --pet <dir> --orbit <dir> --out <dir> --again              (seconds, from the tables above)
+
+    $P --pet <dir> --orbit <dir> --out <dir> --again      (seconds, from the tables above)
+change with height within single days, how many open readings are one proton count, and which bands
+counted in the lone high ones, with the readings before and after.
 """
 
 from __future__ import annotations
@@ -176,12 +180,64 @@ def orbits(parts: list[dict[str, Array]]) -> dict[str, Any]:
     }
 
 
+def within_days(rows: list[dict[str, Any]], key: str) -> dict[str, Any]:
+    """As in strength(), but only from heights compared on the same day."""
+    by: dict[str, list[tuple[float, float, float]]] = {}
+    for r in rows:
+        if float(r[key]) > 0:
+            by.setdefault(r["day"], []).append(
+                (float(r["height_km"]), math.log(float(r[key]) / float(r["map"])), float(r["map"]))
+            )
+    parts = []
+    for v in by.values():
+        h, y, w = np.array(v).T
+        h, y = h - np.average(h, weights=w), y - np.average(y, weights=w)
+        parts.append((float((w * h * y).sum()), float((w * h * h).sum())))
+    x, rng = np.array(parts), np.random.default_rng(SEED)
+    got = [np.divide(*x[rng.integers(0, len(x), len(x))].sum(0)) for _ in range(DRAWS)]
+    a = float(np.divide(*x.sum(0)))
+    down = np.exp(-315.0 * np.array(got))
+    return {"days": len(x), "factor_on_525_over_840": math.exp(-315.0 * a),
+            "factor_95": np.percentile(down, [2.5, 97.5]).tolist()}  # fmt: skip
+
+
+def again(a: argparse.Namespace) -> None:
+    with (a.out / "low_height_belt.csv").open(newline="") as f:
+        belt = list(csv.DictReader(f))
+    with (a.out / "low_height_open.csv").open(newline="") as f:
+        left = [r for r in csv.DictReader(f) if r["open"] == "True"]
+    res: dict[str, Any] = {
+        "within_days": {k: within_days(belt, k) for k in ("pet", "pet_above_70")}
+    }
+    g = [r for r in left if r["reading"] == "G" and r["in_marks"] == "True"]
+    n = np.array([float(r["above_19_mev"]) for r in g])
+    res["G"] = {"samples": len(n), "below_1_pfu": int((n < 1).sum()),
+                "below_2_pfu": int((n < 2).sum())}  # fmt: skip
+    lone = {}
+    for r in left:
+        if r["reading"] == "S" and float(r["pfu"]) > 5:
+            t = int(r["t_unix"])
+            d = lh.read(a.pet, a.orbit, dt.datetime.fromtimestamp(t, dt.UTC).date())
+            i = int(np.argmin(np.abs(d["t"] - t)))
+            near = lh.SCALE * d["j"][i - 5 : i + 6] @ lh.WIDTHS
+            lone[f"{dt.datetime.fromtimestamp(t, dt.UTC):%Y-%m-%d %H:%M:%S}"] = {
+                "part": r["part"], "goes_pfu": r["goes_pfu"], "bands_that_counted":
+                np.flatnonzero(d["j"][i] > 0).tolist(), "above_19_mev_around": np.round(
+                    near, 1).tolist()}  # fmt: skip
+    res["lone"] = lone
+    lh.save(a.out, "low_height_again", res)
+    print(res)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     for k in ("--pet", "--orbit", "--out"):
         ap.add_argument(k, type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--again", action="store_true")
     a = ap.parse_args()
+    if a.again:
+        return again(a)
     with ProcessPoolExecutor(a.workers) as ex:
         got = list(ex.map(partial(one, pet=a.pet, orbit=a.orbit), lh.groups()))
     with (a.out / "low_height_check.csv").open(newline="") as f:
