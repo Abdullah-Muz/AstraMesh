@@ -99,6 +99,9 @@ class Rule:
     shared: bool = False  # not if a peer does it
     keep: bool = False  # the last one of the day is for the end of the alarm
     best: bool = False  # only if few better stretches are still to come today
+    # added for ``switch_repair`` (DL-246), not used by the rules below:
+    reserve: int = 1  # how many ``keep`` holds back
+    ends: bool = False  # always on when no alarm is up, if need be with a switch-on of tomorrow
 
 
 RULES = {
@@ -237,10 +240,10 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
             return None
         held = rule.keep and alarm and (not rule.shared or j == v.keeper)
         later = v.later_today(k, j, edge) if held or rule.best else []
-        if held and left[j] == 1 and later:
+        if held and left[j] <= rule.reserve and later:
             return None
         if rule.best:
-            pool = left[j] + sum(x for _, x, _ in news.values()) - rule.keep
+            pool = left[j] + sum(max(x, 0) for _, x, _ in news.values()) - rule.keep * rule.reserve
             if rule.due:
                 worth = sum(v.prio[i] for i, _, _ in tasks)
                 others = [sum(v.prio[i] for i, _, _ in open_tasks(j, a, b, peers))
@@ -254,10 +257,14 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
 
     for k in range(steps):
         if k and k % v.per_day == 0 and budget is not None:
-            left = [budget] * n
+            left = [budget + min(x, 0) for x in left]  # less what was borrowed
         for j in range(n):
             if not may[k][j]:
                 since[j] = free[j] = None
+            elif rule.ends and since[j] is None and not v.alarm[k, j]:
+                since[j], free[j] = k, None
+                left[j] -= 1
+                count += 1
             elif since[j] is None and left[j] > 0:
                 ahead = 0 if rule == RULES["naive"] else turn(j, k)
                 if ahead is None:
