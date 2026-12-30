@@ -54,7 +54,7 @@ Per-pass protection switches a payload on about 99 times per storm with low radi
 
 1. **Hindsight was not needed at the full number.** `due_best` gains +0.152 [+0.120, +0.184] of the science with an instant restart and +0.077 [+0.060, +0.093] with 15 min. `turns_keep` gains +0.201 [+0.158, +0.244] and +0.089 [+0.070, +0.107] of the team's coverage.
 2. **They switch far less often:** 7.8 times per satellite and storm for few targets (5.5 with 15 min) and 22 times when always observing. The present rule makes 106 on these storms.
-3. **Fewer than that is risky.** The rules then still beat the baseline on average, but no longer safely on every storm.
+3. **Fewer than that is risky.** With half of it both rules still beat the baseline on average, but the one for few targets not on every storm. With 1 a day it falls below on 1 storm with an instant restart and on 5 with 15 min.
 4. **A payload that observes for itself,** with no peer to share with, gains little with a few switch-ons, as [`ALWAYS_ON.md`](ALWAYS_ON.md) found: with 8 a day the best rule keeps 0.30 to 0.32 of the gain, and hindsight 0.35 to 0.37.
 
 **Expected beforehand:** H and R met, E and L open, `naive` below the baseline for few targets, and most of the lead lost without contact. All hold. **Not foreseen:** `due_best` also broke L. On the building storms it had kept 0.98 of the hindsight gain there and was never below the baseline; only `turns_keep` was named as tight. E, named as one of the two most likely to fail, was met with room to spare.
@@ -122,7 +122,7 @@ The counts above take for granted that an observation is made if a powered paylo
 - **The test shows that the rules carry over to other storms, not to other missions.** Orbit, targets, limits and formation are the same in both sets.
 - **All 49 storms were used before,** and the results with hindsight were known for the test storms.
 - **A count on the replay.** Only two storms were simulated in full, and only for few targets. The simulator has no payload that observes all the time.
-- **Tracks and observation times are taken as predicted without error.** A day ahead they would be off by seconds, which matters most for a 60 s observation with a 15 min restart.
+- **Tracks and observation times are taken as predicted without error.** How much an error costs was not tried. It would matter most for a 60 s observation after a 15 min restart.
 - **Contact is all or nothing or evenly poor.** One satellite that drops out for an hour was not tried.
 - **What a switch-on costs is not modelled,** so 4 or 8 a day are choices, not needs of a real payload.
 - **Without the radiation belt** over the South Atlantic.
@@ -137,4 +137,4 @@ The counts above take for granted that an observation is made if a powered paylo
     uv run python scripts/experiments/online_switching_fallback.py --out <dir> --workers 3
     uv run python scripts/experiments/online_switching_sim.py --out <dir> --workers 2
 
-Files: [`online_switching_test.csv`](online_switching_test.csv) (the test), [`online_switching_build.csv`](online_switching_build.csv) (building storms, from commit `aa5edbd` with the same script), [`online_switching_hours.csv`](online_switching_hours.csv) (hours lost and won), [`online_switching_fallback.csv`](online_switching_fallback.csv) (fixed turns), [`online_switching_sim.csv`](online_switching_sim.csv) (simulations), each with a `_meta.json`, and [`online_switching_worst_meta.json`](online_switching_worst_meta.json). `tests/unit/test_online_switching.py` decides the marks again from the tables.
+Files: [`online_switching_test.csv`](online_switching_test.csv) (the test), [`online_switching_build.csv`](online_switching_build.csv) (building storms, run again from the published commit with the same result as before the design), [`online_switching_hours.csv`](online_switching_hours.csv) (hours lost and won), [`online_switching_fallback.csv`](online_switching_fallback.csv) (fixed turns), [`online_switching_sim.csv`](online_switching_sim.csv) (simulations), each with a `_meta.json`, and [`online_switching_worst_meta.json`](online_switching_worst_meta.json). `tests/unit/test_online_switching.py` decides the marks again from the tables.

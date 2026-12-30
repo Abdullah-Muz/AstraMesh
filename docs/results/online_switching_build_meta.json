@@ -1,6 +1,6 @@
 {
   "experiment": "Switch-ons chosen on board, build storms (DL-235)",
-  "git_commit": "aa5edbde15fc61afeceb8e58e22f4b40ec283642",
+  "git_commit": "7f709e401b471598243e67f882b5045507be2393",
   "git_dirty": false,
   "n_storms": 28,
   "cases": {
