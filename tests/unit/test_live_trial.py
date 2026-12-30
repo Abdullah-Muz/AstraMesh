@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import csv
+import importlib
 import importlib.util
+import io
 import math
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
+import h5py
 import numpy as np
 import pytest
 import yaml
@@ -137,6 +142,66 @@ def test_the_marks() -> None:
     assert lt.judge(rows(400.0))["marks"]["A"] is False
     none = [r | {"danger_s": 0.0, "open_s": 0.0} for r in rows(0.0)]
     assert set(lt.judge(none)["marks"].values()) == {None}  # nothing measured is not a pass
+
+
+class _Answer(io.BytesIO):
+    def __enter__(self) -> _Answer:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+
+def _archive(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, last_h: float | None) -> None:
+    """NCEI with whole days, but MetOp-03's second day ends at ``last_h`` (None: no file)."""
+    rs = importlib.import_module("recent_storms")  # on the path since live_trial was loaded
+
+    def answer(url: str, timeout: float) -> _Answer:
+        day = url.split("_")[-2]
+        t0 = lt.sw.unix_ns(f"{day[:4]}-{day[4:6]}-{day[6:]}T00:00:00Z") // 10**6
+        end = 24.0
+        if "m03" in url and day.endswith("12"):
+            if last_h is None:
+                raise urllib.error.HTTPError(url, 404, "", None, None)  # type: ignore[arg-type]
+            end = last_h
+        body = io.BytesIO()
+        with h5py.File(body, "w") as f:
+            f["time"] = t0 + np.arange(0, end * 3600, 2) * 1000
+        return _Answer(body.getvalue())
+
+    monkeypatch.setattr(urllib.request, "urlopen", answer)
+    monkeypatch.setattr(rs, "DATA", tmp_path / "data")
+    monkeypatch.setattr(lt, "PINS", tmp_path / "pins.csv")
+
+
+@pytest.mark.parametrize("last_h", [2.5, None])
+def test_no_storm_is_pinned_before_its_files_are_complete(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, last_h: float | None
+) -> None:
+    # NCEI serves a day's file while it is still being filled, and a pin is never replaced
+    storm = {"storm": "20270111", "first_ns": _at(24), "last_ns": _at(50)}
+    _archive(monkeypatch, tmp_path, last_h)
+    with pytest.raises(SystemExit):
+        lt.fetch(storm)
+    assert not (tmp_path / "pins.csv").exists()
+    _archive(monkeypatch, tmp_path, 24.0)
+    assert {k: len(v) for k, v in lt.fetch(storm).items()} == {"m01": 2, "m03": 2}
+
+
+def test_a_changed_feed_fails_the_job(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    # exit 75 means "NOAA is down" and leaves the job green
+    monkeypatch.setattr(sys, "argv", ["live_trial.py", "--log", str(tmp_path)])
+    renamed = [{"time": r["time_tag"], "dst": r["dst"]} for r in _dst([-10])]
+    monkeypatch.setattr(lt.sw, "fetch",
+                        lambda path: renamed if path == lt.DST else _protons(1))  # fmt: skip
+    with pytest.raises(KeyError):
+        lt.main()
+
+    def down(path: str) -> Any:
+        raise lt.sw.FeedError("503")
+
+    monkeypatch.setattr(lt.sw, "fetch", down)
+    assert lt.main() == lt.sw.NO_DATA
 
 
 def test_the_job_writes_only_to_its_own_branch() -> None:

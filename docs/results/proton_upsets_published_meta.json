@@ -1,0 +1,250 @@
+{
+  "git_commit": "f66111406aec8ccfea114eacc246f654e9f2b911",
+  "git_dirty": false,
+  "result": {
+    "weights": {
+      "low_voltage_65nm 10": {
+        "weights": [
+          0.0,
+          2.0105080294459624e-11,
+          1.2811974319114139e-12
+        ],
+        "largest_error": 0.1333,
+        "worst": "energy 15 MeV, orbit"
+      },
+      "low_voltage_65nm 20": {
+        "weights": [
+          0.0,
+          1.8448275214213853e-12,
+          3.1843331604828783e-12
+        ],
+        "largest_error": 0.5205,
+        "worst": "power 6"
+      },
+      "cypress_65nm 10": {
+        "weights": [
+          0.0,
+          5.283590746877315e-12,
+          5.397704365902009e-13
+        ],
+        "largest_error": 0.1309,
+        "worst": "power 6"
+      },
+      "cypress_65nm 20": {
+        "weights": [
+          0.0,
+          4.635065799587047e-13,
+          1.0639208861995817e-12
+        ],
+        "largest_error": 0.4798,
+        "worst": "energy 200 MeV, orbit"
+      },
+      "issi_40nm 10": {
+        "weights": [
+          0.0,
+          1.2926679582115225e-12,
+          1.018902036257339e-13
+        ],
+        "largest_error": 0.1284,
+        "worst": "power 6"
+      },
+      "issi_40nm 20": {
+        "weights": [
+          0.0,
+          1.1599151409014525e-13,
+          2.285491214673361e-13
+        ],
+        "largest_error": 0.4997,
+        "worst": "power 6"
+      },
+      "esa_monitor 10": {
+        "weights": [
+          0.0,
+          2.290266445463254e-14,
+          1.5781988829405387e-13
+        ],
+        "largest_error": 0.2369,
+        "worst": "power 6"
+      },
+      "esa_monitor 20": {
+        "weights": [
+          0.0,
+          0.0,
+          1.194920090110223e-13
+        ],
+        "largest_error": 0.2458,
+        "worst": "power 6"
+      },
+      "fpga_blockram_16nm 10": {
+        "weights": [
+          0.0,
+          2.265484738962392e-15,
+          1.1242409557088852e-14
+        ],
+        "largest_error": 0.2639,
+        "worst": "power 6"
+      },
+      "fpga_blockram_16nm 20": {
+        "weights": [
+          0.0,
+          0.0,
+          8.512629556210332e-15
+        ],
+        "largest_error": 0.0948,
+        "worst": "energy 70 MeV, orbit"
+      },
+      "fpga_config_16nm 10": {
+        "weights": [
+          0.0,
+          0.0,
+          1.0692401004749034e-16
+        ],
+        "largest_error": 0.4872,
+        "worst": "energy 25 MeV, orbit"
+      },
+      "fpga_config_16nm 20": {
+        "weights": [
+          0.0,
+          0.0,
+          4.402037820127531e-17
+        ],
+        "largest_error": 0.779,
+        "worst": "energy 15 MeV"
+      },
+      "linux_pi_zero2 10": {
+        "weights": [
+          0.0,
+          1.2168495827989219e-08,
+          1.9413426061370306e-08
+        ],
+        "largest_error": 0.2527,
+        "worst": "energy 15 MeV, orbit"
+      },
+      "linux_pi_zero2 20": {
+        "weights": [
+          0.0,
+          7.513604011709084e-10,
+          1.6935370076730602e-08
+        ],
+        "largest_error": 0.2034,
+        "worst": "power 6"
+      },
+      "linux_imx8mp 10": {
+        "weights": [
+          0.0,
+          9.91764142917911e-10,
+          2.265794402079503e-09
+        ],
+        "largest_error": 0.295,
+        "worst": "power 6"
+      },
+      "linux_imx8mp 20": {
+        "weights": [
+          0.0,
+          6.131457525882916e-11,
+          1.8428182367149366e-09
+        ],
+        "largest_error": 0.1813,
+        "worst": "power 6"
+      }
+    },
+    "R": {
+      "low_voltage_65nm 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.1054,
+        "met": true
+      },
+      "low_voltage_65nm 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.4867,
+        "met": true
+      },
+      "cypress_65nm 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.0984,
+        "met": true
+      },
+      "cypress_65nm 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.442,
+        "met": true
+      },
+      "issi_40nm 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.0946,
+        "met": true
+      },
+      "issi_40nm 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.4648,
+        "met": true
+      },
+      "esa_monitor 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.1956,
+        "met": true
+      },
+      "esa_monitor 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.1804,
+        "met": true
+      },
+      "fpga_blockram_16nm 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.1645,
+        "met": true
+      },
+      "fpga_blockram_16nm 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.0843,
+        "met": true
+      },
+      "fpga_config_16nm 10": {
+        "allowed_error": 0.3,
+        "share_within": 0.9655,
+        "largest_error": 0.3294,
+        "met": true
+      },
+      "fpga_config_16nm 20": {
+        "allowed_error": 0.5,
+        "share_within": 0.9224,
+        "largest_error": 0.579,
+        "met": true
+      },
+      "linux_pi_zero2 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.2031,
+        "met": true
+      },
+      "linux_pi_zero2 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.1474,
+        "met": true
+      },
+      "linux_imx8mp 10": {
+        "allowed_error": 0.3,
+        "share_within": 1.0,
+        "largest_error": 0.236,
+        "met": true
+      },
+      "linux_imx8mp 20": {
+        "allowed_error": 0.5,
+        "share_within": 1.0,
+        "largest_error": 0.1253,
+        "met": true
+      }
+    }
+  }
+}
