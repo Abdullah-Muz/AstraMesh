@@ -1,0 +1,17 @@
+{
+ "git_commit": "5eb9fff5ef410a0272ab160457bcb20b8883ca8b",
+ "git_dirty": false,
+ "after_the_result": true,
+ "result": {
+  "840_km": {
+   "samples": 2929,
+   "in_zone": 2913,
+   "in_zone_as_coded": 2170
+  },
+  "525_km": {
+   "samples": 2929,
+   "in_zone": 0,
+   "in_zone_as_coded": 0
+  }
+ }
+}

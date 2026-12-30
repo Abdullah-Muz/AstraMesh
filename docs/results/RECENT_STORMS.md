@@ -59,6 +59,7 @@ Per-pass protection was checked against polar satellites on storms up to 2014 an
 - **Half of the counts are set aside as electrons,** 320 h at 10 pfu, because few of them exceed 35 MeV. Storms with a soft spectrum lose real protons this way: January 2026 keeps 4 of 33 h. Counting all of them as protons, nothing is left open in May 2024, November 2025 and January 2026. In the other storms 4 400 s are left open at 10 pfu, mostly near L = 3 at the South Atlantic, where [`WIDER_ZONE.md`](WIDER_ZONE.md) closes a zone, and on NOAA-18 in its last days. *(Added 2026-12-30, DL-239:)* **with all counts taken as protons, marks A and S would fail:** 0.18 % is open at 10 pfu and 0.57 % at 200 pfu, and 1.4 to 25.8 % in the storm of 30 May 2025. Without NOAA-18 the worst storm is 0.63 %, A is met and S is not.
 - **The last two storms rest on the two MetOps alone.**
 - **Other users of these files** may meet the same mix-up. The project's 2-s files of 2013 – 2017 (MetOp-01 and MetOp-02) show none. The older text files carry no voltage and could not be checked this way.
+- **Measured at 10 MeV** *(added 2026-12-30, DL-241)*, marks A and S are met on these storms from 20 pfu. At 10 pfu A is met, and S is not decidable by one of two estimates ([`TEN_MEV_CHECK.md`](TEN_MEV_CHECK.md)).
 - As in [`POLAR_CHECK.md`](POLAR_CHECK.md): above 16 MeV, at 840 km and not at the simulated height, 16-s averages. The science was not computed again.
 
 ## Reproduce

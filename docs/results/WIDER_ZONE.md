@@ -116,6 +116,7 @@ The table is made by the published script with `--candidates`. It shows how the 
 - **Smaller storms.** The test storms peak below 100 pfu. On larger ones the zone was seen only on storms that helped to choose it.
 - **The zone is nearly bound to hold for trapped particles,** because they cannot be elsewhere for long. The test shows that little else is there.
 - **Mostly replay.** The science of the 49 storms is that of the best assignment. Full simulations cover five of them, without a warm-up; the cost in quiet weeks comes from the replay alone. One of 16 targets lies in the map's zone; another set would give another cost.
+- **The zone as coded ends at 120° W** *(added 2026-12-30, DL-241)*, where the box of the belt map ends. By its own definition it goes on. At 840 km satellites measured belt protons there, above the lowest limits when counted at 10 MeV (759 of 2 929 open samples near the equator lie outside the coded zone, 16 outside the defined one, [`TEN_MEV_CHECK.md`](TEN_MEV_CHECK.md)). Nothing here is changed.
 - Flux is not dose. *(Added 2026-12-29:)* counted in protons above 16, 35 and 70 MeV, per pass adds none near the belt with this zone closed during alarms ([`POWERED_DOSE.md`](POWERED_DOSE.md), DL-227). One orbit, one seed, synthetic spacecraft and tasks.
 
 ## Reproduce

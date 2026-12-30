@@ -1,0 +1,770 @@
+{
+ "git_commit": "708af5e1dadba81a3098e182ca2498bd5e01469c",
+ "git_dirty": false,
+ "result": {
+  "large": {
+   "left_out": [
+    "20130409 n17"
+   ],
+   "T 10": {
+    "cleared": 0.4671,
+    "danger_h": 3066.5,
+    "open_s": 18880.0,
+    "share": 0.0017102614236042166,
+    "storms_with_1h": 44,
+    "worst_storm": "20050712",
+    "worst_share": 0.0050997641359087145,
+    "with_electrons": {
+     "danger_h": 4220.3,
+     "open_s": 55536.0
+    },
+    "every_count": {
+     "danger_h": 4220.3,
+     "open_s": 55536.0,
+     "share": 0.0036553271839026595,
+     "worst_storm": "20031031",
+     "worst_share": 0.022396558269011768
+    },
+    "electrons_expected_s": 9227.6,
+    "A": "met",
+    "S": "not decidable"
+   },
+   "T 20": {
+    "cleared": 0.4671,
+    "danger_h": 2496.2,
+    "open_s": 3200.0,
+    "share": 0.0003560961887024923,
+    "storms_with_1h": 44,
+    "worst_storm": "20050821",
+    "worst_share": 0.0019254332224750569,
+    "with_electrons": {
+     "danger_h": 3283.9,
+     "open_s": 16592.0
+    },
+    "every_count": {
+     "danger_h": 3283.9,
+     "open_s": 16592.0,
+     "share": 0.0014034945254239582,
+     "worst_storm": "20031031",
+     "worst_share": 0.013314618006817725
+    },
+    "electrons_expected_s": 905.3,
+    "A": "met",
+    "S": "met"
+   },
+   "T 50": {
+    "cleared": 0.4671,
+    "danger_h": 1789.1,
+    "open_s": 208.0,
+    "share": 3.2293964506448854e-05,
+    "storms_with_1h": 44,
+    "worst_storm": "20000712",
+    "worst_share": 0.0003595828838547285,
+    "with_electrons": {
+     "danger_h": 2202.9,
+     "open_s": 4544.0
+    },
+    "every_count": {
+     "danger_h": 2202.9,
+     "open_s": 4544.0,
+     "share": 0.0005729722532133857,
+     "worst_storm": "20031031",
+     "worst_share": 0.006131518253923609
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "T 100": {
+    "cleared": 0.4671,
+    "danger_h": 1256.4,
+    "open_s": 112.0,
+    "share": 2.476193171366717e-05,
+    "storms_with_1h": 40,
+    "worst_storm": "20120715",
+    "worst_share": 0.0036900369003690036,
+    "with_electrons": {
+     "danger_h": 1477.5,
+     "open_s": 1808.0
+    },
+    "every_count": {
+     "danger_h": 1477.5,
+     "open_s": 1808.0,
+     "share": 0.000339910961376489,
+     "worst_storm": "20040911",
+     "worst_share": 0.004051863857374392
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "T 200": {
+    "cleared": 0.4671,
+    "danger_h": 891.0,
+    "open_s": 32.0,
+    "share": 9.975858422617266e-06,
+    "storms_with_1h": 34,
+    "worst_storm": "20011102",
+    "worst_share": 9.942334460131238e-05,
+    "with_electrons": {
+     "danger_h": 1002.6,
+     "open_s": 416.0
+    },
+    "every_count": {
+     "danger_h": 1002.6,
+     "open_s": 416.0,
+     "share": 0.00011525589024092914,
+     "worst_storm": "19980928",
+     "worst_share": 0.0030211480362537764
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 10": {
+    "cleared": 0.4671,
+    "danger_h": 3620.5,
+    "open_s": 5648.0,
+    "share": 0.0004333319420881935,
+    "storms_with_1h": 44,
+    "worst_storm": "20040911",
+    "worst_share": 0.004696171908353494,
+    "with_electrons": {
+     "danger_h": 4019.0,
+     "open_s": 24752.0
+    },
+    "every_count": {
+     "danger_h": 4019.0,
+     "open_s": 24752.0,
+     "share": 0.001710768441353929,
+     "worst_storm": "20040911",
+     "worst_share": 0.019133321684431243
+    },
+    "electrons_expected_s": 7622.8,
+    "A": "met",
+    "S": "met"
+   },
+   "B 20": {
+    "cleared": 0.4671,
+    "danger_h": 2894.6,
+    "open_s": 1056.0,
+    "share": 0.00010133921305494736,
+    "storms_with_1h": 44,
+    "worst_storm": "20050114",
+    "worst_share": 0.0010503552672227372,
+    "with_electrons": {
+     "danger_h": 3153.7,
+     "open_s": 7488.0
+    },
+    "every_count": {
+     "danger_h": 3153.7,
+     "open_s": 7488.0,
+     "share": 0.0006595413650815126,
+     "worst_storm": "20040911",
+     "worst_share": 0.014142215173143008
+    },
+    "electrons_expected_s": 905.3,
+    "A": "met",
+    "S": "met"
+   },
+   "B 50": {
+    "cleared": 0.4671,
+    "danger_h": 2030.9,
+    "open_s": 368.0,
+    "share": 5.0334285307859806e-05,
+    "storms_with_1h": 44,
+    "worst_storm": "20050114",
+    "worst_share": 0.00037392072880549325,
+    "with_electrons": {
+     "danger_h": 2163.8,
+     "open_s": 2048.0
+    },
+    "every_count": {
+     "danger_h": 2163.8,
+     "open_s": 2048.0,
+     "share": 0.0002629162755444729,
+     "worst_storm": "20040911",
+     "worst_share": 0.009079653322327692
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 100": {
+    "cleared": 0.4671,
+    "danger_h": 1386.5,
+    "open_s": 208.0,
+    "share": 4.1672677148947764e-05,
+    "storms_with_1h": 40,
+    "worst_storm": "20031024",
+    "worst_share": 0.00021404109589041095,
+    "with_electrons": {
+     "danger_h": 1458.4,
+     "open_s": 800.0
+    },
+    "every_count": {
+     "danger_h": 1458.4,
+     "open_s": 800.0,
+     "share": 0.00015237816603734484,
+     "worst_storm": "20040911",
+     "worst_share": 0.005105296745373325
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 200": {
+    "cleared": 0.4671,
+    "danger_h": 976.3,
+    "open_s": 144.0,
+    "share": 4.096905470734439e-05,
+    "storms_with_1h": 34,
+    "worst_storm": "20031024",
+    "worst_share": 0.0002312272385687034,
+    "with_electrons": {
+     "danger_h": 1015.4,
+     "open_s": 496.0
+    },
+    "every_count": {
+     "danger_h": 1015.4,
+     "open_s": 496.0,
+     "share": 0.00013568283480833705,
+     "worst_storm": "20040911",
+     "worst_share": 0.01352657004830918
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "A": {
+    "verdict": "met",
+    "met": [
+     "B 10",
+     "B 100",
+     "B 20",
+     "B 200",
+     "B 50",
+     "T 10",
+     "T 100",
+     "T 20",
+     "T 200",
+     "T 50"
+    ]
+   },
+   "S": {
+    "verdict": "not decidable",
+    "not decidable": [
+     "T 10"
+    ],
+    "met": [
+     "B 10",
+     "B 100",
+     "B 20",
+     "B 200",
+     "B 50",
+     "T 100",
+     "T 20",
+     "T 200",
+     "T 50"
+    ]
+   }
+  },
+  "small": {
+   "left_out": [
+    "19981106 n15",
+    "20000402 n15",
+    "20000605 n15",
+    "20000726 n15",
+    "20000809 n15",
+    "20010426 n15",
+    "20010426 n16",
+    "20010505 n16",
+    "20010913 n15",
+    "20010913 n16",
+    "20020218 n15",
+    "20020218 n16",
+    "20020315 n15",
+    "20020315 n16",
+    "20020705 n17",
+    "20020812 n15",
+    "20020812 n16",
+    "20020812 n17",
+    "20030616 n15",
+    "20030616 n16",
+    "20051222 n15",
+    "20051222 n16",
+    "20051222 n17",
+    "20051222 n18",
+    "20100812 m02",
+    "20100812 n15",
+    "20100812 n16",
+    "20100812 n17",
+    "20100812 n18",
+    "20100812 n19",
+    "20110921 n17",
+    "20111021 m02",
+    "20111021 n15",
+    "20111021 n16",
+    "20111021 n17",
+    "20111021 n18",
+    "20111021 n19",
+    "20120416 m02",
+    "20120416 n15",
+    "20120416 n16",
+    "20120416 n17",
+    "20120416 n18",
+    "20120416 n19",
+    "20120525 m02",
+    "20120525 n17",
+    "20120525 n18",
+    "20120525 n19",
+    "20120614 m02",
+    "20120614 n19",
+    "20120830 m02",
+    "20120830 n19",
+    "20130314 m02",
+    "20130314 n19",
+    "20130621 n19",
+    "20141031 m02",
+    "20141031 n15",
+    "20141031 n18",
+    "20141031 n19",
+    "20141221 m02",
+    "20141221 n15",
+    "20141221 n18",
+    "20141221 n19"
+   ],
+   "T 10": {
+    "cleared": 0.4761,
+    "danger_h": 927.7,
+    "open_s": 14928.0,
+    "share": 0.004469846501734281,
+    "storms_with_1h": 37,
+    "worst_storm": "20120614",
+    "worst_share": 0.017467248908296942,
+    "with_electrons": {
+     "danger_h": 1445.2,
+     "open_s": 41216.0
+    },
+    "every_count": {
+     "danger_h": 1445.2,
+     "open_s": 41216.0,
+     "share": 0.007922204931695586,
+     "worst_storm": "20010808",
+     "worst_share": 0.036931818181818184
+    },
+    "electrons_expected_s": 5759.8,
+    "A": "met",
+    "S": "not decidable"
+   },
+   "T 20": {
+    "cleared": 0.4761,
+    "danger_h": 427.4,
+    "open_s": 1776.0,
+    "share": 0.0011542781082317707,
+    "storms_with_1h": 25,
+    "worst_storm": "20110319",
+    "worst_share": 0.00851063829787234,
+    "with_electrons": {
+     "danger_h": 675.7,
+     "open_s": 8304.0
+    },
+    "every_count": {
+     "danger_h": 675.7,
+     "open_s": 8304.0,
+     "share": 0.0034135529232246567,
+     "worst_storm": "20120926",
+     "worst_share": 0.05275779376498801
+    },
+    "electrons_expected_s": 463.7,
+    "A": "met",
+    "S": "failed"
+   },
+   "T 40": {
+    "cleared": 0.4761,
+    "danger_h": 101.6,
+    "open_s": 144.0,
+    "share": 0.00039385584875935406,
+    "storms_with_1h": 14,
+    "worst_storm": "20110306",
+    "worst_share": 0.004509582863585118,
+    "with_electrons": {
+     "danger_h": 206.3,
+     "open_s": 1136.0
+    },
+    "every_count": {
+     "danger_h": 206.3,
+     "open_s": 1136.0,
+     "share": 0.0015299416036373822,
+     "worst_storm": "20040917",
+     "worst_share": 0.006253908692933083
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 10": {
+    "cleared": 0.4761,
+    "danger_h": 1089.2,
+    "open_s": 6096.0,
+    "share": 0.0015546768842806253,
+    "storms_with_1h": 36,
+    "worst_storm": "20120614",
+    "worst_share": 0.026615969581749048,
+    "with_electrons": {
+     "danger_h": 1334.1,
+     "open_s": 32528.0
+    },
+    "every_count": {
+     "danger_h": 1334.1,
+     "open_s": 32528.0,
+     "share": 0.006772648228717627,
+     "worst_storm": "20120614",
+     "worst_share": 0.05226641998149861
+    },
+    "electrons_expected_s": 4758.1,
+    "A": "met",
+    "S": "not decidable"
+   },
+   "B 20": {
+    "cleared": 0.4761,
+    "danger_h": 472.1,
+    "open_s": 480.0,
+    "share": 0.0002824380048579337,
+    "storms_with_1h": 25,
+    "worst_storm": "20120721",
+    "worst_share": 0.019543973941368076,
+    "with_electrons": {
+     "danger_h": 597.6,
+     "open_s": 8272.0
+    },
+    "every_count": {
+     "danger_h": 597.6,
+     "open_s": 8272.0,
+     "share": 0.003845324249343617,
+     "worst_storm": "20110319",
+     "worst_share": 0.15020576131687244
+    },
+    "electrons_expected_s": 463.7,
+    "A": "met",
+    "S": "failed"
+   },
+   "B 40": {
+    "cleared": 0.4761,
+    "danger_h": 104.2,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 14,
+    "worst_storm": "19990531",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 159.8,
+     "open_s": 1872.0
+    },
+    "every_count": {
+     "danger_h": 159.8,
+     "open_s": 1872.0,
+     "share": 0.0032533437143731055,
+     "worst_storm": "20110306",
+     "worst_share": 0.019269776876267748
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "A": {
+    "verdict": "met",
+    "met": [
+     "B 10",
+     "B 20",
+     "B 40",
+     "T 10",
+     "T 20",
+     "T 40"
+    ]
+   },
+   "S": {
+    "verdict": "failed",
+    "not decidable": [
+     "B 10",
+     "T 10"
+    ],
+    "failed": [
+     "B 20",
+     "T 20"
+    ],
+    "met": [
+     "B 40",
+     "T 40"
+    ]
+   }
+  },
+  "recent": {
+   "left_out": [
+    "20250530 n18"
+   ],
+   "T 10": {
+    "cleared": 0.4675,
+    "danger_h": 825.6,
+    "open_s": 4576.0,
+    "share": 0.0015395381385584325,
+    "storms_with_1h": 14,
+    "worst_storm": "20240127",
+    "worst_share": 0.00531575590048905,
+    "with_electrons": {
+     "danger_h": 1028.1,
+     "open_s": 16320.0
+    },
+    "every_count": {
+     "danger_h": 1028.1,
+     "open_s": 16320.0,
+     "share": 0.004409628553641834,
+     "worst_storm": "20240127",
+     "worst_share": 0.0102843315184513
+    },
+    "electrons_expected_s": 2966.5,
+    "A": "met",
+    "S": "not decidable"
+   },
+   "T 20": {
+    "cleared": 0.4675,
+    "danger_h": 643.2,
+    "open_s": 224.0,
+    "share": 9.67378611258905e-05,
+    "storms_with_1h": 14,
+    "worst_storm": "20240127",
+    "worst_share": 0.000986842105263158,
+    "with_electrons": {
+     "danger_h": 764.4,
+     "open_s": 4624.0
+    },
+    "every_count": {
+     "danger_h": 764.4,
+     "open_s": 4624.0,
+     "share": 0.0016802618650325297,
+     "worst_storm": "20241025",
+     "worst_share": 0.005356393791745991
+    },
+    "electrons_expected_s": 260.1,
+    "A": "met",
+    "S": "met"
+   },
+   "T 50": {
+    "cleared": 0.4675,
+    "danger_h": 429.2,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 14,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 478.3,
+     "open_s": 2832.0
+    },
+    "every_count": {
+     "danger_h": 478.3,
+     "open_s": 2832.0,
+     "share": 0.0016445993031358884,
+     "worst_storm": "20241025",
+     "worst_share": 0.0065638175546186275
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "T 100": {
+    "cleared": 0.4675,
+    "danger_h": 250.6,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 13,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 270.5,
+     "open_s": 2256.0
+    },
+    "every_count": {
+     "danger_h": 270.5,
+     "open_s": 2256.0,
+     "share": 0.002316868776496106,
+     "worst_storm": "20241025",
+     "worst_share": 0.00806699446834665
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "T 200": {
+    "cleared": 0.4675,
+    "danger_h": 140.1,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 8,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 147.2,
+     "open_s": 848.0
+    },
+    "every_count": {
+     "danger_h": 147.2,
+     "open_s": 848.0,
+     "share": 0.0016002415458937198,
+     "worst_storm": "20240606",
+     "worst_share": 0.006008010680907877
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 10": {
+    "cleared": 0.4675,
+    "danger_h": 902.2,
+    "open_s": 1232.0,
+    "share": 0.00037929913401574337,
+    "storms_with_1h": 14,
+    "worst_storm": "20230716",
+    "worst_share": 0.002903140670361573,
+    "with_electrons": {
+     "danger_h": 1003.8,
+     "open_s": 8352.0
+    },
+    "every_count": {
+     "danger_h": 1003.8,
+     "open_s": 8352.0,
+     "share": 0.0023111559764634002,
+     "worst_storm": "20230716",
+     "worst_share": 0.005444504938943766
+    },
+    "electrons_expected_s": 2450.6,
+    "A": "met",
+    "S": "met"
+   },
+   "B 20": {
+    "cleared": 0.4675,
+    "danger_h": 700.0,
+    "open_s": 64.0,
+    "share": 2.5398276726924077e-05,
+    "storms_with_1h": 14,
+    "worst_storm": "20251109",
+    "worst_share": 0.0003772635814889336,
+    "with_electrons": {
+     "danger_h": 760.2,
+     "open_s": 4064.0
+    },
+    "every_count": {
+     "danger_h": 760.2,
+     "open_s": 4064.0,
+     "share": 0.0014850066942230901,
+     "worst_storm": "20241025",
+     "worst_share": 0.005001452034461618
+    },
+    "electrons_expected_s": 260.1,
+    "A": "met",
+    "S": "met"
+   },
+   "B 50": {
+    "cleared": 0.4675,
+    "danger_h": 468.2,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 14,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 492.9,
+     "open_s": 3168.0
+    },
+    "every_count": {
+     "danger_h": 492.9,
+     "open_s": 3168.0,
+     "share": 0.001785311753302376,
+     "worst_storm": "20241025",
+     "worst_share": 0.006106372069174475
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 100": {
+    "cleared": 0.4675,
+    "danger_h": 271.4,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 13,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 281.8,
+     "open_s": 2128.0
+    },
+    "every_count": {
+     "danger_h": 281.8,
+     "open_s": 2128.0,
+     "share": 0.002097626370160082,
+     "worst_storm": "20241025",
+     "worst_share": 0.006385789782736347
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "B 200": {
+    "cleared": 0.4675,
+    "danger_h": 149.1,
+    "open_s": 0.0,
+    "share": 0.0,
+    "storms_with_1h": 8,
+    "worst_storm": "20230716",
+    "worst_share": 0.0,
+    "with_electrons": {
+     "danger_h": 152.7,
+     "open_s": 560.0
+    },
+    "every_count": {
+     "danger_h": 152.7,
+     "open_s": 560.0,
+     "share": 0.001018626309662398,
+     "worst_storm": "20240606",
+     "worst_share": 0.002207505518763797
+    },
+    "electrons_expected_s": 0.0,
+    "A": "met",
+    "S": "met"
+   },
+   "A": {
+    "verdict": "met",
+    "met": [
+     "B 10",
+     "B 100",
+     "B 20",
+     "B 200",
+     "B 50",
+     "T 10",
+     "T 100",
+     "T 20",
+     "T 200",
+     "T 50"
+    ]
+   },
+   "S": {
+    "verdict": "not decidable",
+    "not decidable": [
+     "T 10"
+    ],
+    "met": [
+     "B 10",
+     "B 100",
+     "B 20",
+     "B 200",
+     "B 50",
+     "T 100",
+     "T 20",
+     "T 200",
+     "T 50"
+    ]
+   }
+  }
+ }
+}

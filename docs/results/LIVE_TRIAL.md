@@ -54,7 +54,7 @@ All marks would be met. The danger measured is that of DL-229 for the same satel
 
 - **The storm index is a model's, not a measurement.** NOAA computes it from the solar wind, about 20 minutes ahead. In the week before the start it read 11 nT lower than the measured index in the median, which makes the rule more cautious, and up to 25 nT higher in single hours. How it does in a severe storm is part of what is tested. The measured Dst of Kyoto is not used, because its terms ask for permission before publication.
 - **Storms may not come.** The Sun is past its maximum. No storm means no result.
-- **Two satellites at about 830 km,** both long past their design life, protons above 16 MeV, 16-second averages, and the South Atlantic left out as in [`POLAR_CHECK.md`](POLAR_CHECK.md). It does not test the simulated height.
+- **Two satellites at about 830 km,** both long past their design life, protons above 16 MeV, 16-second averages, and the South Atlantic left out as in [`POLAR_CHECK.md`](POLAR_CHECK.md). It does not test the simulated height. *(Added 2026-12-30:)* the limits are for protons above 10 MeV; on past storms [`TEN_MEV_CHECK.md`](TEN_MEV_CHECK.md) measures the danger there. The marks of this trial stay as published, above 16 MeV.
 - **No science is computed,** only safety.
 - **GitHub may stop the job:** it does so after 60 days without activity in the repository. NOAA's feeds reach back 7 days, so a longer gap loses data for good.
 

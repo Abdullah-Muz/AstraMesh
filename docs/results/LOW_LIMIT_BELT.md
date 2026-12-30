@@ -81,7 +81,7 @@ So the gap is mostly one of the belt map, not of the per-pass rule, but **per pa
 | 20 pfu | 1 673 h | 352 s | 0.006 % | 0.04 % | met | 0.009 %, 0.06 % |
 | 40 pfu | 1 273 h | 224 s | 0.005 % | 0.03 % | met | 0.005 %, 0.03 % |
 
-**Away from the South Atlantic the model of the danger zone holds down to 10 pfu,** with the margin and the guard as they were, and with every count taken as radiation as well.
+**Away from the South Atlantic the model of the danger zone holds down to 10 pfu,** with the margin and the guard as they were, and with every count taken as radiation as well. *(Added 2026-12-30:)* this counts protons above 16 MeV. Measured at 10 MeV, the looser standard holds down to 10 pfu, but the strict one of 0.05 % does not ([`TEN_MEV_CHECK.md`](TEN_MEV_CHECK.md), DL-241).
 
 **Expected beforehand:** W, E and C met, with gains near 0.12 and 0.05, and A failing at least at 10 and 20 pfu. All hold. **Not expected:** that January 2005 fails without the electron counts too.
 

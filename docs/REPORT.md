@@ -477,6 +477,18 @@ The counts of §5.29 were turned into bit flips and crashes of eight real parts 
 - **Upsets per storm.** In a typical large storm behind 10 mm, 64 and 31 bit flips in two commercial memories, about one or less in every other part, and 0.015 crashes of a Raspberry Pi. In July 2000 about 100 times as many.
 - **What limits this.** For three memories over 90 % of the upsets come from slow protons, where published methods differ by up to 12 times. Heavy ions, the reason that NASA names for CALIPSO's shutdowns, are not covered.
 
+### 5.36 Danger measured at the energy of the limits *(added 2026-12-30)*
+
+([`TEN_MEV_CHECK.md`](results/TEN_MEV_CHECK.md), DL-240 and DL-241)
+
+The checks of §5.10, §5.23 and §5.30 counted protons above 16 MeV. The limits are for protons above 10 MeV, 2 to 4 times as many over the poles. The rule was scored again on 100 of 116 storms with two estimates at 10 MeV, and a mark counts only if both meet it.
+
+- **The looser mark is met everywhere:** at most 0.45 % of the measured danger is open (1 % allowed), and 2.7 % on any storm (5 % allowed).
+- **The strict mark, 0.05 %, failed on the small storms** at 20 pfu. At 10 pfu these instruments cannot show it on any set. At 50 pfu and more it is met.
+- **Most of what is open is not storm radiation.** It lies in a strip just west of the box with which the project leaves out the South Atlantic, where quiet days show the same counts: the inner radiation belt. By its definition, the wider zone of DL-212 covers 2 913 of the 2 929 open samples near the equator, but as coded it ends at 120° W and covers 2 170. At the simulated 525 km none of these places lies in the zone.
+- **The method failed its first validation** and was repaired on days outside all storms. On four other weak events it then agreed with GOES-16 within a factor of 2 in 92 % of the passes. Two checks on calculated spectra stay failed.
+- **What limits this.** 16 of the 58 small storms are left out for want of a good comparison over the caps. With them, one storm would break the looser mark. With every count taken as a proton, the looser mark would fail on small storms.
+
 ### 5.37 Heavy ions and the per-pass rule *(added 2026-12-30)*
 
 ([`HEAVY_IONS.md`](results/HEAVY_IONS.md), DL-242 and DL-243)
