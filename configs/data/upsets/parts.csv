@@ -1,0 +1,11 @@
+# Parts with a published proton cross-section (DL-236). size: bits of the whole part, or 1 for a whole computer.
+# below: what is assumed under the lowest energy measured, "zero" or "flat". Above the highest it stays flat.
+part,name,size,counts,direct,below,source,read
+low_voltage_65nm,"65 nm SRAM of the RADSAGA project, run at 0.3 V",32768,bit flips,1,zero,"Coronetti et al. 2021, IEEE TNS 68(5) 937-948, doi:10.1109/TNS.2021.3061209, https://jyx.jyu.fi/bitstreams/85e5e1d2-db11-44ef-9613-ae16b1639df7/download",fig. 1 and text
+cypress_65nm,"Cypress CY62167GE30, 65 nm, 16 Mbit, its error correction off",16777216,bit flips,1,zero,"Coronetti et al. 2021 (as above)",fig. 3 and text
+issi_40nm,"ISSI IS61WV204816BLL, 40 nm, 32 Mbit",33554432,bit flips,1,zero,"Coronetti et al. 2021 (as above); fit repeated in Coronetti et al. 2023, doi:10.1109/TNS.2022.3207877",fig. 2 and text
+esa_monitor,"Atmel AT68166F (ESA SEU monitor), 250 nm, 16 Mbit",16777216,bit flips,0,zero,"Noordeh 2014, CERN student report, https://particlephysics.ca/wp/wp-content/uploads/CERN_summer_student_report_2014_Emil_Noordeh.pdf","section 3.4, fig. 6.2"
+fpga_blockram_16nm,"AMD Zynq UltraScale+ RFSoC, block memory, 16 nm, 38.9 Mbit",38900000,bit flips,0,zero,"Davis et al. 2019, SAND2019-7539C, https://www.osti.gov/servlets/purl/1641041",fig. 5
+fpga_config_16nm,"The same device, configuration memory, 202 Mbit",202000000,bit flips,0,zero,"Davis et al. 2019 (as above)",fig. 6
+linux_pi_zero2,"Raspberry Pi Zero 2 W running Linux, 40 nm, with its memory",1,crashes,0,flat,"Memon et al. 2026, https://arxiv.org/abs/2503.03722v4",table 3
+linux_imx8mp,"NXP i.MX 8M Plus running Linux, 14 nm, without its memory",1,crashes,0,flat,"Memon et al. 2026 (as above)",table 3

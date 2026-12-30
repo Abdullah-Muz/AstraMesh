@@ -1,0 +1,13 @@
+# Bit flips per day in the recorders of OrbView-2 (SeaStar; 705 km, 98 deg; 2 x 512 Mbit of Hitachi memory), read off
+# Ladbury 2013, "Solid State Recorder" update, NASA NEPP, https://nepp.nasa.gov/files/24662/Ladbury_2013_n224_SSR%20Update.pdf
+# flips: fig. 13 (within 10). ordinary: median of the days within 30 days in fig. 11, the storm's 5 days either side left out.
+# storm: the project's storm that holds the day.
+day,storm,flips,ordinary
+2000-07-14,20000712,1190,203
+2000-07-15,20000712,633,203
+2000-11-09,20001107,1205,204
+2000-11-10,20001107,230,204
+2001-04-15,20010408,468,196
+2001-09-25,20010922,343,196
+2001-11-05,20011102,468,182
+2001-11-06,20011102,480,182

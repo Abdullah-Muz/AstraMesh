@@ -1,0 +1,77 @@
+# Proton cross-section by energy at the part [cm2 per bit, or per computer]. how: printed in the text or a table, or
+# read off a figure at 300 to 400 dots per inch (within about 10 %).
+part,energy_mev,cm2,how
+low_voltage_65nm,0.7,1.05e-14,figure
+low_voltage_65nm,0.8,2.6e-10,figure
+low_voltage_65nm,0.9,4e-09,text
+low_voltage_65nm,1.1,2.4e-09,figure
+low_voltage_65nm,1.2,2e-09,figure
+low_voltage_65nm,1.5,3.3e-10,figure
+low_voltage_65nm,2,1.15e-10,figure
+low_voltage_65nm,3,1.2e-11,figure
+low_voltage_65nm,4,3.6e-12,figure
+low_voltage_65nm,5,1.85e-12,figure
+low_voltage_65nm,18,4.7e-13,text
+low_voltage_65nm,30,4.1e-13,figure
+low_voltage_65nm,50,2.5e-13,figure
+low_voltage_65nm,70,2e-13,figure
+low_voltage_65nm,100,1.6e-13,figure
+low_voltage_65nm,200,1.5e-13,text
+cypress_65nm,0.6,4.1e-11,figure
+cypress_65nm,0.7,1.35e-10,figure
+cypress_65nm,0.8,1.04e-09,figure
+cypress_65nm,0.9,9.6e-10,figure
+cypress_65nm,1,1.2e-09,text
+cypress_65nm,1.1,4.2e-10,figure
+cypress_65nm,1.5,5.7e-11,figure
+cypress_65nm,2,4.8e-12,figure
+cypress_65nm,2.5,1.65e-12,figure
+cypress_65nm,3,6.3e-13,figure
+cypress_65nm,4,1.5e-13,figure
+cypress_65nm,5,6.9e-14,figure
+cypress_65nm,40,1e-13,figure
+cypress_65nm,80,9e-14,figure
+cypress_65nm,124,8e-14,figure
+cypress_65nm,184,7.7e-14,figure
+issi_40nm,0.6,5e-10,text
+issi_40nm,0.8,5e-10,text
+issi_40nm,1,7e-12,figure
+issi_40nm,2,1.5e-13,figure
+issi_40nm,3,7.8e-14,figure
+issi_40nm,6,1.5e-14,figure
+issi_40nm,18,1.2e-14,figure
+issi_40nm,30,1.9e-14,figure
+issi_40nm,50,1.7e-14,figure
+issi_40nm,124,1.5e-14,figure
+issi_40nm,184,1.4e-14,figure
+esa_monitor,20,2.1e-14,older unit scaled
+esa_monitor,30,2.12e-14,figure
+esa_monitor,60,2.85e-14,figure
+esa_monitor,100,2.65e-14,figure
+esa_monitor,150,2.4e-14,figure
+esa_monitor,230,2.6e-14,text
+esa_monitor,480,3.35e-14,figure
+fpga_blockram_16nm,11,1e-16,authors' curve
+fpga_blockram_16nm,20,1.35e-15,authors' curve
+fpga_blockram_16nm,40,2.15e-15,authors' curve
+fpga_blockram_16nm,60,2.3e-15,figure
+fpga_blockram_16nm,125,1.9e-15,figure
+fpga_blockram_16nm,200,1.6e-15,figure
+fpga_config_16nm,12,1e-19,authors' curve
+fpga_config_16nm,20,1e-18,authors' curve
+fpga_config_16nm,40,5e-18,authors' curve
+fpga_config_16nm,60,1e-17,figure
+fpga_config_16nm,125,1.5e-17,figure
+fpga_config_16nm,200,4.8e-17,figure
+linux_pi_zero2,20,6.48e-09,table
+linux_pi_zero2,25,5.73e-09,table
+linux_pi_zero2,30,6.95e-09,table
+linux_pi_zero2,40,4.71e-09,table
+linux_pi_zero2,50,4.76e-09,table
+linux_pi_zero2,58,2.84e-09,table
+linux_imx8mp,20,1.98e-10,table
+linux_imx8mp,25,8.4e-10,table
+linux_imx8mp,30,1.13e-09,table
+linux_imx8mp,40,5.7e-10,table
+linux_imx8mp,50,8.55e-10,table
+linux_imx8mp,58,3.1e-10,table
