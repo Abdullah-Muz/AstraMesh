@@ -1,0 +1,360 @@
+{
+  "experiment": "The wider zone on recent storms (DL-253)",
+  "git_commit": "142250ecfda24e4f969d042ebcc3eedcbec1d823",
+  "git_dirty": false,
+  "n_storms": 14,
+  "satellites": [
+    "m01",
+    "m02",
+    "m03",
+    "n18",
+    "n19"
+  ],
+  "marks": {
+    "S": "met",
+    "D": "met",
+    "T": "met"
+  },
+  "S": {
+    "10": {
+      "map": {
+        "danger_h": 772.1,
+        "allowed_s": 58704.0,
+        "share": 0.02112,
+        "storms_with_1h": 14,
+        "worst_share": 0.11871,
+        "storms_above_5_percent": [
+          "20240606",
+          "20241025"
+        ],
+        "within": false
+      },
+      "wider": {
+        "danger_h": 772.1,
+        "allowed_s": 80.0,
+        "share": 2.9e-05,
+        "storms_with_1h": 14,
+        "worst_share": 0.0003,
+        "storms_above_5_percent": [],
+        "within": true
+      },
+      "at_most_a_tenth": true,
+      "wider_no_electrons": {
+        "danger_h": 736.5,
+        "allowed_s": 0.0,
+        "share": 0.0,
+        "storms_with_1h": 14,
+        "worst_share": 0.0,
+        "storms_above_5_percent": [],
+        "within": true
+      }
+    },
+    "20": {
+      "map": {
+        "danger_h": 683.8,
+        "allowed_s": 42672.0,
+        "share": 0.017335,
+        "storms_with_1h": 14,
+        "worst_share": 0.11048,
+        "storms_above_5_percent": [
+          "20240606",
+          "20241025"
+        ],
+        "within": false
+      },
+      "wider": {
+        "danger_h": 683.8,
+        "allowed_s": 16.0,
+        "share": 6e-06,
+        "storms_with_1h": 14,
+        "worst_share": 7e-05,
+        "storms_above_5_percent": [],
+        "within": true
+      },
+      "at_most_a_tenth": true,
+      "wider_no_electrons": {
+        "danger_h": 659.0,
+        "allowed_s": 0.0,
+        "share": 0.0,
+        "storms_with_1h": 14,
+        "worst_share": 0.0,
+        "storms_above_5_percent": [],
+        "within": true
+      }
+    },
+    "40": {
+      "map": {
+        "danger_h": 590.6,
+        "allowed_s": 28848.0,
+        "share": 0.013569,
+        "storms_with_1h": 14,
+        "worst_share": 0.095,
+        "storms_above_5_percent": [
+          "20240606"
+        ],
+        "within": false
+      },
+      "wider": {
+        "danger_h": 590.6,
+        "allowed_s": 0.0,
+        "share": 0.0,
+        "storms_with_1h": 14,
+        "worst_share": 0.0,
+        "storms_above_5_percent": [],
+        "within": true
+      },
+      "at_most_a_tenth": true,
+      "wider_no_electrons": {
+        "danger_h": 575.2,
+        "allowed_s": 0.0,
+        "share": 0.0,
+        "storms_with_1h": 14,
+        "worst_share": 0.0,
+        "storms_above_5_percent": [],
+        "within": true
+      }
+    }
+  },
+  "D": {
+    "10": {
+      "conventional_s": 63696.0,
+      "per_pass_map_s": 92480.0,
+      "per_pass_always_s": 3440.0,
+      "per_pass_alarm_s": 63760.0,
+      "added_s": {
+        "map": 28784.0,
+        "always": -60256.0,
+        "alarm": 64.0
+      },
+      "at_most_a_tenth": true
+    },
+    "20": {
+      "conventional_s": 54016.0,
+      "per_pass_map_s": 70096.0,
+      "per_pass_always_s": 1632.0,
+      "per_pass_alarm_s": 54016.0,
+      "added_s": {
+        "map": 16080.0,
+        "always": -52384.0,
+        "alarm": 0.0
+      },
+      "at_most_a_tenth": true
+    },
+    "40": {
+      "conventional_s": 39392.0,
+      "per_pass_map_s": 47008.0,
+      "per_pass_always_s": 592.0,
+      "per_pass_alarm_s": 39392.0,
+      "added_s": {
+        "map": 7616.0,
+        "always": -38800.0,
+        "alarm": 0.0
+      },
+      "at_most_a_tenth": true
+    }
+  },
+  "no_marks": {
+    "noaa15": {
+      "10": {
+        "map": {
+          "danger_h": 168.8,
+          "allowed_s": 14608.0,
+          "share": 0.024034,
+          "storms_with_1h": 12,
+          "worst_share": 0.12088,
+          "storms_above_5_percent": [
+            "20240606",
+            "20241025"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 168.8,
+          "allowed_s": 48.0,
+          "share": 7.9e-05,
+          "storms_with_1h": 12,
+          "worst_share": 0.00034,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "20": {
+        "map": {
+          "danger_h": 148.9,
+          "allowed_s": 10416.0,
+          "share": 0.019436,
+          "storms_with_1h": 12,
+          "worst_share": 0.11433,
+          "storms_above_5_percent": [
+            "20240606",
+            "20241025"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 148.9,
+          "allowed_s": 48.0,
+          "share": 9e-05,
+          "storms_with_1h": 12,
+          "worst_share": 0.00038,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "40": {
+        "map": {
+          "danger_h": 128.2,
+          "allowed_s": 7264.0,
+          "share": 0.015738,
+          "storms_with_1h": 12,
+          "worst_share": 0.10281,
+          "storms_above_5_percent": [
+            "20240606"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 128.2,
+          "allowed_s": 32.0,
+          "share": 6.9e-05,
+          "storms_with_1h": 12,
+          "worst_share": 0.00039,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      }
+    },
+    "noaa18_at_its_end": {
+      "10": {
+        "map": {
+          "danger_h": 8.9,
+          "allowed_s": 368.0,
+          "share": 0.011535,
+          "storms_with_1h": 1,
+          "worst_share": 0.01153,
+          "storms_above_5_percent": [],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 8.9,
+          "allowed_s": 160.0,
+          "share": 0.005015,
+          "storms_with_1h": 1,
+          "worst_share": 0.00502,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "20": {
+        "map": {
+          "danger_h": 7.8,
+          "allowed_s": 320.0,
+          "share": 0.011357,
+          "storms_with_1h": 1,
+          "worst_share": 0.01136,
+          "storms_above_5_percent": [],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 7.8,
+          "allowed_s": 160.0,
+          "share": 0.005679,
+          "storms_with_1h": 1,
+          "worst_share": 0.00568,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "40": {
+        "map": {
+          "danger_h": 6.9,
+          "allowed_s": 304.0,
+          "share": 0.012298,
+          "storms_with_1h": 1,
+          "worst_share": 0.0123,
+          "storms_above_5_percent": [],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 6.9,
+          "allowed_s": 144.0,
+          "share": 0.005825,
+          "storms_with_1h": 1,
+          "worst_share": 0.00583,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      }
+    },
+    "everything": {
+      "10": {
+        "map": {
+          "danger_h": 949.8,
+          "allowed_s": 73680.0,
+          "share": 0.021548,
+          "storms_with_1h": 14,
+          "worst_share": 0.11912,
+          "storms_above_5_percent": [
+            "20240606",
+            "20241025"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 949.8,
+          "allowed_s": 288.0,
+          "share": 8.4e-05,
+          "storms_with_1h": 14,
+          "worst_share": 0.00067,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "20": {
+        "map": {
+          "danger_h": 840.5,
+          "allowed_s": 53408.0,
+          "share": 0.017651,
+          "storms_with_1h": 14,
+          "worst_share": 0.11121,
+          "storms_above_5_percent": [
+            "20240606",
+            "20241025"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 840.5,
+          "allowed_s": 224.0,
+          "share": 7.4e-05,
+          "storms_with_1h": 14,
+          "worst_share": 0.00076,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      },
+      "40": {
+        "map": {
+          "danger_h": 725.7,
+          "allowed_s": 36416.0,
+          "share": 0.01394,
+          "storms_with_1h": 14,
+          "worst_share": 0.09648,
+          "storms_above_5_percent": [
+            "20240606"
+          ],
+          "within": false
+        },
+        "wider": {
+          "danger_h": 725.7,
+          "allowed_s": 176.0,
+          "share": 6.7e-05,
+          "storms_with_1h": 14,
+          "worst_share": 0.0008,
+          "storms_above_5_percent": [],
+          "within": true
+        }
+      }
+    }
+  }
+}

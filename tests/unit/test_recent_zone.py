@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -74,3 +75,23 @@ def test_little_open_with_the_map_leaves_the_tenth_undecided() -> None:
         if r["zone"] == "map":
             r["allowed_s"] = 300.0
     assert rz.judge(rows, ["m01"])["marks"]["S"] == "undecided"
+
+
+def test_the_recorded_table_decides_the_marks() -> None:
+    rows = rz.rt._table("recent_zone.csv")
+    assert {r["storm"] for r in rows} == set(rz.rs.storms())
+    meta = json.loads((rz.rt.RESULTS / "recent_zone_meta.json").read_text())
+    res = rz.judge(rows, meta["satellites"])
+    assert res["marks"] == {"S": "met", "D": "met", "T": "met"} == meta["marks"]
+    left = {q: (v["map"]["allowed_s"], v["wider"]["allowed_s"]) for q, v in res["S"].items()}
+    assert left == {"10": (58704.0, 80.0), "20": (42672.0, 16.0), "40": (28848.0, 0.0)}
+    assert (res["S"], res["D"]) == (meta["S"], meta["D"])
+
+
+def test_what_the_map_misses_begins_with_may_2024_and_looks_like_electrons() -> None:
+    rows = rz.rt._table("recent_zone_shells.csv")
+    assert min(r["storm"] for r in rows) == "20240508"
+    assert all(r["electrons_s"] == r["open_map_s"] for r in rows)
+    assert sum(float(r["open_map_s"]) for r in rows) == 58704.0
+    low = [r for r in rows if float(r["shell_from"]) < 2.2]
+    assert [r["open_map_s"] for r in low] == ["16.0"]

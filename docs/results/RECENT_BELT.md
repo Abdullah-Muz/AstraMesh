@@ -80,7 +80,7 @@ As in [`RECENT_GAIN.md`](RECENT_GAIN.md), the two storms that stayed longest abo
 ## Limits
 
 - **14 storms,** shorter than the older ones. The intervals are wide.
-- **Science only.** Whether the zone keeps the danger out on these storms is not tested here. It was tested on older ones ([`WIDER_ZONE.md`](WIDER_ZONE.md), [`LOW_HEIGHT_CHECK.md`](LOW_HEIGHT_CHECK.md)).
+- **Science only.** Whether the zone keeps the danger out on these storms is not tested here. It was tested on older ones ([`WIDER_ZONE.md`](WIDER_ZONE.md), [`LOW_HEIGHT_CHECK.md`](LOW_HEIGHT_CHECK.md)). *(Added 2026-12-30, DL-254:)* it was then measured on these storms at about 830 km, and it does: 80 s of 772 h are open ([`RECENT_ZONE.md`](RECENT_ZONE.md)).
 - **The belt map comes from satellite data of 2000 to 2005.** The belt changes with the solar cycle.
 - **A restart of 15 min rests on the replay alone.**
 - **Protons only.** The rule is not shown to be safe for heavy ions ([`HEAVY_IONS.md`](HEAVY_IONS.md)).
