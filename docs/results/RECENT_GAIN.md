@@ -73,7 +73,7 @@ The better shutdown remains worth having in the present solar cycle, most of all
 
 - **14 storms.** The intervals are wide, and these storms were weaker than the older ones. Whether the coming ones will be is not known.
 - **Not untouched storms.** Their flux and magnetic index served to test planners and forecasts, and 13 had shown a gain with the original limits.
-- **Protons only.** The rule is not shown to be safe for heavy ions ([`HEAVY_IONS.md`](HEAVY_IONS.md)). Without the radiation belt.
+- **Protons only.** The rule is not shown to be safe for heavy ions ([`HEAVY_IONS.md`](HEAVY_IONS.md)). Without the radiation belt. *(Added 2026-12-30, DL-252:)* with the belt and the wider closed zone the gain with a fifth of the limits is +0.081, and +0.036 with 15 min ([`RECENT_BELT.md`](RECENT_BELT.md)).
 - **The science is that of 16 targets** with the best sharing. The simulations show how near the spacecraft come to it.
 
 ## Reproduce

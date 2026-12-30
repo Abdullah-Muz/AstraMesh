@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -73,3 +74,27 @@ def test_each_part_of_mark_c_can_fail() -> None:
         worse = copy.deepcopy(full)
         worse[i].update(change)
         assert not rb.judged(worse, rows)[1]
+
+
+def test_the_recorded_replay_decides_the_marks() -> None:
+    rows = rb.rt._table("recent_belt.csv")
+    assert {r["storm"] for r in rows} == set(rb.rs.storms())
+    assert rb.problems(rows) == []  # without the belt as in recent_gain.csv
+    res = rb.summarize(rows)
+    assert res["marks"] == {"G": True, "Z": True}
+    gain = {k: round(v["gain"]["mean"], 3) for k, v in res["recent"].items()}
+    assert gain == {"none|0": 0.093, "none|15": 0.048, "map|0": 0.083, "map|15": 0.036,
+                    "always|0": 0.081, "always|15": 0.036, "alarm|0": 0.081,
+                    "alarm|15": 0.036}  # fmt: skip
+    assert not any(v["storms_worse"] for v in res["recent"].values())
+    meta = json.loads((rb.rt.RESULTS / "recent_belt_meta.json").read_text())
+    assert (meta["marks"], meta["recent"]) == (res["marks"], res["recent"])
+
+
+def test_the_recorded_simulations_decide_mark_c() -> None:
+    full = rb.rt._table("recent_belt_full.csv")
+    assert sorted((r["storm"], r["zone"], r["arm"]) for r in full) == sorted(rb.full_jobs())
+    out, good = rb.judged(full, rb.rt._table("recent_belt.csv"))
+    assert good
+    assert max(r["gap"] for r in out) == 0.00265
+    assert [str(r["gain"]) for r in out] == [r["gain"] for r in full]

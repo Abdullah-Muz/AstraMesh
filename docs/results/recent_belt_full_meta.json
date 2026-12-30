@@ -1,0 +1,7 @@
+{
+  "experiment": "Full simulations of recent storms with the belt (DL-251)",
+  "git_commit": "0aa46a28613d4db08cb748d824a4e3278e9047f7",
+  "git_dirty": false,
+  "n_runs": 8,
+  "C": true
+}
