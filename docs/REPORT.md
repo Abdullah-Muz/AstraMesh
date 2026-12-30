@@ -251,7 +251,7 @@ A map of the inner belt was made from two polar satellites on days outside the t
 
 The 49 past storms were run again with a payload that cannot observe for 5, 15 or 30 min after each switch-on. The rule was published before the runs.
 
-- **Per-pass protection meets the rule at all three:** +0.055 [+0.040, +0.071], +0.029 [+0.021, +0.037] and +0.0007 [+0.0001, +0.0014], with no added unprotected hazard.
+- **Per-pass protection meets the rule at all three:** +0.055 [+0.040, +0.071], +0.029 [+0.021, +0.037] and +0.0007 [+0.0001, +0.0014], with no added unprotected hazard. *(Added 2026-12-30:)* the hazard here is protons. Solar iron fast enough to pass 10 mm of aluminium or more also arrives where the rule is open (derived in DL-242; the measured part is still to come).
 - **At 30 min nothing useful is left.** Most gaps between dangerous passes are then too short to use, and per pass becomes the baseline.
 - **What limits this.** Wear, energy and failures at switching are not modelled.
 
