@@ -60,7 +60,7 @@ Per-pass protection was checked against polar satellites on storms up to 2014 an
 - **The last two storms rest on the two MetOps alone.**
 - **Other users of these files** may meet the same mix-up. The project's 2-s files of 2013 – 2017 (MetOp-01 and MetOp-02) show none. The older text files carry no voltage and could not be checked this way.
 - **Measured at 10 MeV** *(added 2026-12-30, DL-241)*, marks A and S are met on these storms from 20 pfu. At 10 pfu A is met, and S is not decidable by one of two estimates ([`TEN_MEV_CHECK.md`](TEN_MEV_CHECK.md)).
-- As in [`POLAR_CHECK.md`](POLAR_CHECK.md): above 16 MeV, at 840 km and not at the simulated height, 16-s averages. The science was not computed again.
+- As in [`POLAR_CHECK.md`](POLAR_CHECK.md): above 16 MeV, at 840 km and not at the simulated height, 16-s averages. The science was not computed again. *(Added 2026-12-30, DL-249:)* on 26 storms of 1997 to 2003 the rule was tested at 450 to 690 km too, and mark A is met ([`LOW_HEIGHT_CHECK.md`](LOW_HEIGHT_CHECK.md)). These 14 storms have no such measurement.
 
 ## Reproduce
 

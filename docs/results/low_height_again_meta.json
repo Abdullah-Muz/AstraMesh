@@ -1,0 +1,358 @@
+{
+ "experiment": "The per-pass rule and the closed zone at 450 - 680 km (DL-248)",
+ "git_commit": "15ba67151d96cd736aaac0ea5df4dc57ae56ab95",
+ "git_dirty": false,
+ "result": {
+  "within_days": {
+   "pet": {
+    "days": 68,
+    "factor_on_525_over_840": 1.5740069940569426,
+    "factor_95": [
+     0.8753097853074854,
+     2.910281624716864
+    ]
+   },
+   "pet_above_70": {
+    "days": 68,
+    "factor_on_525_over_840": 1.4712010168215375,
+    "factor_95": [
+     0.7560437618411363,
+     2.953276787365342
+    ]
+   }
+  },
+  "G": {
+   "samples": 134,
+   "below_1_pfu": 71,
+   "below_2_pfu": 110
+  },
+  "lone": {
+   "1997-11-04 21:17:33": {
+    "part": "A",
+    "goes_pfu": "18.6",
+    "bands_that_counted": [
+     12
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     105.8,
+     0.0,
+     0.0,
+     0.0,
+     NaN,
+     0.0
+    ]
+   },
+   "1998-11-16 11:50:10": {
+    "part": "A",
+    "goes_pfu": "7.4",
+    "bands_that_counted": [
+     2
+    ],
+    "above_19_mev_around": [
+     NaN,
+     0.0,
+     0.0,
+     0.0,
+     NaN,
+     0.9,
+     NaN,
+     NaN,
+     NaN,
+     0.0,
+     0.0
+    ]
+   },
+   "2000-07-14 20:19:51": {
+    "part": "A",
+    "goes_pfu": "6797.1",
+    "bands_that_counted": [
+     9,
+     11,
+     12,
+     13,
+     14
+    ],
+    "above_19_mev_around": [
+     0.0,
+     0.9,
+     2.6,
+     4.3,
+     4.4,
+     14.1,
+     23.1,
+     36.1,
+     88.4,
+     222.3,
+     262.9
+    ]
+   },
+   "2000-07-14 20:19:57": {
+    "part": "A",
+    "goes_pfu": "6797.1",
+    "bands_that_counted": [
+     11,
+     12,
+     13
+    ],
+    "above_19_mev_around": [
+     0.9,
+     2.6,
+     4.3,
+     4.4,
+     14.1,
+     23.1,
+     36.1,
+     88.4,
+     222.3,
+     262.9,
+     396.8
+    ]
+   },
+   "2000-09-14 08:10:40": {
+    "part": "A",
+    "goes_pfu": "41.1",
+    "bands_that_counted": [
+     13
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     344.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2000-11-10 20:01:37": {
+    "part": "B",
+    "goes_pfu": "414.4",
+    "bands_that_counted": [
+     12
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     206.9,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2000-11-24 19:00:02": {
+    "part": "A",
+    "goes_pfu": "76.1",
+    "bands_that_counted": [
+     13
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     193.9,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2000-11-24 23:50:50": {
+    "part": "A",
+    "goes_pfu": "52.2",
+    "bands_that_counted": [
+     12
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     203.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2001-04-13 22:41:03": {
+    "part": "B",
+    "goes_pfu": "5.6",
+    "bands_that_counted": [
+     12
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     874.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2001-10-05 11:24:50": {
+    "part": "A",
+    "goes_pfu": "6.4",
+    "bands_that_counted": [
+     11
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     254.5,
+     0.0,
+     0.0,
+     0.0,
+     NaN,
+     0.0
+    ]
+   },
+   "2001-12-26 21:36:04": {
+    "part": "A",
+    "goes_pfu": "108.7",
+    "bands_that_counted": [
+     12
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     100.4,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2001-12-31 14:31:20": {
+    "part": "A",
+    "goes_pfu": "92.8",
+    "bands_that_counted": [
+     14
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     111.9,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2002-07-17 16:38:03": {
+    "part": "B",
+    "goes_pfu": "147.6",
+    "bands_that_counted": [
+     14
+    ],
+    "above_19_mev_around": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     NaN,
+     760.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2002-07-19 00:13:46": {
+    "part": "A",
+    "goes_pfu": "7.4",
+    "bands_that_counted": [
+     11
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     72.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2003-10-28 22:24:49": {
+    "part": "A",
+    "goes_pfu": "5837.1",
+    "bands_that_counted": [
+     11
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     323.7,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2001-03-28 22:39:55": {
+    "part": "B",
+    "goes_pfu": "nan",
+    "bands_that_counted": [
+     11
+    ],
+    "above_19_mev_around": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     270.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}
