@@ -1,0 +1,129 @@
+{
+  "git_commit": "104a764f0ad11374afddb2bc9e6448188ef20d40",
+  "git_dirty": false,
+  "chosen": {
+    "chance": 0.01,
+    "cap_deg": 3.0,
+    "guard_s": 60
+  },
+  "model_sha256": "df538739e4783eb9cad2fdf2bf86f96a09acb8da65176466e359a155fca4e4ea",
+  "samples": 1508185,
+  "hot": 252351,
+  "model_file_sha256": "df538739e4783eb9cad2fdf2bf86f96a09acb8da65176466e359a155fca4e4ea",
+  "chosen_without_the_fold": {
+    "learned": {
+      "picked": [
+        "0.015|2|60",
+        "0.015|2|60",
+        "0.015|2|60",
+        "0.02|3|60",
+        "0.02|2|60",
+        "0.015|2|60",
+        "0.01|2|60",
+        "0.015|2|60",
+        "0.015|2|60",
+        "0.015|0|60"
+      ],
+      "result": [
+        {
+          "rule": "chosen",
+          "cleared": 0.5052,
+          "open_10_s": 2624.0,
+          "open_20_s": 544.0,
+          "open_50_s": 96.0,
+          "open_100_s": 16.0,
+          "open_200_s": 0.0,
+          "worst_share": 0.07669,
+          "as_safe_as_today": false
+        },
+        {
+          "rule": "today",
+          "cleared": 0.4501,
+          "open_10_s": 672.0,
+          "open_20_s": 336.0,
+          "open_50_s": 160.0,
+          "open_100_s": 128.0,
+          "open_200_s": 128.0,
+          "worst_share": 0.00087,
+          "as_safe_as_today": true
+        }
+      ]
+    },
+    "learned, cap 3 or more": {
+      "picked": [
+        "0.02|3|60",
+        "0.02|3|60",
+        "0.02|3|60",
+        "0.02|3|60",
+        "0.02|3|60",
+        "0.02|3|60",
+        "0.015|3|60",
+        "0.03|3|60",
+        "0.02|3|60",
+        "0.02|3|60"
+      ],
+      "result": [
+        {
+          "rule": "chosen",
+          "cleared": 0.5021,
+          "open_10_s": 784.0,
+          "open_20_s": 288.0,
+          "open_50_s": 96.0,
+          "open_100_s": 32.0,
+          "open_200_s": 0.0,
+          "worst_share": 0.00118,
+          "as_safe_as_today": false
+        },
+        {
+          "rule": "today",
+          "cleared": 0.4501,
+          "open_10_s": 672.0,
+          "open_20_s": 336.0,
+          "open_50_s": 160.0,
+          "open_100_s": 128.0,
+          "open_200_s": 128.0,
+          "worst_share": 0.00087,
+          "as_safe_as_today": true
+        }
+      ]
+    },
+    "fixed margin, real field": {
+      "picked": [
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6.5|60",
+        "field|6|60",
+        "field|6.5|60",
+        "field|6.5|60"
+      ],
+      "result": [
+        {
+          "rule": "chosen",
+          "cleared": 0.469,
+          "open_10_s": 736.0,
+          "open_20_s": 336.0,
+          "open_50_s": 144.0,
+          "open_100_s": 80.0,
+          "open_200_s": 32.0,
+          "worst_share": 0.00109,
+          "as_safe_as_today": false
+        },
+        {
+          "rule": "today",
+          "cleared": 0.4501,
+          "open_10_s": 672.0,
+          "open_20_s": 336.0,
+          "open_50_s": 160.0,
+          "open_100_s": 128.0,
+          "open_200_s": 128.0,
+          "worst_share": 0.00087,
+          "as_safe_as_today": true
+        }
+      ]
+    }
+  }
+}

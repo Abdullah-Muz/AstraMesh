@@ -108,7 +108,10 @@ def test_recent_storms_are_closed_without_the_test() -> None:
 
 
 def test_choice_leaves_no_more_open_than_today() -> None:
-    rows = {r["rule"]: r for r in csv.DictReader((RESULTS / "learned_edge_choice.csv").open())}
+    rows = {
+        r["rule"]: r
+        for r in csv.DictReader((RESULTS / "learned_edge_choice.csv").read_text().splitlines())
+    }
     own = rows[f"{em.CHOSEN.chance:g}|{em.CHOSEN.cap_deg:g}|{em.CHOSEN.guard_s}"]
     today = rows["today"]
     assert own["as_safe_as_today"] == "True"
