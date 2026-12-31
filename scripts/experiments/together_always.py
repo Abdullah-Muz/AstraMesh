@@ -154,11 +154,13 @@ class BeltView(on.View):
         return super().clear_until(k, j, True, edge if alarm else np.inf)
 
 
-def fly(v: BeltView, plan: Plan, budget: int, warmup: int, heard: Array | None = None
+def fly(v: BeltView, plan: Plan, budget: int, warmup: int, heard: Array | None = None,
+        free_calm: bool = False
         ) -> tuple[Array, Array, list[int]]:  # fmt: skip
     """Steps with the payload powered and with it ready to observe, and the switch-ons left at the
     end (below 0: owed). As ``online_switching.fly``, but a payload without an alarm may look for a
-    peer that is on, and it leaves out a stretch that ends before it is ready."""
+    peer that is on, and it leaves out a stretch that ends before it is ready. ``free_calm``,
+    added after the test for ``together_always_after``: those without an alarm do not count."""
     steps, n = v.allowed.shape
     wait, least = on.TURN_WAIT_S // v.step_s, plan.least_s // v.step_s
     expiry = on.EXPIRY_S // v.step_s
@@ -227,7 +229,7 @@ def fly(v: BeltView, plan: Plan, budget: int, warmup: int, heard: Array | None =
                     start = free[j] = k
                 if k >= start + wait * ahead:
                     since[j], free[j] = k, None
-                    left[j] -= 1
+                    left[j] -= not free_calm or alarm[k][j]
         reports.append((list(since), list(left)))
     power = np.array([[s is not None for s in x] for x, _ in reports], dtype=bool)
     ready = power.copy()

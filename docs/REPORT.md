@@ -567,6 +567,17 @@ The fixed margin of 5° costs more science than anything else a rule could chang
 - **It opens places to electrons.** With every count taken as radiation it leaves 0.35 % open at 10 pfu, today's rule 0.01 %, nearly all at L = 2.5 to 4. The wide margin had kept payloads out of there without meaning to.
 - **What limits this.** The 14 storms had served earlier checks; protons above 16 MeV at about 830 km. The present rule stays.
 
+### 5.42 An always-observing payload with everything at once *(added 2026-12-31)*
+
+([`TOGETHER_ALWAYS.md`](results/TOGETHER_ALWAYS.md), DL-259 and DL-260)
+
+Belt, wider zone, a restart after every switch-off and few switch-ons chosen on board had each been tested without the others. **Five of six marks are met with all of them together, and one failed:** with 4 switch-ons a day and an instant restart the rule keeps 0.898 of the hindsight gain, where 0.9 was needed.
+
+- **With 8 a day the gain holds.** On the 14 storms since July 2023 at least one of four payloads is on for 0.100 more of the time than with the conventional shutdown, and for 0.035 more with a restart of 15 min. No storm is worse.
+- **The rule of §5.39 does not survive the belt with 4 a day,** because it switches all four on again after every crossing. The new one lets a single payload work while there is no alarm.
+- **The price:** the time on of all four together falls by more than 0.4 of the window. This is only for a team that sees the same ground and is in contact.
+- **What it is not:** a simulation. It counts on the replay.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

@@ -1,0 +1,26 @@
+{
+  "experiment": "Why mark H of DL-259 failed (after the result)",
+  "git_commit": "dd1c4c5f682196ff5bb47e2903a6db87c553dbf4",
+  "git_dirty": false,
+  "n_storms": 14,
+  "cases": {
+    "0": {
+      "share_of_hindsight": 0.8977,
+      "share_of_hindsight_free_calm": 1.0257,
+      "behind_hours_a_storm": 1.428,
+      "of_it_in_alarm": 1.377,
+      "of_it_in_alarm_after_borrowing": 1.215,
+      "missing_a_day_with_alarm": 3.14,
+      "switch_ons_without_alarm_a_storm": 41.6
+    },
+    "15": {
+      "share_of_hindsight": 0.9818,
+      "share_of_hindsight_free_calm": 1.0985,
+      "behind_hours_a_storm": 0.101,
+      "of_it_in_alarm": 6.381,
+      "of_it_in_alarm_after_borrowing": 6.124,
+      "missing_a_day_with_alarm": 3.14,
+      "switch_ons_without_alarm_a_storm": 41.6
+    }
+  }
+}

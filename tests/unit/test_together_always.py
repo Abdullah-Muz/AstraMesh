@@ -15,6 +15,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
 import together_always as ta  # type: ignore[import-not-found,unused-ignore]
+import together_always_after as after  # type: ignore[import-not-found,unused-ignore]
 
 on = ta.on
 DAY, PASS, N = 1000, 280, 4  # steps of 10 s: a short day, a clear stretch about every 280 steps
@@ -289,10 +290,40 @@ def test_the_recorded_building_storms_favour_the_chosen_rule() -> None:
     assert (meta["chosen"], meta["marks"], meta["cases"]) == (ta.NEW, ta.marks(res), res)
 
 
-def test_the_recount_agrees() -> None:
+@pytest.mark.parametrize("kind", ["build", "test"])
+def test_the_recount_agrees(kind: str) -> None:
     script = ta.ps.ROOT / "scripts" / "experiments" / "dl259_recount.py"
-    out = subprocess.run([sys.executable, str(script), "build"], capture_output=True, text=True,
+    out = subprocess.run([sys.executable, str(script), kind], capture_output=True, text=True,
                          check=True).stdout.splitlines()  # fmt: skip
-    marks = ta.marks(ta.shares(_recorded("build")))
+    marks = ta.marks(ta.shares(_recorded(kind)))
     want = {k: marks[k] for k in "GKHBNR"}
     assert out[-1] == f"marks: {want}"
+
+
+def test_the_recorded_test_decides_the_marks() -> None:
+    rows = _recorded("test")
+    assert {r["storm"] for r in rows} == set(ta.rs.storms())
+    assert ta.problems(rows) == []
+    res = ta.shares(rows)
+    got = ta.marks(res)
+    assert [got[k] for k in "GKHBNR"] == [True, True, False, True, True, True]
+    failed = [(m, k) for m, v in got["by_restart_min"].items() for k, ok in v.items() if not ok]
+    assert failed == [("0", "H")]
+    assert res["0"][str(ta.HALF)][ta.NEW]["share_of_hindsight"] == 0.8977
+    assert [res[m][str(ta.FULL)][ta.NEW]["share_of_gain"] for m in res] == [0.9887, 0.9848]
+    meta = json.loads((ta.rt.RESULTS / "together_always_test_meta.json").read_text())
+    assert (meta["marks"], meta["cases"]) == (got, res)
+
+
+def test_what_was_borrowed_is_missing_at_the_start_of_a_day() -> None:
+    power = np.zeros((3 * DAY, 2), dtype=bool)
+    for a in (10, 30, 50, 70, 90, DAY + 10):
+        power[a : a + 5, 0] = True
+    assert after.day_starts(power, 2, DAY).tolist() == [[2, 2], [-1, 2], [0, 2]]
+
+
+def test_the_look_after_the_result_is_as_recorded() -> None:
+    rows = ta.rt._table("together_always_after.csv")
+    assert after.problems(rows) == []
+    meta = json.loads((ta.rt.RESULTS / "together_always_after_meta.json").read_text())
+    assert after.summarize(rows) == meta["cases"]
