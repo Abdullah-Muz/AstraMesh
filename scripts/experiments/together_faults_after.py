@@ -2,9 +2,10 @@
 
 ``together_faults`` counts every step with the power on for the combination and for per pass, but
 for the conventional shutdown only restarts that end with a payload that is ready. An alarm that
-comes back during a restart breaks it off there too. Here it is counted in the same way for all: the power
-is on where the supervisor, with or without the restart time, lets the payload work. Only storms on
-which the mark failed are run: this count can only be larger, so the others stay as they are.
+comes back during a restart breaks it off there too. Here it is counted in the same way for all: the
+power is on where the supervisor, with or without the restart time, lets the payload work. Only
+storms on which the mark failed are run: this count can only be larger, so the others stay as they
+are.
 
     uv run python scripts/experiments/together_faults_after.py --out <dir> --workers 4
 """
