@@ -52,6 +52,7 @@ Release versions of the AstraMesh software and results. The specification has it
 - **The combined protection when something fails** (DL-261, DL-262, [`TOGETHER_FAULTS.md`](docs/results/TOGETHER_FAULTS.md)): nine faults on 13 building storms. **Five of six marks failed.** A payload that dies unnoticed makes the combination worse than the conventional shutdown, and a radiation feed that fails before a storm leaves every kind of protection without an alarm. The repair for the feed is safe but costs 6 % of the science.
 - **All improvements together** (DL-257, DL-258, [`ALL_TOGETHER.md`](docs/results/ALL_TOGETHER.md)): belt, wider zone, a restart of 15 min and at most 4 switch-ons a day in 36 full simulations. The gain holds at +0.031 with less than a third of the switch-ons. **Two of five marks failed, narrowly:** one storm of 14 is slightly below the conventional shutdown, and 0.880 of the gain without a limit is kept, where 0.9 was needed.
 - **Video of the May 2024 storm** (DL-263, [`docs/media`](docs/media/README.md#may-2024-video)): the combined protection and the conventional shutdown side by side, with a satellite lost halfway. An illustration of one storm; no result changes.
+- **A picture of the machine learning model** ([`docs/media`](docs/media/README.md#the-machine-learning-model)): the chance of danger it gives over the pole during the storm of May 2024, with what polar satellites measured. An illustration; the model stays out of the simulator and no result changes.
 
 ## v2.2.0 — 2026-12-25
 

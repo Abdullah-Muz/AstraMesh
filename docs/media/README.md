@@ -2,6 +2,7 @@
 
 - [Console video](#console-video): both protections in one storm, with the readings behind each decision
 - [May 2024 video](#may-2024-video): the combined protection in the strongest recent storm, and a satellite lost in it
+- [The machine learning model](#the-machine-learning-model): the chance of danger it sees over the pole in the same storm
 - [Demonstration video](#demonstration-video): 52 h of the same storm, with the flux and the modes of all four spacecraft
 - [3D storm animation](#3d-storm-animation)
 - [Two protections side by side](#two-protections-side-by-side): a simpler view of the same comparison
@@ -50,6 +51,26 @@
 **Regenerate** (about 25 min with 4 workers; needs the images of `make_console.py --fetch`):
 
     uv run --group viz python scripts/figures/make_storm_video.py --frames <dir> --workers 4
+
+## The machine learning model
+
+[![Animation of a map seen from above the North Pole during the May 2024 storm. A red ring, the chance of dangerous radiation given by the model, spreads towards Europe and North America as the magnetic storm deepens. Dots show what polar satellites measured](learned_edge_may_2024.gif)](learned_edge_may_2024.mp4)
+
+[`learned_edge_may_2024.mp4`](learned_edge_may_2024.mp4) (18 s, 1920 × 1080, H.264, 4.2 MB), [`learned_edge_may_2024.gif`](learned_edge_may_2024.gif) (960 × 540, 92 frames, 3.3 MB) and a [still](learned_edge_may_2024.png). What the learned edge of [`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md) gives in the storm of May 2024, every 5 min from 10 May 13:30 to 11 May 20:00 UTC. **The model was left out of the simulator:** it gained too little science.
+
+- **Red:** the chance that the frozen model gives of meeting 10 pfu or more of protons, at the height of the polar satellites, from readings that are 10 min old. The scale is even in the square root of the chance, so that small chances can be seen.
+- **Grey:** from 8° beyond the modelled edge the learned rule is closed without asking the model, so no chance is drawn.
+- **Blue line:** where the learned rule stops work, at a chance of 1 % or 3° below the modelled edge, whichever comes first. **Amber line:** today's rule, 5° below the edge in a simpler magnetic field. Both also have a guard time, which is not drawn.
+- **Dots:** measured by MetOp-B, MetOp-C, NOAA-18 and NOAA-19 in the last 50 min. Purple dots are counts that look like electrons; the study left them out.
+- **Tree:** the top of the first of the 250 trees as it is in the file. The white way through it belongs to the satellite that is nearest to the edge among those on the map; none is shown when no satellite is on the map or the model is not asked. The chance beside it is that of all 250 trees.
+- **The result on the right** is that of the study over 14 storms, not of this one: 0 s of 369 h of proton danger left open, by today's rule too. NOAA-18 in its last days was left out beforehand; it has one corrupted sample of 16 s.
+- **It is one storm and no evidence.** It is one of the 14 storms on which the model was tested once. Nothing was chosen with this picture.
+
+**Provenance:** drawn from [`learned_edge.json`](../../configs/data/learned_edge.json), the storm series and the satellite files of [`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md); no simulation is run. `tests/unit/test_model_view.py` checks the two lines against the rules and the numbers against the published test. Coastlines and font as for the other animations.
+
+**Regenerate** (about 9 min with 4 workers; `--still` writes one picture):
+
+    uv run --group viz python scripts/figures/make_model_view.py --frames <dir> --workers 4
 
 ## Demonstration video
 
