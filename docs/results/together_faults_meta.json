@@ -1,0 +1,549 @@
+{
+  "experiment": "The combined protection when something fails (DL-261)",
+  "git_commit": "53133abbf728e36ed5d24363d5403d03b827e77e",
+  "git_dirty": false,
+  "rule": {
+    "due": true,
+    "shared": true,
+    "keep": false,
+    "best": true,
+    "reserve": 1,
+    "ends": false,
+    "owed": true
+  },
+  "budget_per_day": 4,
+  "warmup_min": 15,
+  "storms": [
+    "19980430",
+    "19980928",
+    "20000712",
+    "20001107",
+    "20020419",
+    "20020715",
+    "20020905",
+    "20040724",
+    "20061205",
+    "20120305",
+    "20120515",
+    "20140105",
+    "20140910"
+  ],
+  "simulations": 11,
+  "simulations_planned": 12,
+  "marks": {
+    "D": false,
+    "G": false,
+    "F": false,
+    "A": false,
+    "R": false,
+    "C": true,
+    "by_case": {
+      "D": {
+        "lost": false,
+        "payload dead": false,
+        "loss 30 %": false,
+        "no contact": false,
+        "feed gone before": true,
+        "feed gone in alarm": false,
+        "feed late": true,
+        "reading late": false,
+        "reading stuck": false
+      },
+      "G": {
+        "lost": true,
+        "payload dead": false,
+        "loss 30 %": true,
+        "no contact": true,
+        "feed gone before": true,
+        "feed gone in alarm": true,
+        "feed late": true,
+        "reading late": true,
+        "reading stuck": true
+      },
+      "F": {
+        "lost": true,
+        "payload dead": false,
+        "loss 30 %": true,
+        "no contact": true,
+        "feed gone before": true,
+        "feed gone in alarm": true,
+        "feed late": true,
+        "reading late": true,
+        "reading stuck": true
+      },
+      "A": {
+        "lost": true,
+        "payload dead": true,
+        "loss 30 %": true,
+        "no contact": true,
+        "feed gone before": false,
+        "feed gone in alarm": false,
+        "feed late": false,
+        "reading late": true,
+        "reading stuck": true
+      },
+      "R": {
+        "feed gone before": false,
+        "feed gone in alarm": false
+      },
+      "C": {
+        "20000712|none|together": true,
+        "20000712|lost|together": true,
+        "20000712|payload dead|baseline": true,
+        "20000712|payload dead|together": true,
+        "20000712|no contact|together": true,
+        "20000712|feed gone before|together": true,
+        "20120305|none|together": true,
+        "20120305|lost|together": true,
+        "20120305|payload dead|together": true,
+        "20120305|no contact|together": true,
+        "20120305|feed gone before|together": true
+      }
+    }
+  },
+  "by_fault": {
+    "none": {
+      "kept": {
+        "baseline": 0.6262,
+        "per_pass": 0.6703,
+        "together": 0.6678,
+        "watched": 0.6659
+      },
+      "share_of_own_sound": {
+        "together": 1.0,
+        "baseline": 1.0
+      },
+      "share_of_sound_gain": 1.0,
+      "worst_storm_minus_baseline": 0.0061,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 446.2,
+        "together": 154.6,
+        "watched": 154.6
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 283.1,
+        "together": 70.8,
+        "watched": 70.8
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0,
+        "watched": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0,
+        "watched": 0.0
+      },
+      "added_by_the_fault_s": 0.0,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.7,
+        "together": 12.6,
+        "watched": 12.7
+      },
+      "most_a_day": 4,
+      "repair": {
+        "worst_storm_more_danger_than_sound_s": 0,
+        "share_of_sound": 0.9971
+      }
+    },
+    "lost": {
+      "kept": {
+        "baseline": 0.5389,
+        "per_pass": 0.5981,
+        "together": 0.5973
+      },
+      "share_of_own_sound": {
+        "together": 0.8944,
+        "baseline": 0.8607
+      },
+      "share_of_sound_gain": 1.4009,
+      "worst_storm_minus_baseline": 0.0165,
+      "danger_powered_s": {
+        "baseline": 216.2,
+        "per_pass": 346.2,
+        "together": 146.9
+      },
+      "danger_ready_s": {
+        "baseline": 183.1,
+        "per_pass": 183.1,
+        "together": 53.8
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": -7.7,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 27.4,
+        "per_pass": 111.1,
+        "together": 12.2
+      },
+      "most_a_day": 5
+    },
+    "payload dead": {
+      "kept": {
+        "baseline": 0.5389,
+        "per_pass": 0.5981,
+        "together": 0.5191
+      },
+      "share_of_own_sound": {
+        "together": 0.7773,
+        "baseline": 0.8607
+      },
+      "share_of_sound_gain": -0.4745,
+      "worst_storm_minus_baseline": -0.1101,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 446.2,
+        "together": 154.6
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 283.1,
+        "together": 70.8
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": 0.0,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.7,
+        "together": 12.6
+      },
+      "most_a_day": 4
+    },
+    "loss 30 %": {
+      "kept": {
+        "baseline": 0.6262,
+        "per_pass": 0.6703,
+        "together": 0.668
+      },
+      "share_of_own_sound": {
+        "together": 1.0003,
+        "baseline": 1.0
+      },
+      "share_of_sound_gain": 1.0048,
+      "worst_storm_minus_baseline": 0.0061,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 446.2,
+        "together": 154.6
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 283.1,
+        "together": 80.0
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": 0.0,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.7,
+        "together": 13.0
+      },
+      "most_a_day": 5
+    },
+    "no contact": {
+      "kept": {
+        "baseline": 0.6262,
+        "per_pass": 0.6703,
+        "together": 0.6617
+      },
+      "share_of_own_sound": {
+        "together": 0.9908,
+        "baseline": 1.0
+      },
+      "share_of_sound_gain": 0.8526,
+      "worst_storm_minus_baseline": 0.0061,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 446.2,
+        "together": 316.9
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 283.1,
+        "together": 147.7
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": 162.3,
+      "worst_storm_more_danger_than_baseline_s": 1200,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.7,
+        "together": 34.8
+      },
+      "most_a_day": 9
+    },
+    "feed gone before": {
+      "kept": {
+        "baseline": 0.6929,
+        "per_pass": 0.7254,
+        "together": 0.7244,
+        "watched": 0.6274
+      },
+      "share_of_own_sound": {
+        "together": 1.0847,
+        "baseline": 1.1066
+      },
+      "share_of_sound_gain": 0.7562,
+      "worst_storm_minus_baseline": 0.0,
+      "danger_powered_s": {
+        "baseline": 72597.7,
+        "per_pass": 72815.4,
+        "together": 17663.1,
+        "watched": 67.7
+      },
+      "danger_ready_s": {
+        "baseline": 69144.6,
+        "per_pass": 69144.6,
+        "together": 16135.4,
+        "watched": 21.5
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0,
+        "watched": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 15632.3,
+        "per_pass": 15632.3,
+        "together": 3680.8,
+        "watched": 0.0
+      },
+      "added_by_the_fault_s": 17508.5,
+      "worst_storm_more_danger_than_baseline_s": -14490,
+      "switch_ons_per_spacecraft": {
+        "baseline": 37.2,
+        "per_pass": 113.6,
+        "together": 12.5,
+        "watched": 11.7
+      },
+      "most_a_day": 5,
+      "repair": {
+        "worst_storm_more_danger_than_sound_s": 0,
+        "share_of_sound": 0.9395
+      }
+    },
+    "feed gone in alarm": {
+      "kept": {
+        "baseline": 0.6177,
+        "per_pass": 0.6478,
+        "together": 0.6462,
+        "watched": 0.628
+      },
+      "share_of_own_sound": {
+        "together": 0.9676,
+        "baseline": 0.9865
+      },
+      "share_of_sound_gain": 0.684,
+      "worst_storm_minus_baseline": -0.0017,
+      "danger_powered_s": {
+        "baseline": 5186.9,
+        "per_pass": 5316.9,
+        "together": 2612.3,
+        "watched": 154.6
+      },
+      "danger_ready_s": {
+        "baseline": 4750.0,
+        "per_pass": 4750.0,
+        "together": 2394.6,
+        "watched": 70.8
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0,
+        "watched": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 1162.3,
+        "per_pass": 1162.3,
+        "together": 606.2,
+        "watched": 0.0
+      },
+      "added_by_the_fault_s": 2457.7,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.9,
+        "per_pass": 105.7,
+        "together": 11.6,
+        "watched": 11.9
+      },
+      "most_a_day": 5,
+      "repair": {
+        "worst_storm_more_danger_than_sound_s": 0,
+        "share_of_sound": 0.9403
+      }
+    },
+    "feed late": {
+      "kept": {
+        "baseline": 0.623,
+        "per_pass": 0.6672,
+        "together": 0.6656
+      },
+      "share_of_own_sound": {
+        "together": 0.9966,
+        "baseline": 0.9949
+      },
+      "share_of_sound_gain": 1.0225,
+      "worst_storm_minus_baseline": 0.0069,
+      "danger_powered_s": {
+        "baseline": 3106.2,
+        "per_pass": 3220.8,
+        "together": 957.7
+      },
+      "danger_ready_s": {
+        "baseline": 2948.5,
+        "per_pass": 2948.5,
+        "together": 719.2
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 520.8,
+        "per_pass": 520.8,
+        "together": 170.0
+      },
+      "added_by_the_fault_s": 803.1,
+      "worst_storm_more_danger_than_baseline_s": 0,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.9,
+        "per_pass": 135.5,
+        "together": 12.6
+      },
+      "most_a_day": 5
+    },
+    "reading late": {
+      "kept": {
+        "baseline": 0.6262,
+        "per_pass": 0.6699,
+        "together": 0.6676
+      },
+      "share_of_own_sound": {
+        "together": 0.9997,
+        "baseline": 1.0
+      },
+      "share_of_sound_gain": 0.9952,
+      "worst_storm_minus_baseline": 0.0061,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 446.2,
+        "together": 154.6
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 283.1,
+        "together": 70.8
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": 0.0,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.8,
+        "together": 12.6
+      },
+      "most_a_day": 4
+    },
+    "reading stuck": {
+      "kept": {
+        "baseline": 0.6262,
+        "per_pass": 0.6699,
+        "together": 0.6678
+      },
+      "share_of_own_sound": {
+        "together": 1.0,
+        "baseline": 1.0
+      },
+      "share_of_sound_gain": 1.0,
+      "worst_storm_minus_baseline": 0.0061,
+      "danger_powered_s": {
+        "baseline": 316.2,
+        "per_pass": 576.2,
+        "together": 163.1
+      },
+      "danger_ready_s": {
+        "baseline": 283.1,
+        "per_pass": 341.5,
+        "together": 75.4
+      },
+      "map_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "zone_ready_s": {
+        "baseline": 0.0,
+        "per_pass": 0.0,
+        "together": 0.0
+      },
+      "added_by_the_fault_s": 8.5,
+      "worst_storm_more_danger_than_baseline_s": 600,
+      "switch_ons_per_spacecraft": {
+        "baseline": 32.8,
+        "per_pass": 135.7,
+        "together": 12.6
+      },
+      "most_a_day": 4
+    }
+  },
+  "not_finished": [
+    "20120305|payload dead|baseline"
+  ]
+}
