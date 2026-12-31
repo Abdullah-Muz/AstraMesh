@@ -102,6 +102,8 @@ class Rule:
     # added for ``switch_repair`` (DL-246), not used by the rules below:
     reserve: int = 1  # how many ``keep`` holds back
     ends: bool = False  # always on when no alarm is up, if need be with a switch-on of tomorrow
+    # added for ``all_together`` (DL-257), where the belt switches payloads off without an alarm:
+    owed: bool = False  # without an alarm any due observation counts, if need be the same way
 
 
 RULES = {
@@ -239,10 +241,11 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
         elif rule.shared and (peers or end - k - warmup < least):
             return None
         held = rule.keep and alarm and (not rule.shared or j == v.keeper)
-        later = v.later_today(k, j, edge) if held or rule.best else []
+        best = rule.best and (alarm or not rule.owed)
+        later = v.later_today(k, j, edge) if held or best else []
         if held and left[j] <= rule.reserve and later:
             return None
-        if rule.best:
+        if best:
             pool = left[j] + sum(max(x, 0) for _, x, _ in news.values()) - rule.keep * rule.reserve
             if rule.due:
                 worth = sum(v.prio[i] for i, _, _ in tasks)
@@ -265,7 +268,7 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
                 since[j], free[j] = k, None
                 left[j] -= 1
                 count += 1
-            elif since[j] is None and left[j] > 0:
+            elif since[j] is None and (left[j] > 0 or (rule.owed and not v.alarm[k, j])):
                 ahead = 0 if rule == RULES["naive"] else turn(j, k)
                 if ahead is None:
                     free[j] = None
