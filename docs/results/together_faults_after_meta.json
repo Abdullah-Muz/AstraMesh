@@ -1,0 +1,21 @@
+{
+  "experiment": "Power in broken-off restarts, all arms counted alike (after DL-261)",
+  "git_commit": "b54f61fc6cb74f81b01dd6fc92e64f563f129aa1",
+  "git_dirty": false,
+  "storms_on_which_mark_d_failed": [
+    "20000712",
+    "20040724"
+  ],
+  "worst_storm_more_danger_than_baseline_s": {
+    "none": 0,
+    "lost": 0,
+    "payload dead": 0,
+    "loss 30 %": 0,
+    "no contact": 0,
+    "feed gone before": -64990,
+    "feed gone in alarm": 0,
+    "feed late": -2300,
+    "reading late": 0,
+    "reading stuck": 110
+  }
+}
