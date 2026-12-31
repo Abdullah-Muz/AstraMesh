@@ -34,13 +34,14 @@
 
 [![Animation of the May 2024 storm. Two globes show the same four simulated satellites. Team A switches its instruments off until the storm is over, team B only near the danger zones. One satellite falls silent in both teams. At the end bars show the science kept over 8 days: 59 and 64 percent with four satellites, 43 and 49 percent with one lost](astramesh_may_2024.gif)](astramesh_may_2024.mp4)
 
-[`astramesh_may_2024.mp4`](astramesh_may_2024.mp4) (51 s, 1920 × 1080, H.264, 15.2 MB) and [`astramesh_may_2024.gif`](astramesh_may_2024.gif) (800 × 450, 177 frames, 7.2 MB). Four simulated spacecraft with a fifth of the original limits (20, 20, 10 and 40 pfu) fly through 11 h 45 min of the measured storm twice, from 10 May 2024 12:52 UTC (DL-263).
+[`astramesh_may_2024.mp4`](astramesh_may_2024.mp4) (51 s, 1920 × 1080, H.264, 15.6 MB) and [`astramesh_may_2024.gif`](astramesh_may_2024.gif) (800 × 450, 177 frames, 6.7 MB). Four simulated spacecraft with a fifth of the original limits (20, 20, 10 and 40 pfu) fly through 11 h 45 min of the measured storm twice, from 10 May 2024 12:52 UTC (DL-263).
 
 - **Team A** switches off for the whole storm. **Team B** has everything of [`ALL_TOGETHER.md`](../results/ALL_TOGETHER.md): off only near the danger zones, the wider closed zone over the South Atlantic, and at most 4 switch-ons a day on average, chosen on board. Both need 15 min to restart after every switch-off.
 - **The fault is made up.** Satellite 4 of both teams falls silent on 10 May at 21:40 UTC. On team B satellite 1 then makes observations that satellite 4 makes without the fault. On team A it makes them in both cases, so the caption speaks of team B only.
 - **Science kept,** over the whole simulation of 8 days against the same days without a storm: 675 and 729 of 1 136 points with four satellites, as in the published test, and 483 and 559 with satellite 4 lost.
 - **One exposure is shown.** Satellite 3 of team A, with the lowest limit, is on in the danger zone for 5 min at 13:35, before its alarm comes. Team B has none in these hours, partly because its instruments are mostly on standby.
 - **Standby:** nothing to observe, so the instrument stays off to save switch-ons.
+- **Satellite systems:** each of the eight satellites is drawn with its instrument in the colour of its state, and with what is on in it. In the simulation protection switches the instrument only; computer, navigation, power and radio run in every mode ([`PROTECTION_MODES.md`](../PROTECTION_MODES.md)). For the silent satellite nobody knows, hence the question marks. The model is a generic one, not a real design.
 - **Drawn, not simulated:** the particles. The satellites are 20 km apart in the simulation and are drawn wider apart and far larger than life.
 - **It is one storm and no evidence.** Over 14 storms the gain is +0.031, and two of the five marks of that test failed. Protons only; the rule is not shown to be safe for heavy ions.
 
