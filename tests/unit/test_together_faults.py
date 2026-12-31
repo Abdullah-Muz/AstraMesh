@@ -115,7 +115,7 @@ def test_only_the_magnetic_reading_fails() -> None:
 
 def test_power_includes_the_restart() -> None:
     _, tr = _case(0)
-    b = tf.Board("per_pass", tr, tr.known, None, 5.0, 1.0, 90)
+    b = tf.Board("baseline", tr, tr.known, None, 5.0, 1.0, 90)
     b.ready[:50, 0] = b.ready[300:400, 0] = True
     p = tf.powered(b)[:, 0]
     assert p.sum() == 50 + 100 + 90

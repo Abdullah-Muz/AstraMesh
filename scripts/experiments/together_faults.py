@@ -60,7 +60,7 @@ import sys
 from bisect import bisect_left
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -295,17 +295,21 @@ class Board:
 
 class Shell:
     """In the agent's place of ``Supervisor``: that one runs inside, unchanged, and the payload is
-    on only where it and the arm allow it."""
+    on only where it and the arm allow it. A twin without a restart time runs beside it. As in
+    ``online_switching.view`` the power may be on where either of the two allows it, and the payload
+    is ready only where the first does: the difference is the restart at the end of an alarm."""
 
     def __init__(self, board: Board, j: int, settings: Any) -> None:
         self.inner, self.board, self.j = Supervisor(settings), board, j
+        self.twin = Supervisor(replace(settings, payload_warmup_ns=0))
         self.mode, self.notes = NOMINAL, self.inner.notes
         self.history: list[tuple[int, str, str, str]] = []
         self.off = False
         self.last = -1
         self.blind_since: int | None = None
-        self.choose = (Chooser(j, board.tr, RULE, BUDGET, board.warmup, board.n)
-                       if board.arm in ("together", REPAIRED) else None)  # fmt: skip
+        self.choose: Chooser | None = None
+        if board.arm in ("together", REPAIRED):
+            self.choose = Chooser(j, board.tr, RULE, BUDGET, board.warmup, board.n)
 
     def allows_payload(self) -> bool:
         return self.mode in SCIENCE_MODES
@@ -313,39 +317,48 @@ class Shell:
     def warming(self) -> bool:
         return False  # only used with the early warm-up
 
-    def update(self, now_ns: int, **inputs: Any) -> None:
-        b, j, inner = self.board, self.j, self.inner
-        k, n = now_ns // b.step_ns, len(inner.history)
-        inner.update(now_ns, **inputs)
-        if k >= b.tr.steps:
-            return
-        may = inner.mode in SCIENCE_MODES
-        alarm = (inner._alarm or inner.mode) in (PROTECTIVE, RECOVERY)
-        if inputs["risks"].get("radiation") is not None:
+    def _blind(self, k: int, risks: Any) -> bool:
+        """The repair acts: no radiation input for too long."""
+        if risks.get("radiation") is not None:
             self.blind_since = None
         elif self.blind_since is None:
             self.blind_since = k
-        blind = (b.arm == REPAIRED and self.blind_since is not None
-                 and (k - self.blind_since) * b.tr.step_s >= BLIND_S)  # fmt: skip
-        if blind:  # the repair: no feed counts as an alarm, with the edge as for no reading
-            alarm = True
-            may = inner.mode != SAFE and not bool(b.tr.wide[k, j]) and bool(
-                b.tr.guard[k, j] < b.edge({}))  # fmt: skip
+        return (self.board.arm == REPAIRED and self.blind_since is not None
+                and (k - self.blind_since) * self.board.tr.step_s >= BLIND_S)  # fmt: skip
+
+    def update(self, now_ns: int, **inputs: Any) -> None:
+        b, j, inner, twin = self.board, self.j, self.inner, self.twin
+        k, n = now_ns // b.step_ns, len(inner.history)
+        inner.update(now_ns, **inputs)
+        twin.update(now_ns, **inputs)
+        if k >= b.tr.steps:
+            return
+        works = inner.mode in SCIENCE_MODES
+        may = works or twin.mode in SCIENCE_MODES
+        blind = self._blind(k, inputs["risks"])
         if self.choose is None:
-            ready = may and not b.held[k, j]
+            alarm = (inner._alarm or inner.mode) in (PROTECTIVE, RECOVERY)
+            ready = works and not bool(b.held[k, j])
+            b.power[k, j] = may and not bool(b.tr.known[k, j])
         else:
+            alarm = (twin._alarm or twin.mode) in (PROTECTIVE, RECOVERY)
+            if blind:  # no feed counts as an alarm, with the edge as for no magnetic reading
+                alarm = True
+                may = inner.mode != SAFE and not bool(b.tr.wide[k, j]) and bool(
+                    b.tr.guard[k, j] < b.edge({}))  # fmt: skip
             c = self.choose
             if self.last != k - 1:  # it was down in between, and so was its payload
                 c.since = c.free = None
             c.step(k, may and not bool(b.tr.known[k, j]), alarm, b.edge(inputs["risks"]),
                    lambda: b.news(j, k))  # fmt: skip
             ready = c.since is not None and k - c.since >= b.warmup
+            ready = ready and (blind or (works and not bool(b.held[k, j])))
             b.told[j][k] = (c.since, c.left, alarm)
             b.told[j].pop(k - 20, None)
             b.power[k, j] = c.since is not None
         self.last = k
         b.ready[k, j], b.alarm[k, j] = ready, alarm
-        off, was, acted = blind or (may and not ready), self.off, self.mode
+        off, was, acted = blind or (works and not ready), self.off, self.mode
         self.off, self.mode = off, PROTECTIVE if off else inner.mode
         if blind and ready:
             self.mode = STORM_CLEAR
@@ -372,8 +385,7 @@ def raw_config(storm: str, arm: str, fault: Fault | None, onset_s: int) -> dict[
     """The recorded configuration of the zone runs, with the restart time and the fault."""
     raw = (st.full_config(storm, arm) if arm == "baseline"
            else wzf.config(storm, "alarm", "per_pass"))  # fmt: skip
-    if arm in ("baseline", "per_pass"):  # else the restart is the rule's
-        raw.setdefault("supervisor", {})["payload_warmup_s"] = 60.0 * WARMUP_MIN
+    raw.setdefault("supervisor", {})["payload_warmup_s"] = 60.0 * WARMUP_MIN
     raw["scenario_id"] += f"_{arm}"
     if fault is None or fault.kind == "sym":
         return raw
@@ -546,8 +558,9 @@ def simulate(s: Storm, arm: str, fault: Fault | None) -> tuple[Board, Any, str]:
 
 # -- what is counted --------------------------------------------------------------------------
 def powered(b: Board) -> np.ndarray:
-    """Steps with the power on. For the two arms without a rule: also the restart before use."""
-    if b.arm not in ("baseline", "per_pass"):
+    """Steps with the power on, restart included. The conventional shutdown restarts so that the
+    payload is ready when it lets it work."""
+    if b.arm != "baseline":
         return b.power
     out = b.ready.copy()
     for j, a, _ in on.sb.runs(b.ready):
@@ -651,7 +664,8 @@ def one_replay(job: tuple[str, str]) -> list[Row]:
     for name, f in FAULTS.items():
         own = {a: sound[a] if f is None or (f.kind in SAME and a != "together")
                else replay(s, a, f) for a in ARMS}  # fmt: skip
-        if (powered(own["together"]) & ~powered(own["per_pass"])).any():
+        mine, today = own["together"], own["per_pass"]
+        if (powered(mine) & ~powered(today)).any() or (mine.ready & ~today.ready).any():
             raise RuntimeError(f"{storm} {name}: on where today's rule is off")
         if f is None or name in FEED:
             own[REPAIRED] = replay(s, REPAIRED, f)
