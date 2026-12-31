@@ -578,6 +578,17 @@ Belt, wider zone, a restart after every switch-off and few switch-ons chosen on 
 - **The price:** the time on of all four together falls by more than 0.4 of the window. This is only for a team that sees the same ground and is in contact.
 - **What it is not:** a simulation. It counts on the replay.
 
+### 5.43 The combined protection when something fails *(added 2026-12-31)*
+
+([`TOGETHER_FAULTS.md`](results/TOGETHER_FAULTS.md), DL-261 and DL-262)
+
+Nine faults, one at a time, on 13 building storms and in 11 full simulations, for per-pass protection with belt, wider zone, few switch-ons and a restart of 15 min together. **Five of six marks failed.**
+
+- **A payload that dies unnoticed** makes the combination worse than the conventional shutdown on 9 of 13 storms: the others leave its targets to it. A satellite that is lost altogether does no such harm, because its silence is noticed.
+- **A missing radiation feed raises no alarm,** in any kind of protection. If it fails 2 h before the storm, a payload has its power on in danger for 5.0 h per storm with the conventional shutdown and 1.2 h with the combination.
+- **Taking a missing feed as an alarm** removes this danger on every storm and keeps 0.940 of the science, where 0.95 was asked. It is not adopted.
+- **The other faults cost little:** at least 0.85 of the gain is left with no contact, lost messages, a lost satellite or a wrong magnetic reading.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
