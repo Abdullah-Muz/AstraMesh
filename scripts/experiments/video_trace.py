@@ -8,7 +8,8 @@ One storm (May 2024, one of the 14 test storms of DL-257), a fifth of the limits
 * ``baseline_lost`` and ``together_lost``: the same, but satellite 4 falls silent for good at
   ``LOST_H``. An example to look at, not a test: faults were studied on other storms (DL-262).
 
-The first two must repeat the science of ``docs/results/all_together_full.csv`` if that is there.
+The first two must repeat the science of ``docs/results/all_together_test_full.csv`` if that is
+there.
 Written are the hours of the video only: orbit, flux, danger zone, the areas of the belt, when each
 payload has power and is ready, and every observation.
 
@@ -58,7 +59,7 @@ LOST, LOST_H = 3, 69.5
 FRAME_S, GRID_DEG = 60, 2.0
 ARMS = ("baseline", "together", "baseline_lost", "together_lost")
 OUT = "video_trace.json"
-FULL = ps.ROOT / "docs/results/all_together_full.csv"
+FULL = ps.ROOT / "docs/results/all_together_test_full.csv"
 Array = np.ndarray
 
 

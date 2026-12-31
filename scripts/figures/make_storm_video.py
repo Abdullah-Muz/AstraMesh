@@ -44,8 +44,9 @@ WIDTH, HEIGHT, Z, FPS = 1920, 1080, 2, 30
 OPEN_S, CLOSE_S, FADE_S = 3.8, 6.5, 0.5
 # Hours after the start of the run and the simulated seconds per second of video from there on
 PACE = ((60.7, 1000.0), (66.35, 3000.0), (69.25, 900.0), (71.1, 500.0), (72.45, 0.0))
-GIF_SIZE, GIF_STEP, GIF_MS = (960, 540), 5, 90
+GIF_SIZE, GIF_STEP, GIF_MS = (800, 450), 7, 110
 MARGIN_DEG, GUARD_S, FLASH_S = 5.0, 120.0, 540.0
+READ_S = 2600.0  # simulated time for which the caption of the exposure stays
 SPREAD_DEG = 4.5
 
 TEAMS = (("baseline", "A", "Off until the storm is over", (20, 84, 950, 742)),
@@ -182,16 +183,16 @@ class Story:
                 caught[0][0],
                 f"The storm beats the warning: satellite {caught[0][1]} on team A is exposed.",
             ),
+            (caught[0][0] + READ_S, "The storm keeps growing."),
             (all_off, "Team A switches everything off and waits."),
-            (woke, f"Team B finds a safe gap: satellite {j + 1} restarts."),
-            (first["start_s"], "Team B observes while team A is still off."),
+            (woke, "Team B uses a safe gap to observe while team A is still off."),
             (PACE[1][0] * 3600, "Fast forward: three hours later."),
-            (PACE[2][0] * 3600, "The storm weakens."),
             (gone, "Satellite 4 falls silent in both teams."),
             (may, f"Protons fall below the limit of satellite {k + 1}: it may work again."),
             (
                 taken[0]["start_s"],
-                f"On team B, satellite {k + 1} takes over some of its observations.",
+                f"On team B, satellite {k + 1} takes over work from "
+                f"satellite {self.lost['spacecraft'] + 1}.",
             ),
         ]
 
