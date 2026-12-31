@@ -19,7 +19,11 @@ alarm of the storm; and ``CALM_H`` hours long on the first day, before any storm
 
 *Replay* of supervisor and rule as in ``together_faults``, whose code is used unchanged.
 
+*Chosen* on the eight building storms: 40 min and ``zone`` (``CHOSEN``). The test is run once, on 35
+storms not used for this question, with the marks of DL-264 (``judge``).
+
     uv run python scripts/experiments/feed_watch.py --out <dir> --build --workers 7
+    uv run python scripts/experiments/feed_watch.py --out <dir> --test --workers 7
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ from typing import Any
 from unittest import mock
 
 import numpy as np
+from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -53,6 +58,12 @@ CALM_H = (2, 6, 24)
 CALM_START_H = 12
 BUILD = ("19980430", "20000712", "20001107", "20020419", "20040724", "20061205", "20120305",
          "20140105")  # fmt: skip
+CHOSEN = (40, "zone")  # minutes, how
+ARMS = ("baseline", "per_pass", "together")
+MARKED_H = (-12.0, -2.0, -1.0, 0.0)  # starts for which the danger is judged
+LEFT, MOST_S = 0.03, 7200  # D: share of the danger left; on one storm, four spacecraft together
+NO_COST, NO_COST_ONE = 0.995, 0.02  # N
+CALM = {2.0: 0.02, 6.0: 0.04, 24.0: 0.125}  # C: of a quiet week, by hours of outage
 Row = dict[str, Any]
 
 
@@ -142,7 +153,14 @@ def load(storm: str) -> tf.Storm:
     return out
 
 
-def one(waits: tuple[int, ...], storm_h: tuple[float, ...], job: str) -> list[Row]:
+def test_storms() -> list[str]:
+    """The large storms of odd years and the 14 since July 2023."""
+    old = [s for s in sorted([*ps.storms(), *ps.storms(ps.ADDED)]) if on.is_test(s)]
+    return [*old, *rs.storms()]
+
+
+def one(waits: tuple[int, ...], storm_h: tuple[float, ...], kinds: tuple[tuple[str, str], ...],
+        job: str) -> list[Row]:  # fmt: skip
     rows: list[Row] = []
     with rg.with_recent():
         s = load(job)
@@ -152,7 +170,7 @@ def one(waits: tuple[int, ...], storm_h: tuple[float, ...], job: str) -> list[Ro
         faults |= {("calm", float(n)): outage(CALM_START_H - onset_h, n) for n in CALM_H
                    if CALM_START_H + n + 2 <= onset_h}  # fmt: skip
         for (kind, x), f in faults.items():
-            for arm, how in KINDS:
+            for arm, how in kinds:
                 for w in (None, *waits):
                     if w is None and (kind == "calm" or how == "all"):
                         continue  # nothing changes; the same as with "zone"
@@ -184,31 +202,81 @@ def table(rows: list[Row]) -> dict[str, Any]:
     return out
 
 
+def judge(rows: list[Row]) -> dict[str, Any]:
+    """The marks of DL-264, each for every kind of protection."""
+    t, (wait, how) = table(rows), CHOSEN
+    key = f"{how}|{wait}"
+    danger = {a: {h: t[f"storm|{h:g}|{a}|{key}"]["added_danger_s"]
+                  / t[f"storm|{h:g}|{a}||"]["added_danger_s"] for h in MARKED_H}
+              for a in ARMS}  # fmt: skip
+    most = {a: max(t[f"storm|{h:g}|{a}|{key}"]["most_added_danger_s"] for h in MARKED_H)
+            for a in ARMS}  # fmt: skip
+    none = {a: t[f"none|0|{a}|{key}"] for a in ARMS}
+    calm = {a: {n: t[f"calm|{n:g}|{a}|{key}"]["lost"] for n in CALM} for a in ARMS}
+    lead: dict[str, list[float]] = {}
+    for r in rows:
+        if r["outage"] == "storm" and r["how"] == how and r["arm"] in ("baseline", "together"):
+            sign = 1 if r["arm"] == "together" else -1
+            own = sign * int(r["possible"]) / int(r["quiet"]) / len(STORM_H)
+            lead.setdefault(r["storm"], []).append(own)
+    diff = np.array([sum(v) for v in lead.values()])
+    half = float(stats.t.ppf(0.975, len(diff) - 1) * diff.std(ddof=1) / np.sqrt(len(diff)))
+    mean = float(diff.mean())
+    return {
+        "marks": {
+            "D": all(v <= LEFT for a in ARMS for v in danger[a].values())
+            and all(m <= MOST_S for m in most.values()),
+            "N": all(v["kept_of_own"] >= NO_COST and v["most_lost"] <= NO_COST_ONE
+                     for v in none.values()),
+            "C": all(calm[a][n] <= top for a in ARMS for n, top in CALM.items()),
+            "G": mean - half > 0,
+        },
+        "danger_left": {a: {f"{h:g}": round(v, 4) for h, v in d.items()}
+                        for a, d in danger.items()},
+        "most_added_danger_s": most,
+        "without_outage": {a: [v["kept_of_own"], v["most_lost"]] for a, v in none.items()},
+        "calm_lost": {a: {f"{n:g}": v for n, v in c.items()} for a, c in calm.items()},
+        "together_minus_baseline": [round(v, 4) for v in (mean, mean - half, mean + half)],
+        "storms": len(diff),
+    }  # fmt: skip
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--build", action="store_true", required=True)
+    part = ap.add_mutually_exclusive_group(required=True)
+    part.add_argument("--build", action="store_true")
+    part.add_argument("--test", action="store_true")
     args = ap.parse_args()
-    if any(on.is_test(s) or s in rs.storms() for s in BUILD):
+    if any(s in test_storms() for s in BUILD):
         raise PermissionError("a test storm among the building storms")
     git, prov = ps.git_state(ps.ROOT), provenance(ps.ROOT, Path(__file__))
+    if args.test and git["dirty"]:
+        raise SystemExit("the test is run from a clean commit")
     args.out.mkdir(parents=True, exist_ok=True)
+    name = "test" if args.test else "build"
     rows: list[Row] = []
-    work = partial(one, WAITS_S, STORM_H)
-    for s, got, reused in run_jobs(work, list(BUILD), args.out / "build", args.workers, prov):
+    if args.test:
+        work = partial(one, (CHOSEN[0] * 60,), STORM_H, tuple((a, CHOSEN[1]) for a in ARMS))
+    else:
+        work = partial(one, WAITS_S, STORM_H, KINDS)
+    storms = test_storms() if args.test else list(BUILD)
+    for s, got, reused in run_jobs(work, storms, args.out / name, args.workers, prov):
         rows += got
         print(s, "(kept)" if reused else "", flush=True)
     rows.sort(key=lambda r: (r["storm"], r["outage"], r["at"], r["arm"], r["how"],
                              str(r["wait_min"])))  # fmt: skip
-    ps._write(args.out / "feed_watch_build.csv", rows)
+    ps._write(args.out / f"feed_watch_{name}.csv", rows)
     meta = {
-        "experiment": "A missing radiation feed as an alarm (DL-264), building storms",
+        "experiment": f"A missing radiation feed as an alarm (DL-264), {name} storms",
         "git_commit": git["commit"],
         "git_dirty": git["dirty"],
+        **(judge(rows) if args.test else {}),
         "table": table(rows),
     }
-    (args.out / "feed_watch_build_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (args.out / f"feed_watch_{name}_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in meta.items() if k != "table"}, indent=1))
 
 
 if __name__ == "__main__":

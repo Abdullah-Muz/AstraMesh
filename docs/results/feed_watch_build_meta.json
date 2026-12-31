@@ -1,0 +1,1303 @@
+{
+  "experiment": "A missing radiation feed as an alarm (DL-264), building storms",
+  "git_commit": "0613d2cb3bfcc7f39fe6bcd5e7ad5c17d629fd70",
+  "git_dirty": false,
+  "table": {
+    "calm|2|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00283,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9946
+    },
+    "calm|2|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01456,
+      "most_lost": 0.03826,
+      "kept_of_own": 0.9723
+    },
+    "calm|2|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01293,
+      "most_lost": 0.03043,
+      "kept_of_own": 0.9754
+    },
+    "calm|2|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00945,
+      "most_lost": 0.01825,
+      "kept_of_own": 0.982
+    },
+    "calm|2|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00283,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9946
+    },
+    "calm|2|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01293,
+      "most_lost": 0.03217,
+      "kept_of_own": 0.9754
+    },
+    "calm|2|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01087,
+      "most_lost": 0.02087,
+      "kept_of_own": 0.9793
+    },
+    "calm|2|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00869,
+      "most_lost": 0.01565,
+      "kept_of_own": 0.9835
+    },
+    "calm|2|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00283,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9952
+    },
+    "calm|2|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01293,
+      "most_lost": 0.03217,
+      "kept_of_own": 0.978
+    },
+    "calm|2|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01087,
+      "most_lost": 0.02087,
+      "kept_of_own": 0.9815
+    },
+    "calm|2|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00869,
+      "most_lost": 0.01565,
+      "kept_of_own": 0.9852
+    },
+    "calm|2|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00283,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9952
+    },
+    "calm|2|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01326,
+      "most_lost": 0.03478,
+      "kept_of_own": 0.9773
+    },
+    "calm|2|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01119,
+      "most_lost": 0.02348,
+      "kept_of_own": 0.9809
+    },
+    "calm|2|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00869,
+      "most_lost": 0.01565,
+      "kept_of_own": 0.9851
+    },
+    "calm|6|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01878,
+      "most_lost": 0.03201,
+      "kept_of_own": 0.9643
+    },
+    "calm|6|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03051,
+      "most_lost": 0.04348,
+      "kept_of_own": 0.942
+    },
+    "calm|6|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02888,
+      "most_lost": 0.03565,
+      "kept_of_own": 0.9451
+    },
+    "calm|6|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0254,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9517
+    },
+    "calm|6|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01791,
+      "most_lost": 0.03201,
+      "kept_of_own": 0.966
+    },
+    "calm|6|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02801,
+      "most_lost": 0.03739,
+      "kept_of_own": 0.9468
+    },
+    "calm|6|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02595,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9507
+    },
+    "calm|6|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02378,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9548
+    },
+    "calm|6|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01791,
+      "most_lost": 0.03201,
+      "kept_of_own": 0.9695
+    },
+    "calm|6|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02801,
+      "most_lost": 0.03739,
+      "kept_of_own": 0.9523
+    },
+    "calm|6|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02595,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9558
+    },
+    "calm|6|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02378,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9595
+    },
+    "calm|6|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.01791,
+      "most_lost": 0.03201,
+      "kept_of_own": 0.9694
+    },
+    "calm|6|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02834,
+      "most_lost": 0.04,
+      "kept_of_own": 0.9515
+    },
+    "calm|6|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02628,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9551
+    },
+    "calm|6|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02378,
+      "most_lost": 0.0346,
+      "kept_of_own": 0.9593
+    },
+    "calm|24|baseline|all|120": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.10113,
+      "most_lost": 0.11188,
+      "kept_of_own": 0.8097
+    },
+    "calm|24|baseline|all|20": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.11281,
+      "most_lost": 0.12957,
+      "kept_of_own": 0.7877
+    },
+    "calm|24|baseline|all|40": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.11094,
+      "most_lost": 0.12174,
+      "kept_of_own": 0.7912
+    },
+    "calm|24|baseline|all|70": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.10734,
+      "most_lost": 0.11448,
+      "kept_of_own": 0.798
+    },
+    "calm|24|baseline|zone|120": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09319,
+      "most_lost": 0.10147,
+      "kept_of_own": 0.8246
+    },
+    "calm|24|baseline|zone|20": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.103,
+      "most_lost": 0.11652,
+      "kept_of_own": 0.8062
+    },
+    "calm|24|baseline|zone|40": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.10064,
+      "most_lost": 0.10522,
+      "kept_of_own": 0.8106
+    },
+    "calm|24|baseline|zone|70": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09853,
+      "most_lost": 0.10408,
+      "kept_of_own": 0.8146
+    },
+    "calm|24|per_pass|zone|120": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09319,
+      "most_lost": 0.10147,
+      "kept_of_own": 0.8421
+    },
+    "calm|24|per_pass|zone|20": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.103,
+      "most_lost": 0.11652,
+      "kept_of_own": 0.8255
+    },
+    "calm|24|per_pass|zone|40": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.10064,
+      "most_lost": 0.10522,
+      "kept_of_own": 0.8295
+    },
+    "calm|24|per_pass|zone|70": {
+      "storms": 7,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09853,
+      "most_lost": 0.10408,
+      "kept_of_own": 0.8331
+    },
+    "calm|24|together|zone|120": {
+      "storms": 7,
+      "added_danger_s": -4.3,
+      "most_added_danger_s": 0,
+      "lost": 0.09319,
+      "most_lost": 0.10147,
+      "kept_of_own": 0.8414
+    },
+    "calm|24|together|zone|20": {
+      "storms": 7,
+      "added_danger_s": -4.3,
+      "most_added_danger_s": 0,
+      "lost": 0.10338,
+      "most_lost": 0.11913,
+      "kept_of_own": 0.8241
+    },
+    "calm|24|together|zone|40": {
+      "storms": 7,
+      "added_danger_s": -4.3,
+      "most_added_danger_s": 0,
+      "lost": 0.10102,
+      "most_lost": 0.10783,
+      "kept_of_own": 0.8281
+    },
+    "calm|24|together|zone|70": {
+      "storms": 7,
+      "added_danger_s": -4.3,
+      "most_added_danger_s": 0,
+      "lost": 0.09853,
+      "most_lost": 0.10408,
+      "kept_of_own": 0.8323
+    },
+    "none|0|baseline||": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00217,
+      "most_lost": 0.01739,
+      "kept_of_own": 0.9959
+    },
+    "none|0|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00152,
+      "most_lost": 0.01217,
+      "kept_of_own": 0.9971
+    },
+    "none|0|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00109,
+      "most_lost": 0.0087,
+      "kept_of_own": 0.9979
+    },
+    "none|0|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00185,
+      "most_lost": 0.01478,
+      "kept_of_own": 0.9965
+    },
+    "none|0|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0012,
+      "most_lost": 0.00957,
+      "kept_of_own": 0.9977
+    },
+    "none|0|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00076,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9986
+    },
+    "none|0|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00185,
+      "most_lost": 0.01478,
+      "kept_of_own": 0.9969
+    },
+    "none|0|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0012,
+      "most_lost": 0.00957,
+      "kept_of_own": 0.998
+    },
+    "none|0|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00076,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9987
+    },
+    "none|0|together||": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00217,
+      "most_lost": 0.01739,
+      "kept_of_own": 0.9963
+    },
+    "none|0|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00152,
+      "most_lost": 0.01217,
+      "kept_of_own": 0.9974
+    },
+    "none|0|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00076,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9987
+    },
+    "storm|-12|baseline||": {
+      "storms": 8,
+      "added_danger_s": 43151.2,
+      "most_added_danger_s": 55010,
+      "lost": -0.04368,
+      "most_lost": -0.00519,
+      "kept_of_own": 1.083
+    },
+    "storm|-12|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.057,
+      "most_lost": 0.08131,
+      "kept_of_own": 0.8917
+    },
+    "storm|-12|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.06644,
+      "most_lost": 0.10554,
+      "kept_of_own": 0.8737
+    },
+    "storm|-12|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.06362,
+      "most_lost": 0.09948,
+      "kept_of_own": 0.8791
+    },
+    "storm|-12|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.06015,
+      "most_lost": 0.08997,
+      "kept_of_own": 0.8857
+    },
+    "storm|-12|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.04831,
+      "most_lost": 0.07785,
+      "kept_of_own": 0.9082
+    },
+    "storm|-12|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.05612,
+      "most_lost": 0.09516,
+      "kept_of_own": 0.8934
+    },
+    "storm|-12|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.0533,
+      "most_lost": 0.09256,
+      "kept_of_own": 0.8987
+    },
+    "storm|-12|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.05113,
+      "most_lost": 0.08651,
+      "kept_of_own": 0.9028
+    },
+    "storm|-12|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 43112.5,
+      "most_added_danger_s": 54710,
+      "lost": -0.03607,
+      "most_lost": -0.00519,
+      "kept_of_own": 1.0615
+    },
+    "storm|-12|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.05592,
+      "most_lost": 0.07785,
+      "kept_of_own": 0.9047
+    },
+    "storm|-12|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.06373,
+      "most_lost": 0.09516,
+      "kept_of_own": 0.8914
+    },
+    "storm|-12|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0609,
+      "most_lost": 0.09256,
+      "kept_of_own": 0.8963
+    },
+    "storm|-12|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.05874,
+      "most_lost": 0.08651,
+      "kept_of_own": 0.8999
+    },
+    "storm|-12|together||": {
+      "storms": 8,
+      "added_danger_s": 10740.0,
+      "most_added_danger_s": 13740,
+      "lost": -0.03705,
+      "most_lost": -0.00779,
+      "kept_of_own": 1.0634
+    },
+    "storm|-12|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.05494,
+      "most_lost": 0.07526,
+      "kept_of_own": 0.906
+    },
+    "storm|-12|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.06308,
+      "most_lost": 0.09256,
+      "kept_of_own": 0.8921
+    },
+    "storm|-12|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.06025,
+      "most_lost": 0.08997,
+      "kept_of_own": 0.897
+    },
+    "storm|-12|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.05776,
+      "most_lost": 0.08391,
+      "kept_of_own": 0.9012
+    },
+    "storm|-2|baseline||": {
+      "storms": 8,
+      "added_danger_s": 80350.0,
+      "most_added_danger_s": 91920,
+      "lost": -0.07777,
+      "most_lost": -0.0545,
+      "kept_of_own": 1.1478
+    },
+    "storm|-2|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02029,
+      "most_lost": 0.04844,
+      "kept_of_own": 0.9614
+    },
+    "storm|-2|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.03312,
+      "most_lost": 0.05826,
+      "kept_of_own": 0.9371
+    },
+    "storm|-2|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.03072,
+      "most_lost": 0.05363,
+      "kept_of_own": 0.9416
+    },
+    "storm|-2|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02649,
+      "most_lost": 0.05104,
+      "kept_of_own": 0.9497
+    },
+    "storm|-2|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.0116,
+      "most_lost": 0.04152,
+      "kept_of_own": 0.9779
+    },
+    "storm|-2|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02367,
+      "most_lost": 0.04783,
+      "kept_of_own": 0.955
+    },
+    "storm|-2|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02084,
+      "most_lost": 0.04671,
+      "kept_of_own": 0.9604
+    },
+    "storm|-2|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.01704,
+      "most_lost": 0.04412,
+      "kept_of_own": 0.9676
+    },
+    "storm|-2|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 80375.0,
+      "most_added_danger_s": 91620,
+      "lost": -0.06419,
+      "most_lost": -0.04435,
+      "kept_of_own": 1.1094
+    },
+    "storm|-2|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02518,
+      "most_lost": 0.05104,
+      "kept_of_own": 0.9571
+    },
+    "storm|-2|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03724,
+      "most_lost": 0.05826,
+      "kept_of_own": 0.9366
+    },
+    "storm|-2|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03441,
+      "most_lost": 0.05623,
+      "kept_of_own": 0.9414
+    },
+    "storm|-2|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03061,
+      "most_lost": 0.05363,
+      "kept_of_own": 0.9479
+    },
+    "storm|-2|together||": {
+      "storms": 8,
+      "added_danger_s": 19735.0,
+      "most_added_danger_s": 22420,
+      "lost": -0.06582,
+      "most_lost": -0.04609,
+      "kept_of_own": 1.1126
+    },
+    "storm|-2|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.02355,
+      "most_lost": 0.04844,
+      "kept_of_own": 0.9597
+    },
+    "storm|-2|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.03594,
+      "most_lost": 0.05826,
+      "kept_of_own": 0.9385
+    },
+    "storm|-2|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.03311,
+      "most_lost": 0.05363,
+      "kept_of_own": 0.9434
+    },
+    "storm|-2|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.02898,
+      "most_lost": 0.05104,
+      "kept_of_own": 0.9504
+    },
+    "storm|-1|baseline||": {
+      "storms": 8,
+      "added_danger_s": 83551.2,
+      "most_added_danger_s": 96080,
+      "lost": -0.0806,
+      "most_lost": -0.0545,
+      "kept_of_own": 1.1532
+    },
+    "storm|-1|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 2170.0,
+      "most_added_danger_s": 4610,
+      "lost": 0.01769,
+      "most_lost": 0.05043,
+      "kept_of_own": 0.9664
+    },
+    "storm|-1|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.0292,
+      "most_lost": 0.05913,
+      "kept_of_own": 0.9445
+    },
+    "storm|-1|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02529,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9519
+    },
+    "storm|-1|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 13.8,
+      "most_added_danger_s": 570,
+      "lost": 0.02377,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9548
+    },
+    "storm|-1|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 2170.0,
+      "most_added_danger_s": 4610,
+      "lost": 0.00857,
+      "most_lost": 0.04,
+      "kept_of_own": 0.9837
+    },
+    "storm|-1|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.02019,
+      "most_lost": 0.0487,
+      "kept_of_own": 0.9616
+    },
+    "storm|-1|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": -323.8,
+      "most_added_danger_s": 0,
+      "lost": 0.01584,
+      "most_lost": 0.04522,
+      "kept_of_own": 0.9699
+    },
+    "storm|-1|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 13.8,
+      "most_added_danger_s": 570,
+      "lost": 0.01476,
+      "most_lost": 0.04261,
+      "kept_of_own": 0.972
+    },
+    "storm|-1|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 83658.8,
+      "most_added_danger_s": 95780,
+      "lost": -0.06626,
+      "most_lost": -0.04435,
+      "kept_of_own": 1.1129
+    },
+    "storm|-1|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 2108.8,
+      "most_added_danger_s": 4610,
+      "lost": 0.02291,
+      "most_lost": 0.05043,
+      "kept_of_own": 0.961
+    },
+    "storm|-1|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03453,
+      "most_lost": 0.05913,
+      "kept_of_own": 0.9412
+    },
+    "storm|-1|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": -385.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03018,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9486
+    },
+    "storm|-1|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": -23.8,
+      "most_added_danger_s": 570,
+      "lost": 0.02909,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9504
+    },
+    "storm|-1|together||": {
+      "storms": 8,
+      "added_danger_s": 20493.8,
+      "most_added_danger_s": 23520,
+      "lost": -0.06778,
+      "most_lost": -0.04261,
+      "kept_of_own": 1.1159
+    },
+    "storm|-1|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 672.5,
+      "most_added_danger_s": 1350,
+      "lost": 0.02095,
+      "most_lost": 0.05043,
+      "kept_of_own": 0.9642
+    },
+    "storm|-1|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.0329,
+      "most_lost": 0.05913,
+      "kept_of_own": 0.9437
+    },
+    "storm|-1|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": -141.2,
+      "most_added_danger_s": 0,
+      "lost": 0.02855,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9512
+    },
+    "storm|-1|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": -23.8,
+      "most_added_danger_s": 300,
+      "lost": 0.02714,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9536
+    },
+    "storm|0|baseline||": {
+      "storms": 8,
+      "added_danger_s": 87530.0,
+      "most_added_danger_s": 102100,
+      "lost": -0.08418,
+      "most_lost": -0.05478,
+      "kept_of_own": 1.16
+    },
+    "storm|0|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 5491.2,
+      "most_added_danger_s": 10040,
+      "lost": 0.01476,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9719
+    },
+    "storm|0|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": 592.5,
+      "most_added_danger_s": 2970,
+      "lost": 0.02486,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9528
+    },
+    "storm|0|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": 1035.0,
+      "most_added_danger_s": 3270,
+      "lost": 0.02193,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9583
+    },
+    "storm|0|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 2817.5,
+      "most_added_danger_s": 6690,
+      "lost": 0.01867,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9645
+    },
+    "storm|0|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 5491.2,
+      "most_added_danger_s": 10040,
+      "lost": 0.00607,
+      "most_lost": 0.04261,
+      "kept_of_own": 0.9885
+    },
+    "storm|0|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": 592.5,
+      "most_added_danger_s": 2970,
+      "lost": 0.01584,
+      "most_lost": 0.04522,
+      "kept_of_own": 0.9699
+    },
+    "storm|0|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": 1035.0,
+      "most_added_danger_s": 3270,
+      "lost": 0.01291,
+      "most_lost": 0.04522,
+      "kept_of_own": 0.9755
+    },
+    "storm|0|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 2817.5,
+      "most_added_danger_s": 6690,
+      "lost": 0.00966,
+      "most_lost": 0.04261,
+      "kept_of_own": 0.9817
+    },
+    "storm|0|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 87468.8,
+      "most_added_danger_s": 101800,
+      "lost": -0.06941,
+      "most_lost": -0.04435,
+      "kept_of_own": 1.1182
+    },
+    "storm|0|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 5430.0,
+      "most_added_danger_s": 10040,
+      "lost": 0.02085,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9645
+    },
+    "storm|0|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": 531.2,
+      "most_added_danger_s": 2970,
+      "lost": 0.03062,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9478
+    },
+    "storm|0|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": 973.8,
+      "most_added_danger_s": 3270,
+      "lost": 0.02768,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9528
+    },
+    "storm|0|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": 2756.2,
+      "most_added_danger_s": 6690,
+      "lost": 0.02443,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9584
+    },
+    "storm|0|together||": {
+      "storms": 8,
+      "added_danger_s": 21357.5,
+      "most_added_danger_s": 24780,
+      "lost": -0.07104,
+      "most_lost": -0.04609,
+      "kept_of_own": 1.1215
+    },
+    "storm|0|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 1516.2,
+      "most_added_danger_s": 2590,
+      "lost": 0.01889,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9677
+    },
+    "storm|0|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": 156.2,
+      "most_added_danger_s": 830,
+      "lost": 0.02899,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9504
+    },
+    "storm|0|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": 293.8,
+      "most_added_danger_s": 830,
+      "lost": 0.02605,
+      "most_lost": 0.05565,
+      "kept_of_own": 0.9554
+    },
+    "storm|0|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": 822.5,
+      "most_added_danger_s": 1720,
+      "lost": 0.02247,
+      "most_lost": 0.05304,
+      "kept_of_own": 0.9616
+    },
+    "storm|6|baseline||": {
+      "storms": 8,
+      "added_danger_s": 2562.5,
+      "most_added_danger_s": 20500,
+      "lost": 0.01093,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9792
+    },
+    "storm|6|baseline|all|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02239,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9575
+    },
+    "storm|6|baseline|all|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02673,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9492
+    },
+    "storm|6|baseline|all|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02564,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9513
+    },
+    "storm|6|baseline|all|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02456,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9533
+    },
+    "storm|6|baseline|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02196,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9583
+    },
+    "storm|6|baseline|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02554,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9515
+    },
+    "storm|6|baseline|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02488,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9527
+    },
+    "storm|6|baseline|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0238,
+      "most_lost": 0.08783,
+      "kept_of_own": 0.9548
+    },
+    "storm|6|per_pass||": {
+      "storms": 8,
+      "added_danger_s": 2562.5,
+      "most_added_danger_s": 20500,
+      "lost": 0.02657,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9547
+    },
+    "storm|6|per_pass|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03759,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.936
+    },
+    "storm|6|per_pass|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.04117,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9299
+    },
+    "storm|6|per_pass|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.04052,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.931
+    },
+    "storm|6|per_pass|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03944,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9328
+    },
+    "storm|6|together||": {
+      "storms": 8,
+      "added_danger_s": 2471.2,
+      "most_added_danger_s": 19770,
+      "lost": 0.02559,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9562
+    },
+    "storm|6|together|zone|120": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03705,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9366
+    },
+    "storm|6|together|zone|20": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.04063,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9305
+    },
+    "storm|6|together|zone|40": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03998,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.9316
+    },
+    "storm|6|together|zone|70": {
+      "storms": 8,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.03857,
+      "most_lost": 0.0913,
+      "kept_of_own": 0.934
+    }
+  }
+}
