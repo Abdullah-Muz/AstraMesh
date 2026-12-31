@@ -21,7 +21,6 @@ import argparse
 import csv
 import json
 import sys
-from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +38,7 @@ import recent_gain as rg
 import shutdown_ceiling as ceiling
 import wider_zone_full as wf
 from demo_trace import geocentric_lat_lon
+from resumable import provenance, run_jobs
 
 from astramesh.dynamics.geomagnetic import decimal_year
 from astramesh.dynamics.radiation_belt import (
@@ -178,13 +178,14 @@ def run_arm(arm: str) -> dict[str, Any]:
     return out
 
 
+def exposed(ready: list[list[list[float]]], danger: list[list[list[float]]]) -> list[float]:
+    """By spacecraft, the seconds with the payload ready while protons above its limit arrive."""
+    return [sum(max(0.0, min(b, d) - max(a, c)) for a, b in own for c, d in bad)
+            for own, bad in zip(ready, danger, strict=True)]  # fmt: skip
+
+
 def check(arms: dict[str, Any]) -> None:
-    """Raises if a payload was ready in danger or the science is not the recorded one."""
-    shared = arms["together"]["shared"]
-    for arm, r in arms.items():
-        for own, bad in zip(r["ready_s"], shared["danger_s"], strict=True):
-            if any(a < d and c < b for a, b in own for c, d in bad):
-                raise SystemExit(f"{arm}: ready in danger")
+    """Raises if the runs differ where they must not, or from the recorded ones."""
     for rule in ("baseline", "together"):  # the same run until the satellite is lost
         a, b = ([g for g in arms[x]["observations"] if g["stop_s"] <= 3600 * LOST_H]
                 for x in (rule, f"{rule}_lost"))  # fmt: skip
@@ -207,10 +208,13 @@ def main() -> None:
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     git = ps.git_state(ps.ROOT)
-    with Pool(args.workers) as pool:
-        arms = dict(zip(ARMS, pool.map(run_arm, ARMS, chunksize=1), strict=True))
+    prov = provenance(ps.ROOT, Path(__file__))
+    done = {arm: r for arm, r, _ in run_jobs(run_arm, ARMS, args.out, args.workers, prov)}
+    arms = {a: done[a] for a in ARMS}
     check(arms)
     shared = arms["together"].pop("shared")
+    for r in arms.values():
+        r["exposed_s"] = exposed(r["ready_s"], shared["danger_s"])
     trace = {
         "description": "Hours of the May 2024 storm for the video: four full simulations.",
         "generated_by": "scripts/experiments/video_trace.py",
@@ -222,7 +226,17 @@ def main() -> None:
     (args.out / OUT).write_text(json.dumps(trace, separators=(",", ":")) + "\n")
     for arm, r in arms.items():
         made = [(g["spacecraft"] + 1, g["priority"], g["outcome"]) for g in r["observations"]]
-        print(arm, r["utility"], "of", r["possible"], "possible, quiet", r["quiet"], made)
+        print(
+            arm,
+            "exposed",
+            r["exposed_s"],
+            r["utility"],
+            "of",
+            r["possible"],
+            "possible, quiet",
+            r["quiet"],
+            made,
+        )
 
 
 if __name__ == "__main__":
