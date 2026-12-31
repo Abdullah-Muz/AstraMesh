@@ -8,6 +8,7 @@ import json
 import sys
 from itertools import pairwise
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -120,3 +121,53 @@ def test_choice_leaves_no_more_open_than_today() -> None:
         assert float(own[f"open_{q:g}_s"]) <= 0.6 * float(today[f"open_{q:g}_s"])
     meta = json.loads((RESULTS / "learned_edge_choice_meta.json").read_text())
     assert meta["model_file_sha256"] == em.MODEL_SHA256
+
+
+def table(name: str) -> list[dict[str, str]]:
+    return list(csv.DictReader((RESULTS / f"{name}.csv").read_text().splitlines()))
+
+
+def meta(name: str) -> dict[str, Any]:
+    out: dict[str, Any] = json.loads((RESULTS / f"{name}_meta.json").read_text())
+    assert out["git_dirty"] is False
+    return out
+
+
+def test_the_recorded_test_decides_its_marks() -> None:
+    rows: list[dict[str, Any]] = [
+        {k: float(v) if k == "limit_pfu" or k.endswith("_s") else v for k, v in r.items()}
+        for r in table("learned_edge_test")
+    ]
+    assert {r["storm"] for r in rows} == set(rs.storms())
+    used = ["m01", "m03", "n18", "n19"]
+    got = em.read_test(rows, used)
+    kept = meta("learned_edge_test")
+    assert got["marks"] == kept["marks"] == {"A": True, "T": True}
+    main = got["result"]["main"]["learned"]["10"]
+    assert (main["danger_h"], main["open_s"], main["cleared"]) == (368.5, 0.0, 0.4901)
+    worse = [{**r, "open_s": 0.001 * r["danger_s"]} for r in rows]
+    assert em.read_test(worse, used)["marks"]["A"] is False
+
+
+def test_the_recorded_science_decides_its_marks() -> None:
+    for name, gain in (("recent", 0.009), ("old", 0.010)):
+        got = em.read_science(table(f"learned_edge_science_{name}"))
+        assert got["marks"] == meta(f"learned_edge_science_{name}")["marks"]
+        assert got["marks"] == {"G": True, "W": False}
+        assert got["result"]["0 min"]["learned_minus_today"]["mean"] == pytest.approx(
+            gain, abs=5e-4
+        )
+    assert not em.differences(table("learned_edge_science_recent"))
+
+
+def test_electrons_are_let_in_at_the_inner_part_of_the_outer_belt() -> None:
+    at = {(r["guard"], r["when"], r["rule"], float(r["limit_pfu"])): r
+          for r in table("learned_edge_after")}  # fmt: skip
+    assert float(at["tested", "all", "learned", 10.0]["open_all_s"]) == 8608
+    assert float(at["tested", "all", "today", 10.0]["open_all_s"]) == 272
+    assert all(float(r["open_s"]) == 0 for k, r in at.items() if k[2] == "learned")
+    own = [
+        r for r in table("learned_edge_shells") if (r["set"], r["rule"]) == ("recent", "learned")
+    ]
+    inside = sum(float(r["open_s"]) for r in own if 2.5 <= float(r["l_from"]) < 4)
+    assert inside > 0.97 * sum(float(r["open_s"]) for r in own)

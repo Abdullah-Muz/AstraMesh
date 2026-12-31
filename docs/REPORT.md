@@ -556,6 +556,17 @@ Every check against real satellites was made at about 840 km; the formation flie
 - **What limits this.** One telescope that looks one way; its first validation failed and its scale was set again, on the polar caps of the same storms; danger above 10 MeV is carried down from 19 MeV.
 - **The guard in these checks** was up to 8 s longer than the simulator's 120 s, here and at 840 km. Repeated with a guard no longer than 120 s, no mark changes its verdict (DL-250).
 
+### 5.41 A learned edge of the danger zone *(added 2026-12-31)*
+
+([`LEARNED_EDGE.md`](results/LEARNED_EDGE.md), DL-255 and DL-256)
+
+The fixed margin of 5° costs more science than anything else a rule could change (§5.11), and tighter rules made by hand were unsafe. A model of 250 boosted trees learned from polar satellites on 102 old storms where 10 pfu or more is met. **It is safe for protons and not worth having here.**
+
+- **Safe on storms it had not seen.** On the 14 storms since July 2023 it leaves none of 369 h of proton danger open and clears 49.0 % of the storm time, today's rule 44.5 %. The wider zone over the South Atlantic is closed for both; without it the model had no advantage on the old storms.
+- **One of four marks is missed.** At a fifth of the limits the science rises by +0.009 [+0.003, +0.016], and by +0.002 with a restart of 15 min. The mark for being worth having was 0.02. On 49 older storms the gain is the same.
+- **It opens places to electrons.** With every count taken as radiation it leaves 0.35 % open at 10 pfu, today's rule 0.01 %, nearly all at L = 2.5 to 4. The wide margin had kept payloads out of there without meaning to.
+- **What limits this.** The 14 storms had served earlier checks; protons above 16 MeV at about 830 km. The present rule stays.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

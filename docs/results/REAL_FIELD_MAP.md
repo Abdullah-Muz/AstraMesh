@@ -70,7 +70,7 @@ Science kept, mean of 49 storms:
 
 - **The marks are stricter than those of DL-180,** which allowed 1 % and 5 %. The new rule would meet both. They were set where a new rule would stay near the present one, and that is what it did not do.
 - **The large test storms were part of DL-181** with the dipole, so only their relation to the real field was new.
-- **No third setting was tried.** Margins between the two rules may pass, but choosing one now would be tuning on the test storms. It needs storms that nothing here has seen.
+- **No third setting was tried.** Margins between the two rules may pass, but choosing one now would be tuning on the test storms. It needs storms that nothing here has seen. *(Added 2026-12-31:)* [`LEARNED_EDGE.md`](LEARNED_EDGE.md) tried a learned edge instead of another margin.
 - As in [`POLAR_CHECK.md`](POLAR_CHECK.md): protons above 16 MeV at 840 km, 16-s averages, and upper values of the flux.
 
 ## Reproduce

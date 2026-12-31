@@ -1,0 +1,56 @@
+{
+  "git_commit": "d4cd31a54af3f902fe8ba8793fc70da25a956ed9",
+  "git_dirty": false,
+  "chosen": {
+    "chance": 0.01,
+    "cap_deg": 3.0,
+    "guard_s": 60
+  },
+  "model_sha256": "df538739e4783eb9cad2fdf2bf86f96a09acb8da65176466e359a155fca4e4ea",
+  "marks": {
+    "G": true,
+    "W": false
+  },
+  "result": {
+    "0 min": {
+      "kept": {
+        "baseline": 0.7382,
+        "per_pass": 0.8194,
+        "learned": 0.8287
+      },
+      "learned_minus_today": {
+        "n": 14,
+        "mean": 0.009246,
+        "ci_lo": 0.002917,
+        "ci_hi": 0.015575,
+        "wilcoxon_p": 0.001709
+      },
+      "storms_worse": 2,
+      "exposed_s": {
+        "baseline": 5570.0,
+        "per_pass": 5570.0,
+        "learned": 5570.0
+      }
+    },
+    "15 min": {
+      "kept": {
+        "baseline": 0.6861,
+        "per_pass": 0.7218,
+        "learned": 0.7242
+      },
+      "learned_minus_today": {
+        "n": 14,
+        "mean": 0.00239,
+        "ci_lo": 7e-05,
+        "ci_hi": 0.004711,
+        "wilcoxon_p": 0.030175
+      },
+      "storms_worse": 3,
+      "exposed_s": {
+        "baseline": 5520.0,
+        "per_pass": 5520.0,
+        "learned": 5520.0
+      }
+    }
+  }
+}

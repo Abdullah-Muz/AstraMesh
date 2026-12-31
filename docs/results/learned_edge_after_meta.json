@@ -1,0 +1,27 @@
+{
+  "experiment": "After the test of the learned edge (DL-255)",
+  "git_commit": "090e8b5c71eef8a06aa7ebe319860a08c59bb16a",
+  "git_dirty": false,
+  "worst_storm_share": {
+    "tested|all|today|10": 0.0,
+    "tested|all|today|20": 0.0,
+    "tested|all|today|50": 0.0,
+    "tested|all|today|100": 0.0,
+    "tested|all|today|200": 0.0,
+    "tested|all|learned|10": 0.0,
+    "tested|all|learned|20": 0.0,
+    "tested|all|learned|50": 0.0,
+    "tested|all|learned|100": 0.0,
+    "tested|all|learned|200": 0.0,
+    "shorter|all|today|10": 0.00013381506757660912,
+    "shorter|all|today|20": 0.0,
+    "shorter|all|today|50": 0.0,
+    "shorter|all|today|100": 0.0,
+    "shorter|all|today|200": 0.0,
+    "shorter|all|learned|10": 0.0,
+    "shorter|all|learned|20": 0.0,
+    "shorter|all|learned|50": 0.0,
+    "shorter|all|learned|100": 0.0,
+    "shorter|all|learned|200": 0.0
+  }
+}
