@@ -19,6 +19,7 @@ import datetime as dt
 import math
 import subprocess
 import sys
+from collections.abc import Callable
 from functools import cache
 from multiprocessing import Pool
 from pathlib import Path
@@ -71,12 +72,14 @@ class Light:
 
     BLUR = (0.0, 2.2, 5.0, 11.0)
 
-    def __init__(self) -> None:
+    def __init__(self, project: Callable[..., Any] = project, focus: float = FOCUS,
+                 blur: float = 17.0) -> None:  # fmt: skip
+        self.project, self.focus, self.blur = project, focus, blur
         self.layers = np.zeros((len(self.BLUR), H, W, 3))
         self.points: list[tuple[np.ndarray, np.ndarray]] = []
 
     def level(self, depth: np.ndarray) -> np.ndarray:
-        want = 17.0 * np.abs(1 - FOCUS / depth)
+        want = self.blur * np.abs(1 - self.focus / depth)
         return np.interp(want, self.BLUR, range(len(self.BLUR)))
 
     def splat(self, p: np.ndarray, light: np.ndarray) -> None:
@@ -86,7 +89,7 @@ class Light:
         """All points at once."""
         p, light = (np.concatenate(v) for v in zip(*self.points, strict=True))
         self.points.clear()
-        x, y, depth = project(p)
+        x, y, depth = self.project(p)
         lev = self.level(depth)
         ix, iy, il = np.floor(x).astype(int), np.floor(y).astype(int), np.floor(lev).astype(int)
         fx, fy, fl = x - ix, y - iy, lev - il
@@ -373,6 +376,15 @@ def frame(job: tuple[Path, Path, int]) -> int:
     return n
 
 
+def encode(folder: Path, mp4: Path, fps: int) -> None:
+    import imageio_ffmpeg
+
+    subprocess.run(
+        [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-framerate", str(fps), "-i",
+         str(folder / "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], check=True)  # fmt: skip
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--samples", type=Path, required=True)
@@ -389,18 +401,12 @@ def main() -> None:
         later = np.flatnonzero((a.d["t"] > t) & (np.abs(a.chance - 0.5) < 0.3))
         a.scene(float(later[0]), 0.3, not args.plain).save(args.still)
     if args.frames:
-        import imageio_ffmpeg
-
         args.frames.mkdir(parents=True, exist_ok=True)
         jobs = [(args.samples, args.frames, n) for n in range(FPS * SECONDS)]
         with Pool(args.workers) as pool:
             for _ in pool.imap_unordered(frame, jobs):
                 pass
-        subprocess.run(
-            [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-framerate", str(FPS), "-i",
-             str(args.frames / "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "20",
-             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(args.mp4)],
-            check=True)  # fmt: skip
+        encode(args.frames, args.mp4, FPS)
 
 
 if __name__ == "__main__":

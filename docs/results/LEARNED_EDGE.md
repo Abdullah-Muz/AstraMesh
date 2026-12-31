@@ -10,6 +10,8 @@ Today a payload may work 5° below a modelled edge that knows only one magnetic 
 
 *The model in the storm of May 2024, one of the 14 test storms. Red: its chance of meeting 10 pfu or more. Blue: where the learned rule stops work. Amber: today's rule. Dots: measured by polar satellites in the 50 min before. An illustration, not evidence. [Animation and details](../media/README.md#the-machine-learning-model)*
 
+How it reaches one decision, from the inputs to the output: [picture and video](../media/README.md#how-the-model-decides).
+
 ## Method
 
 - **Model:** 250 gradient boosted trees give the chance that a polar satellite meets 10 pfu or more. Inputs: latitude below the modelled edge (real field and dipole), place, magnetic local time, and SYM-H, AE and the flux at geostationary orbit with their recent course, all 10 min late as on board. The chance can only rise with latitude and with the flux.
