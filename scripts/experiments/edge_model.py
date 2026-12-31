@@ -93,8 +93,8 @@ NEAR = (-30.0, 8.0)  # training samples, degrees from the modelled edge
 FLOOR_PFU, HOT_PFU = 10.0, 10.0
 SETTINGS = {"max_iter": 250, "learning_rate": 0.06, "max_leaf_nodes": 24, "min_samples_leaf": 300,
             "l2_regularization": 5.0, "early_stopping": False, "random_state": 0}  # fmt: skip
-MODEL = ps.ROOT / "configs" / "data" / "learned_edge.npz"
-MODEL_SHA256 = "502647729839283da2dbfe447c6c5f297b8ce855f5c7de9a352372e81409276a"
+MODEL = ps.ROOT / "configs" / "data" / "learned_edge.json"
+MODEL_SHA256 = "df538739e4783eb9cad2fdf2bf86f96a09acb8da65176466e359a155fca4e4ea"
 CAPS = (0.0, 2.0, 3.0, 4.0, 5.0)
 CHANCES = (0.001, 0.002, 0.005, 0.01, 0.015, 0.02, 0.03)
 LIMITS = rs.LIMITS
@@ -203,13 +203,23 @@ class Forest:
                    n["value"])  # fmt: skip
 
     def save(self, path: Path) -> None:
-        np.savez_compressed(path, **{k: np.asarray(v) for k, v in vars(self).items()})
+        d = {k: np.asarray(v) for k, v in vars(self).items()}
+        if path.suffix == ".json":
+            plain = {"features": FEATURES, **{k: v.tolist() for k, v in d.items()}}
+            path.write_text(json.dumps(plain, separators=(",", ":")) + "\n")
+        else:
+            np.savez_compressed(path, **d)
 
     @classmethod
     def load(cls, path: Path) -> Forest:
-        with np.load(path) as f:
-            d = {k: f[k] for k in f.files}
-        return cls(**{**d, "base": float(d["base"])})
+        if path.suffix == ".json":
+            d = json.loads(path.read_text())
+            if tuple(d.pop("features")) != FEATURES:
+                raise ValueError(f"{path}: other inputs than {FEATURES}")
+        else:
+            with np.load(path) as f:
+                d = {k: f[k] for k in f.files}
+        return cls(float(d.pop("base")), **{k: np.asarray(v) for k, v in d.items()})
 
     def chance(self, x: Array) -> Array:
         total = np.full(len(x), self.base)
