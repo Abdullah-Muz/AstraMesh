@@ -39,7 +39,9 @@ def main() -> dict[str, bool]:
             calm = [own[s][0] - science[s, arm, "calm", hours, True] for s in storms
                     if (s, arm, "calm", hours, True) in science]  # fmt: skip
             met["C"] &= sum(calm) / len(calm) <= top
-            print(f"{arm:9} {hours:2.0f} h in calm: {sum(calm) / len(calm):.4f}, {len(calm)} storms")
+            print(
+                f"{arm:9} {hours:2.0f} h in calm: {sum(calm) / len(calm):.4f}, {len(calm)} storms"
+            )
     starts = (-12.0, -2.0, -1.0, 0.0, 6.0)
     lead = [sum(science[s, "together", "storm", h, True] - science[s, "baseline", "storm", h, True]
                 for h in starts) / len(starts) for s in storms]  # fmt: skip
