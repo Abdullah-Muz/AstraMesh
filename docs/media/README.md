@@ -72,6 +72,21 @@
 
     uv run --group viz python scripts/figures/make_model_view.py --frames <dir> --workers 4
 
+### The model as light
+
+[![Glowing threads in blue, pink, gold and orange run from four sources to rows of dots, and a field of ones and zeros streams away from them](learned_edge_art.png)](learned_edge_art.mp4)
+
+[`learned_edge_art.mp4`](learned_edge_art.mp4) (20 s, 1920 × 1080, H.264, 7.8 MB) and a [still](learned_edge_art.png). An artistic view of the same model in the same storm, 11 May 2024. It is for looking at; the map above is the one to read values from.
+
+- **From the model:** a thread for each of the inputs that each of the 250 trees uses, brighter the more often the tree asked for it in the newest 40 readings that the model was asked about; a dot for each tree, in the colour of the inputs it asks most and brighter the more it adds.
+- **From the storm:** the digits are the learned rule's decisions for one reading after another of four polar satellites, 1 for switch off and 0 for keep working. Far past the edge the rule switches off without asking the model. The small digits on the left are the readings in binary, without their sign; the leading digit goes in first, so they read from right to left.
+- **Free:** the curves, colours, blur, pulses, the height and the brightness of single digits.
+- **The model is not used in the simulator,** because it gained too little ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
+
+`tests/unit/test_model_art.py` checks the threads, the votes and the digits against the model. **Regenerate** (about 19 min with 7 workers of 0.8 GB each; `<npz>` keeps the satellite readings and is written on the first use):
+
+    uv run --group viz python scripts/figures/make_model_art.py --samples <npz> --frames <dir> --workers 7
+
 ## Demonstration video
 
 [`astramesh_demo_mar2024.mp4`](astramesh_demo_mar2024.mp4) (52 s, 1280 × 720, H.264) and a still of the frame with the highest flux, [`astramesh_demo_mar2024.png`](astramesh_demo_mar2024.png).
