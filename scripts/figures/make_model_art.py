@@ -27,7 +27,7 @@ from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import gaussian_filter, zoom
+from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -94,12 +94,17 @@ class Light:
         ix, iy, il = np.floor(x).astype(int), np.floor(y).astype(int), np.floor(lev).astype(int)
         fx, fy, fl = x - ix, y - iy, lev - il
         shape = self.layers.shape
+        many = self.layers.size // 3
         flat = self.layers.reshape(-1, 3)
         for dx, dy, dl in np.ndindex(2, 2, 2):
             w = (fx if dx else 1 - fx) * (fy if dy else 1 - fy) * (fl if dl else 1 - fl)
             a, b, c = ix + dx, iy + dy, np.minimum(il + dl, len(self.BLUR) - 1)
             ok = (a >= 0) & (a < W) & (b >= 0) & (b < H) & (w > 0)
-            np.add.at(flat, (c[ok] * H + b[ok]) * W + a[ok], (w[:, None] * light)[ok])
+            if not ok.any():
+                continue
+            at, w, rgb = (c[ok] * H + b[ok]) * W + a[ok], w[ok], light[ok]
+            for ch in range(3):
+                flat[:, ch] += np.bincount(at, w * rgb[:, ch], many)
         self.layers = flat.reshape(shape)
 
     def sheet(self, rgb: np.ndarray, depth: np.ndarray) -> None:
@@ -107,17 +112,29 @@ class Light:
         for i in range(len(self.BLUR)):
             self.layers[i] += rgb * np.clip(1 - np.abs(lev - i), 0, 1)[..., None]
 
-    def picture(self) -> np.ndarray:
+    def sharp(self) -> np.ndarray:
+        """The layers put together, before the glow."""
         self.settle()
         out = self.layers[0].copy()
         for i, s in enumerate(self.BLUR[1:], 1):
-            out += gaussian_filter(self.layers[i], (s, s, 0), truncate=3)
-        glow = np.zeros_like(out)
-        for shrink, s, part in ((2, 2.0, 0.55), (4, 5.0, 0.40), (8, 9.0, 0.30)):
-            small = out.reshape(H // shrink, shrink, W // shrink, shrink, 3).mean((1, 3))
-            soft = gaussian_filter(small, (s, s, 0), truncate=3)
-            glow += part * zoom(soft, (shrink, shrink, 1), order=1)
-        return np.asarray(out + glow)
+            if self.layers[i].any():
+                out += gaussian_filter(self.layers[i], (s, s, 0), truncate=3)
+        return np.asarray(out)
+
+    def picture(self) -> np.ndarray:
+        return bloom(self.sharp())
+
+
+def bloom(out: np.ndarray) -> np.ndarray:
+    """Bright places glow into their surroundings."""
+    glow = np.zeros_like(out)
+    for shrink, s, part in ((2, 2.0, 0.55), (4, 5.0, 0.40), (8, 9.0, 0.30)):
+        small = out.reshape(H // shrink, shrink, W // shrink, shrink, 3).mean((1, 3))
+        soft = gaussian_filter(small, (s, s, 0), truncate=3).astype(np.float32)
+        for ch in range(3):
+            big = Image.fromarray(soft[..., ch]).resize((W, H), Image.Resampling.BILINEAR)
+            glow[..., ch] += part * np.asarray(big)
+    return np.asarray(out + glow)
 
 
 class Art:
@@ -376,12 +393,12 @@ def frame(job: tuple[Path, Path, int]) -> int:
     return n
 
 
-def encode(folder: Path, mp4: Path, fps: int) -> None:
+def encode(folder: Path, mp4: Path, fps: int, crf: int = 20) -> None:
     import imageio_ffmpeg
 
     subprocess.run(
         [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-framerate", str(fps), "-i",
-         str(folder / "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+         str(folder / "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
          "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], check=True)  # fmt: skip
 
 

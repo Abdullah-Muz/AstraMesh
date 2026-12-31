@@ -16,13 +16,15 @@ import datetime as dt
 import json
 import math
 import sys
-from functools import cache
+from functools import cache, cached_property
+from itertools import pairwise
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.sparse import csr_matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -56,9 +58,11 @@ OUT = (1310, 306)
 BOX = np.array([3.6, 3.0, 2.5])
 LAT, FLUX = (46.0, 72.0), (0.0, 3.5)  # degrees; decades of pfu
 NET = (110, 90)
-PASS = (dt.datetime(2024, 5, 11, 7, 10, 7, tzinfo=dt.UTC),
+PASS = (dt.datetime(2024, 5, 11, 7, 11, 11, tzinfo=dt.UTC),
         dt.datetime(2024, 5, 11, 7, 15, 27, tzinfo=dt.UTC))  # fmt: skip
-BETWEEN, FPS = 16, 24
+BETWEEN, FPS = 40, 24  # frames from one reading to the next
+START = dict(zip(ORDER, (0.0, 0.065, 0.13, 0.195), strict=True))  # each colour in its turn
+TRAVEL, REACH, LAND = 0.27, 0.45, 0.86  # parts of a beat; at the first trees, at the output
 SYM = (0.0, -300.0)
 AE = (60.0, 900.0)
 
@@ -98,6 +102,18 @@ def learned(model: em.Forest, sym: float, ae: float) -> np.ndarray:
         lam = {"field": lat.ravel(), "dipole": lat.ravel()}
         out += model.chance(em.table(d, lam, np.arange(n))) / len(hours)
     return out.reshape(NET)
+
+
+def ease(x: Any) -> Any:
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def comet(s: np.ndarray, head: np.ndarray) -> np.ndarray:
+    """A pulse on its way: a sharp front and a fading tail behind it."""
+    back = head - s
+    tail = np.where(back >= 0, np.exp(-np.maximum(back, 0) / 0.11), np.exp(-((back / 0.015) ** 2)))
+    return np.asarray(tail * np.clip((1.5 - head) / 0.5, 0, 1))
 
 
 class Page:
@@ -142,40 +158,104 @@ class Page:
                            + 3 * (1 - s) * s**2 * c2 + s**3 * b)  # fmt: skip
         return out
 
-    def flow(self, light: ma.Light, on: np.ndarray, vote: np.ndarray, chance: float) -> None:
-        t, i = self.art.tree, self.art.input
-        names = [em.FEATURES[k] for k in i]
+    @cached_property
+    def wires(self) -> dict[str, Any]:
+        """All that stays in place: threads, bars and ring, and how they fall on the pixels."""
+        rng = np.random.default_rng(6)
+        names = [em.FEATURES[k] for k in self.art.input]
+        n, many = len(self.trees), len(names)
         a = np.array([(BAR_X + 8 + self.bar(f), self.rows[f] + 13, 10.0) for f in names])
-        hue = np.array([HUES[self.group[f]] for f in names])
-        lit = on[t, i]
-        p = self.curve(a, self.trees[t] - np.array([5.0, 0, 0]), self.wave)
-        light.splat(p.reshape(-1, 3), np.repeat(hue * (0.018 + 0.182 * lit)[:, None],
-                                                p.shape[1], 0))  # fmt: skip
+        into = self.curve(a, self.trees[self.art.tree] - np.array([5.0, 0, 0]), self.wave)
+        end = np.column_stack([np.full(n, OUT[0] - 112.0), OUT[1] + rng.normal(0, 3, n),
+                               np.full(n, 10.0)])  # fmt: skip
+        away = self.curve(self.trees + np.array([6.0, 0, 0]), end, self.wave[:n], 620)
+        bars, tint, along = [], [], []
         for f, y in self.rows.items():
-            n, w = 26_000, self.bar(f)
-            u, v = self.rng.random((2, n))
-            q = np.column_stack([BAR_X + u * w, y + 7 + v * 12, np.full(n, 10.0)])
-            light.splat(q, np.tile(HUES[self.group[f]] * 0.62 * w * 12 / n, (n, 1)))
+            m, w = 26_000, self.bar(f)
+            u, v = rng.random((2, m))
+            bars.append(np.column_stack([BAR_X + u * w, y + 7 + v * 12, np.full(m, 10.0)]))
+            tint.append(np.tile(HUES[self.group[f]] * 0.62 * w * 12 / m, (m, 1)))
+            along.append(u * w / BAR_W)
+        m = 260_000
+        turn, rad = rng.random(m) * 2 * np.pi, 96 + 12 * rng.random(m)
+        ring = np.column_stack([OUT[0] + rad * np.sin(turn), OUT[1] - rad * np.cos(turn),
+                                np.full(m, 10.0)])  # fmt: skip
+        parts = (into.reshape(-1, 3), away.reshape(-1, 3), np.concatenate(bars), ring)
+        xy = np.concatenate(parts)[:, :2]
+        base = np.floor(xy).astype(int)
+        fx, fy = (xy - base).T
+        rows, cols, share = [], [], []
+        for dx, dy in np.ndindex(2, 2):
+            x, y2 = base[:, 0] + dx, base[:, 1] + dy
+            ok = np.flatnonzero((x >= 0) & (x < W) & (y2 >= 0) & (y2 < H))
+            rows.append((y2 * W + x)[ok])
+            cols.append(ok)
+            share.append(((fx if dx else 1 - fx) * (fy if dy else 1 - fy))[ok])
+        falls = csr_matrix((np.concatenate(share).astype(np.float32),
+                            (np.concatenate(rows), np.concatenate(cols))),
+                           shape=(H * W, len(xy)))  # fmt: skip
+        return {
+            "falls": falls, "hue": np.array([HUES[self.group[f]] for f in names]),
+            "late": rng.normal(0, 0.012, many),
+            "start": np.array([START[self.group[f]] for f in names]),
+            "own": rng.random(many), "own_out": rng.random(n),
+            "tint": np.concatenate(tint), "along": np.concatenate(along), "turn": turn,
+        }  # fmt: skip
+
+    def arrival(self) -> np.ndarray:
+        """When in a beat the pulse reaches each tree: the left column first."""
+        far = (self.trees[:, 0] - TREE_X) / TREE_W
+        return np.asarray(REACH + 0.07 * np.clip(far, 0, 1))
+
+    def flow(self, light: ma.Light, now: dict[str, Any], chance: float,
+             beat: float | None, clock: float) -> None:  # fmt: skip
+        """Threads, bars, trees and ring; with ``beat`` a pulse of light runs through them."""
+        w, vote = self.wires, now["vote"]
+        t, i = self.art.tree, self.art.input
         size = np.abs(vote) / np.quantile(np.abs(vote), 0.95)
         side = np.where((vote > 0)[:, None], DANGER, SAFE)
+        level = 0.018 + 0.182 * now["on"][t, i]
+        into = np.repeat((w["hue"] * level[:, None])[:, None], 520, 1)
+        glow = side * (0.03 + 0.24 * np.minimum(size, 1.3))[:, None]
+        away = np.repeat(glow[:, None], 620, 1)
+        bars, flash, ring = w["tint"], np.zeros(len(vote)), 1.0
+        if beat is not None:
+            reach = self.arrival()
+            s = np.linspace(0, 1, 520)[None]
+            far = (reach[t] - REACH) + TRAVEL + w["late"]
+            head = ((beat - w["start"]) / far)[:, None]
+            run = comet(s, head)
+            bead = np.exp(-(((s - (0.55 * clock + w["own"][:, None]) % 1.15) / 0.012) ** 2))
+            asked = now["next_on"][t, i][:, None]
+            white = 0.92 * w["hue"][:, None] + 0.08
+            into = into * 0.45 + white * (asked * (0.62 * run + 0.35 * bead))[..., None]
+            s = np.linspace(0, 1, 620)[None]
+            head = ((beat - reach) / (LAND - reach))[:, None]
+            run = comet(s, head)
+            bead = np.exp(-(((s - (0.55 * clock + w["own_out"][:, None]) % 1.15) / 0.012) ** 2))
+            force = np.minimum(size, 1.3)[:, None]
+            white = 0.93 * side[:, None] + 0.07
+            thin = 1 - 0.8 * s**3  # the threads meet at the end
+            away = (
+                away * 0.45 + white * ((0.12 + force) * thin * (1.1 * run + 0.4 * bead))[..., None]
+            )
+            flash = np.exp(-np.maximum(beat - reach, 0) / 0.16) * (beat >= reach - 0.02)
+            flash = flash + 0.12 * np.sin(2 * np.pi * (0.5 * clock + w["own_out"]))
+            wave = np.exp(-(((w["along"] - 1.6 * (beat / 0.10 - 0.6)) / 0.35) ** 2))
+            bars = bars * (0.85 + 0.9 * wave)[:, None]
+            late = beat - LAND if beat >= LAND else beat + 1 - LAND
+            ring = 0.9 + 0.75 * math.exp(-late / 0.18)
+        inside = w["turn"] < 2 * np.pi * chance
+        arc = np.where(inside[:, None], DANGER * 0.9 + 0.1, np.array([0.1, 0.12, 0.15]))
+        shine = np.concatenate([into.reshape(-1, 3), away.reshape(-1, 3), bars,
+                                arc * 0.034 * ring])  # fmt: skip
+        light.layers[0] += (w["falls"] @ shine.astype(np.float32)).reshape(H, W, 3)
         for k, at in enumerate(self.trees):
-            r, m = 2.2 + 4.6 * min(size[k], 1.3), 2600
+            r, m = (2.2 + 4.6 * min(size[k], 1.3)) * (1 + 0.28 * flash[k]), 2600
             ang, rad = self.rng.random(m) * 2 * np.pi, r * np.sqrt(self.rng.random(m))
             q = at + np.column_stack([rad * np.cos(ang), rad * np.sin(ang), np.zeros(m)])
-            light.splat(q, np.tile((side[k] * 0.95 + 0.05) * 0.62 * math.pi * r**2 / m, (m, 1)))
-        n = len(vote)
-        end = np.column_stack([np.full(n, OUT[0] - 112.0), OUT[1] + self.rng.normal(0, 3, n),
-                               np.full(n, 10.0)])  # fmt: skip
-        p = self.curve(self.trees + np.array([6.0, 0, 0]), end, self.wave[:n], 620)
-        glow = side * (0.03 + 0.24 * np.minimum(size, 1.3))[:, None]
-        light.splat(p.reshape(-1, 3), np.repeat(glow, 620, 0))
-        n = 260_000
-        ang, rad = self.rng.random(n) * 2 * np.pi, 96 + 12 * self.rng.random(n)
-        inside = ang < 2 * np.pi * chance
-        q = np.column_stack([OUT[0] + rad * np.sin(ang), OUT[1] - rad * np.cos(ang),
-                             np.full(n, 10.0)])  # fmt: skip
-        light.splat(q, np.where(inside[:, None], DANGER * 0.9 + 0.1, np.array([0.1, 0.12, 0.15]))
-                    * 0.034)  # fmt: skip
+            rgb = (side[k] * 0.95 + 0.05) * 0.62 * (1 + 0.9 * flash[k])
+            light.splat(q, np.tile(rgb * math.pi * r**2 / m, (m, 1)))
 
     # -- the surfaces ------------------------------------------------------------------------
     def place(self, lat: Any, flux: Any, share: Any) -> np.ndarray:
@@ -236,18 +316,30 @@ class Page:
         return {"x": x, "on": on, "vote": vote, "t": float(self.d["t"][k]),
                 "pfu": float(self.d["pfu"][k])}  # fmt: skip
 
-    def scene(self, k: int, part: float = 0.0, turn: float = 38.0) -> Image.Image:
-        """The reading ``k``, or ``part`` of the way to the next one of the same satellite."""
+    def between(self, k: int, after: int, beat: float | None) -> tuple[dict[str, Any], float]:
+        """What the page shows. In a beat the inputs change first, then trees, then the output."""
+        a, b = self.reading(k), self.reading(after)
+        at = 0.0 if beat is None else beat
+        early, late = ease(at / 0.08), ease((at - LAND) / 0.08)
+        tree = ease((at - self.arrival()) / 0.05)
+        now = {n: a[n] * (1 - early) + b[n] * early for n in ("x", "t")}
+        now["pfu"] = a["pfu"] * (1 - late) + b["pfu"] * late
+        now["vote"] = a["vote"] * (1 - tree) + b["vote"] * tree
+        now["on"] = a["on"] * (1 - tree)[:, None] + b["on"] * tree[:, None]
+        now["next_on"] = b["on"] if beat is not None else a["on"]
+        now["whole"] = (b if tree[0] >= 0.5 else a)["x"]
+        now["off"] = bool(self.art.off[after if late >= 0.5 else k])
+        now["moving"] = beat is not None
+        total = self.model.base + a["vote"].sum() * (1 - late) + b["vote"].sum() * late
+        return now, float(1 / (1 + math.exp(-total)))
+
+    def scene(self, k: int, turn: float = 38.0, after: int | None = None,
+              beat: float | None = None, clock: float = 0.0) -> Image.Image:  # fmt: skip
+        """The reading ``k``; with ``beat`` (0 to 1) on its way to the reading ``after``."""
         self.rng = np.random.default_rng(6)
-        own = np.flatnonzero(self.d["satellite"] == self.d["satellite"][k])
-        a = self.reading(k)
-        b = self.reading(int(own[np.searchsorted(own, k) + 1])) if part else a
-        now = {n: a[n] * (1 - part) + b[n] * part for n in a}
-        now["whole"], now["off"] = a["x"], bool(self.art.off[k])
-        on, vote = now["on"], now["vote"]
-        chance = float(1 / (1 + math.exp(-(self.model.base + vote.sum()))))
+        now, chance = self.between(k, k if after is None else after, beat)
         left = ma.Light(flat, 10.0)
-        self.flow(left, on, vote, chance)
+        self.flow(left, now, chance, beat, clock)
         cam = Corner(turn)
         right = ma.Light(cam, 13.5, 7.0)
         self.room(right)
@@ -258,7 +350,7 @@ class Page:
         warm = np.exp(-(((xx - 1650) / 650) ** 2 + ((yy - 850) / 420) ** 2))[..., None]
         base = np.array([0.026, 0.031, 0.040]) + cold * np.array([0.006, 0.014, 0.024])
         base = base + warm * np.array([0.018, 0.011, 0.006])
-        rgb = 1 - np.exp(-1.25 * (left.picture() + right.picture() + base))
+        rgb = 1 - np.exp(-1.25 * (ma.bloom(left.sharp() + right.sharp()) + base))
         grey = rgb.mean(-1, keepdims=True)
         rgb = np.clip(grey + (rgb - grey) * 1.3, 0, 1)
         im = Image.fromarray((rgb ** (1 / 1.12) * 255 + 0.5).astype(np.uint8))
@@ -309,8 +401,14 @@ class Page:
         vote, x = now["vote"], now["x"]
         when = dt.datetime.fromtimestamp(now["t"], dt.UTC)
         put((48, 26), "How the machine learning model decides", 38, face=mc.SEMI)
-        put((48, 78), f"One reading of the {mv.SATELLITES[SAT]} satellite in the solar storm of "
-            f"May 2024, {when:%d May, %H:%M} UTC", 22, dim)  # fmt: skip
+        story = (
+            f"One reading of the {mv.SATELLITES[SAT]} satellite in the solar storm of May 2024, "
+        )
+        story += f"{when:%d May, %H:%M} UTC"
+        if now["moving"]:
+            story = f"The {mv.SATELLITES[SAT]} satellite in the solar storm of May 2024, "
+            story += f"{when:%d May, %H:%M:%S} UTC. Each pulse is one new reading."
+        put((48, 78), story, 22, dim)
         blue = (110, 186, 255)
         for column, n, title, more in (
             (NAME_X, "1", "Inputs", "18 readings"),
@@ -399,12 +497,12 @@ def example(d: dict[str, np.ndarray], at: dt.datetime) -> int:
     return int(np.argmin(np.abs(d["t"] - at.timestamp()) + 1e6 * (d["satellite"] != SAT)))
 
 
-def frames(d: dict[str, np.ndarray]) -> list[tuple[int, float]]:
-    """The flight towards the pole: from one reading to the next, with a rest at both ends."""
+def frames(d: dict[str, np.ndarray]) -> list[tuple[int, int, float]]:
+    """The flight towards the pole, one beat a reading; one beat of rest before, two after."""
     first, last = example(d, PASS[0]), example(d, PASS[1])
     own = [int(k) for k in np.flatnonzero(d["satellite"] == SAT) if first <= k <= last]
-    way = [(k, n / BETWEEN) for k in own[:-1] for n in range(BETWEEN)]
-    return [(own[0], 0.0)] * FPS + way + [(own[-1], 0.0)] * (2 * FPS)
+    beats = [(own[0], own[0]), *pairwise(own), *[(own[-1], own[-1])] * 2]
+    return [(a, b, n / BETWEEN) for a, b in beats for n in range(BETWEEN)]
 
 
 def frame(job: tuple[Path, Path, int]) -> int:
@@ -415,7 +513,8 @@ def frame(job: tuple[Path, Path, int]) -> int:
         todo = frames(p.d)
         part = path.with_suffix(".part")
         turn = 38.0 + 7.0 * math.sin(2 * math.pi * n / len(todo))
-        p.scene(*todo[n], turn).save(part, "PNG", compress_level=2)
+        k, after, beat = todo[n]
+        p.scene(k, turn, after, beat, n / FPS).save(part, "PNG", compress_level=2)
         part.rename(path)
     return n
 
@@ -439,7 +538,7 @@ def main() -> None:
         with Pool(args.workers) as pool:
             for _ in pool.imap_unordered(frame, jobs):
                 pass
-        ma.encode(args.frames, args.mp4, FPS)
+        ma.encode(args.frames, args.mp4, FPS, crf=28)  # the pulses take many bits
 
 
 if __name__ == "__main__":

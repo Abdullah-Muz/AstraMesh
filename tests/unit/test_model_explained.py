@@ -72,3 +72,30 @@ def test_what_it_has_learned_rises_with_latitude_and_protons(page: mx.Page) -> N
         assert (np.maximum.accumulate(z, axis=1) - z).max() < 0.06
         assert (z[:, -1] >= z[:, 0]).all()
     assert storm.mean() > calm.mean()
+
+
+def test_a_beat_goes_from_one_reading_to_the_next_in_the_order_of_the_model(page: mx.Page) -> None:
+    a, b = page.reading(40), page.reading(50)
+    before, after = float(page.art.chance[40]), float(page.art.chance[50])
+    now, chance = page.between(40, 50, 0.0)
+    assert np.array_equal(now["x"], a["x"])
+    assert chance == pytest.approx(before)
+    now, chance = page.between(40, 50, 0.3)  # the inputs are new, nothing else is
+    assert np.allclose(now["x"], b["x"])
+    assert np.array_equal(now["vote"], a["vote"])
+    assert chance == pytest.approx(before)
+    now, chance = page.between(40, 50, 0.7)  # the trees too
+    assert np.allclose(now["vote"], b["vote"])
+    assert chance == pytest.approx(before)
+    now, chance = page.between(40, 50, 0.99)
+    assert chance == pytest.approx(after)
+    assert now["pfu"] == pytest.approx(b["pfu"])
+
+
+def test_every_colour_has_reached_the_trees_before_they_vote() -> None:
+    assert max(mx.START.values()) + mx.TRAVEL <= mx.REACH + 0.02
+    assert mx.REACH + 0.07 + 0.05 < mx.LAND < 0.92
+
+
+def test_the_pulses_are_slow_enough_to_watch_safely() -> None:
+    assert mx.FPS / mx.BETWEEN < 1.0  # fewer than one flash a second; the limit is three

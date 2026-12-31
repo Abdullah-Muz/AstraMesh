@@ -76,7 +76,7 @@
 
 [![One page in four steps. Left, the 18 inputs of one satellite reading. Then bars for how much each counts, long for three of them. Then 250 dots, the trees, joined to the inputs by glowing threads. Right, a ring with the chance of danger, 60 percent, and the words switch off. Below it two surfaces show the chance by latitude and protons for a calm and a stormy magnetic field](learned_edge_explained.png)](learned_edge_explained.mp4)
 
-[`learned_edge_explained.mp4`](learned_edge_explained.mp4) (16 s, 3.7 MB) and a [still](learned_edge_explained.png). The video follows MetOp-B for 5 min 20 s as it flies north over the Pacific to Alaska (40° N to 58° N) on 11 May 2024, from 07:10 UTC. The still is its reading at 07:14:55.
+[`learned_edge_explained.mp4`](learned_edge_explained.mp4) (32 s, 7.4 MB) and a [still](learned_edge_explained.png). The video follows MetOp-B for 4 min 16 s as it flies north over the Pacific to Alaska (43° N to 58° N) on 11 May 2024, from 07:11:11 UTC. The still is its reading at 07:14:55.
 
 1. **Inputs:** the 18 numbers the model gets for this reading. The storm readings are 10 min old. Night or day and dawn or dusk are the two halves of the magnetic local time, which the model gets as a cosine and a sine.
 2. **What counts:** a tree model has no weights like a neural network. The bars show how much the log loss rises if that input is shuffled among 18 697 readings of the 102 storms it was trained on ([`learned_edge_inputs.json`](../results/learned_edge_inputs.json)). It describes the model and is no test of it. Inputs that say much the same stand in for each other, so a short bar does not mean that an input is useless.
@@ -84,10 +84,10 @@
 4. **Output:** the strengths of the votes are added to a starting value of −1.6, because danger is rare. For the still, 4.2 − 2.2 − 1.6 = 0.4, which is a chance of 60 %. More trees say safe, but those that say danger are surer. The rule switches off at a chance of 1 % or 3° before the usual edge, whichever comes first. The guard time of 60 s is not shown.
 
 - **What it has learned:** the chance for made-up readings that hold steady, by magnetic latitude and protons, with SYM-H at 0 and at −300 nT, as a mean over local time. In a magnetic storm danger reaches lower latitudes. Small dips of up to 0.06 are the model's own.
-- **Between readings,** 16 s apart, the video blends one into the next; the numbers shown there are in between.
+- **Each pulse in the video is one new reading,** 16 s after the last. The inputs change first. Light then runs along the threads that the trees ask for, one group of inputs after another. The trees flash and change their votes as it reaches them, and last the chance changes. The order is that of the model. The timing and the small sparks are for show: the trees really work all at once, in far less than a second.
 - **The model is not used in the simulator,** because it gained too little ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
 
-`tests/unit/test_model_explained.py` checks the votes, the chance and the bars against the model. **Regenerate** (about 20 min with 3 to 7 workers; `<npz>` as below):
+`tests/unit/test_model_explained.py` checks the votes, the chance and the bars against the model. **Regenerate** (about 20 min with 3 workers; `<npz>` as below):
 
     uv run --group viz python scripts/figures/make_model_explained.py --samples <npz> --frames <dir> --workers 7
 
