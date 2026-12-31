@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_console as mc
 import make_globe as mg
+import satellite_model as sm
 from demo_trace import invariant_grid
 
 from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis
@@ -51,8 +52,8 @@ SPREAD_DEG = 4.5
 
 TEAMS = (("baseline", "A", "Off until the storm is over", (20, 84, 950, 742)),
          ("together", "B", "Off only near the danger zones", (970, 84, 1900, 742)))  # fmt: skip
-GLOBE = (600, 598)  # size of the picture in a panel
-RADIUS, CENTRE = 236, (300, 306)
+GLOBE = (572, 598)  # size of the picture in a panel
+RADIUS, CENTRE = 226, (286, 288)
 LINE_BOX = (20, 754, 1900, 1042)
 PLOT_X = (250, 1880)
 FLUX_Y = (772, 848)
@@ -73,6 +74,12 @@ STATES: dict[str, tuple[mg.Colour, str]] = {
     "danger": (OFF, "OFF: danger zone"), "belt": (BELT, "OFF: South Atlantic"),
     "standby": (STANDBY, "STANDBY"), "exposed": (EXPOSED, "ON IN DANGER"), "lost": (LOST, "SILENT"),
 }  # fmt: skip
+# What is on in a satellite. In the simulation protection switches the instrument; the rest runs in
+# every mode. Of a silent satellite nobody knows.
+WORKS = {"observed": "ON", "ready": "ON", "exposed": "ON", "restart": "WARM-UP"}
+SYSTEMS = ("Instrument", "Computer", "Navigation", "Power", "Radio")
+CARD = (584, 12, 912, 152, 160)  # in a panel: left, top, right, height, distance to the next
+MODEL = (200, 114)
 Line = tuple[int, str, float, mg.Colour, str]  # height, words, size, colour, font
 Bar = tuple[int, str, float, mg.Colour]  # height, name, share, colour
 
@@ -285,6 +292,9 @@ class Film:
         self.particle = (rng.uniform(0, 2 * math.pi, many), rng.uniform(0, 1, many),
                          rng.uniform(0, 1, many), rng.choice([-1, 1], many))  # fmt: skip
         self.fonts: dict[tuple[float, str], ImageFont.FreeTypeFont] = {}
+        w, h = MODEL
+        self.model = sm.Picture((w * Z, h * Z), 36.0 * Z, (78.0 * Z, 49.0 * Z))
+        self.drawn: dict[str, Image.Image] = {}
 
     def image(self, name: str, width: int = 3600) -> mg.Array:
         with Image.open(mc.ASSETS / name) as im:
@@ -422,24 +432,73 @@ class Film:
             d.rectangle([v * Z for v in box], outline=mc.EDGE, width=Z)
             self.text(d, (box[0] + 20, box[1] + 12), tag, 34, mc.WHITE, mc.SEMI)
             self.text(d, (box[0] + 54, box[1] + 17), name, 28)
-            left, right = box[0] + 618, box[2] - 18
             made = [g for g in self.s.made[team] if g["start_s"] <= x]
             fresh = bool(made) and x < made[-1]["stop_s"] + FLASH_S
             hue = OBSERVED if fresh else mc.WHITE
-            self.text(d, (left, box[1] + 84), "Observations made", 22, mc.MUTED)
-            self.text(d, (left, box[1] + 106), str(len(made)), 92, hue, mc.SEMI)
-            self.text(d, (left, box[1] + 244), "Satellites", 22, mc.MUTED)
+            self.text(d, (box[0] + 20, box[3] - 104), str(len(made)), 72, hue, mc.SEMI)
+            noun = "observation" if len(made) == 1 else "observations"
+            self.text(d, (box[0] + 20, box[3] - 30), noun, 21, mc.MUTED)
             for j in range(self.s.n):
-                y = box[1] + 278 + 88 * j
-                colour, word = STATES[self.s.state(team, j, x)]
-                back = tuple(round(0.24 * a + 0.76 * b)
-                             for a, b in zip(colour, mc.PANEL, strict=True))  # fmt: skip
-                d.rectangle([left * Z, y * Z, right * Z, (y + 78) * Z], fill=back, outline=colour,
-                            width=2 * Z)  # fmt: skip
-                self.text(d, (left + 16, y + 39), str(j + 1), 36, mc.WHITE, mc.SEMI, "lm")
-                self.text(d, (left + 52, y + 26), word, 22, mc.WHITE, mc.SEMI, "lm")
-                limit = f"limit {self.trace['limits_pfu'][j]:g} pfu"
-                self.text(d, (left + 52, y + 55), limit, 18, mc.TEXT, mc.REGULAR, "lm")
+                self.satellite(im, d, (box[0], box[1] + CARD[1] + CARD[4] * j), j,
+                               self.s.state(team, j, x))  # fmt: skip
+
+    def satellite(self, im: Image.Image, d: ImageDraw.ImageDraw, at: tuple[int, int], j: int,
+                  state: str) -> None:  # fmt: skip
+        """One satellite of a team: its model, and which of its systems are on."""
+        colour, word = STATES[state]
+        left, right, y = at[0] + CARD[0], at[0] + CARD[2], at[1]
+        d.rectangle([left * Z, y * Z, right * Z, (y + CARD[3]) * Z], fill=mc.BG, outline=colour,
+                    width=2 * Z)  # fmt: skip
+        bar = tuple(round(0.34 * a + 0.66 * b) for a, b in zip(colour, mc.PANEL, strict=True))
+        d.rectangle([(left + 2) * Z, (y + 2) * Z, (right - 2) * Z, (y + 32) * Z], fill=bar)
+        self.text(d, (left + 11, y + 17), str(j + 1), 25, mc.WHITE, mc.SEMI, "lm")
+        self.text(d, (left + 36, y + 17), word, 20, mc.WHITE, mc.SEMI, "lm")
+        limit = f"{self.trace['limits_pfu'][j]:g} pfu"
+        self.text(d, (right - 10, y + 17), limit, 17, mc.TEXT, mc.REGULAR, "rm")
+        im.paste(self.drawing(state), ((right - 4 - MODEL[0]) * Z, (y + 34) * Z))
+        for q, name in enumerate(SYSTEMS):
+            row = y + 47 + 21 * q
+            if state == "lost":
+                hue, says = LOST, "?"
+            elif q == 0:
+                hue, says = colour, WORKS.get(state, "OFF")
+            else:
+                hue, says = READY, "ON"
+            self.text(d, (left + 11, row), name, 16, mc.WHITE if q == 0 else mc.MUTED,
+                      mc.SEMI if q == 0 else mc.REGULAR, "lm")  # fmt: skip
+            end = left + 124 if q else left + 104
+            if q == 0:
+                self.text(d, (end, row), says, 16, mc.shade(hue, 1.15), mc.SEMI, "lm")
+            else:
+                self.text(d, (end, row), says, 15, mc.shade(hue, 0.8), mc.SEMI, "rm")
+
+    def drawing(self, state: str) -> Image.Image:
+        """The model with its instrument in the colour of the state; dark if it is silent."""
+        if state in self.drawn:
+            return self.drawn[state]
+        m, hue = self.model, np.array(STATES[state][0], dtype=float)
+        part, rgb = m.parts[sm.INSTRUMENT], m.rgb
+        if state == "lost":
+            rgb = rgb.mean(axis=2, keepdims=True) * 0.34 + np.array([4.0, 6.0, 10.0])
+        elif WORKS.get(state) == "ON":
+            rgb = rgb + 1.1 * m.lens * hue
+        else:
+            grey = rgb.mean(axis=2, keepdims=True) * 0.42
+            rgb = rgb * (1 - part) + (grey + 0.34 * hue) * part
+        base = np.zeros_like(rgb)
+        base[:] = mc.BG
+        out = base * (1 - m.alpha) + np.clip(rgb, 0, 255) * m.alpha
+        if state != "lost":
+            mask = Image.fromarray((255 * part[..., 0]).astype(np.uint8))
+            edge = np.asarray(mask.filter(ImageFilter.MaxFilter(2 * Z + 1)), dtype=float)
+            edge = (edge - np.asarray(mask, dtype=float))[..., None] / 255
+            out = out * (1 - edge) + hue * edge
+        if WORKS.get(state) == "ON":  # light from the lens
+            lens = Image.fromarray(np.clip(255 * m.lens[..., 0], 0, 255).astype(np.uint8))
+            glow = np.asarray(lens.filter(ImageFilter.GaussianBlur(7 * Z)), dtype=float) / 255
+            out = 255 - (255 - out) * (255 - np.clip(1.3 * glow, 0, 1)[..., None] * hue) / 255
+        self.drawn[state] = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+        return self.drawn[state]
 
     def timeline(self, d: ImageDraw.ImageDraw, x: float) -> None:
         s = self.s
@@ -501,7 +560,7 @@ class Film:
         note = (
             "Simulated satellites, drawn wider apart than they fly. Storm measured by NOAA GOES, "
             "NASA OMNI. Red: protons get in. Dashed: safety margin. Purple: radiation belt. "
-            "Standby: nothing to observe. Particles illustrative. Earth images: NASA."
+            "Standby: nothing to observe. Models, particles illustrative. Earth: NASA."
         )
         self.text(d, (22, 1050), note, 17, mc.MUTED)
         return im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
