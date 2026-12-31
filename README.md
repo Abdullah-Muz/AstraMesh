@@ -16,6 +16,8 @@ AstraMesh is a research simulator. Four spacecraft in low Earth orbit share out 
 
 *The same four simulated satellites in the measured storm of 23 March 2024, with two ways of protecting their instruments. **A** switches them off for the whole storm. **B** switches them off only near the danger zone. None was exposed above its limit with instruments on. Over the 8-day simulation the team kept 85% of its science with A and 91% with B, if instruments restart at once. This is one storm; across 49 past storms the averages are 85% and 91% too. [Full video](docs/media/astramesh_console.mp4) · [What it shows](docs/media/README.md#console-video)*
 
+**[Video of the May 2024 storm](docs/media/astramesh_may_2024.mp4)** (51 s): everything at once in the strongest recent storm, with a satellite lost halfway. [What it shows](docs/media/README.md#may-2024-video)
+
 **[Live storm watch](https://abdullah-muz.github.io/AstraMesh/):** would the simulated satellites be protecting themselves right now? It applies the protection rules to live NOAA data.
 
 ## Research question
