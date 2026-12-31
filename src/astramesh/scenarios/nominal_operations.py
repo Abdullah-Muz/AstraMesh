@@ -48,6 +48,7 @@ from astramesh.agents.packets import (
     PublicSlot,
     PublicTask,
     RiskForecast,
+    TrackOutlook,
 )
 from astramesh.agents.supervisor import (
     MODES,
@@ -60,7 +61,7 @@ from astramesh.agents.supervisor import (
 )
 from astramesh.anomaly.adapter import ScoreSensor
 from astramesh.core.clock import seconds_to_ns
-from astramesh.core.config import NominalOperationsScenario
+from astramesh.core.config import NominalOperationsScenario, PerPassConfig
 from astramesh.core.events import EventLog
 from astramesh.core.rng import RandomStreams
 from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis, invariant_latitude_deg
@@ -295,6 +296,7 @@ def supervisor_settings(config: NominalOperationsScenario) -> SupervisorSettings
         per_pass=sv.per_pass is not None,
         payload_warmup_ns=seconds_to_ns(sv.payload_warmup_s),
         early_warmup=sv.per_pass is not None and sv.per_pass.early_warmup is not None,
+        missing_feed_ns=None if sv.missing_feed_s is None else seconds_to_ns(sv.missing_feed_s),
     )
 
 
@@ -466,8 +468,10 @@ def run_nominal_operations(
              ("hazard_s", "exposed_s", "protected_in_hazard_s", "protected_outside_hazard_s",
               "no_truth_s")}  # fmt: skip
     acc = rp.access if rp is not None else None
-    cutoff = track_max = in_access = guard_max = early = None
+    cutoff = track_max = in_access = guard_max = early = blind_clear = None
     per_pass = config.supervisor.per_pass
+    watched = config.supervisor.missing_feed_s is not None  # DL-266, with the margins of per pass
+    margins = per_pass if per_pass is not None else PerPassConfig() if watched else None
     zone = belt.alarm if belt is not None else None
     in_zone_s = dict.fromkeys(ids, 0.0)  # observed there in an alarm (DL-215)
     if acc is not None and series is not None:  # DL-090 option A, values DL-091
@@ -477,12 +481,16 @@ def run_nominal_operations(
         truth_cut = np.array([cutoff.cutoff_deg(series.sym_h_truth(epoch_unix_ns + int(t)))
                               for t in traj.t_ns])  # fmt: skip
         in_access = lam >= truth_cut[:, None]
-        if per_pass is not None:  # DL-170: own track from guard_s ago to guard_s ahead
-            g = seconds_to_ns(per_pass.guard_s) // step_ns
+        if margins is not None:  # DL-170: own track from guard_s ago to guard_s ahead
+            g = seconds_to_ns(margins.guard_s) // step_ns
             guard_max = forward_window_max(lam, g + 1)
             guard_max[g:] = np.maximum(guard_max[g:], guard_max[: len(lam) - g])
             for k in range(min(g, len(lam))):  # no track before the start
                 guard_max[k] = lam[: k + g + 1].max(axis=0)
+            if watched:  # the edge as without a magnetic reading
+                blind_clear = guard_max < cutoff.cutoff_deg(None) - margins.margin_deg
+                if zone is not None:
+                    blind_clear = blind_clear & ~zone[: len(blind_clear)]
             early = early_warmup(config, lam, guard_max)
             if early is not None:  # powered but not in use (DL-220)
                 storm |= {k: dict.fromkeys(ids, 0.0) for k in ("warming_s", "warming_in_hazard_s")}
@@ -529,6 +537,8 @@ def run_nominal_operations(
                 hk = Housekeeping(t, bat.stored_wh, sc.battery_capacity_wh, storage[a],
                                   sc.storage_capacity_mb, flags)  # fmt: skip
                 agents[a].observe(hk)
+                if blind_clear is not None:
+                    agents[a].observe(TrackOutlook(t, bool(blind_clear[k, j])))
                 delivered = not faults or faults.forecast_delivered(a, t)  # DL-090
                 if series is not None and delivered:
                     tu = epoch_unix_ns + t - (faults.forecast_delay_ns(a, t) if faults else 0)

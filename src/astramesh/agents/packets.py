@@ -172,3 +172,11 @@ class RiskForecast:
 
     def as_mapping(self) -> dict[str, float | None]:
         return {"radiation": self.radiation, "navcomms": self.navcomms, "orbital": self.orbital}
+
+
+@dataclass(frozen=True, slots=True)
+class TrackOutlook:
+    """From own orbit prediction alone, so it is there when the feed is not (DL-266)."""
+
+    t_ns: int
+    clear: bool  # own track clear of the widest region that the storm model lets protons reach

@@ -45,6 +45,12 @@ A payload with a warm-up normally starts it once the track is clear. With ``earl
 (option; DL-220) it starts when ``warmup_start`` says so and starts again if ``warmup_hold``
 ends. It is still used on a clear track only.
 
+Missing feed (option, off by default; DL-264, DL-266): a spacecraft without a new valid proton
+reading for ``missing_feed_ns`` acts as in an alarm until the next one comes. It is then
+PROTECTIVE unless its own track is clear of the widest region that protons can reach, and the
+payload warms up again afterwards. The machine above runs on unchanged beneath. The option can
+only close: what is off stays off, and SAFE is never affected.
+
 Standard library only (agent isolation rule).
 """
 
@@ -81,6 +87,7 @@ class SupervisorSettings:
     per_pass: bool = False  # DL-170
     payload_warmup_ns: int = 0  # DL-183: the payload stays off this much longer at every switch-on
     early_warmup: bool = False  # DL-220: per pass, the warm-up may start before the track is clear
+    missing_feed_ns: int | None = None  # DL-266: no new reading for so long counts as an alarm
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.safe_battery_fraction < self.safe_exit_battery_fraction <= 1.0:
@@ -94,6 +101,8 @@ class SupervisorSettings:
                   self.payload_warmup_ns)  # fmt: skip
         if min(dwells) < 0:
             raise ValueError("dwell times must be >= 0")
+        if self.missing_feed_ns is not None and self.missing_feed_ns <= 0:
+            raise ValueError("missing_feed_ns must be positive")
 
 
 @dataclass(slots=True)
@@ -108,6 +117,8 @@ class Supervisor:
     _clear_since: int | None = None  # track clear and not SAFE since then (DL-183), or with
     # early_warmup: warming up since then (DL-220)
     _alarm: str | None = None  # the alarm's own mode while STORM_CLEAR is acted on (DL-170)
+    _beneath: str | None = None  # the mode without DL-266 while that holds the payload off
+    _blind_ns: int | None = None  # last step on which it did, the warm-up not counted
 
     def allows_payload(self) -> bool:
         return self.mode in SCIENCE_MODES
@@ -152,9 +163,58 @@ class Supervisor:
         track_clear: bool = False,
         warmup_start: bool = False,
         warmup_hold: bool = False,
+        feed_age_ns: int | None = None,
+        blind_clear: bool = False,
     ) -> None:
-        """One step. ``track_clear`` matters only with ``per_pass`` (DL-170), the last two only
-        with ``early_warmup`` (DL-220)."""
+        """One step. ``track_clear`` matters only with ``per_pass`` (DL-170), the next two only
+        with ``early_warmup`` (DL-220), the last two only with ``missing_feed_ns`` (DL-266)."""
+        acted, n, held = self.mode, len(self.history), self._beneath is not None
+        if self._beneath is not None:
+            self.mode, self._beneath = self._beneath, None
+        self._with_feed(
+            now_ns,
+            battery_fraction=battery_fraction,
+            critical_flags=critical_flags,
+            risks=risks,
+            forecast_enabled=forecast_enabled,
+            recovery_checks_ok=recovery_checks_ok,
+            track_clear=track_clear,
+            warmup_start=warmup_start,
+            warmup_hold=warmup_hold,
+        )
+        wait = self.settings.missing_feed_ns
+        if wait is None or not forecast_enabled:
+            return
+        if feed_age_ns is not None and feed_age_ns >= wait and not blind_clear:
+            self._blind_ns = now_ns
+        holds = (
+            self.mode in SCIENCE_MODES
+            and self._blind_ns is not None
+            and now_ns - self._blind_ns <= self.settings.payload_warmup_ns
+        )
+        if holds:
+            self._beneath, self.mode = self.mode, PROTECTIVE
+        if holds or held:  # the history names the modes acted on
+            steps = self.history[n:]
+            del self.history[n:]
+            if self.mode != acted:
+                why = steps[-1][3] if steps else "reading_or_clear_track"
+                self.history.append((now_ns, acted, self.mode, "no_new_reading" if holds else why))
+
+    def _with_feed(
+        self,
+        now_ns: int,
+        *,
+        battery_fraction: float | None,
+        critical_flags: tuple[str, ...],
+        risks: Mapping[str, float | None],
+        forecast_enabled: bool,
+        recovery_checks_ok: bool,
+        track_clear: bool,
+        warmup_start: bool,
+        warmup_hold: bool,
+    ) -> None:
+        """The storm alarm with per-pass protection on top of it."""
         acted, n = self.mode, len(self.history)
         if self._alarm is not None:
             self.mode, self._alarm = self._alarm, None

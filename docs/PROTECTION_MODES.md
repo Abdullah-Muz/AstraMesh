@@ -38,6 +38,8 @@ The supervisor runs inside each agent, at the start of every `payload_command`. 
 
 **Invalid inputs:** never release a protected mode (the dwell restarts), never trigger PROTECTIVE alone, and are logged once per episode. *(2026-12-23, DL-158: this now also holds for RECOVERY → NOMINAL. Before, that exit did not look at the radiation input, so a spacecraft could leave RECOVERY while it was invalid (DL-154) or between 0.8 and 1.0. The cost: after any SAFE episode, also one with no radiation cause, the payload stays off until valid radiation below 0.8 returns. The study pages were recorded with the earlier rule; the runs it changes were rerun, [`RERUN_CURRENT.md`](results/RERUN_CURRENT.md).)*
 
+**Missing feed (option `supervisor.missing_feed_s`, off by default; DL-264 to DL-266):** without a new valid radiation reading for that long, the spacecraft acts as PROTECTIVE unless its own track is clear of the widest region that protons can reach. The machine above runs on unchanged beneath. The option can only close, and it is the only way into PROTECTIVE straight from NOMINAL. Tested with 2400 s ([`FEED_WATCH.md`](results/FEED_WATCH.md)).
+
 **Side effects:**
 - STORM_WATCH sends status every 10 s; science continues.
 - PROTECTIVE, RECOVERY and SAFE keep the payload off and release CBBA claims. Peers, told by the `mode` field in status messages, treat the spacecraft as unavailable for new tasks.

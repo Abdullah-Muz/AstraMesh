@@ -118,6 +118,8 @@ class _ScenarioBase(_Model):
             pp.pop("early_warmup")  # DL-220: absent = warm up on a clear track only
         if isinstance(sv, dict) and sv.get("payload_warmup_s") == 0:
             sv.pop("payload_warmup_s")  # DL-183: 0 = the recorded supervisor
+        if isinstance(sv, dict) and sv.get("missing_feed_s", 0) is None:
+            sv.pop("missing_feed_s")  # DL-266: absent = the recorded supervisor
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
@@ -816,6 +818,12 @@ class SupervisorConfig(_Model):
         description="Time that the payload needs after every switch-on before it can observe [s] "
         "(DL-183); 0 = the recorded supervisor",
     )
+    missing_feed_s: PositiveFloat | None = Field(
+        default=None,
+        description="Without a new valid radiation reading for this long the spacecraft acts as "
+        "in an alarm, off near the widest region that protons can reach [s] (DL-266; tested with "
+        "2400 on 35 storms, DL-265); absent = the recorded supervisor",
+    )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)
     safe_exit_dwell_s: NonNegativeFloat = 600.0
@@ -902,13 +910,17 @@ class NominalOperationsScenario(MissionScenarioBase):
             self._check_provisional_hand_on()
         if self.supervisor.per_pass is not None:
             self._check_per_pass(rp)
+        if self.supervisor.missing_feed_s is not None:
+            self._check_missing_feed(rp)
         if self.environment is not None and self.environment.radiation_belt is not None:
             self._require_on_grid(self.environment.radiation_belt.guard_s,
                                   "environment.radiation_belt.guard_s")  # fmt: skip
             if (self.environment.radiation_belt.wider_zone == "alarm"
-                    and self.supervisor.per_pass is None):  # fmt: skip
+                    and self.supervisor.per_pass is None
+                    and self.supervisor.missing_feed_s is None):  # fmt: skip
                 raise ValueError("environment.radiation_belt.wider_zone 'alarm' limits what "
-                                 "supervisor.per_pass opens, so it needs it (DL-215)")  # fmt: skip
+                                 "supervisor.per_pass opens, so it needs it or "
+                                 "supervisor.missing_feed_s (DL-215, DL-266)")  # fmt: skip
         h = self.agents.health
         if h is not None and h.payload_check is not None:
             self._require_on_grid(h.payload_check.interval_s, "payload_check.interval_s")
@@ -934,6 +946,20 @@ class NominalOperationsScenario(MissionScenarioBase):
             self._require_on_grid(warmup_s, "supervisor.payload_warmup_s")
             if self.environment is not None and self.environment.radiation_belt is not None:
                 raise ValueError(f"{name}.early_warmup does not know the radiation belt (DL-220)")
+
+    def _check_missing_feed(self, rp: StormReplayConfig | None) -> None:
+        """What the alarm for a missing feed (DL-266) was built and tested for."""
+        name = "supervisor.missing_feed_s"
+        if rp is None or rp.access is None:
+            raise ValueError(f"{name} needs environment.replay.access (DL-266)")
+        if self.operations.algorithm == "rule_b4":  # it hands every task on at each exit
+            raise ValueError(f"{name} is not available for rule_b4 (DL-266)")
+        if self.agents.handover is not None:
+            raise ValueError(f"{name} cannot be combined with agents.handover (DL-266)")
+        pp = self.supervisor.per_pass
+        if pp is not None and pp.early_warmup is not None:
+            raise ValueError(f"{name} was not tested with per_pass.early_warmup (DL-266)")
+        self._require_on_grid(self.supervisor.missing_feed_s or 0.0, name)
 
     def _check_provisional_hand_on(self) -> None:
         """What the provisional hand-on (DL-162) was built and tested for."""

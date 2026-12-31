@@ -52,6 +52,7 @@ from astramesh.agents.packets import (
     PlanUplink,
     PublicTask,
     RiskForecast,
+    TrackOutlook,
 )
 from astramesh.agents.supervisor import (
     NOMINAL,
@@ -177,6 +178,8 @@ class SpacecraftAgent:
     _sup: Supervisor | None = None
     _sup_seen: int = 0
     _forecast: RiskForecast | None = None
+    _new_reading_ns: int = 0  # when the latest new valid radiation input came (DL-266)
+    _outlook: TrackOutlook | None = None
     _history_seen: int = 0
     _public: dict[str, PublicTask] = field(default_factory=dict)
     _finished: set[str] = field(default_factory=set)
@@ -208,6 +211,7 @@ class SpacecraftAgent:
     def observe(
         self,
         packet: NavigationFix
+        | TrackOutlook
         | Housekeeping
         | PlanUplink
         | CatalogUplink
@@ -258,8 +262,16 @@ class SpacecraftAgent:
                 }
             )
         elif isinstance(packet, RiskForecast):
-            if self._forecast is None or packet.t_ns >= self._forecast.t_ns:
+            last = self._forecast
+            if last is None or packet.t_ns >= last.t_ns:
+                again = (last is not None and last.radiation is not None
+                         and packet.issued_ns is not None
+                         and packet.issued_ns == last.issued_ns)  # fmt: skip
+                if packet.radiation is not None and not again:
+                    self._new_reading_ns = packet.t_ns
                 self._forecast = packet
+        elif isinstance(packet, TrackOutlook):
+            self._outlook = packet
         elif isinstance(packet, PayloadCheck):
             if self._payload is None:
                 self._log.append({"kind": "payload_check_ignored", "t_ns": packet.t_ns})
@@ -374,6 +386,7 @@ class SpacecraftAgent:
         frac = hk.battery_wh / hk.battery_capacity_wh if hk and hk.battery_capacity_wh else None
         fc = self._forecast  # an old packet says nothing about now
         now = fc if fc is not None and fc.t_ns == now_ns else None
+        own = self._outlook
         sup.update(
             now_ns,
             battery_fraction=frac,
@@ -385,6 +398,8 @@ class SpacecraftAgent:
             track_clear=now is not None and now.track_clear,
             warmup_start=now is not None and now.warmup_start,
             warmup_hold=now is not None and now.warmup_hold,
+            feed_age_ns=now_ns - self._new_reading_ns,
+            blind_clear=own is not None and own.t_ns == now_ns and own.clear,
         )
         if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
             for t, old, new, why in sup.history[self._sup_seen :]:

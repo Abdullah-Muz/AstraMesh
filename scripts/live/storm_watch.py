@@ -312,6 +312,7 @@ def browser_model() -> dict[str, Any]:
     seconds = {
         k.removesuffix("_ns"): v // S if k.endswith("_ns") else v
         for k, v in asdict(SupervisorSettings()).items()
+        if v is not None  # an option that is off (DL-266)
     }
     return {
         "feeds": [BASE + PROTONS, BASE + DST],
