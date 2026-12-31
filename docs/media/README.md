@@ -52,6 +52,21 @@
 
     uv run --group viz python scripts/figures/make_storm_video.py --frames <dir> --workers 4
 
+## The film: both videos in one
+
+[`astramesh_film.mp4`](astramesh_film.mp4) (90 s, 1920 × 1080, H.264, 12.4 MB) joins the [May 2024 video](#may-2024-video) and the video of [how the model decides](#how-the-model-decides).
+
+1. **The storm:** the May 2024 video, with its result card.
+2. **A question:** where does the danger zone begin? Team B used a simple rule with a wide margin. The model was an attempt to find the edge more precisely.
+3. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
+4. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
+
+The four satellites of the first part are simulated and do not use the model. MetOp-B is a real satellite; it did not use the model either, which was applied to its readings afterwards. What each video leaves out is in its own section. `tests/unit/test_film.py` checks the order and the numbers of the last card.
+
+**Regenerate** (a few minutes; needs the single frames of both videos):
+
+    uv run --group viz python scripts/figures/make_film.py --storm <dir> --model <dir> --frames <dir>
+
 ## The machine learning model
 
 [![Animation of a map seen from above the North Pole during the May 2024 storm. A red ring, the chance of dangerous radiation given by the model, spreads towards Europe and North America as the magnetic storm deepens. Dots show what polar satellites measured](learned_edge_may_2024.gif)](learned_edge_may_2024.mp4)

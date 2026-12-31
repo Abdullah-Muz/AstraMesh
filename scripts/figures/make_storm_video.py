@@ -565,9 +565,10 @@ class Film:
         self.text(d, (22, 1050), note, 17, mc.MUTED)
         return im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
-    def card(self, lines: list[Line], bars: list[Bar] | None = None) -> Image.Image:
+    def card(self, lines: list[Line], bars: list[Bar] | None = None,
+             behind: Image.Image | None = None) -> Image.Image:  # fmt: skip
         """Words on a dark, still scene."""
-        behind = card("last") if bars else card("first")
+        behind = behind or (card("last") if bars else card("first"))
         im = Image.blend(behind.filter(ImageFilter.GaussianBlur(7)),
                          Image.new("RGB", (WIDTH, HEIGHT), mc.BG), 0.84)  # fmt: skip
         im = im.resize((WIDTH * Z, HEIGHT * Z), Image.Resampling.BICUBIC)
@@ -599,8 +600,12 @@ class Film:
             (800, "Simulated satellites, measured storm", 30, mc.MUTED, mc.REGULAR),
         ])  # fmt: skip
 
-    def closing(self) -> Image.Image:
+    def closing(self, link: bool = True) -> Image.Image:
         s, a, b = self.s, mc.shade(OFF, 0.85), mc.shade(READY, 0.9)
+        name = [
+            (890, "AstraMesh", 44, mc.WHITE, mc.SEMI),
+            (948, "github.com/Abdullah-Muz/AstraMesh", 32, READY, mc.REGULAR),
+        ]  # fmt: skip
         return self.card([
             (120, "Science kept over the 8 days", 60, mc.WHITE, mc.SEMI),
             (200, "compared with the same 8 days without a storm", 32, mc.MUTED, mc.REGULAR),
@@ -609,8 +614,7 @@ class Film:
             (772, "One storm, in simulation. Sensitive instruments that need 15 minutes to "
                   "restart.", 28, mc.TEXT, mc.REGULAR),
             (812, "Checked against protons only, not heavy ions.", 28, mc.TEXT, mc.REGULAR),
-            (890, "AstraMesh", 44, mc.WHITE, mc.SEMI),
-            (948, "github.com/Abdullah-Muz/AstraMesh", 32, READY, mc.REGULAR),
+            *(name if link else []),
         ], [
             (336, "A  Off until it is over", s.share("baseline"), a),
             (406, "B  Off only near danger", s.share("together"), b),

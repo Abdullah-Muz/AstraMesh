@@ -18,6 +18,8 @@ AstraMesh is a research simulator. Four spacecraft in low Earth orbit share out 
 
 **[Video of the May 2024 storm](docs/media/astramesh_may_2024.mp4)** (51 s): everything at once in the strongest recent storm, with a satellite lost halfway. [What it shows](docs/media/README.md#may-2024-video)
 
+**[Film: the storm and the machine learning model](docs/media/astramesh_film.mp4)** (90 s): the same video, then a look inside the model that was tried for the danger zone, and why it was left out. [What it shows](docs/media/README.md#the-film-both-videos-in-one)
+
 **[Live storm watch](https://abdullah-muz.github.io/AstraMesh/):** would the simulated satellites be protecting themselves right now? It applies the protection rules to live NOAA data.
 
 ## Research question
