@@ -93,7 +93,7 @@ In the closed belt map no payload was ready to work, with any fault. In the wide
 ## What this means for a user
 
 - **Do not use few switch-ons with sharing unless every payload reports whether it works.**
-- **Treat a missing radiation feed as an alarm,** in every kind of protection, also the conventional one. It costs up to a day of science for a false alarm. That is worth a study of its own on other storms, with the time after which it acts as the open question.
+- **Treat a missing radiation feed as an alarm,** in every kind of protection, also the conventional one. It costs up to a day of science for a false alarm. That is worth a study of its own on other storms, with the time after which it acts as the open question. *Done since: 40 min, and all marks met on 35 other storms ([`FEED_WATCH.md`](FEED_WATCH.md), DL-265).*
 - **A satellite lost or bad contact is no reason against the combination.** A bad magnetic reading costs it less than per pass alone, but a stuck one can still put the power on in danger for a short time.
 - **Without contact, limit the borrowed switch-ons** if a switch-on wears the payload.
 

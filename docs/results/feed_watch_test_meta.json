@@ -1,0 +1,435 @@
+{
+  "experiment": "A missing radiation feed as an alarm (DL-264), test storms",
+  "git_commit": "bed9a98159b8b17e277c10ad1b2ec0da39424209",
+  "git_dirty": false,
+  "marks": {
+    "D": true,
+    "N": true,
+    "C": true,
+    "G": true
+  },
+  "danger_left": {
+    "baseline": {
+      "-12": -0.0018,
+      "-2": -0.0008,
+      "-1": -0.0009,
+      "0": 0.0098
+    },
+    "per_pass": {
+      "-12": -0.0021,
+      "-2": -0.001,
+      "-1": -0.0011,
+      "0": 0.0096
+    },
+    "together": {
+      "-12": 0.0189,
+      "-2": 0.0099,
+      "-1": 0.0095,
+      "0": 0.0182
+    }
+  },
+  "most_added_danger_s": {
+    "baseline": 5200,
+    "per_pass": 5200,
+    "together": 5200
+  },
+  "without_outage": {
+    "baseline": [
+      1.0,
+      0.0
+    ],
+    "per_pass": [
+      1.0,
+      0.0
+    ],
+    "together": [
+      0.9997,
+      0.00609
+    ]
+  },
+  "calm_lost": {
+    "baseline": {
+      "2": 0.00666,
+      "6": 0.02373,
+      "24": 0.09876
+    },
+    "per_pass": {
+      "2": 0.00666,
+      "6": 0.02373,
+      "24": 0.09876
+    },
+    "together": {
+      "2": 0.00677,
+      "6": 0.02385,
+      "24": 0.09888
+    }
+  },
+  "together_minus_baseline": [
+    0.0312,
+    0.0221,
+    0.0402
+  ],
+  "storms": 35,
+  "table": {
+    "none|0|baseline||": {
+      "storms": 35,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|together||": {
+      "storms": 35,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.0,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0
+    },
+    "none|0|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 8.6,
+      "most_added_danger_s": 300,
+      "lost": 0.00017,
+      "most_lost": 0.00609,
+      "kept_of_own": 0.9997
+    },
+    "storm|-12|baseline||": {
+      "storms": 35,
+      "added_danger_s": 37492.6,
+      "most_added_danger_s": 61360,
+      "lost": -0.03859,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0637
+    },
+    "storm|-12|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": -67.7,
+      "most_added_danger_s": 5200,
+      "lost": 0.05441,
+      "most_lost": 0.09879,
+      "kept_of_own": 0.9101
+    },
+    "storm|-12|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 37539.4,
+      "most_added_danger_s": 61360,
+      "lost": -0.03194,
+      "most_lost": 0.0,
+      "kept_of_own": 1.049
+    },
+    "storm|-12|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": -79.7,
+      "most_added_danger_s": 5200,
+      "lost": 0.06115,
+      "most_lost": 0.09879,
+      "kept_of_own": 0.9062
+    },
+    "storm|-12|together||": {
+      "storms": 35,
+      "added_danger_s": 8485.4,
+      "most_added_danger_s": 21970,
+      "lost": -0.03249,
+      "most_lost": 0.0,
+      "kept_of_own": 1.05
+    },
+    "storm|-12|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 160.3,
+      "most_added_danger_s": 5200,
+      "lost": 0.06068,
+      "most_lost": 0.09879,
+      "kept_of_own": 0.9066
+    },
+    "storm|-2|baseline||": {
+      "storms": 35,
+      "added_danger_s": 72496.3,
+      "most_added_danger_s": 91450,
+      "lost": -0.07893,
+      "most_lost": 0.0,
+      "kept_of_own": 1.1303
+    },
+    "storm|-2|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": -59.1,
+      "most_added_danger_s": 5200,
+      "lost": 0.01884,
+      "most_lost": 0.10435,
+      "kept_of_own": 0.9689
+    },
+    "storm|-2|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 72530.3,
+      "most_added_danger_s": 91450,
+      "lost": -0.06443,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0989
+    },
+    "storm|-2|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": -71.1,
+      "most_added_danger_s": 5200,
+      "lost": 0.03334,
+      "most_lost": 0.10435,
+      "kept_of_own": 0.9488
+    },
+    "storm|-2|together||": {
+      "storms": 35,
+      "added_danger_s": 16244.9,
+      "most_added_danger_s": 26240,
+      "lost": -0.06491,
+      "most_lost": 0.0,
+      "kept_of_own": 1.0999
+    },
+    "storm|-2|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 160.3,
+      "most_added_danger_s": 5200,
+      "lost": 0.0328,
+      "most_lost": 0.10435,
+      "kept_of_own": 0.9495
+    },
+    "storm|-1|baseline||": {
+      "storms": 35,
+      "added_danger_s": 75750.9,
+      "most_added_danger_s": 94860,
+      "lost": -0.08154,
+      "most_lost": 0.0,
+      "kept_of_own": 1.1346
+    },
+    "storm|-1|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": -67.7,
+      "most_added_danger_s": 5200,
+      "lost": 0.01679,
+      "most_lost": 0.10174,
+      "kept_of_own": 0.9723
+    },
+    "storm|-1|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 75744.9,
+      "most_added_danger_s": 94860,
+      "lost": -0.06694,
+      "most_lost": 0.0,
+      "kept_of_own": 1.1027
+    },
+    "storm|-1|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": -79.7,
+      "most_added_danger_s": 5200,
+      "lost": 0.03148,
+      "most_lost": 0.10174,
+      "kept_of_own": 0.9517
+    },
+    "storm|-1|together||": {
+      "storms": 35,
+      "added_danger_s": 16948.3,
+      "most_added_danger_s": 27150,
+      "lost": -0.06756,
+      "most_lost": 0.0,
+      "kept_of_own": 1.104
+    },
+    "storm|-1|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 160.3,
+      "most_added_danger_s": 5200,
+      "lost": 0.03079,
+      "most_lost": 0.10174,
+      "kept_of_own": 0.9526
+    },
+    "storm|0|baseline||": {
+      "storms": 35,
+      "added_danger_s": 79232.9,
+      "most_added_danger_s": 100080,
+      "lost": -0.08419,
+      "most_lost": 0.0,
+      "kept_of_own": 1.139
+    },
+    "storm|0|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": 772.6,
+      "most_added_danger_s": 5200,
+      "lost": 0.01416,
+      "most_lost": 0.09913,
+      "kept_of_own": 0.9766
+    },
+    "storm|0|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 79220.9,
+      "most_added_danger_s": 100080,
+      "lost": -0.06922,
+      "most_lost": 0.0,
+      "kept_of_own": 1.1062
+    },
+    "storm|0|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": 760.6,
+      "most_added_danger_s": 5200,
+      "lost": 0.02943,
+      "most_lost": 0.09913,
+      "kept_of_own": 0.9549
+    },
+    "storm|0|together||": {
+      "storms": 35,
+      "added_danger_s": 17628.0,
+      "most_added_danger_s": 28060,
+      "lost": -0.06991,
+      "most_lost": 0.0,
+      "kept_of_own": 1.1076
+    },
+    "storm|0|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 321.7,
+      "most_added_danger_s": 5200,
+      "lost": 0.02881,
+      "most_lost": 0.09913,
+      "kept_of_own": 0.9557
+    },
+    "storm|6|baseline||": {
+      "storms": 35,
+      "added_danger_s": 6008.3,
+      "most_added_danger_s": 85400,
+      "lost": -0.00293,
+      "most_lost": 0.09739,
+      "kept_of_own": 1.0048
+    },
+    "storm|6|baseline|zone|40": {
+      "storms": 35,
+      "added_danger_s": -18.6,
+      "most_added_danger_s": 580,
+      "lost": 0.01881,
+      "most_lost": 0.09913,
+      "kept_of_own": 0.9689
+    },
+    "storm|6|per_pass||": {
+      "storms": 35,
+      "added_danger_s": 6022.0,
+      "most_added_danger_s": 85400,
+      "lost": 0.01308,
+      "most_lost": 0.09739,
+      "kept_of_own": 0.9799
+    },
+    "storm|6|per_pass|zone|40": {
+      "storms": 35,
+      "added_danger_s": -4.9,
+      "most_added_danger_s": 580,
+      "lost": 0.03482,
+      "most_lost": 0.09913,
+      "kept_of_own": 0.9466
+    },
+    "storm|6|together||": {
+      "storms": 35,
+      "added_danger_s": 3037.1,
+      "most_added_danger_s": 21300,
+      "lost": 0.01293,
+      "most_lost": 0.09478,
+      "kept_of_own": 0.9801
+    },
+    "storm|6|together|zone|40": {
+      "storms": 35,
+      "added_danger_s": 9.4,
+      "most_added_danger_s": 580,
+      "lost": 0.03572,
+      "most_lost": 0.10174,
+      "kept_of_own": 0.945
+    },
+    "calm|2|baseline|zone|40": {
+      "storms": 31,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00666,
+      "most_lost": 0.01733,
+      "kept_of_own": 0.9891
+    },
+    "calm|2|per_pass|zone|40": {
+      "storms": 31,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.00666,
+      "most_lost": 0.01733,
+      "kept_of_own": 0.9898
+    },
+    "calm|2|together|zone|40": {
+      "storms": 31,
+      "added_danger_s": 9.7,
+      "most_added_danger_s": 300,
+      "lost": 0.00677,
+      "most_lost": 0.02089,
+      "kept_of_own": 0.9896
+    },
+    "calm|6|baseline|zone|40": {
+      "storms": 31,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02373,
+      "most_lost": 0.0322,
+      "kept_of_own": 0.9611
+    },
+    "calm|6|per_pass|zone|40": {
+      "storms": 31,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.02373,
+      "most_lost": 0.0322,
+      "kept_of_own": 0.9638
+    },
+    "calm|6|together|zone|40": {
+      "storms": 31,
+      "added_danger_s": 9.7,
+      "most_added_danger_s": 300,
+      "lost": 0.02385,
+      "most_lost": 0.0322,
+      "kept_of_own": 0.9635
+    },
+    "calm|24|baseline|zone|40": {
+      "storms": 29,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09876,
+      "most_lost": 0.10727,
+      "kept_of_own": 0.8363
+    },
+    "calm|24|per_pass|zone|40": {
+      "storms": 29,
+      "added_danger_s": 0.0,
+      "most_added_danger_s": 0,
+      "lost": 0.09876,
+      "most_lost": 0.10727,
+      "kept_of_own": 0.8481
+    },
+    "calm|24|together|zone|40": {
+      "storms": 29,
+      "added_danger_s": 17.9,
+      "most_added_danger_s": 300,
+      "lost": 0.09888,
+      "most_lost": 0.10727,
+      "kept_of_own": 0.8476
+    }
+  }
+}

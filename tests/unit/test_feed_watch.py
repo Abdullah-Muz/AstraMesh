@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -67,3 +68,35 @@ def test_the_test_needs_one_of_the_two_modes(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setattr(sys, "argv", ["feed_watch.py", "--out", "x"])
     with pytest.raises(SystemExit):
         fw.main()
+
+
+def measured() -> list[dict[str, Any]]:
+    with (RESULTS / "feed_watch_test.csv").open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_the_marks_of_the_test_follow_from_the_table() -> None:
+    meta = json.loads((RESULTS / "feed_watch_test_meta.json").read_text())
+    got = fw.judge(measured())
+    assert got["marks"] == meta["marks"] == {"D": True, "N": True, "C": True, "G": True}
+    assert got["danger_left"] == meta["danger_left"]
+    assert got["together_minus_baseline"] == meta["together_minus_baseline"]
+    assert {r["storm"] for r in measured()} == set(fw.test_storms())
+    assert meta["git_dirty"] is False
+
+
+def test_a_recount_without_the_studys_code_agrees() -> None:
+    import feed_watch_recount as again  # type: ignore[import-not-found,unused-ignore]
+
+    assert again.main() == {"D": True, "N": True, "C": True, "G": True}
+
+
+def test_only_storms_already_under_way_keep_danger_if_the_feed_fails_early() -> None:
+    rows = measured()
+    own = {(r["storm"], r["arm"]): int(r["danger_powered_s"]) for r in rows
+           if r["outage"] == "none" and not r["how"]}  # fmt: skip
+    left = {r["storm"] for r in rows if r["outage"] == "storm" and r["how"]
+            and float(r["at"]) in (-12, -2, -1)
+            and int(r["danger_powered_s"]) > own[r["storm"], r["arm"]]}  # fmt: skip
+    assert left == {"20010929", "20031031"}
+    assert {float(r["onset_h"]) for r in rows if r["storm"] in left} == {0.0}

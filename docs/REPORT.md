@@ -600,6 +600,17 @@ Per-pass protection, belt, wider zone, a restart of 15 min and at most 4 switch-
 - **It keeps 0.880 of the gain without a limit on switching;** 0.9 was needed. The limit costs 8.6 %, the agents 3.4 %.
 - **The rule of §5.39 does not fit the belt.** The one used here was developed on older storms.
 
+### 5.45 A missing radiation feed as an alarm *(added 2026-12-31)*
+
+([`FEED_WATCH.md`](results/FEED_WATCH.md), DL-264 and DL-265)
+
+A satellite that has had no new proton reading for 40 min acts as in an alarm. Chosen on 8 storms, tested once on 35 others in a replay. **All four marks are met,** for the conventional shutdown, per pass and the combination.
+
+- **The gap of §5.43 is closed.** With the feed gone 2 h before a conventional alarm, each satellite is on in danger for about 5 h per storm today; the rule adds none.
+- **What is left is the wait:** about 3 min per satellite and storm if the feed fails with the alarm itself.
+- **False alarms:** none that cost science without an outage. A day without data in calm costs 10 % of a quiet week.
+- **The combination keeps its lead** with outages, +0.031 [+0.022, +0.040].
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
