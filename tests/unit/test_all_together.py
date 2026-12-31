@@ -185,3 +185,24 @@ def test_the_test_storms_are_refused_while_building() -> None:
         at.guarded("20050114", False)  # suggested the repair of DL-246
     at.guarded("20041105", False)
     assert len(at.full_jobs(True)) == 2 * (14 + 4)
+
+
+def test_the_tables_give_the_marks_of_the_page() -> None:
+    """Decided by the study's own function and by the recount, which shares no code with it."""
+    import csv
+    import json
+
+    import dl257_recount  # type: ignore[import-not-found,unused-ignore]
+
+    results = Path(__file__).resolve().parents[2] / "docs/results"
+    with (results / "all_together_test_full.csv").open(newline="") as f:
+        full = list(csv.DictReader(f))
+    replay = json.loads((results / "all_together_test_meta.json").read_text())
+    said = json.loads((results / "all_together_test_full_meta.json").read_text())
+    got = at.judged(full, replay["cases"])
+    assert len(full) == 36
+    assert got["marks"] == said["marks"] == dl257_recount.marks()
+    assert got["marks"] == {"G": False, "K": False, "N": True, "S": True, "C": True}
+    page = (results / "ALL_TOGETHER.md").read_text()
+    assert "**Two of five marks failed" in page
+    assert f"{got['share_of_unlimited']:.3f}" in page

@@ -97,7 +97,7 @@ With the full number nothing is ever borrowed. With half of it a day over the bu
 - **A count on the replay.** The planner must be told which payload is powered ([`ONLINE_SWITCHING.md`](ONLINE_SWITCHING.md)).
 - **Debts are paid late.** On these storms every borrowed switch-on was paid back within the window. The rule does not guarantee that.
 - **The comparison is kind to the repair,** because hindsight may not borrow.
-- **One orbit, one set of targets, tracks taken as exact, protons only,** without the radiation belt.
+- **One orbit, one set of targets, tracks taken as exact, protons only,** without the radiation belt. *(Added 2026-12-31:)* with the belt this repair does not work with 4 switch-ons a day: it switches on after every crossing and keeps 0.72 of the gain with an instant restart and 0.75 with 15 min on the building storms. A form that fits is in [`ALL_TOGETHER.md`](ALL_TOGETHER.md) (DL-257, DL-258).
 
 ## Reproduce
 

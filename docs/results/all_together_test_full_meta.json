@@ -1,0 +1,50 @@
+{
+  "experiment": "All improvements together, simulations, test storms (DL-257)",
+  "git_commit": "b05153b3e4a64a45d60edcaf5e8c19f720154399",
+  "git_dirty": false,
+  "n_runs": 36,
+  "marks": {
+    "G": false,
+    "K": false,
+    "N": true,
+    "S": true,
+    "C": true
+  },
+  "gain": {
+    "n": 14,
+    "mean": 0.031387,
+    "ci_lo": 0.016913,
+    "ci_hi": 0.045861,
+    "wilcoxon_p": 0.000244
+  },
+  "gain_by_storm": {
+    "20230716": 0.0194,
+    "20230727": 0.0202,
+    "20240127": -0.0018,
+    "20240208": 0.0766,
+    "20240321": 0.0335,
+    "20240508": 0.0475,
+    "20240606": 0.0201,
+    "20241007": 0.0246,
+    "20241025": 0.0927,
+    "20241119": 0.0264,
+    "20250330": 0.0193,
+    "20250530": 0.0168,
+    "20251109": 0.0202,
+    "20260117": 0.0238
+  },
+  "share_of_unlimited": 0.8801,
+  "gain_instant": {
+    "n": 4,
+    "mean": 0.104702,
+    "ci_lo": 0.006591,
+    "ci_hi": 0.202813,
+    "wilcoxon_p": 0.125
+  },
+  "switch_ons": {
+    "baseline": 2585,
+    "together": 815
+  },
+  "most_a_day_by_one_on_average": 2.63,
+  "largest_gap": 0.00616
+}

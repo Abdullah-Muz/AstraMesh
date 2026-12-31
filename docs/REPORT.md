@@ -589,6 +589,17 @@ Nine faults, one at a time, on 13 building storms and in 11 full simulations, fo
 - **Taking a missing feed as an alarm** removes this danger on every storm and keeps 0.940 of the science, where 0.95 was asked. It is not adopted.
 - **The other faults cost little:** at least 0.85 of the gain is left with no contact, lost messages, a lost satellite or a wrong magnetic reading.
 
+### 5.44 All improvements together *(added 2026-12-31)*
+
+([`ALL_TOGETHER.md`](results/ALL_TOGETHER.md), DL-257 and DL-258)
+
+Per-pass protection, belt, wider zone, a restart of 15 min and at most 4 switch-ons a day, all at once, in 36 full simulations of the 14 storms since July 2023. **Two of five marks failed, narrowly.**
+
+- **The gain holds:** +0.031 [+0.017, +0.046] of a quiet week over the conventional shutdown, with 815 switch-ons instead of 2 585.
+- **One storm is below the conventional shutdown,** January 2024, by 2 of 1 136 points. No storm was allowed to be.
+- **It keeps 0.880 of the gain without a limit on switching;** 0.9 was needed. The limit costs 8.6 %, the agents 3.4 %.
+- **The rule of §5.39 does not fit the belt.** The one used here was developed on older storms.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))
