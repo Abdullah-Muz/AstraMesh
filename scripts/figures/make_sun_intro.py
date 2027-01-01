@@ -1,0 +1,323 @@
+"""Opening of the film: the flare of 10 May 2024 as NASA's SDO saw it, and the way to the Earth.
+
+Shot 1 is measured: images of the Atmospheric Imaging Assembly at 131 angstrom, one every 10 min,
+in another false colour than NASA's. Shot 2 is drawn: the Sun and the Earth have their true sizes
+beside each other in every frame, the distance is shortened. Stars as in ``space_sky.py``.
+
+    uv run --group viz python scripts/figures/make_sun_intro.py --fetch
+    uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 4
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import sys
+import urllib.request
+from concurrent.futures import ProcessPoolExecutor
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_console as mc
+import make_globe as mg
+import make_storm_video as sv
+import space_sky as sky
+
+W, H, FPS = sv.WIDTH, sv.HEIGHT, sv.FPS
+SUN_S, WAY_S, FADE_S = 4.6, 6.4, 0.5
+LENGTH = SUN_S + WAY_S
+PINS = mg.ROOT / "scripts/figures/space_sources.json"
+FLARE = dt.datetime(2024, 5, 10, 6, 54, tzinfo=dt.UTC)  # peak of the X3.9 flare (NASA DONKI)
+SUN_R = 794.0  # radius of the Sun in the images of 2048 pixels, which it is in the middle of
+SUN_IN_EARTHS = 695_700 / 6_371  # radii in km
+GAP = 2.6  # from the centre of the Sun to the Earth in the drawing, in radii of the Sun; really 215
+SHOW_S, LEAVE_S, NEAR_S = 1.5, 2.7, 5.3  # both in view; the zoom starts; it ends
+GOLD = ((0, (0, 0, 0)), (40, (58, 14, 2)), (110, (190, 72, 8)), (185, (255, 168, 40)),
+        (255, (255, 252, 226)))  # fmt: skip
+Picture = np.ndarray[Any, Any]
+
+
+def fetch() -> None:
+    sky.FOLDER.mkdir(parents=True, exist_ok=True)
+    for name, (url, sha256) in json.loads(PINS.read_text()).items():
+        path = sky.FOLDER / name
+        if not path.exists():
+            request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(request, timeout=180) as r:
+                path.write_bytes(r.read())
+        if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
+            raise SystemExit(f"{path}: not the pinned file from {url}")
+        print("ok", name)
+
+
+def taken(path: Path) -> dt.datetime:
+    return dt.datetime.strptime(path.name[:15], "%Y%m%d_%H%M%S").replace(tzinfo=dt.UTC)
+
+
+@cache
+def images() -> tuple[tuple[dt.datetime, Path], ...]:
+    return tuple((taken(p), p) for p in sorted(sky.FOLDER.glob("*_2048_0131.jpg")))
+
+
+@cache
+def sun(n: int) -> Picture:
+    """Brightness of image ``n`` from 0 to 255, without its label and the noise of the sky."""
+    with Image.open(images()[n][1]) as im:
+        small = im.convert("L").filter(ImageFilter.GaussianBlur(1.6)).resize((1024, 1024))
+    grey = np.asarray(small, dtype=float).copy()
+    y, x = np.mgrid[0:1024, 0:1024]
+    r = np.hypot(x - 512, y - 512) / (SUN_R / 2)
+    corner = np.median(grey[20:120, 20:120])
+    grey[970:, :520] = corner  # the label
+    grey = np.clip(grey - corner, 0, None) * 255 / (255 - corner)
+    return grey * np.clip((1.27 - r) / 0.2, 0, 1)
+
+
+def gold(grey: Picture) -> Picture:
+    at = [a for a, _ in GOLD]
+    return np.stack([np.interp(grey, at, [c[q] for _, c in GOLD]) for q in range(3)], axis=2)
+
+
+def ease(u: float) -> float:
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3 - 2 * u)
+
+
+def clock(second: float) -> dt.datetime:
+    """Time of the images at a second of the film: slower around the flare."""
+    first, last = images()[0][0], images()[-1][0]
+    knots = (0.0, 1.5, 3.2, SUN_S)
+    when = (first, FLARE - dt.timedelta(minutes=30), FLARE + dt.timedelta(minutes=35), last)
+    t = float(np.interp(second, knots, [(w - first).total_seconds() for w in when]))
+    return first + dt.timedelta(seconds=t)
+
+
+def disc(when: dt.datetime) -> Picture:
+    """The Sun at any time, between the two nearest images."""
+    times = [t for t, _ in images()]
+    n = min(max(sum(t <= when for t in times) - 1, 0), len(times) - 2)
+    u = ease((when - times[n]) / (times[n + 1] - times[n]))
+    return gold((1 - u) * sun(n) + u * sun(n + 1))
+
+
+def scaled(picture: Picture, at: tuple[float, float], size: float
+           ) -> tuple[slice, slice, Picture] | None:  # fmt: skip
+    """A square picture drawn ``size`` pixels wide around ``at``, to a fraction of a pixel: the
+    rows and columns of the frame that it touches, and what belongs there."""
+    x0, y0 = max(math.floor(at[0] - size / 2), 0), max(math.floor(at[1] - size / 2), 0)
+    x1, y1 = min(math.ceil(at[0] + size / 2), W), min(math.ceil(at[1] + size / 2), H)
+    if x0 >= x1 or y0 >= y1:
+        return None
+    n = picture.shape[0]
+    edge = math.ceil(n / size) + 1  # so that the box below lies inside the picture
+    wide = [(edge, edge), (edge, edge)] + [(0, 0)] * (picture.ndim - 2)
+    im = Image.fromarray(np.pad(np.clip(picture, 0, 255).astype(np.uint8), wide))
+    box = [(a - c + size / 2) * n / size + edge
+           for a, c in ((x0, at[0]), (y0, at[1]), (x1, at[0]), (y1, at[1]))]  # fmt: skip
+    new = im.resize((x1 - x0, y1 - y0), Image.Resampling.LANCZOS, box=tuple(box))
+    return slice(y0, y1), slice(x0, x1), np.asarray(new, dtype=float)
+
+
+def lay(canvas: Picture, light: Picture, at: tuple[float, float], radius: float) -> None:
+    """Put the Sun around ``at``: no star shines through it."""
+    y, x = np.ogrid[0:H, 0:W]
+    far = np.hypot(x - at[0], y - at[1]) / radius
+    canvas *= np.clip((far - 1.0) / 0.12, 0.0, 1.0)[..., None]
+    if at[0] + 1.3 * radius > 0 and (new := scaled(light, at, radius * 2048 / SUN_R)):
+        rows, columns, add = new
+        canvas[rows, columns] = 255 - (255 - canvas[rows, columns]) * (255 - add) / 255
+
+
+@cache
+def camera() -> tuple[mg.Array, mg.Array, mg.Array]:
+    """A view of the Earth with the Sun on the left and the north up."""
+    x = sv.START_S
+    epoch = dt.datetime.fromisoformat(json.loads(sv.TRACE.read_text())["epoch_utc"])
+    s = mg.sun_direction(epoch + dt.timedelta(seconds=x), x)
+    towards = np.cross([0.0, 0.0, 1.0], s)
+    towards = towards / np.linalg.norm(towards) + 0.28 * np.array([0.0, 0.0, 1.0])
+    towards = towards / np.linalg.norm(towards)
+    right = np.cross([0.0, 0.0, 1.0], towards)
+    right = right / np.linalg.norm(right)
+    return right, np.cross(towards, right), towards
+
+
+@cache
+def stars() -> Picture:
+    """Wider than the frame, so that it can drift."""
+    return sv.film().earth.sky.picture(camera(), (H, W + 200), (W / 2 + 100, H / 2), 0.9)
+
+
+@cache
+def earth() -> tuple[Picture, Picture]:
+    """The Earth without danger zones, and how much of each pixel it covers."""
+    e, x = sv.film().earth, sv.START_S
+    kept = e.cutoff
+    e.look(camera())
+    e.cutoff = [120.0] * len(kept)  # no edge: nothing is painted red
+    k = int(np.searchsorted(sv.film().s.t, x))
+    colour, _, _, rim = e.ground(k, x)
+    e.cutoff, e.painted = kept, None
+    rgb, cover = np.zeros((*e.rho.shape, 3)), np.zeros(e.rho.shape)
+    rgb[e.disc] = colour * (1 - rim) + np.array([96.0, 168.0, 255.0]) * rim
+    cover[e.disc] = 1.0
+    reach = round(e.radius * 1.02)
+    rows = slice(round(e.cy) - reach, round(e.cy) + reach)
+    columns = slice(round(e.cx) - reach, round(e.cx) + reach)
+    return rgb[rows, columns], cover[rows, columns]
+
+
+def words(im: Image.Image, lines: list[sv.Line], left: int, alpha: float) -> Image.Image:
+    big = im.resize((W * sv.Z, H * sv.Z), Image.Resampling.BICUBIC)
+    layer = big.copy()
+    d = ImageDraw.Draw(layer)
+    for y, text, size, colour, face in lines:
+        sv.film().text(d, (left, y), text, size, colour, face)
+    return Image.blend(big, layer, alpha).resize((W, H), Image.Resampling.LANCZOS)
+
+
+def sun_radius(second: float) -> float:
+    """Of the Sun in shot 1, in pixels."""
+    return (1120 + 150 * ease(second / SUN_S)) / 2 / 1.28
+
+
+def scene(second: float) -> tuple[tuple[float, float], float, tuple[float, float], float]:
+    """Shot 2: place and radius of the Sun and of the Earth, in pixels. One drawing under one
+    camera, which steps back until both are in view and then closes in on the Earth."""
+    back, near = ease(second / SHOW_S), ease((second - LEAVE_S) / (NEAR_S - LEAVE_S))
+    first = sun_radius(SUN_S)
+    radius = first + (390 - first) * back
+    radius *= (245 * SUN_IN_EARTHS / 390) ** near
+    if near == 0:
+        x = 1330 + (530 - 1330) * back
+        return (x, 560.0), radius, (x + GAP * radius, 560.0), radius / SUN_IN_EARTHS
+    home = 530 + GAP * 390
+    return (home - GAP * radius, 560.0), radius, (home, 560.0), radius / SUN_IN_EARTHS
+
+
+def eruption(second: float) -> Image.Image:
+    when = clock(second)
+    canvas = stars()[:, 100 : 100 + W].copy() * 0.55
+    lay(canvas, disc(when), (1330, 560), sun_radius(second))
+    im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+    lines: list[sv.Line] = [
+        (300, f"{when:%d %B %Y}".upper().lstrip("0"), 38, mc.AMBER, mc.SEMI),
+        (348, f"{when:%H:%M} UTC", 38, mc.AMBER, mc.MONO_MEDIUM),
+        (424, "The Sun erupts.", 84, mc.WHITE, mc.SEMI),
+        (560, "A powerful X3.9 flare, photographed", 36, mc.TEXT, mc.REGULAR),
+        (606, "by NASA's Solar Dynamics Observatory", 36, mc.TEXT, mc.REGULAR),
+        (1020, "Extreme ultraviolet, false colour. Images: NASA/SDO and the AIA science team.", 24,
+         mc.MUTED, mc.REGULAR),
+    ]  # fmt: skip
+    return words(im, lines, 90, ease(second / 0.5))
+
+
+def protons(second: float) -> Picture:
+    """Drawn: streaks from the Sun, or from outside the frame once it is out of view."""
+    at, radius, home, size = scene(second)
+    dust = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(dust)
+    rng = np.random.default_rng(11)
+    start, phase = rng.uniform(-1, 1, 420), rng.uniform(0, 1, 420)
+    fast, aim = rng.uniform(0.35, 0.75, 420), rng.uniform(-1, 1, 420)
+    x0, spread = max(at[0] + radius * 0.8, -150.0), min(radius * 0.7, 420.0)
+    reach = max(size * 1.9, 110.0)
+    for a, p, v, b in zip(start, phase, fast, aim, strict=True):
+        s = second * v - p
+        if s < 0:
+            continue
+        s %= 1.0
+        ends = [(x0 + (home[0] - x0) * q, 560 + a * spread * (1 - q) + b * reach * q)
+                for q in (s, min(s + 0.022, 1.0))]  # fmt: skip
+        bright = min(s / 0.1, 1.0) * min((1 - s) / 0.05, 1.0) * ease(second / 0.8)
+        d.line(ends, fill=tuple(round(bright * c) for c in mc.PARTICLE), width=3)
+    soft = np.asarray(dust.filter(ImageFilter.GaussianBlur(4)), dtype=float)
+    return np.clip(np.asarray(dust, dtype=float) * 0.9 + 1.2 * soft, 0, 255)
+
+
+def journey(second: float) -> Image.Image:
+    """Drawn: the Earth beside the Sun in true size, then closer to it with the particles."""
+    drift = round(100 * ease(second / WAY_S))
+    canvas = stars()[:, 100 + drift : 100 + drift + W].copy()
+    canvas *= 0.55 + 0.45 * ease(second / SHOW_S)
+    at, radius, home, size = scene(second)
+    lay(canvas, disc(images()[-1][0]), at, radius)
+    canvas = 255 - (255 - canvas) * (255 - protons(second)) / 255
+    rgb, cover = earth()
+    y, x = np.mgrid[0:H, 0:W]
+    far = np.hypot(x - home[0], y - home[1]) / size
+    facing = np.clip(0.35 - (x - home[0]) / size / np.maximum(far, 1e-6), 0.12, 1)
+    air = np.where(far > 1, np.exp(-(far - 1) / 0.05), 0) * 0.7 * facing
+    canvas = canvas * (1 - air[..., None]) + np.array([96.0, 170.0, 255.0]) * air[..., None]
+    wide = 2 * 1.02 * size
+    ball, mask = scaled(rgb, home, wide), scaled(255 * cover, home, wide)
+    if ball and mask:
+        rows, columns, a = ball[0], ball[1], mask[2][..., None] / 255
+        canvas[rows, columns] = canvas[rows, columns] * (1 - a) + ball[2] * a
+    im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+    label = ease((second - 1.2) / 0.4) * (1 - ease((second - LEAVE_S) / 0.4))
+    if label > 0:
+        ring = im.resize((W * sv.Z, H * sv.Z), Image.Resampling.BICUBIC)
+        hx, hy, q = home[0] * sv.Z, home[1] * sv.Z, 17 * sv.Z
+        ImageDraw.Draw(ring).ellipse((hx - q, hy - q, hx + q, hy + q), outline=mc.WHITE, width=3)
+        im = Image.blend(im, ring.resize((W, H), Image.Resampling.LANCZOS), label)
+        im = words(im, [(600, "Earth, to scale", 40, mc.WHITE, mc.SEMI)], round(home[0]) + 32,
+                   label)  # fmt: skip
+    im = words(im, [(1020, "Sun and Earth: sizes to scale, distance shortened, particles drawn. "
+                     "Stars: real positions. Images: NASA.", 24, mc.MUTED, mc.REGULAR)], 90,
+               ease((second - 0.8) / 0.6))  # fmt: skip
+    return words(im, [(110, "Fast protons reach Earth within hours.", 64, mc.WHITE, mc.SEMI)], 90,
+                 ease((second - 3.9) / 0.6))  # fmt: skip
+
+
+def frame(n: int) -> Image.Image:
+    second = n / FPS
+    if second < SUN_S - FADE_S:
+        return eruption(second)
+    if second < SUN_S:
+        u = ease((second - SUN_S + FADE_S) / FADE_S)
+        return Image.blend(eruption(second), journey(0.0), u)
+    return journey(second - SUN_S)
+
+
+def total() -> int:
+    return round(LENGTH * FPS)
+
+
+def render(job: tuple[Path, int]) -> int:
+    folder, n = job
+    path = folder / f"{n:04d}.png"
+    if not path.exists():
+        part = path.with_suffix(".part")
+        frame(n).save(part, "PNG", compress_level=2)
+        part.rename(path)
+    return n
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--fetch", action="store_true", help="download the images and the stars")
+    ap.add_argument("--frames", type=Path, default=None, help="folder for the single frames")
+    ap.add_argument("--workers", type=int, default=1)
+    args = ap.parse_args()
+    if args.fetch:
+        fetch()
+    if args.frames is not None:
+        args.frames.mkdir(parents=True, exist_ok=True)
+        stars(), earth()  # once, before the workers fork: loading it takes 2.6 GB for a moment
+        with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
+            for _ in pool.map(render, [(args.frames, n) for n in range(total())]):
+                pass
+        print(f"{LENGTH:.1f} s, {total()} frames")
+
+
+if __name__ == "__main__":
+    main()

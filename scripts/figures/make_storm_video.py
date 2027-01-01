@@ -20,9 +20,9 @@ import json
 import math
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from itertools import pairwise
-from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_console as mc
 import make_globe as mg
 import satellite_model as sm
+import space_sky as sky
 from demo_trace import invariant_grid
 
 from astramesh.dynamics.geomagnetic import decimal_year, dipole_axis
@@ -52,8 +53,8 @@ SPREAD_DEG = 4.5
 
 TEAMS = (("baseline", "A", "Off until the storm is over", (20, 84, 950, 742)),
          ("together", "B", "Off only near the danger zones", (970, 84, 1900, 742)))  # fmt: skip
-GLOBE = (572, 598)  # size of the picture in a panel
-RADIUS, CENTRE = 226, (286, 288)
+GLOBE = (926, 654)  # size of the picture in a panel
+RADIUS, CENTRE = 226, (286, 342)
 LINE_BOX = (20, 754, 1900, 1042)
 PLOT_X = (250, 1880)
 FLUX_Y = (772, 848)
@@ -79,7 +80,7 @@ STATES: dict[str, tuple[mg.Colour, str]] = {
 WORKS = {"observed": "ON", "ready": "ON", "exposed": "ON", "restart": "WARM-UP"}
 SYSTEMS = ("Instrument", "Computer", "Navigation", "Power", "Radio")
 CARD = (584, 12, 912, 152, 160)  # in a panel: left, top, right, height, distance to the next
-MODEL = (200, 114)
+MODEL = (164, 112)
 Line = tuple[int, str, float, mg.Colour, str]  # height, words, size, colour, font
 Bar = tuple[int, str, float, mg.Colour]  # height, name, share, colour
 
@@ -230,12 +231,24 @@ class Earth(mc.Earth):
         self.across = ((columns - self.cx) / self.radius)[:, None]
         self.upward = ((self.cy - rows) / self.radius)[:, None]
         self.depth = np.sqrt(np.clip(1.0 - self.across**2 - self.upward**2, 0.0, 1.0))
-        base = np.zeros((h, w, 3), dtype=float)
-        base[:] = mc.PANEL
-        glow = np.where(self.rho > 1, np.exp(-(self.rho - 1) / 0.028), 0)[..., None] * 0.55
-        self.base = base * (1 - glow) + np.array([84.0, 156.0, 255.0]) * glow
+        self.sky = sky.Sky(self.start)
+        air, self.air_at = np.where(self.rho > 1, self.rho - 1, 9.0), np.maximum(self.rho, 1e-6)
+        self.air = (np.exp(-air / 0.012) * 0.8 + np.exp(-air / 0.05) * 0.3)[..., None]
         self.belt = {k: np.asarray(belt[k], dtype=float) for k in ("map", "zone")}
         self.belt_step = belt["lat_deg"][1] - belt["lat_deg"][0]
+
+    def space(self, x: float) -> mg.Array:
+        """Stars and the air round the Earth, bright where the Sun lights it."""
+        h, w = self.rho.shape
+        axes = (self.right, self.up, self.towards)
+        base = self.sky.picture(axes, (h, w), (self.cx, self.cy))
+        rows, columns = np.mgrid[0:h, 0:w]
+        sun = mg.sun_direction(self.start + dt.timedelta(seconds=float(x)), x)
+        lit = ((columns - self.cx) * float(self.right @ sun)
+               + (self.cy - rows) * float(self.up @ sun)) / self.radius / self.air_at  # fmt: skip
+        glow = np.clip(self.air * (0.22 + 0.78 * np.clip(lit + 0.35, 0, 1)[..., None]), 0, 1)
+        out: mg.Array = base * (1 - glow) + np.array([96.0, 170.0, 255.0]) * glow
+        return out
 
     def closed(self, kind: str, lon: mg.Array) -> mg.Array:
         """How far inside the closed area each pixel of the disc is, 0 to 1."""
@@ -253,6 +266,7 @@ class Earth(mc.Earth):
         """The Earth for one team: with the margin line, and the wider zone during an alarm."""
         if self.painted is None or self.painted[0] != x:
             self.painted = (x, self.ground(k, x))
+            self.base = self.space(x)
         colour, beyond, lon, rim = self.painted[1]
         inside = self.closed("zone" if zone else "map", lon)
         a = np.clip((inside - 0.35) / 0.3, 0, 1) * 0.42
@@ -293,8 +307,9 @@ class Film:
                          rng.uniform(0, 1, many), rng.choice([-1, 1], many))  # fmt: skip
         self.fonts: dict[tuple[float, str], ImageFont.FreeTypeFont] = {}
         w, h = MODEL
-        self.model = sm.Picture((w * Z, h * Z), 36.0 * Z, (78.0 * Z, 49.0 * Z))
+        self.model = sm.Picture((w * Z, h * Z), 31.0 * Z, (68.0 * Z, 50.0 * Z))
         self.drawn: dict[str, Image.Image] = {}
+        self.lights: tuple[float, Image.Image] | None = None
 
     def image(self, name: str, width: int = 3600) -> mg.Array:
         with Image.open(mc.ASSETS / name) as im:
@@ -336,6 +351,16 @@ class Film:
                 fade = tuple(round(a * q) for q in mc.PARTICLE)
                 d.line([ends[0][:2], ends[1][:2]], fill=fade, width=Z)
         return layer
+
+    def aurora(self, x: float, k: int) -> Image.Image:
+        """Stronger the further the magnetic storm has moved the edge of the protons."""
+        if self.lights is None or self.lights[0] != x:
+            edge = self.s.cutoff
+            power = 0.25 + 0.75 * (edge.max() - edge[k]) / (edge.max() - edge.min())
+            sun = mg.sun_direction(self.s.epoch + dt.timedelta(seconds=float(x)), x)
+            rays = sky.aurora(self.earth, self.dipole, x, float(edge[k]), sun, float(power))
+            self.lights = (x, rays)
+        return self.lights[1]
 
     def along(self, x: float, angle: float) -> mg.Array:
         p = self.position(x)
@@ -402,6 +427,10 @@ class Film:
         streaks = self.particles(x, k)
         light = np.asarray(halo.filter(ImageFilter.GaussianBlur(8 * Z)), dtype=float)
         light = light + np.asarray(streaks, dtype=float)
+        rays = self.aurora(x, k)
+        for blur, share in ((1.2, 0.55), (6.0, 0.8)):
+            light = light + share * np.asarray(rays.filter(ImageFilter.GaussianBlur(blur * Z)),
+                                               dtype=float)  # fmt: skip
         soft = np.asarray(streaks.filter(ImageFilter.GaussianBlur(2 * Z)), dtype=float)
         light = np.clip(light + 0.8 * soft, 0, 255)
         lit = 255 - (255 - np.asarray(im, dtype=float)) * (255 - light) / 255
@@ -428,16 +457,16 @@ class Film:
                        mc.NORTH_DEG))  # fmt: skip
         for team, tag, name, box in TEAMS:
             d.rectangle([v * Z for v in box], fill=mc.PANEL)
-            im.paste(self.globe(team, x, k), ((box[0] + 2) * Z, (box[1] + 56) * Z))
+            im.paste(self.globe(team, x, k), ((box[0] + 2) * Z, (box[1] + 2) * Z))
             d.rectangle([v * Z for v in box], outline=mc.EDGE, width=Z)
             self.text(d, (box[0] + 20, box[1] + 12), tag, 34, mc.WHITE, mc.SEMI)
-            self.text(d, (box[0] + 54, box[1] + 17), name, 28)
+            self.text(d, (box[0] + 54, box[1] + 15), name, 32)
             made = [g for g in self.s.made[team] if g["start_s"] <= x]
             fresh = bool(made) and x < made[-1]["stop_s"] + FLASH_S
             hue = OBSERVED if fresh else mc.WHITE
-            self.text(d, (box[0] + 20, box[3] - 104), str(len(made)), 72, hue, mc.SEMI)
+            self.text(d, (box[0] + 20, box[3] - 116), str(len(made)), 76, hue, mc.SEMI)
             noun = "observation" if len(made) == 1 else "observations"
-            self.text(d, (box[0] + 20, box[3] - 30), noun, 21, mc.MUTED)
+            self.text(d, (box[0] + 20, box[3] - 36), noun, 25, mc.TEXT)
             for j in range(self.s.n):
                 self.satellite(im, d, (box[0], box[1] + CARD[1] + CARD[4] * j), j,
                                self.s.state(team, j, x))  # fmt: skip
@@ -451,26 +480,23 @@ class Film:
                     width=2 * Z)  # fmt: skip
         bar = tuple(round(0.34 * a + 0.66 * b) for a, b in zip(colour, mc.PANEL, strict=True))
         d.rectangle([(left + 2) * Z, (y + 2) * Z, (right - 2) * Z, (y + 32) * Z], fill=bar)
-        self.text(d, (left + 11, y + 17), str(j + 1), 25, mc.WHITE, mc.SEMI, "lm")
-        self.text(d, (left + 36, y + 17), word, 20, mc.WHITE, mc.SEMI, "lm")
+        self.text(d, (left + 11, y + 17), str(j + 1), 27, mc.WHITE, mc.SEMI, "lm")
+        self.text(d, (left + 36, y + 17), word, 24, mc.WHITE, mc.SEMI, "lm")
         limit = f"{self.trace['limits_pfu'][j]:g} pfu"
-        self.text(d, (right - 10, y + 17), limit, 17, mc.TEXT, mc.REGULAR, "rm")
+        self.text(d, (right - 10, y + 17), limit, 20, mc.TEXT, mc.REGULAR, "rm")
         im.paste(self.drawing(state), ((right - 4 - MODEL[0]) * Z, (y + 34) * Z))
         for q, name in enumerate(SYSTEMS):
-            row = y + 47 + 21 * q
+            row = y + 46 + 23 * q
             if state == "lost":
                 hue, says = LOST, "?"
             elif q == 0:
                 hue, says = colour, WORKS.get(state, "OFF")
             else:
                 hue, says = READY, "ON"
-            self.text(d, (left + 11, row), name, 16, mc.WHITE if q == 0 else mc.MUTED,
+            self.text(d, (left + 11, row), name, 20, mc.WHITE if q == 0 else mc.MUTED,
                       mc.SEMI if q == 0 else mc.REGULAR, "lm")  # fmt: skip
-            end = left + 124 if q else left + 104
-            if q == 0:
-                self.text(d, (end, row), says, 16, mc.shade(hue, 1.15), mc.SEMI, "lm")
-            else:
-                self.text(d, (end, row), says, 15, mc.shade(hue, 0.8), mc.SEMI, "rm")
+            self.text(d, (left + 122, row), says, 20 if q == 0 else 19,
+                      mc.shade(hue, 1.15 if q == 0 else 0.8), mc.SEMI, "lm")  # fmt: skip
 
     def drawing(self, state: str) -> Image.Image:
         """The model with its instrument in the colour of the state; dark if it is silent."""
@@ -517,7 +543,7 @@ class Film:
         first = math.ceil((START_S + past_hour) / 7200) * 7200 - past_hour
         for at in range(round(first), round(STOP_S), 7200):
             d.line([tx(at), FLUX_Y[0] * Z, tx(at), 1013 * Z], fill=mc.GRID, width=Z)
-            self.text(d, (tx(at) / Z, 1016), s.clock(at), 18, mc.MUTED, mc.MONO, "ma")
+            self.text(d, (tx(at) / Z, 1016), s.clock(at), 22, mc.TEXT, mc.MONO, "ma")
         for limit in sorted(set(self.trace["limits_pfu"])):
             for q in range(x0, x1, 12):
                 d.line([q * Z, fy(limit), (q + 6) * Z, fy(limit)], fill=mc.shade(mc.AMBER, 0.7),
@@ -528,11 +554,11 @@ class Film:
             base = FLUX_Y[1] * Z
             d.polygon([(curve[0][0], base), *curve, (curve[-1][0], base)], fill=(70, 30, 38))
             d.line(curve, fill=mc.WHITE, width=round(2.4 * Z), joint="curve")
-        self.text(d, (38, FLUX_Y[0] + 14), "Storm protons", 21, mc.TEXT, mc.SEMI)
-        self.text(d, (38, FLUX_Y[0] + 42), "dashed: limits", 17, mc.MUTED)
+        self.text(d, (38, FLUX_Y[0] + 14), "Storm protons", 26, mc.TEXT, mc.SEMI)
+        self.text(d, (38, FLUX_Y[0] + 42), "dashed: limits", 22, mc.MUTED)
         step = 120.0
         for (team, tag, _, _), top in zip(TEAMS, LANES, strict=True):
-            self.text(d, (38, top + 2 * LANE_H), f"Team {tag}", 21, mc.TEXT, mc.SEMI, "lm")
+            self.text(d, (38, top + 2 * LANE_H), f"Team {tag}", 26, mc.TEXT, mc.SEMI, "lm")
             for j in range(s.n):
                 y = top + j * LANE_H
                 d.rectangle([x0 * Z, y * Z, x1 * Z, (y + LANE_H - 2) * Z], fill=mc.EMPTY)
@@ -558,11 +584,11 @@ class Film:
         self.panels(im, d, x, k)
         self.timeline(d, x)
         note = (
-            "Simulated satellites, drawn wider apart than they fly. Storm measured by NOAA GOES, "
-            "NASA OMNI. Red: protons get in. Dashed: safety margin. Purple: radiation belt. "
-            "Standby: nothing to observe. Models, particles illustrative. Earth: NASA."
+            "Simulated satellites, drawn wider apart. Storm: NOAA GOES, NASA OMNI. Red: protons "
+            "get in. Dashed: margin. Purple: radiation belt. Aurora, particles, models: "
+            "illustrative. Earth: NASA."
         )
-        self.text(d, (22, 1050), note, 17, mc.MUTED)
+        self.text(d, (22, 1048), note, 20, mc.MUTED)
         return im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
     def card(self, lines: list[Line], bars: list[Bar] | None = None,
@@ -701,8 +727,9 @@ def main() -> None:
         return
     if args.frames is not None:
         args.frames.mkdir(parents=True, exist_ok=True)
-        with Pool(args.workers) as pool:
-            for _ in pool.imap_unordered(render, [(args.frames, n) for n in range(total())]):
+        film()  # once, before the workers fork: loading it takes 2.6 GB for a moment
+        with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
+            for _ in pool.map(render, [(args.frames, n) for n in range(total())]):
                 pass
         write_mp4(args.frames, args.mp4)
         n = write_gif(args.frames, args.gif)

@@ -19,24 +19,24 @@ def paths(name: str, many: int) -> list[Path]:
 
 
 def test_every_frame_of_both_videos_is_shown_once_and_in_order() -> None:
-    storm, model, cards = paths("s", 40), paths("m", 30), paths("c", 3)
-    film = mf.shots(storm, model, cards)
+    intro, storm, model, cards = (paths(a, n) for a, n in zip("ismc", (9, 40, 30, 3), strict=True))
+    film = mf.shots(intro, storm, model, cards)
     plain = [a for a, b, _ in film if b is None]
     assert [p for p in plain if p in storm] == storm
     assert [p for p in plain if p in model] == model
-    assert list(dict.fromkeys(plain)) == [*storm, *cards[:2], *model, cards[2]]
+    assert list(dict.fromkeys(plain)) == [*intro, *storm, *cards[:2], *model, cards[2]]
 
 
 def test_the_cards_stay_long_enough_to_read() -> None:
     storm, model, cards = paths("s", 2), paths("m", 2), paths("c", 3)
-    film = mf.shots(storm, model, cards)
+    film = mf.shots(paths("i", 2), storm, model, cards)
     assert all(sum(a == c and b is None for a, b, _ in film) >= 5 * mf.FPS for c in cards)
 
 
 def test_fades_run_from_one_picture_to_the_next() -> None:
-    film = mf.shots(paths("s", 2), paths("m", 2), paths("c", 3))
+    film = mf.shots(paths("i", 2), paths("s", 2), paths("m", 2), paths("c", 3))
     steps = [u for _, b, u in film if b is not None]
-    assert len(steps) == 4 * mf.FADE
+    assert len(steps) == 5 * mf.FADE
     assert 0 < min(steps) < max(steps) < 1
 
 

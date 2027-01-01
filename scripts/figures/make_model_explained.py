@@ -16,9 +16,9 @@ import datetime as dt
 import json
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from functools import cache, cached_property
 from itertools import pairwise
-from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
@@ -391,8 +391,12 @@ class Page:
 
         def put(at: Any, text: str, size: int, hue: Any = (232, 238, 246), face: str = mc.REGULAR,
                 anchor: str = "la") -> None:  # fmt: skip
+            if size < 24:  # small words are made larger for phones
+                size = round(1.17 * size)
             font = ImageFont.truetype(str(mc.ASSETS / f"{face}.ttf"), size)
-            d.text((float(at[0]), float(at[1])), text, font=font, fill=hue, anchor=anchor)
+            x = float(at[0])
+            x -= max(d.textbbox((x, 0), text, font=font, anchor=anchor)[2] - (W - 14), 0)
+            d.text((x, float(at[1])), text, font=font, fill=hue, anchor=anchor)
 
         def ink(hue: np.ndarray) -> tuple[int, ...]:
             return tuple(int(v) for v in (hue * 0.72 + 0.28) * 255)
@@ -535,8 +539,8 @@ def main() -> None:
         args.frames.mkdir(parents=True, exist_ok=True)
         many = len(frames(ma.readings(args.samples)))
         jobs = [(args.samples, args.frames, n) for n in range(many)]
-        with Pool(args.workers) as pool:
-            for _ in pool.imap_unordered(frame, jobs):
+        with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
+            for _ in pool.map(frame, jobs):
                 pass
         ma.encode(args.frames, args.mp4, FPS, crf=28)  # the pulses take many bits
 

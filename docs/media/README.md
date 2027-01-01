@@ -35,7 +35,7 @@
 
 [![Animation of the May 2024 storm. Two globes show the same four simulated satellites. Team A switches its instruments off until the storm is over, team B only near the danger zones. One satellite falls silent in both teams. At the end bars show the science kept over 8 days: 59 and 64 percent with four satellites, 43 and 49 percent with one lost](astramesh_may_2024.gif)](astramesh_may_2024.mp4)
 
-[`astramesh_may_2024.mp4`](astramesh_may_2024.mp4) (51 s, 1920 × 1080, H.264, 15.6 MB) and [`astramesh_may_2024.gif`](astramesh_may_2024.gif) (800 × 450, 177 frames, 6.7 MB). Four simulated spacecraft with a fifth of the original limits (20, 20, 10 and 40 pfu) fly through 11 h 45 min of the measured storm twice, from 10 May 2024 12:52 UTC (DL-263).
+[`astramesh_may_2024.mp4`](astramesh_may_2024.mp4) (51 s, 1920 × 1080, H.264, 9.8 MB) and [`astramesh_may_2024.gif`](astramesh_may_2024.gif) (800 × 450, 177 frames, 9.3 MB). Four simulated spacecraft with a fifth of the original limits (20, 20, 10 and 40 pfu) fly through 11 h 45 min of the measured storm twice, from 10 May 2024 12:52 UTC (DL-263).
 
 - **Team A** switches off for the whole storm. **Team B** has everything of [`ALL_TOGETHER.md`](../results/ALL_TOGETHER.md): off only near the danger zones, the wider closed zone over the South Atlantic, and at most 4 switch-ons a day on average, chosen on board. Both need 15 min to restart after every switch-off.
 - **The fault is made up.** Satellite 4 of both teams falls silent on 10 May at 21:40 UTC. On team B satellite 1 then makes observations that satellite 4 makes without the fault. On team A it makes them in both cases, so the caption speaks of team B only.
@@ -43,29 +43,35 @@
 - **One exposure is shown.** Satellite 3 of team A, with the lowest limit, is on in the danger zone for 5 min at 13:35, before its alarm comes. Team B has none in these hours, partly because its instruments are mostly on standby.
 - **Standby:** nothing to observe, so the instrument stays off to save switch-ons.
 - **Satellite systems:** each of the eight satellites is drawn with its instrument in the colour of its state, and with what is on in it. In the simulation protection switches the instrument only; computer, navigation, power and radio run in every mode ([`PROTECTION_MODES.md`](../PROTECTION_MODES.md)). For the silent satellite nobody knows, hence the question marks. The model is a generic one, not a real design.
-- **Drawn, not simulated:** the particles. The satellites are 20 km apart in the simulation and are drawn wider apart and far larger than life.
+- **Drawn, not simulated:** the particles, the aurora and the blue rim of air. The stars are real ones at their places ([sources](#the-film-both-videos-in-one)). The satellites are 20 km apart in the simulation and are drawn wider apart and far larger than life.
 - **It is one storm and no evidence.** Over 14 storms the gain is +0.031, and two of the five marks of that test failed. Protons only; the rule is not shown to be safe for heavy ions.
 
 **Provenance:** drawn from [`video_trace.json`](../results/video_trace.json), four full simulations from clean commit `c3a4e92` (`scripts/experiments/video_trace.py`). Images and font as for the [console video](#console-video). `tests/unit/test_storm_video.py` compares the numbers, the exposure and the captions with the trace and the published table.
 
-**Regenerate** (about 25 min with 4 workers; needs the images of `make_console.py --fetch`):
+**Regenerate** (about 25 min with 4 workers; needs the images of `make_console.py --fetch` and `make_sun_intro.py --fetch`):
 
     uv run --group viz python scripts/figures/make_storm_video.py --frames <dir> --workers 4
 
 ## The film: both videos in one
 
-[`astramesh_film.mp4`](astramesh_film.mp4) (90 s, 1920 × 1080, H.264, 12.4 MB) joins the [May 2024 video](#may-2024-video) and the video of [how the model decides](#how-the-model-decides).
+[`astramesh_film.mp4`](astramesh_film.mp4) (101 s, 1920 × 1080, H.264, 16.4 MB) opens with the Sun and then joins the [May 2024 video](#may-2024-video) and the video of [how the model decides](#how-the-model-decides).
 
-1. **The storm:** the May 2024 video, with its result card.
-2. **A question:** where does the danger zone begin? Team B used a simple rule with a wide margin. The model was an attempt to find the edge more precisely.
-3. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
-4. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
+1. **The Sun:** 25 images by NASA's Solar Dynamics Observatory (AIA, 131 Å) from 10 May 2024, 04:05 to 08:06 UTC, blended into each other and slowed down around the X3.9 flare that peaked at 06:54. The colour is false: orange here, teal at NASA.
+2. **The way to the Earth:** drawn. The Sun is 109 times as wide as the Earth in every frame. The distance is shortened: 2.6 radii of the Sun, really about 215. The particles are for show. The first fast protons were measured at the Earth at 13:35 UTC.
+3. **The storm:** the May 2024 video, with its result card.
+4. **A question:** where does the danger zone begin? Team B used a simple rule with a wide margin. The model was an attempt to find the edge more precisely.
+5. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
+6. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
 
-The four satellites of the first part are simulated and do not use the model. MetOp-B is a real satellite; it did not use the model either, which was applied to its readings afterwards. What each video leaves out is in its own section. `tests/unit/test_film.py` checks the order and the numbers of the last card.
+The four satellites of the simulated part do not use the model. MetOp-B is a real satellite; it did not use the model either, which was applied to its readings afterwards. What each video leaves out is in its own section. `tests/unit/test_film.py` checks the order and the numbers of the last card, `tests/unit/test_sun_intro.py` the times, the sizes and the light of the opening.
 
-**Regenerate** (a few minutes; needs the single frames of both videos):
+**Images:** courtesy of NASA/SDO and the AIA science team. **Sky:** stars of the Yale Bright Star Catalogue (5th edition) at their places for the time shown, and the Milky Way of NASA's Scientific Visualization Studio (Deep Star Maps 2020). `scripts/figures/space_sources.json` lists the files with their hashes. NASA does not endorse this project.
 
-    uv run --group viz python scripts/figures/make_film.py --storm <dir> --model <dir> --frames <dir>
+**Regenerate** (about 6 min for the opening with 6 workers, then a few minutes; needs the single frames of both videos):
+
+    uv run --group viz python scripts/figures/make_sun_intro.py --fetch
+    uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 6
+    uv run --group viz python scripts/figures/make_film.py --intro <dir> --storm <dir> --model <dir> --frames <dir>
 
 ## The machine learning model
 
@@ -91,7 +97,7 @@ The four satellites of the first part are simulated and do not use the model. Me
 
 [![One page in four steps. Left, the 18 inputs of one satellite reading. Then bars for how much each counts, long for three of them. Then 250 dots, the trees, joined to the inputs by glowing threads. Right, a ring with the chance of danger, 60 percent, and the words switch off. Below it two surfaces show the chance by latitude and protons for a calm and a stormy magnetic field](learned_edge_explained.png)](learned_edge_explained.mp4)
 
-[`learned_edge_explained.mp4`](learned_edge_explained.mp4) (32 s, 7.4 MB) and a [still](learned_edge_explained.png). The video follows MetOp-B for 4 min 16 s as it flies north over the Pacific to Alaska (43° N to 58° N) on 11 May 2024, from 07:11:11 UTC. The still is its reading at 07:14:55.
+[`learned_edge_explained.mp4`](learned_edge_explained.mp4) (32 s, 7.3 MB) and a [still](learned_edge_explained.png). The video follows MetOp-B for 4 min 16 s as it flies north over the Pacific to Alaska (43° N to 58° N) on 11 May 2024, from 07:11:11 UTC. The still is its reading at 07:14:55.
 
 1. **Inputs:** the 18 numbers the model gets for this reading. The storm readings are 10 min old. Night or day and dawn or dusk are the two halves of the magnetic local time, which the model gets as a cosine and a sine.
 2. **What counts:** a tree model has no weights like a neural network. The bars show how much the log loss rises if that input is shuffled among 18 697 readings of the 102 storms it was trained on ([`learned_edge_inputs.json`](../results/learned_edge_inputs.json)). It describes the model and is no test of it. Inputs that say much the same stand in for each other, so a short bar does not mean that an input is useless.

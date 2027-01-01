@@ -1,11 +1,11 @@
-"""One film of the storm video and the model video: satellites in the storm, then the learned edge.
+"""One film: a flare on the Sun, satellites in the storm that followed, then the learned edge.
 
-Nothing is simulated or drawn again: the frames of ``make_storm_video.py`` and of
-``make_model_explained.py`` are joined with three cards. The first is the result card of the storm
-video without the link. The second says why the model was tried, the third what it was worth.
+Nothing is simulated or drawn again: the frames of ``make_sun_intro.py``, ``make_storm_video.py``
+and ``make_model_explained.py`` are joined with three cards. The first is the result card of the
+storm video without the link. The second says why the model was tried, the third what it was worth.
 
-    uv run --group viz python scripts/figures/make_film.py --storm <dir> --model <dir> \\
-        --frames <dir>
+    uv run --group viz python scripts/figures/make_film.py --intro <dir> --storm <dir> \\
+        --model <dir> --frames <dir>
 """
 
 from __future__ import annotations
@@ -60,7 +60,8 @@ def verdict(model: Image.Image) -> Image.Image:
     ], behind=model)  # fmt: skip
 
 
-def shots(storm: list[Path], model: list[Path], cards: list[Path]) -> list[Shot]:
+def shots(intro: list[Path], storm: list[Path], model: list[Path],
+          cards: list[Path]) -> list[Shot]:  # fmt: skip
     """Every frame of the film in order; ``storm`` ends before its own closing card."""
     result, why, worth = cards
 
@@ -70,7 +71,8 @@ def shots(storm: list[Path], model: list[Path], cards: list[Path]) -> list[Shot]
     def hold(a: Path, many: int) -> list[Shot]:
         return [(a, None, 0.0)] * many
 
-    return [*((p, None, 0.0) for p in storm), *fade(storm[-1], result),
+    return [*((p, None, 0.0) for p in intro), *fade(intro[-1], storm[0]),
+            *((p, None, 0.0) for p in storm), *fade(storm[-1], result),
             *hold(result, RESULT - FADE), *fade(result, why), *hold(why, BRIDGE - FADE),
             *fade(why, model[0]), *((p, None, 0.0) for p in model), *fade(model[-1], worth),
             *hold(worth, END - FADE)]  # fmt: skip
@@ -90,6 +92,7 @@ def picture(path: Path) -> Image.Image:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--intro", type=Path, required=True, help="frames of make_sun_intro.py")
     ap.add_argument("--storm", type=Path, required=True, help="frames of make_storm_video.py")
     ap.add_argument("--model", type=Path, required=True, help="frames of make_model_explained.py")
     ap.add_argument("--frames", type=Path, required=True, help="empty folder for the film")
@@ -98,6 +101,7 @@ def main() -> None:
     ap.add_argument("--cards", action="store_true", help="draw the cards only")
     args = ap.parse_args()
     args.frames.mkdir(parents=True, exist_ok=True)
+    intro = sorted(args.intro.glob("*.png"))
     storm = sorted(args.storm.glob("*.png"))[: round(sv.MOVE_END * FPS)]
     model = sorted(args.model.glob("*.png"))
     cards = [
@@ -107,7 +111,7 @@ def main() -> None:
     ]
     if args.cards:
         return
-    for n, (a, b, u) in enumerate(shots(storm, model, cards)):
+    for n, (a, b, u) in enumerate(shots(intro, storm, model, cards)):
         path = args.frames / f"{n:04d}.png"
         path.unlink(missing_ok=True)
         if b is None:
