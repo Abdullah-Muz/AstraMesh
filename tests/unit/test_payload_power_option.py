@@ -134,3 +134,21 @@ def test_the_marks_of_the_simulations_can_fail() -> None:
                      ({"observations_sha256": "y"}, "W")):  # fmt: skip
         got = po.judge_full([*runs[:i], {**runs[i], **to}, *runs[i + 1 :]])
         assert sorted(m for m, ok in got.items() if not ok) == sorted(mark)
+
+
+def test_recent_storms_are_known_while_a_job_runs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Both parts stopped at the first storm after 2017: only ``load`` knew the recent ones."""
+
+    class Stop(Exception):
+        pass
+
+    def load(storm: str) -> None:
+        assert storm in po.ps.storms(po.ps.SMALL)
+        raise Stop
+
+    monkeypatch.setattr(po, "load", load)
+    with pytest.raises(Stop):
+        po.one("20240508")
+    with pytest.raises(Stop):
+        po.full(("20240508", "option", "none", "none"))
+    assert "20240508" not in po.ps.storms(po.ps.SMALL)

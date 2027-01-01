@@ -302,6 +302,7 @@ def counted(s: tf.Storm, dead: str, power: np.ndarray, ready: np.ndarray) -> Row
             "danger_powered_s": int((power & s.hot).sum()) * s.sc.step_s}  # fmt: skip
 
 
+@rg.with_recent()  # the configurations look the storm up by its name, too
 def one(storm: str) -> list[Row]:
     s, rows = load(storm), []
     for gone in OUTAGES:
@@ -330,6 +331,7 @@ def one(storm: str) -> list[Row]:
 
 
 # -- the simulations --------------------------------------------------------------------------
+@rg.with_recent()
 def full(job: tuple[str, str, str, str]) -> Row:
     """One simulation. What the agents allow is written down; only ``wrapped`` replaces anything."""
     from contextlib import nullcontext
@@ -467,6 +469,7 @@ def main() -> None:
     todo: list[Any] = list(FULL if args.part == "full" else fw.BUILD)
     if args.part == "replay":
         todo += fw.test_storms()
+        todo.reverse()  # the recent storms first
     for job, got, _ in run_jobs(work, todo, args.out / args.part, args.workers, prov):
         rows += got if isinstance(got, list) else [got]
         print(job, got if args.part == "full" else "", flush=True)
