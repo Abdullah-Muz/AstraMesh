@@ -1,0 +1,8 @@
+{
+  "experiment": "A payload check on board (DL-270), full",
+  "git_commit": "9643d20d885f0eb1b79c45f5a8db26a5c355ff6f",
+  "git_dirty": false,
+  "marks": {
+    "C": true
+  }
+}

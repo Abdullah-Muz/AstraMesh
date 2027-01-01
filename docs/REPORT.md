@@ -613,6 +613,17 @@ A satellite that has had no new proton reading for 40 min acts as in an alarm. C
 - **In the supervisor as an option** (DL-266, DL-267). On 43 storms it acts in exactly the steps of the tested rule. In 16 full simulations of two storms nothing was observed in danger with it, against 690 s and 590 s without.
 - **The default for new storm configurations** (`schema_version: 2`, DL-268, DL-269). In 32 more simulations, of two other storms and four other planners, its three marks are met. Recorded studies are version 1 and unchanged.
 
+### 5.46 A payload check on board *(added 2027-01-01)*
+
+([`PAYLOAD_CHECK.md`](results/PAYLOAD_CHECK.md), DL-270 and DL-271)
+
+The satellite checks its payload after each restart and every 5 min. After two bad results in a row it switches it off for a day and reports it as off. Chosen on 8 storms, tested once on 35 others with six kinds of dead payloads, and in 12 full simulations. **One of five marks failed.**
+
+- **Failed:** with a poor check (10 % missed, 1 % false) and two dead payloads, January 2026 is 0.039 of a quiet week below the conventional shutdown. The check had called a sound payload dead.
+- **With a good check** (2 % and 0.1 %) all marks are met. The gain over the conventional shutdown with the same dead payload is 0.041 to 0.055, where the combination without a check loses 0.03 to 0.15 in five of the six cases.
+- **Nothing is lost when nothing is dead,** and no danger is added on the mean.
+- **The conventional shutdown suffers from dead payloads as well:** its plan gives them observations. With two dead it makes 334 and 323 points of 416 and 483 possible.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

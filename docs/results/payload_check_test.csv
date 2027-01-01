@@ -1,0 +1,1961 @@
+storm,death,case,quality,kept,quiet,switch_ons,most_a_day,danger_powered_s,found
+19971104,none,baseline,,715,1126,108,7,300,
+19971104,none,per_pass,,765,1126,587,33,300,
+19971104,none,together,,762,1126,46,2,0,
+19971104,none,known,,762,1126,46,2,0,
+19971104,none,5/2/24,perfect,762,1126,46,2,0,0
+19971104,none,5/2/24,good,762,1126,46,2,0,0
+19971104,none,5/2/24,poor,762,1126,46,2,0,0
+19971104,none,5/2/24,very poor,765,1126,52,3,0,3
+19971104,"best, at the alarm",baseline,,552,1126,108,7,300,
+19971104,"best, at the alarm",per_pass,,642,1126,587,33,300,
+19971104,"best, at the alarm",together,,556,1126,46,2,0,
+19971104,"best, at the alarm",known,,642,1126,46,3,0,
+19971104,"best, at the alarm",5/2/24,perfect,638,1126,51,3,0,6
+19971104,"best, at the alarm",5/2/24,good,638,1126,51,3,0,6
+19971104,"best, at the alarm",5/2/24,poor,638,1126,51,3,0,6
+19971104,"best, at the alarm",5/2/24,very poor,634,1126,56,4,0,8
+19971104,"best, all week",baseline,,552,1126,108,7,300,
+19971104,"best, all week",per_pass,,642,1126,587,33,300,
+19971104,"best, all week",together,,556,1126,46,2,0,
+19971104,"best, all week",known,,642,1126,46,3,0,
+19971104,"best, all week",5/2/24,perfect,642,1126,52,3,0,7
+19971104,"best, all week",5/2/24,good,642,1126,52,3,0,7
+19971104,"best, all week",5/2/24,poor,642,1126,52,3,0,7
+19971104,"best, all week",5/2/24,very poor,642,1126,58,4,0,9
+19971104,"best, a day later",baseline,,632,1126,108,7,300,
+19971104,"best, a day later",per_pass,,702,1126,587,33,300,
+19971104,"best, a day later",together,,638,1126,46,2,0,
+19971104,"best, a day later",known,,699,1126,47,3,0,
+19971104,"best, a day later",5/2/24,perfect,699,1126,52,3,0,6
+19971104,"best, a day later",5/2/24,good,699,1126,52,3,0,6
+19971104,"best, a day later",5/2/24,poor,699,1126,52,3,0,6
+19971104,"best, a day later",5/2/24,very poor,702,1126,56,3,0,8
+19971104,"best, for one day",baseline,,635,1126,108,7,300,
+19971104,"best, for one day",per_pass,,705,1126,587,33,300,
+19971104,"best, for one day",together,,680,1126,46,2,0,
+19971104,"best, for one day",known,,705,1126,46,2,0,
+19971104,"best, for one day",5/2/24,perfect,705,1126,48,3,0,1
+19971104,"best, for one day",5/2/24,good,705,1126,48,3,0,1
+19971104,"best, for one day",5/2/24,poor,705,1126,48,3,0,1
+19971104,"best, for one day",5/2/24,very poor,701,1126,55,3,0,4
+19971104,"weakest, at the alarm",baseline,,715,1126,108,7,300,
+19971104,"weakest, at the alarm",per_pass,,765,1126,587,33,300,
+19971104,"weakest, at the alarm",together,,707,1126,46,2,0,
+19971104,"weakest, at the alarm",known,,765,1126,44,3,0,
+19971104,"weakest, at the alarm",5/2/24,perfect,761,1126,50,3,0,6
+19971104,"weakest, at the alarm",5/2/24,good,761,1126,50,3,0,6
+19971104,"weakest, at the alarm",5/2/24,poor,761,1126,50,3,0,6
+19971104,"weakest, at the alarm",5/2/24,very poor,752,1126,53,3,0,8
+19971104,"two, at the alarm",baseline,,552,1126,108,7,300,
+19971104,"two, at the alarm",per_pass,,642,1126,587,33,300,
+19971104,"two, at the alarm",together,,292,1126,46,2,0,
+19971104,"two, at the alarm",known,,642,1126,48,6,0,
+19971104,"two, at the alarm",5/2/24,perfect,642,1126,60,6,0,13
+19971104,"two, at the alarm",5/2/24,good,642,1126,60,6,0,13
+19971104,"two, at the alarm",5/2/24,poor,639,1126,61,6,0,14
+19971104,"two, at the alarm",5/2/24,very poor,634,1126,59,6,0,15
+20010401,none,baseline,,648,1134,114,8,0,
+20010401,none,per_pass,,704,1134,579,35,0,
+20010401,none,together,,704,1134,45,3,0,
+20010401,none,known,,704,1134,45,3,0,
+20010401,none,5/2/24,perfect,704,1134,45,3,0,0
+20010401,none,5/2/24,good,704,1134,45,3,0,0
+20010401,none,5/2/24,poor,704,1134,45,3,0,0
+20010401,none,5/2/24,very poor,697,1134,52,3,0,5
+20010401,"best, at the alarm",baseline,,588,1134,114,8,0,
+20010401,"best, at the alarm",per_pass,,655,1134,579,35,0,
+20010401,"best, at the alarm",together,,524,1134,45,3,0,
+20010401,"best, at the alarm",known,,655,1134,45,3,0,
+20010401,"best, at the alarm",5/2/24,perfect,651,1134,48,3,0,4
+20010401,"best, at the alarm",5/2/24,good,651,1134,48,3,0,4
+20010401,"best, at the alarm",5/2/24,poor,651,1134,48,3,0,4
+20010401,"best, at the alarm",5/2/24,very poor,645,1134,56,3,0,9
+20010401,"best, all week",baseline,,588,1134,114,8,0,
+20010401,"best, all week",per_pass,,655,1134,579,35,0,
+20010401,"best, all week",together,,498,1134,45,3,0,
+20010401,"best, all week",known,,655,1134,46,3,0,
+20010401,"best, all week",5/2/24,perfect,655,1134,51,3,0,6
+20010401,"best, all week",5/2/24,good,655,1134,51,3,0,6
+20010401,"best, all week",5/2/24,poor,655,1134,51,3,0,6
+20010401,"best, all week",5/2/24,very poor,618,1134,56,4,0,12
+20010401,"best, a day later",baseline,,588,1134,114,8,0,
+20010401,"best, a day later",per_pass,,655,1134,579,35,0,
+20010401,"best, a day later",together,,528,1134,45,3,0,
+20010401,"best, a day later",known,,655,1134,45,3,0,
+20010401,"best, a day later",5/2/24,perfect,651,1134,48,3,0,4
+20010401,"best, a day later",5/2/24,good,651,1134,48,3,0,4
+20010401,"best, a day later",5/2/24,poor,651,1134,48,3,0,4
+20010401,"best, a day later",5/2/24,very poor,644,1134,55,3,0,8
+20010401,"best, for one day",baseline,,648,1134,114,8,0,
+20010401,"best, for one day",per_pass,,704,1134,579,35,0,
+20010401,"best, for one day",together,,700,1134,45,3,0,
+20010401,"best, for one day",known,,704,1134,45,3,0,
+20010401,"best, for one day",5/2/24,perfect,700,1134,46,3,0,1
+20010401,"best, for one day",5/2/24,good,700,1134,46,3,0,1
+20010401,"best, for one day",5/2/24,poor,700,1134,46,3,0,1
+20010401,"best, for one day",5/2/24,very poor,694,1134,53,3,0,6
+20010401,"weakest, at the alarm",baseline,,648,1134,114,8,0,
+20010401,"weakest, at the alarm",per_pass,,704,1134,579,35,0,
+20010401,"weakest, at the alarm",together,,606,1134,45,3,0,
+20010401,"weakest, at the alarm",known,,704,1134,44,3,0,
+20010401,"weakest, at the alarm",5/2/24,perfect,700,1134,47,3,0,4
+20010401,"weakest, at the alarm",5/2/24,good,700,1134,47,3,0,4
+20010401,"weakest, at the alarm",5/2/24,poor,700,1134,47,3,0,4
+20010401,"weakest, at the alarm",5/2/24,very poor,693,1134,55,3,0,8
+20010401,"two, at the alarm",baseline,,588,1134,114,8,0,
+20010401,"two, at the alarm",per_pass,,655,1134,579,35,0,
+20010401,"two, at the alarm",together,,465,1134,45,3,0,
+20010401,"two, at the alarm",known,,655,1134,45,5,0,
+20010401,"two, at the alarm",5/2/24,perfect,647,1134,52,5,0,9
+20010401,"two, at the alarm",5/2/24,good,647,1134,52,5,0,9
+20010401,"two, at the alarm",5/2/24,poor,647,1134,52,5,0,9
+20010401,"two, at the alarm",5/2/24,very poor,566,1134,60,5,0,16
+20010408,none,baseline,,651,1134,118,7,2810,
+20010408,none,per_pass,,702,1134,563,36,2810,
+20010408,none,together,,702,1134,45,3,540,
+20010408,none,known,,702,1134,45,3,540,
+20010408,none,5/2/24,perfect,702,1134,45,3,540,0
+20010408,none,5/2/24,good,702,1134,45,3,540,0
+20010408,none,5/2/24,poor,702,1134,45,3,540,0
+20010408,none,5/2/24,very poor,672,1134,56,3,1140,5
+20010408,"best, at the alarm",baseline,,598,1134,118,7,2810,
+20010408,"best, at the alarm",per_pass,,657,1134,563,36,2810,
+20010408,"best, at the alarm",together,,617,1134,45,3,540,
+20010408,"best, at the alarm",known,,657,1134,44,3,540,
+20010408,"best, at the alarm",5/2/24,perfect,653,1134,48,3,540,5
+20010408,"best, at the alarm",5/2/24,good,653,1134,48,3,540,5
+20010408,"best, at the alarm",5/2/24,poor,653,1134,48,3,540,5
+20010408,"best, at the alarm",5/2/24,very poor,648,1134,54,3,1140,8
+20010408,"best, all week",baseline,,598,1134,118,7,2810,
+20010408,"best, all week",per_pass,,657,1134,563,36,2810,
+20010408,"best, all week",together,,611,1134,45,3,540,
+20010408,"best, all week",known,,657,1134,43,3,540,
+20010408,"best, all week",5/2/24,perfect,657,1134,49,3,540,7
+20010408,"best, all week",5/2/24,good,657,1134,49,3,540,7
+20010408,"best, all week",5/2/24,poor,657,1134,49,3,540,7
+20010408,"best, all week",5/2/24,very poor,651,1134,54,3,1140,9
+20010408,"best, a day later",baseline,,598,1134,118,7,2810,
+20010408,"best, a day later",per_pass,,657,1134,563,36,2810,
+20010408,"best, a day later",together,,621,1134,45,3,540,
+20010408,"best, a day later",known,,657,1134,44,3,540,
+20010408,"best, a day later",5/2/24,perfect,653,1134,47,3,540,4
+20010408,"best, a day later",5/2/24,good,653,1134,47,3,540,4
+20010408,"best, a day later",5/2/24,poor,653,1134,47,3,540,4
+20010408,"best, a day later",5/2/24,very poor,647,1134,53,3,1140,7
+20010408,"best, for one day",baseline,,651,1134,118,7,2810,
+20010408,"best, for one day",per_pass,,702,1134,563,36,2810,
+20010408,"best, for one day",together,,698,1134,45,3,540,
+20010408,"best, for one day",known,,702,1134,45,3,540,
+20010408,"best, for one day",5/2/24,perfect,698,1134,46,3,540,1
+20010408,"best, for one day",5/2/24,good,698,1134,46,3,540,1
+20010408,"best, for one day",5/2/24,poor,698,1134,46,3,540,1
+20010408,"best, for one day",5/2/24,very poor,669,1134,57,3,1140,6
+20010408,"weakest, at the alarm",baseline,,651,1134,118,7,2810,
+20010408,"weakest, at the alarm",per_pass,,702,1134,563,36,2810,
+20010408,"weakest, at the alarm",together,,611,1134,45,3,540,
+20010408,"weakest, at the alarm",known,,702,1134,44,4,540,
+20010408,"weakest, at the alarm",5/2/24,perfect,698,1134,47,4,540,4
+20010408,"weakest, at the alarm",5/2/24,good,698,1134,47,4,540,4
+20010408,"weakest, at the alarm",5/2/24,poor,698,1134,47,4,540,4
+20010408,"weakest, at the alarm",5/2/24,very poor,671,1134,58,4,1140,8
+20010408,"two, at the alarm",baseline,,598,1134,118,7,2810,
+20010408,"two, at the alarm",per_pass,,653,1134,563,36,2810,
+20010408,"two, at the alarm",together,,545,1134,45,3,540,
+20010408,"two, at the alarm",known,,653,1134,43,5,540,
+20010408,"two, at the alarm",5/2/24,perfect,642,1134,50,5,540,9
+20010408,"two, at the alarm",5/2/24,good,642,1134,50,5,540,9
+20010408,"two, at the alarm",5/2/24,poor,642,1134,50,5,540,9
+20010408,"two, at the alarm",5/2/24,very poor,639,1134,56,5,1140,12
+20010814,none,baseline,,785,1133,146,7,1290,
+20010814,none,per_pass,,831,1133,444,34,1290,
+20010814,none,together,,831,1133,49,3,310,
+20010814,none,known,,831,1133,49,3,310,
+20010814,none,5/2/24,perfect,831,1133,49,3,310,0
+20010814,none,5/2/24,good,831,1133,49,3,310,0
+20010814,none,5/2/24,poor,831,1133,49,3,310,0
+20010814,none,5/2/24,very poor,821,1133,56,5,0,7
+20010814,"best, at the alarm",baseline,,760,1133,146,7,1290,
+20010814,"best, at the alarm",per_pass,,810,1133,444,34,1290,
+20010814,"best, at the alarm",together,,682,1133,49,3,310,
+20010814,"best, at the alarm",known,,810,1133,53,4,310,
+20010814,"best, at the alarm",5/2/24,perfect,803,1133,57,4,310,5
+20010814,"best, at the alarm",5/2/24,good,803,1133,57,4,310,5
+20010814,"best, at the alarm",5/2/24,poor,803,1133,57,4,310,5
+20010814,"best, at the alarm",5/2/24,very poor,797,1133,65,6,0,10
+20010814,"best, all week",baseline,,760,1133,146,7,1290,
+20010814,"best, all week",per_pass,,810,1133,444,34,1290,
+20010814,"best, all week",together,,621,1133,49,3,310,
+20010814,"best, all week",known,,810,1133,54,4,490,
+20010814,"best, all week",5/2/24,perfect,810,1133,60,4,490,7
+20010814,"best, all week",5/2/24,good,810,1133,60,4,490,7
+20010814,"best, all week",5/2/24,poor,810,1133,60,4,490,7
+20010814,"best, all week",5/2/24,very poor,782,1133,66,6,310,10
+20010814,"best, a day later",baseline,,760,1133,146,7,1290,
+20010814,"best, a day later",per_pass,,810,1133,444,34,1290,
+20010814,"best, a day later",together,,689,1133,49,3,310,
+20010814,"best, a day later",known,,810,1133,53,4,310,
+20010814,"best, a day later",5/2/24,perfect,803,1133,56,4,310,4
+20010814,"best, a day later",5/2/24,good,803,1133,56,4,310,4
+20010814,"best, a day later",5/2/24,poor,803,1133,56,4,310,4
+20010814,"best, a day later",5/2/24,very poor,761,1133,62,6,0,11
+20010814,"best, for one day",baseline,,785,1133,146,7,1290,
+20010814,"best, for one day",per_pass,,831,1133,444,34,1290,
+20010814,"best, for one day",together,,824,1133,49,3,310,
+20010814,"best, for one day",known,,831,1133,49,3,310,
+20010814,"best, for one day",5/2/24,perfect,824,1133,49,2,310,1
+20010814,"best, for one day",5/2/24,good,824,1133,49,2,310,1
+20010814,"best, for one day",5/2/24,poor,824,1133,49,2,310,1
+20010814,"best, for one day",5/2/24,very poor,825,1133,57,5,0,7
+20010814,"weakest, at the alarm",baseline,,785,1133,146,7,1290,
+20010814,"weakest, at the alarm",per_pass,,831,1133,444,34,1290,
+20010814,"weakest, at the alarm",together,,683,1133,49,3,310,
+20010814,"weakest, at the alarm",known,,831,1133,47,3,310,
+20010814,"weakest, at the alarm",5/2/24,perfect,827,1133,51,3,310,5
+20010814,"weakest, at the alarm",5/2/24,good,827,1133,51,3,310,5
+20010814,"weakest, at the alarm",5/2/24,poor,827,1133,51,3,310,5
+20010814,"weakest, at the alarm",5/2/24,very poor,733,1133,56,4,0,11
+20010814,"two, at the alarm",baseline,,757,1133,146,7,1290,
+20010814,"two, at the alarm",per_pass,,807,1133,444,34,1290,
+20010814,"two, at the alarm",together,,584,1133,49,3,310,
+20010814,"two, at the alarm",known,,804,1133,56,7,310,
+20010814,"two, at the alarm",5/2/24,perfect,793,1133,60,7,310,11
+20010814,"two, at the alarm",5/2/24,good,793,1133,60,7,310,11
+20010814,"two, at the alarm",5/2/24,poor,793,1133,60,7,310,11
+20010814,"two, at the alarm",5/2/24,very poor,710,1133,63,4,0,14
+20010922,none,baseline,,356,1130,65,8,90,
+20010922,none,per_pass,,466,1130,793,35,90,
+20010922,none,together,,466,1130,44,2,90,
+20010922,none,known,,466,1130,44,2,90,
+20010922,none,5/2/24,perfect,466,1130,44,2,90,0
+20010922,none,5/2/24,good,466,1130,44,2,90,0
+20010922,none,5/2/24,poor,466,1130,44,2,90,0
+20010922,none,5/2/24,very poor,453,1130,51,3,0,6
+20010922,"best, at the alarm",baseline,,313,1130,65,8,90,
+20010922,"best, at the alarm",per_pass,,431,1130,793,35,90,
+20010922,"best, at the alarm",together,,404,1130,44,2,90,
+20010922,"best, at the alarm",known,,428,1130,45,3,0,
+20010922,"best, at the alarm",5/2/24,perfect,428,1130,49,2,0,5
+20010922,"best, at the alarm",5/2/24,good,428,1130,49,2,0,5
+20010922,"best, at the alarm",5/2/24,poor,424,1130,48,2,0,4
+20010922,"best, at the alarm",5/2/24,very poor,414,1130,55,4,0,9
+20010922,"best, all week",baseline,,313,1130,65,8,90,
+20010922,"best, all week",per_pass,,431,1130,793,35,90,
+20010922,"best, all week",together,,398,1130,44,2,90,
+20010922,"best, all week",known,,428,1130,46,3,0,
+20010922,"best, all week",5/2/24,perfect,428,1130,52,3,0,7
+20010922,"best, all week",5/2/24,good,428,1130,52,3,0,7
+20010922,"best, all week",5/2/24,poor,424,1130,51,3,0,6
+20010922,"best, all week",5/2/24,very poor,419,1130,56,4,0,10
+20010922,"best, a day later",baseline,,316,1130,65,8,90,
+20010922,"best, a day later",per_pass,,434,1130,793,35,90,
+20010922,"best, a day later",together,,407,1130,44,2,90,
+20010922,"best, a day later",known,,431,1130,45,2,90,
+20010922,"best, a day later",5/2/24,perfect,427,1130,48,2,90,4
+20010922,"best, a day later",5/2/24,good,427,1130,48,2,90,4
+20010922,"best, a day later",5/2/24,poor,423,1130,47,2,90,3
+20010922,"best, a day later",5/2/24,very poor,420,1130,56,3,0,10
+20010922,"best, for one day",baseline,,353,1130,65,8,90,
+20010922,"best, for one day",per_pass,,463,1130,793,35,90,
+20010922,"best, for one day",together,,463,1130,44,2,90,
+20010922,"best, for one day",known,,463,1130,44,3,0,
+20010922,"best, for one day",5/2/24,perfect,463,1130,45,2,0,1
+20010922,"best, for one day",5/2/24,good,463,1130,45,2,0,1
+20010922,"best, for one day",5/2/24,poor,463,1130,45,2,0,1
+20010922,"best, for one day",5/2/24,very poor,453,1130,52,4,0,7
+20010922,"weakest, at the alarm",baseline,,356,1130,65,8,90,
+20010922,"weakest, at the alarm",per_pass,,466,1130,793,35,90,
+20010922,"weakest, at the alarm",together,,442,1130,44,2,90,
+20010922,"weakest, at the alarm",known,,463,1130,43,2,90,
+20010922,"weakest, at the alarm",5/2/24,perfect,459,1130,46,2,90,4
+20010922,"weakest, at the alarm",5/2/24,good,459,1130,46,2,90,4
+20010922,"weakest, at the alarm",5/2/24,poor,459,1130,46,2,90,4
+20010922,"weakest, at the alarm",5/2/24,very poor,449,1130,51,3,0,7
+20010922,"two, at the alarm",baseline,,313,1130,65,8,90,
+20010922,"two, at the alarm",per_pass,,431,1130,793,35,90,
+20010922,"two, at the alarm",together,,368,1130,44,2,90,
+20010922,"two, at the alarm",known,,431,1130,45,3,0,
+20010922,"two, at the alarm",5/2/24,perfect,427,1130,53,3,0,10
+20010922,"two, at the alarm",5/2/24,good,427,1130,53,3,0,10
+20010922,"two, at the alarm",5/2/24,poor,427,1130,53,3,0,10
+20010922,"two, at the alarm",5/2/24,very poor,420,1130,59,4,0,14
+20010929,none,baseline,,618,1140,84,7,300,
+20010929,none,per_pass,,681,1140,688,35,300,
+20010929,none,together,,678,1140,44,5,300,
+20010929,none,known,,678,1140,44,5,300,
+20010929,none,5/2/24,perfect,678,1140,44,5,300,0
+20010929,none,5/2/24,good,678,1140,44,5,300,0
+20010929,none,5/2/24,poor,678,1140,44,5,300,0
+20010929,none,5/2/24,very poor,678,1140,45,5,300,1
+20010929,"best, at the alarm",baseline,,453,1140,84,7,300,
+20010929,"best, at the alarm",per_pass,,548,1140,688,35,300,
+20010929,"best, at the alarm",together,,390,1140,44,5,300,
+20010929,"best, at the alarm",known,,548,1140,46,3,0,
+20010929,"best, at the alarm",5/2/24,perfect,548,1140,52,3,0,7
+20010929,"best, at the alarm",5/2/24,good,548,1140,52,3,0,7
+20010929,"best, at the alarm",5/2/24,poor,548,1140,52,3,0,7
+20010929,"best, at the alarm",5/2/24,very poor,544,1140,54,3,0,10
+20010929,"best, all week",baseline,,453,1140,84,7,300,
+20010929,"best, all week",per_pass,,548,1140,688,35,300,
+20010929,"best, all week",together,,390,1140,44,5,300,
+20010929,"best, all week",known,,548,1140,46,3,0,
+20010929,"best, all week",5/2/24,perfect,548,1140,52,3,0,7
+20010929,"best, all week",5/2/24,good,548,1140,52,3,0,7
+20010929,"best, all week",5/2/24,poor,548,1140,52,3,0,7
+20010929,"best, all week",5/2/24,very poor,544,1140,54,3,0,10
+20010929,"best, a day later",baseline,,483,1140,84,7,300,
+20010929,"best, a day later",per_pass,,570,1140,688,35,300,
+20010929,"best, a day later",together,,427,1140,44,5,300,
+20010929,"best, a day later",known,,570,1140,45,3,0,
+20010929,"best, a day later",5/2/24,perfect,570,1140,50,3,0,6
+20010929,"best, a day later",5/2/24,good,570,1140,50,3,0,6
+20010929,"best, a day later",5/2/24,poor,570,1140,50,3,0,6
+20010929,"best, a day later",5/2/24,very poor,566,1140,52,3,0,9
+20010929,"best, for one day",baseline,,588,1140,84,7,300,
+20010929,"best, for one day",per_pass,,659,1140,688,35,300,
+20010929,"best, for one day",together,,641,1140,44,5,300,
+20010929,"best, for one day",known,,653,1140,46,5,300,
+20010929,"best, for one day",5/2/24,perfect,653,1140,46,5,300,1
+20010929,"best, for one day",5/2/24,good,653,1140,46,5,300,1
+20010929,"best, for one day",5/2/24,poor,653,1140,46,5,300,1
+20010929,"best, for one day",5/2/24,very poor,653,1140,47,5,300,2
+20010929,"weakest, at the alarm",baseline,,618,1140,84,7,300,
+20010929,"weakest, at the alarm",per_pass,,681,1140,688,35,300,
+20010929,"weakest, at the alarm",together,,569,1140,44,5,300,
+20010929,"weakest, at the alarm",known,,681,1140,44,5,300,
+20010929,"weakest, at the alarm",5/2/24,perfect,681,1140,49,5,300,6
+20010929,"weakest, at the alarm",5/2/24,good,681,1140,49,5,300,6
+20010929,"weakest, at the alarm",5/2/24,poor,681,1140,49,5,300,6
+20010929,"weakest, at the alarm",5/2/24,very poor,665,1140,46,5,300,4
+20010929,"two, at the alarm",baseline,,450,1140,84,7,300,
+20010929,"two, at the alarm",per_pass,,545,1140,688,35,300,
+20010929,"two, at the alarm",together,,228,1140,44,5,300,
+20010929,"two, at the alarm",known,,545,1140,45,6,0,
+20010929,"two, at the alarm",5/2/24,perfect,541,1140,57,6,0,15
+20010929,"two, at the alarm",5/2/24,good,541,1140,57,6,0,15
+20010929,"two, at the alarm",5/2/24,poor,541,1140,57,6,0,15
+20010929,"two, at the alarm",5/2/24,very poor,521,1140,58,6,0,16
+20011102,none,baseline,,455,1132,81,7,60,
+20011102,none,per_pass,,546,1132,698,34,60,
+20011102,none,together,,546,1132,43,2,60,
+20011102,none,known,,546,1132,43,2,60,
+20011102,none,5/2/24,perfect,546,1132,43,2,60,0
+20011102,none,5/2/24,good,546,1132,43,2,60,0
+20011102,none,5/2/24,poor,546,1132,43,2,60,0
+20011102,none,5/2/24,very poor,543,1132,50,3,60,3
+20011102,"best, at the alarm",baseline,,416,1132,81,7,60,
+20011102,"best, at the alarm",per_pass,,511,1132,698,34,60,
+20011102,"best, at the alarm",together,,486,1132,43,2,60,
+20011102,"best, at the alarm",known,,511,1132,45,3,0,
+20011102,"best, at the alarm",5/2/24,perfect,511,1132,48,3,0,5
+20011102,"best, at the alarm",5/2/24,good,511,1132,48,3,0,5
+20011102,"best, at the alarm",5/2/24,poor,511,1132,48,3,0,5
+20011102,"best, at the alarm",5/2/24,very poor,504,1132,55,3,60,6
+20011102,"best, all week",baseline,,416,1132,81,7,60,
+20011102,"best, all week",per_pass,,511,1132,698,34,60,
+20011102,"best, all week",together,,385,1132,43,2,60,
+20011102,"best, all week",known,,511,1132,45,3,0,
+20011102,"best, all week",5/2/24,perfect,511,1132,51,3,60,6
+20011102,"best, all week",5/2/24,good,511,1132,51,3,60,6
+20011102,"best, all week",5/2/24,poor,511,1132,51,3,60,6
+20011102,"best, all week",5/2/24,very poor,507,1132,55,3,0,7
+20011102,"best, a day later",baseline,,419,1132,81,7,60,
+20011102,"best, a day later",per_pass,,514,1132,698,34,60,
+20011102,"best, a day later",together,,489,1132,43,2,60,
+20011102,"best, a day later",known,,514,1132,44,3,60,
+20011102,"best, a day later",5/2/24,perfect,510,1132,47,3,60,4
+20011102,"best, a day later",5/2/24,good,510,1132,47,3,60,4
+20011102,"best, a day later",5/2/24,poor,510,1132,47,3,60,4
+20011102,"best, a day later",5/2/24,very poor,507,1132,54,3,60,5
+20011102,"best, for one day",baseline,,452,1132,81,7,60,
+20011102,"best, for one day",per_pass,,543,1132,698,34,60,
+20011102,"best, for one day",together,,543,1132,43,2,60,
+20011102,"best, for one day",known,,543,1132,44,2,0,
+20011102,"best, for one day",5/2/24,perfect,543,1132,44,2,0,1
+20011102,"best, for one day",5/2/24,good,543,1132,44,2,0,1
+20011102,"best, for one day",5/2/24,poor,543,1132,44,2,0,1
+20011102,"best, for one day",5/2/24,very poor,536,1132,51,3,60,4
+20011102,"weakest, at the alarm",baseline,,455,1132,81,7,60,
+20011102,"weakest, at the alarm",per_pass,,546,1132,698,34,60,
+20011102,"weakest, at the alarm",together,,527,1132,43,2,60,
+20011102,"weakest, at the alarm",known,,546,1132,42,2,60,
+20011102,"weakest, at the alarm",5/2/24,perfect,539,1132,44,2,60,3
+20011102,"weakest, at the alarm",5/2/24,good,539,1132,44,2,60,3
+20011102,"weakest, at the alarm",5/2/24,poor,539,1132,44,2,60,3
+20011102,"weakest, at the alarm",5/2/24,very poor,539,1132,52,3,60,7
+20011102,"two, at the alarm",baseline,,416,1132,81,7,60,
+20011102,"two, at the alarm",per_pass,,511,1132,698,34,60,
+20011102,"two, at the alarm",together,,427,1132,43,2,60,
+20011102,"two, at the alarm",known,,511,1132,45,6,0,
+20011102,"two, at the alarm",5/2/24,perfect,507,1132,52,6,0,10
+20011102,"two, at the alarm",5/2/24,good,507,1132,52,6,0,10
+20011102,"two, at the alarm",5/2/24,poor,503,1132,52,6,0,10
+20011102,"two, at the alarm",5/2/24,very poor,492,1132,58,6,60,11
+20011121,none,baseline,,587,1133,102,7,0,
+20011121,none,per_pass,,658,1133,637,34,0,
+20011121,none,together,,655,1133,48,3,0,
+20011121,none,known,,655,1133,48,3,0,
+20011121,none,5/2/24,perfect,655,1133,48,3,0,0
+20011121,none,5/2/24,good,655,1133,48,3,0,0
+20011121,none,5/2/24,poor,655,1133,48,3,0,0
+20011121,none,5/2/24,very poor,651,1133,53,3,0,3
+20011121,"best, at the alarm",baseline,,524,1133,102,7,0,
+20011121,"best, at the alarm",per_pass,,603,1133,637,34,0,
+20011121,"best, at the alarm",together,,522,1133,48,3,0,
+20011121,"best, at the alarm",known,,603,1133,46,4,0,
+20011121,"best, at the alarm",5/2/24,perfect,603,1133,51,4,0,5
+20011121,"best, at the alarm",5/2/24,good,603,1133,51,4,0,5
+20011121,"best, at the alarm",5/2/24,poor,603,1133,51,4,0,5
+20011121,"best, at the alarm",5/2/24,very poor,589,1133,55,4,0,8
+20011121,"best, all week",baseline,,524,1133,102,7,0,
+20011121,"best, all week",per_pass,,603,1133,637,34,0,
+20011121,"best, all week",together,,474,1133,48,3,0,
+20011121,"best, all week",known,,603,1133,47,4,0,
+20011121,"best, all week",5/2/24,perfect,603,1133,53,4,0,7
+20011121,"best, all week",5/2/24,good,603,1133,53,4,0,7
+20011121,"best, all week",5/2/24,poor,603,1133,53,4,0,7
+20011121,"best, all week",5/2/24,very poor,599,1133,56,5,0,10
+20011121,"best, a day later",baseline,,527,1133,102,7,0,
+20011121,"best, a day later",per_pass,,606,1133,637,34,0,
+20011121,"best, a day later",together,,525,1133,48,3,0,
+20011121,"best, a day later",known,,606,1133,47,4,0,
+20011121,"best, a day later",5/2/24,perfect,602,1133,50,4,0,4
+20011121,"best, a day later",5/2/24,good,602,1133,50,4,0,4
+20011121,"best, a day later",5/2/24,poor,602,1133,50,4,0,4
+20011121,"best, a day later",5/2/24,very poor,598,1133,55,4,0,7
+20011121,"best, for one day",baseline,,584,1133,102,7,0,
+20011121,"best, for one day",per_pass,,655,1133,637,34,0,
+20011121,"best, for one day",together,,652,1133,48,3,0,
+20011121,"best, for one day",known,,652,1133,47,3,0,
+20011121,"best, for one day",5/2/24,perfect,652,1133,49,3,0,1
+20011121,"best, for one day",5/2/24,good,652,1133,49,3,0,1
+20011121,"best, for one day",5/2/24,poor,652,1133,49,3,0,1
+20011121,"best, for one day",5/2/24,very poor,638,1133,53,3,0,4
+20011121,"weakest, at the alarm",baseline,,587,1133,102,7,0,
+20011121,"weakest, at the alarm",per_pass,,658,1133,637,34,0,
+20011121,"weakest, at the alarm",together,,622,1133,48,3,0,
+20011121,"weakest, at the alarm",known,,658,1133,47,3,0,
+20011121,"weakest, at the alarm",5/2/24,perfect,648,1133,50,3,0,4
+20011121,"weakest, at the alarm",5/2/24,good,648,1133,50,3,0,4
+20011121,"weakest, at the alarm",5/2/24,poor,648,1133,50,3,0,4
+20011121,"weakest, at the alarm",5/2/24,very poor,640,1133,54,3,0,8
+20011121,"two, at the alarm",baseline,,524,1133,102,7,0,
+20011121,"two, at the alarm",per_pass,,603,1133,637,34,0,
+20011121,"two, at the alarm",together,,370,1133,48,3,0,
+20011121,"two, at the alarm",known,,590,1133,47,7,0,
+20011121,"two, at the alarm",5/2/24,perfect,587,1133,57,7,0,12
+20011121,"two, at the alarm",5/2/24,good,587,1133,57,7,0,12
+20011121,"two, at the alarm",5/2/24,poor,587,1133,57,7,0,12
+20011121,"two, at the alarm",5/2/24,very poor,580,1133,60,7,0,13
+20011224,none,baseline,,702,1130,110,7,190,
+20011224,none,per_pass,,763,1130,614,35,190,
+20011224,none,together,,763,1130,48,4,90,
+20011224,none,known,,763,1130,48,4,90,
+20011224,none,5/2/24,perfect,763,1130,48,4,90,0
+20011224,none,5/2/24,good,763,1130,48,4,90,0
+20011224,none,5/2/24,poor,763,1130,48,4,90,0
+20011224,none,5/2/24,very poor,722,1130,53,4,0,5
+20011224,"best, at the alarm",baseline,,562,1130,110,7,190,
+20011224,"best, at the alarm",per_pass,,647,1130,614,35,190,
+20011224,"best, at the alarm",together,,556,1130,48,4,90,
+20011224,"best, at the alarm",known,,647,1130,47,3,0,
+20011224,"best, at the alarm",5/2/24,perfect,643,1130,51,3,0,5
+20011224,"best, at the alarm",5/2/24,good,643,1130,51,3,0,5
+20011224,"best, at the alarm",5/2/24,poor,643,1130,51,3,0,5
+20011224,"best, at the alarm",5/2/24,very poor,647,1130,55,3,0,7
+20011224,"best, all week",baseline,,562,1130,110,7,190,
+20011224,"best, all week",per_pass,,647,1130,614,35,190,
+20011224,"best, all week",together,,501,1130,48,4,90,
+20011224,"best, all week",known,,647,1130,49,3,0,
+20011224,"best, all week",5/2/24,perfect,647,1130,55,3,0,7
+20011224,"best, all week",5/2/24,good,647,1130,55,3,0,7
+20011224,"best, all week",5/2/24,poor,647,1130,55,3,0,7
+20011224,"best, all week",5/2/24,very poor,644,1130,58,6,0,9
+20011224,"best, a day later",baseline,,562,1130,110,7,190,
+20011224,"best, a day later",per_pass,,647,1130,614,35,190,
+20011224,"best, a day later",together,,560,1130,48,4,90,
+20011224,"best, a day later",known,,647,1130,47,3,0,
+20011224,"best, a day later",5/2/24,perfect,647,1130,52,3,0,5
+20011224,"best, a day later",5/2/24,good,647,1130,52,3,0,5
+20011224,"best, a day later",5/2/24,poor,647,1130,51,3,0,4
+20011224,"best, a day later",5/2/24,very poor,623,1130,58,4,0,8
+20011224,"best, for one day",baseline,,702,1130,110,7,190,
+20011224,"best, for one day",per_pass,,763,1130,614,35,190,
+20011224,"best, for one day",together,,759,1130,48,4,90,
+20011224,"best, for one day",known,,763,1130,48,4,90,
+20011224,"best, for one day",5/2/24,perfect,741,1130,48,3,90,1
+20011224,"best, for one day",5/2/24,good,741,1130,48,3,90,1
+20011224,"best, for one day",5/2/24,poor,741,1130,48,3,90,1
+20011224,"best, for one day",5/2/24,very poor,712,1130,53,4,0,6
+20011224,"weakest, at the alarm",baseline,,702,1130,110,7,190,
+20011224,"weakest, at the alarm",per_pass,,763,1130,614,35,190,
+20011224,"weakest, at the alarm",together,,745,1130,48,4,90,
+20011224,"weakest, at the alarm",known,,763,1130,47,4,90,
+20011224,"weakest, at the alarm",5/2/24,perfect,759,1130,49,4,90,3
+20011224,"weakest, at the alarm",5/2/24,good,759,1130,49,4,90,3
+20011224,"weakest, at the alarm",5/2/24,poor,759,1130,49,4,90,3
+20011224,"weakest, at the alarm",5/2/24,very poor,676,1130,51,4,0,8
+20011224,"two, at the alarm",baseline,,562,1130,110,7,190,
+20011224,"two, at the alarm",per_pass,,647,1130,614,35,190,
+20011224,"two, at the alarm",together,,399,1130,48,4,90,
+20011224,"two, at the alarm",known,,643,1130,47,6,0,
+20011224,"two, at the alarm",5/2/24,perfect,635,1130,55,6,0,10
+20011224,"two, at the alarm",5/2/24,good,635,1130,55,6,0,10
+20011224,"two, at the alarm",5/2/24,poor,635,1130,55,6,0,10
+20011224,"two, at the alarm",5/2/24,very poor,566,1130,60,4,0,15
+20031024,none,baseline,,518,1140,97,8,2520,
+20031024,none,per_pass,,590,1140,678,34,2520,
+20031024,none,together,,590,1140,39,2,940,
+20031024,none,known,,590,1140,39,2,940,
+20031024,none,5/2/24,perfect,590,1140,39,2,940,0
+20031024,none,5/2/24,good,590,1140,39,2,940,0
+20031024,none,5/2/24,poor,590,1140,39,2,940,0
+20031024,none,5/2/24,very poor,586,1140,47,4,900,5
+20031024,"best, at the alarm",baseline,,466,1140,97,8,2520,
+20031024,"best, at the alarm",per_pass,,546,1140,678,34,2520,
+20031024,"best, at the alarm",together,,487,1140,39,2,940,
+20031024,"best, at the alarm",known,,546,1140,41,3,510,
+20031024,"best, at the alarm",5/2/24,perfect,538,1140,44,3,950,4
+20031024,"best, at the alarm",5/2/24,good,538,1140,44,3,950,4
+20031024,"best, at the alarm",5/2/24,poor,538,1140,44,3,950,4
+20031024,"best, at the alarm",5/2/24,very poor,519,1140,48,3,470,9
+20031024,"best, all week",baseline,,466,1140,97,8,2520,
+20031024,"best, all week",per_pass,,546,1140,678,34,2520,
+20031024,"best, all week",together,,406,1140,39,2,940,
+20031024,"best, all week",known,,546,1140,43,3,510,
+20031024,"best, all week",5/2/24,perfect,542,1140,48,3,510,7
+20031024,"best, all week",5/2/24,good,542,1140,48,3,510,7
+20031024,"best, all week",5/2/24,poor,542,1140,48,3,510,7
+20031024,"best, all week",5/2/24,very poor,490,1140,50,4,170,12
+20031024,"best, a day later",baseline,,472,1140,97,8,2520,
+20031024,"best, a day later",per_pass,,552,1140,678,34,2520,
+20031024,"best, a day later",together,,500,1140,39,2,940,
+20031024,"best, a day later",known,,544,1140,42,3,510,
+20031024,"best, a day later",5/2/24,perfect,540,1140,44,3,510,4
+20031024,"best, a day later",5/2/24,good,540,1140,44,3,510,4
+20031024,"best, a day later",5/2/24,poor,540,1140,44,3,510,4
+20031024,"best, a day later",5/2/24,very poor,529,1140,52,4,470,9
+20031024,"best, for one day",baseline,,512,1140,97,8,2520,
+20031024,"best, for one day",per_pass,,584,1140,678,34,2520,
+20031024,"best, for one day",together,,573,1140,39,2,940,
+20031024,"best, for one day",known,,584,1140,39,2,940,
+20031024,"best, for one day",5/2/24,perfect,577,1140,41,3,950,1
+20031024,"best, for one day",5/2/24,good,577,1140,41,3,950,1
+20031024,"best, for one day",5/2/24,poor,577,1140,41,3,950,1
+20031024,"best, for one day",5/2/24,very poor,561,1140,45,3,900,6
+20031024,"weakest, at the alarm",baseline,,518,1140,97,8,2520,
+20031024,"weakest, at the alarm",per_pass,,590,1140,678,34,2520,
+20031024,"weakest, at the alarm",together,,571,1140,39,2,940,
+20031024,"weakest, at the alarm",known,,587,1140,40,3,920,
+20031024,"weakest, at the alarm",5/2/24,perfect,579,1140,41,3,920,3
+20031024,"weakest, at the alarm",5/2/24,good,579,1140,41,3,920,3
+20031024,"weakest, at the alarm",5/2/24,poor,579,1140,39,2,940,2
+20031024,"weakest, at the alarm",5/2/24,very poor,575,1140,49,4,910,8
+20031024,"two, at the alarm",baseline,,466,1140,97,8,2520,
+20031024,"two, at the alarm",per_pass,,542,1140,678,34,2520,
+20031024,"two, at the alarm",together,,430,1140,39,2,940,
+20031024,"two, at the alarm",known,,535,1140,41,4,300,
+20031024,"two, at the alarm",5/2/24,perfect,527,1140,47,4,340,9
+20031024,"two, at the alarm",5/2/24,good,527,1140,47,4,340,9
+20031024,"two, at the alarm",5/2/24,poor,527,1140,47,4,340,9
+20031024,"two, at the alarm",5/2/24,very poor,511,1140,49,4,300,11
+20031031,none,baseline,,475,1137,65,6,620,
+20031031,none,per_pass,,572,1137,814,34,620,
+20031031,none,together,,566,1137,43,2,200,
+20031031,none,known,,566,1137,43,2,200,
+20031031,none,5/2/24,perfect,566,1137,43,2,200,0
+20031031,none,5/2/24,good,566,1137,43,2,200,0
+20031031,none,5/2/24,poor,566,1137,43,2,200,0
+20031031,none,5/2/24,very poor,550,1137,47,2,60,2
+20031031,"best, at the alarm",baseline,,301,1137,65,6,620,
+20031031,"best, at the alarm",per_pass,,429,1137,814,34,620,
+20031031,"best, at the alarm",together,,316,1137,43,2,200,
+20031031,"best, at the alarm",known,,426,1137,48,3,60,
+20031031,"best, at the alarm",5/2/24,perfect,426,1137,55,3,60,7
+20031031,"best, at the alarm",5/2/24,good,426,1137,55,3,60,7
+20031031,"best, at the alarm",5/2/24,poor,426,1137,55,3,60,7
+20031031,"best, at the alarm",5/2/24,very poor,413,1137,59,4,60,8
+20031031,"best, all week",baseline,,301,1137,65,6,620,
+20031031,"best, all week",per_pass,,429,1137,814,34,620,
+20031031,"best, all week",together,,316,1137,43,2,200,
+20031031,"best, all week",known,,426,1137,48,3,60,
+20031031,"best, all week",5/2/24,perfect,426,1137,55,3,60,7
+20031031,"best, all week",5/2/24,good,426,1137,55,3,60,7
+20031031,"best, all week",5/2/24,poor,426,1137,55,3,60,7
+20031031,"best, all week",5/2/24,very poor,413,1137,59,4,60,8
+20031031,"best, a day later",baseline,,341,1137,65,6,620,
+20031031,"best, a day later",per_pass,,461,1137,814,34,620,
+20031031,"best, a day later",together,,362,1137,43,2,200,
+20031031,"best, a day later",known,,458,1137,46,3,60,
+20031031,"best, a day later",5/2/24,perfect,451,1137,52,3,60,6
+20031031,"best, a day later",5/2/24,good,451,1137,52,3,60,6
+20031031,"best, a day later",5/2/24,poor,451,1137,52,3,60,6
+20031031,"best, a day later",5/2/24,very poor,442,1137,57,4,60,8
+20031031,"best, for one day",baseline,,435,1137,65,6,620,
+20031031,"best, for one day",per_pass,,540,1137,814,34,620,
+20031031,"best, for one day",together,,520,1137,43,2,200,
+20031031,"best, for one day",known,,534,1137,45,3,200,
+20031031,"best, for one day",5/2/24,perfect,534,1137,47,3,200,1
+20031031,"best, for one day",5/2/24,good,534,1137,47,3,200,1
+20031031,"best, for one day",5/2/24,poor,534,1137,47,3,200,1
+20031031,"best, for one day",5/2/24,very poor,518,1137,53,3,60,4
+20031031,"weakest, at the alarm",baseline,,475,1137,65,6,620,
+20031031,"weakest, at the alarm",per_pass,,572,1137,814,34,620,
+20031031,"weakest, at the alarm",together,,541,1137,43,2,200,
+20031031,"weakest, at the alarm",known,,572,1137,43,3,200,
+20031031,"weakest, at the alarm",5/2/24,perfect,566,1137,48,3,200,5
+20031031,"weakest, at the alarm",5/2/24,good,566,1137,48,3,200,5
+20031031,"weakest, at the alarm",5/2/24,poor,562,1137,47,3,200,4
+20031031,"weakest, at the alarm",5/2/24,very poor,559,1137,49,3,200,5
+20031031,"two, at the alarm",baseline,,301,1137,65,6,620,
+20031031,"two, at the alarm",per_pass,,429,1137,814,34,620,
+20031031,"two, at the alarm",together,,99,1137,43,2,200,
+20031031,"two, at the alarm",known,,426,1137,49,6,60,
+20031031,"two, at the alarm",5/2/24,perfect,419,1137,62,6,60,14
+20031031,"two, at the alarm",5/2/24,good,419,1137,62,6,60,14
+20031031,"two, at the alarm",5/2/24,poor,415,1137,61,6,60,13
+20031031,"two, at the alarm",5/2/24,very poor,406,1137,62,5,60,15
+20050114,none,baseline,,281,1140,53,8,510,
+20050114,none,per_pass,,408,1140,853,34,510,
+20050114,none,together,,405,1140,44,2,0,
+20050114,none,known,,405,1140,44,2,0,
+20050114,none,5/2/24,perfect,405,1140,44,2,0,0
+20050114,none,5/2/24,good,405,1140,44,2,0,0
+20050114,none,5/2/24,poor,405,1140,44,2,0,0
+20050114,none,5/2/24,very poor,398,1140,48,3,300,1
+20050114,"best, at the alarm",baseline,,275,1140,53,8,510,
+20050114,"best, at the alarm",per_pass,,402,1140,853,34,510,
+20050114,"best, at the alarm",together,,382,1140,44,2,0,
+20050114,"best, at the alarm",known,,402,1140,43,2,0,
+20050114,"best, at the alarm",5/2/24,perfect,402,1140,48,2,0,5
+20050114,"best, at the alarm",5/2/24,good,402,1140,48,2,0,5
+20050114,"best, at the alarm",5/2/24,poor,402,1140,48,2,0,5
+20050114,"best, at the alarm",5/2/24,very poor,395,1140,52,3,300,6
+20050114,"best, all week",baseline,,275,1140,53,8,510,
+20050114,"best, all week",per_pass,,402,1140,853,34,510,
+20050114,"best, all week",together,,367,1140,44,2,0,
+20050114,"best, all week",known,,395,1140,45,3,300,
+20050114,"best, all week",5/2/24,perfect,395,1140,50,3,300,6
+20050114,"best, all week",5/2/24,good,395,1140,50,3,300,6
+20050114,"best, all week",5/2/24,poor,395,1140,50,3,300,6
+20050114,"best, all week",5/2/24,very poor,395,1140,53,5,210,9
+20050114,"best, a day later",baseline,,281,1140,53,8,510,
+20050114,"best, a day later",per_pass,,408,1140,853,34,510,
+20050114,"best, a day later",together,,385,1140,44,2,0,
+20050114,"best, a day later",known,,405,1140,44,2,0,
+20050114,"best, a day later",5/2/24,perfect,401,1140,47,2,0,4
+20050114,"best, a day later",5/2/24,good,401,1140,47,2,0,4
+20050114,"best, a day later",5/2/24,poor,401,1140,47,2,0,4
+20050114,"best, a day later",5/2/24,very poor,394,1140,51,3,300,5
+20050114,"best, for one day",baseline,,275,1140,53,8,510,
+20050114,"best, for one day",per_pass,,402,1140,853,34,510,
+20050114,"best, for one day",together,,402,1140,44,2,0,
+20050114,"best, for one day",known,,402,1140,43,2,0,
+20050114,"best, for one day",5/2/24,perfect,402,1140,45,2,0,1
+20050114,"best, for one day",5/2/24,good,402,1140,45,2,0,1
+20050114,"best, for one day",5/2/24,poor,402,1140,45,2,0,1
+20050114,"best, for one day",5/2/24,very poor,395,1140,49,3,300,2
+20050114,"weakest, at the alarm",baseline,,281,1140,53,8,510,
+20050114,"weakest, at the alarm",per_pass,,404,1140,853,34,510,
+20050114,"weakest, at the alarm",together,,381,1140,44,2,0,
+20050114,"weakest, at the alarm",known,,401,1140,43,2,0,
+20050114,"weakest, at the alarm",5/2/24,perfect,397,1140,47,2,0,5
+20050114,"weakest, at the alarm",5/2/24,good,397,1140,47,2,0,5
+20050114,"weakest, at the alarm",5/2/24,poor,397,1140,47,2,0,5
+20050114,"weakest, at the alarm",5/2/24,very poor,393,1140,49,3,0,4
+20050114,"two, at the alarm",baseline,,275,1140,53,8,510,
+20050114,"two, at the alarm",per_pass,,402,1140,853,34,510,
+20050114,"two, at the alarm",together,,324,1140,44,2,0,
+20050114,"two, at the alarm",known,,392,1140,45,3,300,
+20050114,"two, at the alarm",5/2/24,perfect,392,1140,55,3,300,11
+20050114,"two, at the alarm",5/2/24,good,392,1140,55,3,300,11
+20050114,"two, at the alarm",5/2/24,poor,392,1140,55,3,300,11
+20050114,"two, at the alarm",5/2/24,very poor,371,1140,54,3,300,8
+20050512,none,baseline,,870,1136,182,8,1100,
+20050512,none,per_pass,,901,1136,336,28,1100,
+20050512,none,together,,894,1136,54,3,0,
+20050512,none,known,,894,1136,54,3,0,
+20050512,none,5/2/24,perfect,894,1136,54,3,0,0
+20050512,none,5/2/24,good,894,1136,54,3,0,0
+20050512,none,5/2/24,poor,894,1136,55,3,0,1
+20050512,none,5/2/24,very poor,890,1136,58,3,0,4
+20050512,"best, at the alarm",baseline,,851,1136,182,8,1100,
+20050512,"best, at the alarm",per_pass,,882,1136,336,28,1100,
+20050512,"best, at the alarm",together,,795,1136,54,3,0,
+20050512,"best, at the alarm",known,,879,1136,52,3,400,
+20050512,"best, at the alarm",5/2/24,perfect,879,1136,58,3,400,6
+20050512,"best, at the alarm",5/2/24,good,879,1136,58,3,400,6
+20050512,"best, at the alarm",5/2/24,poor,879,1136,61,4,400,7
+20050512,"best, at the alarm",5/2/24,very poor,875,1136,64,5,400,9
+20050512,"best, all week",baseline,,851,1136,182,8,1100,
+20050512,"best, all week",per_pass,,882,1136,336,28,1100,
+20050512,"best, all week",together,,761,1136,54,3,0,
+20050512,"best, all week",known,,879,1136,52,3,400,
+20050512,"best, all week",5/2/24,perfect,879,1136,58,3,400,7
+20050512,"best, all week",5/2/24,good,879,1136,58,3,400,7
+20050512,"best, all week",5/2/24,poor,876,1136,62,4,400,8
+20050512,"best, all week",5/2/24,very poor,875,1136,69,5,700,13
+20050512,"best, a day later",baseline,,864,1136,182,8,1100,
+20050512,"best, a day later",per_pass,,895,1136,336,28,1100,
+20050512,"best, a day later",together,,801,1136,54,3,0,
+20050512,"best, a day later",known,,885,1136,53,3,400,
+20050512,"best, a day later",5/2/24,perfect,882,1136,58,3,400,5
+20050512,"best, a day later",5/2/24,good,882,1136,58,3,400,5
+20050512,"best, a day later",5/2/24,poor,882,1136,61,4,400,6
+20050512,"best, a day later",5/2/24,very poor,878,1136,64,5,400,8
+20050512,"best, for one day",baseline,,857,1136,182,8,1100,
+20050512,"best, for one day",per_pass,,888,1136,336,28,1100,
+20050512,"best, for one day",together,,888,1136,54,3,0,
+20050512,"best, for one day",known,,888,1136,53,3,0,
+20050512,"best, for one day",5/2/24,perfect,888,1136,55,3,400,1
+20050512,"best, for one day",5/2/24,good,888,1136,55,3,400,1
+20050512,"best, for one day",5/2/24,poor,888,1136,56,3,400,2
+20050512,"best, for one day",5/2/24,very poor,884,1136,59,3,400,5
+20050512,"weakest, at the alarm",baseline,,870,1136,182,8,1100,
+20050512,"weakest, at the alarm",per_pass,,901,1136,336,28,1100,
+20050512,"weakest, at the alarm",together,,774,1136,54,3,0,
+20050512,"weakest, at the alarm",known,,894,1136,55,3,0,
+20050512,"weakest, at the alarm",5/2/24,perfect,890,1136,59,3,0,5
+20050512,"weakest, at the alarm",5/2/24,good,890,1136,59,3,0,5
+20050512,"weakest, at the alarm",5/2/24,poor,890,1136,59,4,0,6
+20050512,"weakest, at the alarm",5/2/24,very poor,879,1136,62,5,0,8
+20050512,"two, at the alarm",baseline,,851,1136,182,8,1100,
+20050512,"two, at the alarm",per_pass,,882,1136,336,28,1100,
+20050512,"two, at the alarm",together,,542,1136,54,3,0,
+20050512,"two, at the alarm",known,,882,1136,56,5,400,
+20050512,"two, at the alarm",5/2/24,perfect,882,1136,67,5,400,12
+20050512,"two, at the alarm",5/2/24,good,882,1136,67,5,400,12
+20050512,"two, at the alarm",5/2/24,poor,876,1136,73,6,400,13
+20050512,"two, at the alarm",5/2/24,very poor,832,1136,70,8,400,18
+20050712,none,baseline,,807,1137,141,8,0,
+20050712,none,per_pass,,839,1137,484,36,0,
+20050712,none,together,,839,1137,51,3,0,
+20050712,none,known,,839,1137,51,3,0,
+20050712,none,5/2/24,perfect,839,1137,51,3,0,0
+20050712,none,5/2/24,good,839,1137,51,3,0,0
+20050712,none,5/2/24,poor,839,1137,52,3,0,1
+20050712,none,5/2/24,very poor,839,1137,51,3,0,1
+20050712,"best, at the alarm",baseline,,718,1137,141,8,0,
+20050712,"best, at the alarm",per_pass,,762,1137,484,36,0,
+20050712,"best, at the alarm",together,,684,1137,51,3,0,
+20050712,"best, at the alarm",known,,762,1137,51,3,0,
+20050712,"best, at the alarm",5/2/24,perfect,759,1137,55,3,0,5
+20050712,"best, at the alarm",5/2/24,good,759,1137,55,3,0,5
+20050712,"best, at the alarm",5/2/24,poor,752,1137,58,3,0,7
+20050712,"best, at the alarm",5/2/24,very poor,756,1137,57,5,0,7
+20050712,"best, all week",baseline,,718,1137,141,8,0,
+20050712,"best, all week",per_pass,,762,1137,484,36,0,
+20050712,"best, all week",together,,678,1137,51,3,0,
+20050712,"best, all week",known,,762,1137,52,3,0,
+20050712,"best, all week",5/2/24,perfect,762,1137,58,3,0,7
+20050712,"best, all week",5/2/24,good,762,1137,58,3,0,7
+20050712,"best, all week",5/2/24,poor,762,1137,59,3,0,8
+20050712,"best, all week",5/2/24,very poor,756,1137,62,5,0,10
+20050712,"best, a day later",baseline,,721,1137,141,8,0,
+20050712,"best, a day later",per_pass,,765,1137,484,36,0,
+20050712,"best, a day later",together,,690,1137,51,3,0,
+20050712,"best, a day later",known,,765,1137,51,3,0,
+20050712,"best, a day later",5/2/24,perfect,761,1137,55,3,0,5
+20050712,"best, a day later",5/2/24,good,761,1137,55,3,0,5
+20050712,"best, a day later",5/2/24,poor,761,1137,56,3,0,6
+20050712,"best, a day later",5/2/24,very poor,703,1137,56,5,0,9
+20050712,"best, for one day",baseline,,804,1137,141,8,0,
+20050712,"best, for one day",per_pass,,836,1137,484,36,0,
+20050712,"best, for one day",together,,833,1137,51,3,0,
+20050712,"best, for one day",known,,836,1137,51,3,0,
+20050712,"best, for one day",5/2/24,perfect,833,1137,51,3,0,1
+20050712,"best, for one day",5/2/24,good,833,1137,51,3,0,1
+20050712,"best, for one day",5/2/24,poor,826,1137,54,3,0,2
+20050712,"best, for one day",5/2/24,very poor,833,1137,51,3,0,2
+20050712,"weakest, at the alarm",baseline,,807,1137,141,8,0,
+20050712,"weakest, at the alarm",per_pass,,839,1137,484,36,0,
+20050712,"weakest, at the alarm",together,,728,1137,51,3,0,
+20050712,"weakest, at the alarm",known,,839,1137,48,3,0,
+20050712,"weakest, at the alarm",5/2/24,perfect,836,1137,51,3,0,5
+20050712,"weakest, at the alarm",5/2/24,good,836,1137,51,3,0,5
+20050712,"weakest, at the alarm",5/2/24,poor,833,1137,53,3,0,6
+20050712,"weakest, at the alarm",5/2/24,very poor,801,1137,57,3,0,7
+20050712,"two, at the alarm",baseline,,718,1137,141,8,0,
+20050712,"two, at the alarm",per_pass,,762,1137,484,36,0,
+20050712,"two, at the alarm",together,,520,1137,51,3,0,
+20050712,"two, at the alarm",known,,759,1137,50,5,0,
+20050712,"two, at the alarm",5/2/24,perfect,753,1137,62,5,0,12
+20050712,"two, at the alarm",5/2/24,good,753,1137,62,5,0,12
+20050712,"two, at the alarm",5/2/24,poor,749,1137,63,5,0,13
+20050712,"two, at the alarm",5/2/24,very poor,563,1137,58,5,0,14
+20050821,none,baseline,,780,1137,164,8,0,
+20050821,none,per_pass,,812,1137,435,34,0,
+20050821,none,together,,812,1137,50,2,0,
+20050821,none,known,,812,1137,50,2,0,
+20050821,none,5/2/24,perfect,812,1137,50,2,0,0
+20050821,none,5/2/24,good,812,1137,50,2,0,0
+20050821,none,5/2/24,poor,812,1137,50,2,0,0
+20050821,none,5/2/24,very poor,812,1137,51,3,0,1
+20050821,"best, at the alarm",baseline,,726,1137,164,8,0,
+20050821,"best, at the alarm",per_pass,,770,1137,435,34,0,
+20050821,"best, at the alarm",together,,659,1137,50,2,0,
+20050821,"best, at the alarm",known,,770,1137,53,3,0,
+20050821,"best, at the alarm",5/2/24,perfect,770,1137,59,3,0,6
+20050821,"best, at the alarm",5/2/24,good,770,1137,59,3,0,6
+20050821,"best, at the alarm",5/2/24,poor,770,1137,59,3,0,6
+20050821,"best, at the alarm",5/2/24,very poor,767,1137,60,3,0,7
+20050821,"best, all week",baseline,,726,1137,164,8,0,
+20050821,"best, all week",per_pass,,770,1137,435,34,0,
+20050821,"best, all week",together,,649,1137,50,2,0,
+20050821,"best, all week",known,,770,1137,54,3,0,
+20050821,"best, all week",5/2/24,perfect,770,1137,60,3,0,7
+20050821,"best, all week",5/2/24,good,770,1137,60,3,0,7
+20050821,"best, all week",5/2/24,poor,770,1137,60,3,0,7
+20050821,"best, all week",5/2/24,very poor,767,1137,60,3,0,7
+20050821,"best, a day later",baseline,,733,1137,164,8,0,
+20050821,"best, a day later",per_pass,,773,1137,435,34,0,
+20050821,"best, a day later",together,,670,1137,50,2,0,
+20050821,"best, a day later",known,,773,1137,53,3,0,
+20050821,"best, a day later",5/2/24,perfect,773,1137,57,3,0,4
+20050821,"best, a day later",5/2/24,good,773,1137,57,3,0,4
+20050821,"best, a day later",5/2/24,poor,773,1137,57,3,0,4
+20050821,"best, a day later",5/2/24,very poor,773,1137,59,4,0,6
+20050821,"best, for one day",baseline,,773,1137,164,8,0,
+20050821,"best, for one day",per_pass,,809,1137,435,34,0,
+20050821,"best, for one day",together,,801,1137,50,2,0,
+20050821,"best, for one day",known,,809,1137,50,3,0,
+20050821,"best, for one day",5/2/24,perfect,809,1137,52,3,0,1
+20050821,"best, for one day",5/2/24,good,809,1137,52,3,0,1
+20050821,"best, for one day",5/2/24,poor,809,1137,52,3,0,1
+20050821,"best, for one day",5/2/24,very poor,806,1137,53,3,0,2
+20050821,"weakest, at the alarm",baseline,,776,1137,164,8,0,
+20050821,"weakest, at the alarm",per_pass,,808,1137,435,34,0,
+20050821,"weakest, at the alarm",together,,649,1137,50,2,0,
+20050821,"weakest, at the alarm",known,,808,1137,49,3,0,
+20050821,"weakest, at the alarm",5/2/24,perfect,804,1137,53,3,0,5
+20050821,"weakest, at the alarm",5/2/24,good,804,1137,53,3,0,5
+20050821,"weakest, at the alarm",5/2/24,poor,804,1137,53,3,0,5
+20050821,"weakest, at the alarm",5/2/24,very poor,808,1137,58,4,0,8
+20050821,"two, at the alarm",baseline,,726,1137,164,8,0,
+20050821,"two, at the alarm",per_pass,,770,1137,435,34,0,
+20050821,"two, at the alarm",together,,556,1137,50,2,0,
+20050821,"two, at the alarm",known,,767,1137,54,4,0,
+20050821,"two, at the alarm",5/2/24,perfect,763,1137,66,4,0,12
+20050821,"two, at the alarm",5/2/24,good,763,1137,66,4,0,12
+20050821,"two, at the alarm",5/2/24,poor,763,1137,66,4,0,12
+20050821,"two, at the alarm",5/2/24,very poor,756,1137,66,4,0,13
+20050906,none,baseline,,446,1144,84,8,0,
+20050906,none,per_pass,,551,1144,746,35,0,
+20050906,none,together,,548,1144,49,3,0,
+20050906,none,known,,548,1144,49,3,0,
+20050906,none,5/2/24,perfect,548,1144,49,3,0,0
+20050906,none,5/2/24,good,548,1144,49,3,0,0
+20050906,none,5/2/24,poor,548,1144,49,3,0,0
+20050906,none,5/2/24,very poor,548,1144,49,4,0,1
+20050906,"best, at the alarm",baseline,,403,1144,84,8,0,
+20050906,"best, at the alarm",per_pass,,516,1144,746,35,0,
+20050906,"best, at the alarm",together,,416,1144,49,3,0,
+20050906,"best, at the alarm",known,,516,1144,48,4,0,
+20050906,"best, at the alarm",5/2/24,perfect,512,1144,52,4,0,5
+20050906,"best, at the alarm",5/2/24,good,512,1144,52,4,0,5
+20050906,"best, at the alarm",5/2/24,poor,512,1144,52,4,0,5
+20050906,"best, at the alarm",5/2/24,very poor,508,1144,51,4,0,4
+20050906,"best, all week",baseline,,403,1144,84,8,0,
+20050906,"best, all week",per_pass,,516,1144,746,35,0,
+20050906,"best, all week",together,,359,1144,49,3,0,
+20050906,"best, all week",known,,516,1144,50,4,0,
+20050906,"best, all week",5/2/24,perfect,516,1144,57,4,0,7
+20050906,"best, all week",5/2/24,good,516,1144,57,4,0,7
+20050906,"best, all week",5/2/24,poor,516,1144,57,4,0,7
+20050906,"best, all week",5/2/24,very poor,512,1144,56,4,0,7
+20050906,"best, a day later",baseline,,426,1144,84,8,0,
+20050906,"best, a day later",per_pass,,535,1144,746,35,0,
+20050906,"best, a day later",together,,436,1144,49,3,0,
+20050906,"best, a day later",known,,532,1144,50,4,0,
+20050906,"best, a day later",5/2/24,perfect,525,1144,53,4,0,4
+20050906,"best, a day later",5/2/24,good,525,1144,53,4,0,4
+20050906,"best, a day later",5/2/24,poor,525,1144,53,4,0,4
+20050906,"best, a day later",5/2/24,very poor,521,1144,52,4,0,3
+20050906,"best, for one day",baseline,,423,1144,84,8,0,
+20050906,"best, for one day",per_pass,,532,1144,746,35,0,
+20050906,"best, for one day",together,,528,1144,49,3,0,
+20050906,"best, for one day",known,,532,1144,47,3,0,
+20050906,"best, for one day",5/2/24,perfect,528,1144,48,3,0,1
+20050906,"best, for one day",5/2/24,good,528,1144,48,3,0,1
+20050906,"best, for one day",5/2/24,poor,528,1144,48,3,0,1
+20050906,"best, for one day",5/2/24,very poor,528,1144,48,4,0,2
+20050906,"weakest, at the alarm",baseline,,446,1144,84,8,0,
+20050906,"weakest, at the alarm",per_pass,,551,1144,746,35,0,
+20050906,"weakest, at the alarm",together,,521,1144,49,3,0,
+20050906,"weakest, at the alarm",known,,548,1144,49,4,0,
+20050906,"weakest, at the alarm",5/2/24,perfect,544,1144,52,3,0,4
+20050906,"weakest, at the alarm",5/2/24,good,544,1144,52,3,0,4
+20050906,"weakest, at the alarm",5/2/24,poor,544,1144,52,3,0,4
+20050906,"weakest, at the alarm",5/2/24,very poor,540,1144,51,3,0,3
+20050906,"two, at the alarm",baseline,,399,1144,84,8,0,
+20050906,"two, at the alarm",per_pass,,512,1144,746,35,0,
+20050906,"two, at the alarm",together,,328,1144,49,3,0,
+20050906,"two, at the alarm",known,,509,1144,47,6,0,
+20050906,"two, at the alarm",5/2/24,perfect,505,1144,55,6,0,10
+20050906,"two, at the alarm",5/2/24,good,501,1144,55,6,0,10
+20050906,"two, at the alarm",5/2/24,poor,501,1144,55,6,0,10
+20050906,"two, at the alarm",5/2/24,very poor,417,1144,53,5,0,10
+20130409,none,baseline,,925,1136,183,9,0,
+20130409,none,per_pass,,940,1136,354,36,0,
+20130409,none,together,,937,1136,53,3,0,
+20130409,none,known,,937,1136,53,3,0,
+20130409,none,5/2/24,perfect,937,1136,53,3,0,0
+20130409,none,5/2/24,good,937,1136,53,3,0,0
+20130409,none,5/2/24,poor,937,1136,53,3,0,0
+20130409,none,5/2/24,very poor,882,1136,53,2,0,6
+20130409,"best, at the alarm",baseline,,863,1136,183,9,0,
+20130409,"best, at the alarm",per_pass,,886,1136,354,36,0,
+20130409,"best, at the alarm",together,,824,1136,53,3,0,
+20130409,"best, at the alarm",known,,886,1136,51,3,0,
+20130409,"best, at the alarm",5/2/24,perfect,886,1136,57,3,0,6
+20130409,"best, at the alarm",5/2/24,good,886,1136,57,3,0,6
+20130409,"best, at the alarm",5/2/24,poor,886,1136,57,3,0,6
+20130409,"best, at the alarm",5/2/24,very poor,877,1136,61,6,0,9
+20130409,"best, all week",baseline,,863,1136,183,9,0,
+20130409,"best, all week",per_pass,,886,1136,354,36,0,
+20130409,"best, all week",together,,787,1136,53,3,0,
+20130409,"best, all week",known,,886,1136,52,3,0,
+20130409,"best, all week",5/2/24,perfect,886,1136,59,3,0,8
+20130409,"best, all week",5/2/24,good,886,1136,59,3,0,8
+20130409,"best, all week",5/2/24,poor,886,1136,59,3,0,8
+20130409,"best, all week",5/2/24,very poor,877,1136,67,6,0,12
+20130409,"best, a day later",baseline,,896,1136,183,9,0,
+20130409,"best, a day later",per_pass,,915,1136,354,36,0,
+20130409,"best, a day later",together,,857,1136,53,3,0,
+20130409,"best, a day later",known,,915,1136,53,3,0,
+20130409,"best, a day later",5/2/24,perfect,915,1136,57,3,0,5
+20130409,"best, a day later",5/2/24,good,915,1136,57,3,0,5
+20130409,"best, a day later",5/2/24,poor,915,1136,57,3,0,5
+20130409,"best, a day later",5/2/24,very poor,877,1136,61,6,0,9
+20130409,"best, for one day",baseline,,892,1136,183,9,0,
+20130409,"best, for one day",per_pass,,911,1136,354,36,0,
+20130409,"best, for one day",together,,904,1136,53,3,0,
+20130409,"best, for one day",known,,908,1136,52,3,0,
+20130409,"best, for one day",5/2/24,perfect,905,1136,52,2,0,1
+20130409,"best, for one day",5/2/24,good,905,1136,52,2,0,1
+20130409,"best, for one day",5/2/24,poor,905,1136,52,2,0,1
+20130409,"best, for one day",5/2/24,very poor,882,1136,53,2,0,6
+20130409,"weakest, at the alarm",baseline,,925,1136,183,9,0,
+20130409,"weakest, at the alarm",per_pass,,940,1136,354,36,0,
+20130409,"weakest, at the alarm",together,,769,1136,53,3,0,
+20130409,"weakest, at the alarm",known,,937,1136,53,3,0,
+20130409,"weakest, at the alarm",5/2/24,perfect,934,1136,55,3,0,3
+20130409,"weakest, at the alarm",5/2/24,good,934,1136,55,3,0,3
+20130409,"weakest, at the alarm",5/2/24,poor,934,1136,55,3,0,3
+20130409,"weakest, at the alarm",5/2/24,very poor,807,1136,55,3,0,11
+20130409,"two, at the alarm",baseline,,863,1136,183,9,0,
+20130409,"two, at the alarm",per_pass,,886,1136,354,36,0,
+20130409,"two, at the alarm",together,,716,1136,53,3,0,
+20130409,"two, at the alarm",known,,883,1136,51,4,0,
+20130409,"two, at the alarm",5/2/24,perfect,879,1136,61,4,0,11
+20130409,"two, at the alarm",5/2/24,good,879,1136,61,4,0,11
+20130409,"two, at the alarm",5/2/24,poor,879,1136,61,4,0,11
+20130409,"two, at the alarm",5/2/24,very poor,876,1136,61,6,0,12
+20130520,none,baseline,,722,1133,162,8,1610,
+20130520,none,per_pass,,770,1133,492,35,1610,
+20130520,none,together,,770,1133,54,2,400,
+20130520,none,known,,770,1133,54,2,400,
+20130520,none,5/2/24,perfect,770,1133,54,2,400,0
+20130520,none,5/2/24,good,770,1133,54,2,400,0
+20130520,none,5/2/24,poor,770,1133,54,2,400,0
+20130520,none,5/2/24,very poor,767,1133,58,3,400,3
+20130520,"best, at the alarm",baseline,,719,1133,162,8,1610,
+20130520,"best, at the alarm",per_pass,,767,1133,492,35,1610,
+20130520,"best, at the alarm",together,,685,1133,54,2,400,
+20130520,"best, at the alarm",known,,767,1133,52,3,400,
+20130520,"best, at the alarm",5/2/24,perfect,763,1133,55,3,400,4
+20130520,"best, at the alarm",5/2/24,good,763,1133,55,3,400,4
+20130520,"best, at the alarm",5/2/24,poor,763,1133,55,3,400,4
+20130520,"best, at the alarm",5/2/24,very poor,752,1133,64,4,400,8
+20130520,"best, all week",baseline,,719,1133,162,8,1610,
+20130520,"best, all week",per_pass,,767,1133,492,35,1610,
+20130520,"best, all week",together,,617,1133,54,2,400,
+20130520,"best, all week",known,,758,1133,53,3,410,
+20130520,"best, all week",5/2/24,perfect,758,1133,59,3,410,7
+20130520,"best, all week",5/2/24,good,758,1133,59,3,410,7
+20130520,"best, all week",5/2/24,poor,758,1133,59,3,410,7
+20130520,"best, all week",5/2/24,very poor,740,1133,67,4,400,11
+20130520,"best, a day later",baseline,,719,1133,162,8,1610,
+20130520,"best, a day later",per_pass,,767,1133,492,35,1610,
+20130520,"best, a day later",together,,685,1133,54,2,400,
+20130520,"best, a day later",known,,767,1133,52,3,400,
+20130520,"best, a day later",5/2/24,perfect,763,1133,55,3,400,4
+20130520,"best, a day later",5/2/24,good,763,1133,55,3,400,4
+20130520,"best, a day later",5/2/24,poor,763,1133,55,3,400,4
+20130520,"best, a day later",5/2/24,very poor,752,1133,63,4,400,7
+20130520,"best, for one day",baseline,,722,1133,162,8,1610,
+20130520,"best, for one day",per_pass,,770,1133,492,35,1610,
+20130520,"best, for one day",together,,770,1133,54,2,400,
+20130520,"best, for one day",known,,770,1133,54,2,400,
+20130520,"best, for one day",5/2/24,perfect,770,1133,54,2,400,0
+20130520,"best, for one day",5/2/24,good,770,1133,54,2,400,0
+20130520,"best, for one day",5/2/24,poor,770,1133,54,2,400,0
+20130520,"best, for one day",5/2/24,very poor,759,1133,59,3,400,4
+20130520,"weakest, at the alarm",baseline,,722,1133,162,8,1610,
+20130520,"weakest, at the alarm",per_pass,,770,1133,492,35,1610,
+20130520,"weakest, at the alarm",together,,664,1133,54,2,400,
+20130520,"weakest, at the alarm",known,,770,1133,53,3,400,
+20130520,"weakest, at the alarm",5/2/24,perfect,766,1133,57,3,400,5
+20130520,"weakest, at the alarm",5/2/24,good,766,1133,57,3,400,5
+20130520,"weakest, at the alarm",5/2/24,poor,766,1133,57,3,400,5
+20130520,"weakest, at the alarm",5/2/24,very poor,763,1133,61,4,400,8
+20130520,"two, at the alarm",baseline,,719,1133,162,8,1610,
+20130520,"two, at the alarm",per_pass,,767,1133,492,35,1610,
+20130520,"two, at the alarm",together,,506,1133,54,2,400,
+20130520,"two, at the alarm",known,,767,1133,53,5,400,
+20130520,"two, at the alarm",5/2/24,perfect,759,1133,60,5,400,9
+20130520,"two, at the alarm",5/2/24,good,759,1133,60,5,400,9
+20130520,"two, at the alarm",5/2/24,poor,759,1133,60,5,400,9
+20130520,"two, at the alarm",5/2/24,very poor,630,1133,59,5,400,13
+20130928,none,baseline,,794,1140,167,9,0,
+20130928,none,per_pass,,832,1140,438,35,0,
+20130928,none,together,,832,1140,50,2,0,
+20130928,none,known,,832,1140,50,2,0,
+20130928,none,5/2/24,perfect,832,1140,50,2,0,0
+20130928,none,5/2/24,good,832,1140,50,2,0,0
+20130928,none,5/2/24,poor,832,1140,50,2,0,0
+20130928,none,5/2/24,very poor,776,1140,53,4,0,8
+20130928,"best, at the alarm",baseline,,757,1140,167,9,0,
+20130928,"best, at the alarm",per_pass,,803,1140,438,35,0,
+20130928,"best, at the alarm",together,,704,1140,50,2,0,
+20130928,"best, at the alarm",known,,803,1140,54,3,0,
+20130928,"best, at the alarm",5/2/24,perfect,803,1140,59,3,0,5
+20130928,"best, at the alarm",5/2/24,good,803,1140,59,3,0,5
+20130928,"best, at the alarm",5/2/24,poor,803,1140,59,3,0,5
+20130928,"best, at the alarm",5/2/24,very poor,697,1140,57,4,0,11
+20130928,"best, all week",baseline,,757,1140,167,9,0,
+20130928,"best, all week",per_pass,,803,1140,438,35,0,
+20130928,"best, all week",together,,655,1140,50,2,0,
+20130928,"best, all week",known,,803,1140,54,3,0,
+20130928,"best, all week",5/2/24,perfect,803,1140,60,3,0,7
+20130928,"best, all week",5/2/24,good,803,1140,60,3,0,7
+20130928,"best, all week",5/2/24,poor,796,1140,62,4,0,8
+20130928,"best, all week",5/2/24,very poor,697,1140,60,4,0,13
+20130928,"best, a day later",baseline,,791,1140,167,9,0,
+20130928,"best, a day later",per_pass,,829,1140,438,35,0,
+20130928,"best, a day later",together,,738,1140,50,2,0,
+20130928,"best, a day later",known,,829,1140,53,3,0,
+20130928,"best, a day later",5/2/24,perfect,825,1140,56,3,0,4
+20130928,"best, a day later",5/2/24,good,825,1140,56,3,0,4
+20130928,"best, a day later",5/2/24,poor,825,1140,56,3,0,4
+20130928,"best, a day later",5/2/24,very poor,719,1140,54,4,0,10
+20130928,"best, for one day",baseline,,760,1140,167,9,0,
+20130928,"best, for one day",per_pass,,806,1140,438,35,0,
+20130928,"best, for one day",together,,798,1140,50,2,0,
+20130928,"best, for one day",known,,806,1140,51,3,0,
+20130928,"best, for one day",5/2/24,perfect,806,1140,53,3,0,1
+20130928,"best, for one day",5/2/24,good,806,1140,53,3,0,1
+20130928,"best, for one day",5/2/24,poor,806,1140,53,3,0,1
+20130928,"best, for one day",5/2/24,very poor,750,1140,56,4,0,9
+20130928,"weakest, at the alarm",baseline,,794,1140,167,9,0,
+20130928,"weakest, at the alarm",per_pass,,832,1140,438,35,0,
+20130928,"weakest, at the alarm",together,,647,1140,50,2,0,
+20130928,"weakest, at the alarm",known,,832,1140,50,3,0,
+20130928,"weakest, at the alarm",5/2/24,perfect,825,1140,53,3,0,5
+20130928,"weakest, at the alarm",5/2/24,good,825,1140,53,3,0,5
+20130928,"weakest, at the alarm",5/2/24,poor,825,1140,53,3,0,5
+20130928,"weakest, at the alarm",5/2/24,very poor,752,1140,51,3,0,9
+20130928,"two, at the alarm",baseline,,757,1140,167,9,0,
+20130928,"two, at the alarm",per_pass,,803,1140,438,35,0,
+20130928,"two, at the alarm",together,,607,1140,50,2,0,
+20130928,"two, at the alarm",known,,800,1140,54,4,0,
+20130928,"two, at the alarm",5/2/24,perfect,796,1140,63,4,0,10
+20130928,"two, at the alarm",5/2/24,good,796,1140,63,4,0,10
+20130928,"two, at the alarm",5/2/24,poor,796,1140,63,4,0,10
+20130928,"two, at the alarm",5/2/24,very poor,717,1140,59,5,0,15
+20150620,none,baseline,,829,1140,168,9,600,
+20150620,none,per_pass,,849,1140,514,34,600,
+20150620,none,together,,849,1140,57,7,600,
+20150620,none,known,,849,1140,57,7,600,
+20150620,none,5/2/24,perfect,849,1140,57,7,600,0
+20150620,none,5/2/24,good,849,1140,57,7,600,0
+20150620,none,5/2/24,poor,849,1140,57,7,600,0
+20150620,none,5/2/24,very poor,849,1140,60,7,600,4
+20150620,"best, at the alarm",baseline,,717,1140,168,9,600,
+20150620,"best, at the alarm",per_pass,,757,1140,514,34,600,
+20150620,"best, at the alarm",together,,631,1140,57,7,600,
+20150620,"best, at the alarm",known,,754,1140,55,4,0,
+20150620,"best, at the alarm",5/2/24,perfect,747,1140,60,4,0,6
+20150620,"best, at the alarm",5/2/24,good,747,1140,60,4,0,6
+20150620,"best, at the alarm",5/2/24,poor,747,1140,60,4,0,6
+20150620,"best, at the alarm",5/2/24,very poor,747,1140,71,8,600,11
+20150620,"best, all week",baseline,,717,1140,168,9,600,
+20150620,"best, all week",per_pass,,757,1140,514,34,600,
+20150620,"best, all week",together,,619,1140,57,7,600,
+20150620,"best, all week",known,,754,1140,54,4,0,
+20150620,"best, all week",5/2/24,perfect,754,1140,60,4,0,7
+20150620,"best, all week",5/2/24,good,754,1140,60,4,0,7
+20150620,"best, all week",5/2/24,poor,750,1140,59,4,0,7
+20150620,"best, all week",5/2/24,very poor,751,1140,71,8,300,12
+20150620,"best, a day later",baseline,,717,1140,168,9,600,
+20150620,"best, a day later",per_pass,,757,1140,514,34,600,
+20150620,"best, a day later",together,,642,1140,57,7,600,
+20150620,"best, a day later",known,,754,1140,56,4,300,
+20150620,"best, a day later",5/2/24,perfect,754,1140,61,4,300,5
+20150620,"best, a day later",5/2/24,good,754,1140,61,4,300,5
+20150620,"best, a day later",5/2/24,poor,754,1140,61,4,300,5
+20150620,"best, a day later",5/2/24,very poor,751,1140,70,8,300,11
+20150620,"best, for one day",baseline,,829,1140,168,9,600,
+20150620,"best, for one day",per_pass,,849,1140,514,34,600,
+20150620,"best, for one day",together,,838,1140,57,7,600,
+20150620,"best, for one day",known,,849,1140,56,7,300,
+20150620,"best, for one day",5/2/24,perfect,842,1140,56,7,300,1
+20150620,"best, for one day",5/2/24,good,842,1140,56,7,300,1
+20150620,"best, for one day",5/2/24,poor,842,1140,56,7,300,1
+20150620,"best, for one day",5/2/24,very poor,830,1140,59,5,600,5
+20150620,"weakest, at the alarm",baseline,,829,1140,168,9,600,
+20150620,"weakest, at the alarm",per_pass,,849,1140,514,34,600,
+20150620,"weakest, at the alarm",together,,770,1140,57,7,600,
+20150620,"weakest, at the alarm",known,,842,1140,57,7,600,
+20150620,"weakest, at the alarm",5/2/24,perfect,842,1140,60,7,600,4
+20150620,"weakest, at the alarm",5/2/24,good,842,1140,60,7,600,4
+20150620,"weakest, at the alarm",5/2/24,poor,842,1140,60,7,600,4
+20150620,"weakest, at the alarm",5/2/24,very poor,849,1140,65,7,600,9
+20150620,"two, at the alarm",baseline,,717,1140,168,9,600,
+20150620,"two, at the alarm",per_pass,,757,1140,514,34,600,
+20150620,"two, at the alarm",together,,443,1140,57,7,600,
+20150620,"two, at the alarm",known,,754,1140,56,7,0,
+20150620,"two, at the alarm",5/2/24,perfect,743,1140,66,7,0,12
+20150620,"two, at the alarm",5/2/24,good,743,1140,66,7,0,12
+20150620,"two, at the alarm",5/2/24,poor,743,1140,66,7,0,12
+20150620,"two, at the alarm",5/2/24,very poor,496,1140,61,5,300,19
+20170903,none,baseline,,559,1133,131,9,470,
+20170903,none,per_pass,,640,1133,661,36,470,
+20170903,none,together,,640,1133,53,3,0,
+20170903,none,known,,640,1133,53,3,0,
+20170903,none,5/2/24,perfect,640,1133,53,3,0,0
+20170903,none,5/2/24,good,640,1133,53,3,0,0
+20170903,none,5/2/24,poor,640,1133,53,3,0,0
+20170903,none,5/2/24,very poor,609,1133,54,3,0,7
+20170903,"best, at the alarm",baseline,,526,1133,131,9,470,
+20170903,"best, at the alarm",per_pass,,615,1133,661,36,470,
+20170903,"best, at the alarm",together,,524,1133,53,3,0,
+20170903,"best, at the alarm",known,,611,1133,50,3,470,
+20170903,"best, at the alarm",5/2/24,perfect,611,1133,55,3,470,6
+20170903,"best, at the alarm",5/2/24,good,611,1133,55,3,470,6
+20170903,"best, at the alarm",5/2/24,poor,611,1133,55,3,470,6
+20170903,"best, at the alarm",5/2/24,very poor,607,1133,56,5,0,8
+20170903,"best, all week",baseline,,526,1133,131,9,470,
+20170903,"best, all week",per_pass,,615,1133,661,36,470,
+20170903,"best, all week",together,,435,1133,53,3,0,
+20170903,"best, all week",known,,611,1133,51,3,470,
+20170903,"best, all week",5/2/24,perfect,611,1133,57,3,470,7
+20170903,"best, all week",5/2/24,good,611,1133,57,3,470,7
+20170903,"best, all week",5/2/24,poor,611,1133,57,3,470,7
+20170903,"best, all week",5/2/24,very poor,563,1133,60,7,0,12
+20170903,"best, a day later",baseline,,529,1133,131,9,470,
+20170903,"best, a day later",per_pass,,618,1133,661,36,470,
+20170903,"best, a day later",together,,534,1133,53,3,0,
+20170903,"best, a day later",known,,614,1133,50,3,470,
+20170903,"best, a day later",5/2/24,perfect,614,1133,55,3,470,5
+20170903,"best, a day later",5/2/24,good,614,1133,55,3,470,5
+20170903,"best, a day later",5/2/24,poor,614,1133,55,3,470,5
+20170903,"best, a day later",5/2/24,very poor,610,1133,56,5,0,7
+20170903,"best, for one day",baseline,,556,1133,131,9,470,
+20170903,"best, for one day",per_pass,,637,1133,661,36,470,
+20170903,"best, for one day",together,,630,1133,53,3,0,
+20170903,"best, for one day",known,,637,1133,53,3,0,
+20170903,"best, for one day",5/2/24,perfect,637,1133,53,3,0,1
+20170903,"best, for one day",5/2/24,good,637,1133,53,3,0,1
+20170903,"best, for one day",5/2/24,poor,637,1133,53,3,0,1
+20170903,"best, for one day",5/2/24,very poor,606,1133,54,3,0,8
+20170903,"weakest, at the alarm",baseline,,559,1133,131,9,470,
+20170903,"weakest, at the alarm",per_pass,,640,1133,661,36,470,
+20170903,"weakest, at the alarm",together,,566,1133,53,3,0,
+20170903,"weakest, at the alarm",known,,637,1133,50,3,0,
+20170903,"weakest, at the alarm",5/2/24,perfect,633,1133,54,3,0,5
+20170903,"weakest, at the alarm",5/2/24,good,633,1133,54,3,0,5
+20170903,"weakest, at the alarm",5/2/24,poor,633,1133,54,3,0,5
+20170903,"weakest, at the alarm",5/2/24,very poor,637,1133,59,4,0,7
+20170903,"two, at the alarm",baseline,,526,1133,131,9,470,
+20170903,"two, at the alarm",per_pass,,615,1133,661,36,470,
+20170903,"two, at the alarm",together,,468,1133,53,3,0,
+20170903,"two, at the alarm",known,,608,1133,48,4,470,
+20170903,"two, at the alarm",5/2/24,perfect,604,1133,58,4,470,12
+20170903,"two, at the alarm",5/2/24,good,604,1133,58,4,470,12
+20170903,"two, at the alarm",5/2/24,poor,604,1133,58,4,470,12
+20170903,"two, at the alarm",5/2/24,very poor,535,1133,55,5,0,15
+20230716,none,baseline,,827,1133,195,10,470,
+20230716,none,per_pass,,855,1133,447,35,470,
+20230716,none,together,,849,1133,59,3,0,
+20230716,none,known,,849,1133,59,3,0,
+20230716,none,5/2/24,perfect,849,1133,59,3,0,0
+20230716,none,5/2/24,good,849,1133,59,3,0,0
+20230716,none,5/2/24,poor,849,1133,59,3,0,0
+20230716,none,5/2/24,very poor,845,1133,61,3,0,4
+20230716,"best, at the alarm",baseline,,772,1133,195,10,470,
+20230716,"best, at the alarm",per_pass,,808,1133,447,35,470,
+20230716,"best, at the alarm",together,,612,1133,59,3,0,
+20230716,"best, at the alarm",known,,808,1133,54,3,0,
+20230716,"best, at the alarm",5/2/24,perfect,808,1133,61,3,0,8
+20230716,"best, at the alarm",5/2/24,good,808,1133,61,3,0,8
+20230716,"best, at the alarm",5/2/24,poor,808,1133,61,3,0,8
+20230716,"best, at the alarm",5/2/24,very poor,804,1133,67,6,0,11
+20230716,"best, all week",baseline,,772,1133,195,10,470,
+20230716,"best, all week",per_pass,,808,1133,447,35,470,
+20230716,"best, all week",together,,606,1133,59,3,0,
+20230716,"best, all week",known,,808,1133,56,3,0,
+20230716,"best, all week",5/2/24,perfect,808,1133,63,3,0,8
+20230716,"best, all week",5/2/24,good,808,1133,63,3,0,8
+20230716,"best, all week",5/2/24,poor,808,1133,63,3,0,8
+20230716,"best, all week",5/2/24,very poor,804,1133,67,6,0,11
+20230716,"best, a day later",baseline,,788,1133,195,10,470,
+20230716,"best, a day later",per_pass,,820,1133,447,35,470,
+20230716,"best, a day later",together,,624,1133,59,3,0,
+20230716,"best, a day later",known,,820,1133,56,3,0,
+20230716,"best, a day later",5/2/24,perfect,817,1133,63,3,0,7
+20230716,"best, a day later",5/2/24,good,817,1133,63,3,0,7
+20230716,"best, a day later",5/2/24,poor,817,1133,63,3,0,7
+20230716,"best, a day later",5/2/24,very poor,813,1133,67,6,0,10
+20230716,"best, for one day",baseline,,811,1133,195,10,470,
+20230716,"best, for one day",per_pass,,843,1133,447,35,470,
+20230716,"best, for one day",together,,837,1133,59,3,0,
+20230716,"best, for one day",known,,837,1133,57,3,0,
+20230716,"best, for one day",5/2/24,perfect,837,1133,57,3,0,1
+20230716,"best, for one day",5/2/24,good,837,1133,57,3,0,1
+20230716,"best, for one day",5/2/24,poor,837,1133,57,3,0,1
+20230716,"best, for one day",5/2/24,very poor,833,1133,61,3,0,5
+20230716,"weakest, at the alarm",baseline,,827,1133,195,10,470,
+20230716,"weakest, at the alarm",per_pass,,855,1133,447,35,470,
+20230716,"weakest, at the alarm",together,,619,1133,59,3,0,
+20230716,"weakest, at the alarm",known,,852,1133,57,3,0,
+20230716,"weakest, at the alarm",5/2/24,perfect,849,1133,62,3,0,6
+20230716,"weakest, at the alarm",5/2/24,good,849,1133,62,3,0,6
+20230716,"weakest, at the alarm",5/2/24,poor,849,1133,62,3,0,6
+20230716,"weakest, at the alarm",5/2/24,very poor,734,1133,58,4,0,11
+20230716,"two, at the alarm",baseline,,772,1133,195,10,470,
+20230716,"two, at the alarm",per_pass,,808,1133,447,35,470,
+20230716,"two, at the alarm",together,,484,1133,59,3,0,
+20230716,"two, at the alarm",known,,808,1133,61,6,0,
+20230716,"two, at the alarm",5/2/24,perfect,805,1133,76,6,0,16
+20230716,"two, at the alarm",5/2/24,good,805,1133,76,6,0,16
+20230716,"two, at the alarm",5/2/24,poor,801,1133,75,6,0,15
+20230716,"two, at the alarm",5/2/24,very poor,801,1133,74,7,0,16
+20230727,none,baseline,,869,1140,203,9,0,
+20230727,none,per_pass,,892,1140,410,33,0,
+20230727,none,together,,892,1140,58,3,0,
+20230727,none,known,,892,1140,58,3,0,
+20230727,none,5/2/24,perfect,892,1140,58,3,0,0
+20230727,none,5/2/24,good,892,1140,58,3,0,0
+20230727,none,5/2/24,poor,892,1140,58,3,0,0
+20230727,none,5/2/24,very poor,883,1140,63,3,0,4
+20230727,"best, at the alarm",baseline,,807,1140,203,9,0,
+20230727,"best, at the alarm",per_pass,,838,1140,410,33,0,
+20230727,"best, at the alarm",together,,665,1140,58,3,0,
+20230727,"best, at the alarm",known,,838,1140,59,3,0,
+20230727,"best, at the alarm",5/2/24,perfect,835,1140,65,3,0,6
+20230727,"best, at the alarm",5/2/24,good,835,1140,65,3,0,6
+20230727,"best, at the alarm",5/2/24,poor,835,1140,65,3,0,6
+20230727,"best, at the alarm",5/2/24,very poor,835,1140,69,4,0,10
+20230727,"best, all week",baseline,,807,1140,203,9,0,
+20230727,"best, all week",per_pass,,838,1140,410,33,0,
+20230727,"best, all week",together,,582,1140,58,3,0,
+20230727,"best, all week",known,,835,1140,59,3,0,
+20230727,"best, all week",5/2/24,perfect,835,1140,65,3,0,7
+20230727,"best, all week",5/2/24,good,835,1140,65,3,0,7
+20230727,"best, all week",5/2/24,poor,835,1140,65,3,0,7
+20230727,"best, all week",5/2/24,very poor,835,1140,69,4,0,10
+20230727,"best, a day later",baseline,,823,1140,203,9,0,
+20230727,"best, a day later",per_pass,,854,1140,410,33,0,
+20230727,"best, a day later",together,,708,1140,58,3,0,
+20230727,"best, a day later",known,,854,1140,59,3,0,
+20230727,"best, a day later",5/2/24,perfect,854,1140,64,3,0,5
+20230727,"best, a day later",5/2/24,good,854,1140,64,3,0,5
+20230727,"best, a day later",5/2/24,poor,854,1140,64,3,0,5
+20230727,"best, a day later",5/2/24,very poor,854,1140,68,4,0,9
+20230727,"best, for one day",baseline,,853,1140,203,9,0,
+20230727,"best, for one day",per_pass,,876,1140,410,33,0,
+20230727,"best, for one day",together,,849,1140,58,3,0,
+20230727,"best, for one day",known,,876,1140,58,3,0,
+20230727,"best, for one day",5/2/24,perfect,873,1140,59,3,0,1
+20230727,"best, for one day",5/2/24,good,873,1140,59,3,0,1
+20230727,"best, for one day",5/2/24,poor,873,1140,59,3,0,1
+20230727,"best, for one day",5/2/24,very poor,864,1140,64,4,0,5
+20230727,"weakest, at the alarm",baseline,,869,1140,203,9,0,
+20230727,"weakest, at the alarm",per_pass,,892,1140,410,33,0,
+20230727,"weakest, at the alarm",together,,738,1140,58,3,0,
+20230727,"weakest, at the alarm",known,,892,1140,58,3,0,
+20230727,"weakest, at the alarm",5/2/24,perfect,885,1140,62,3,0,5
+20230727,"weakest, at the alarm",5/2/24,good,885,1140,62,3,0,5
+20230727,"weakest, at the alarm",5/2/24,poor,885,1140,62,3,0,5
+20230727,"weakest, at the alarm",5/2/24,very poor,892,1140,64,3,0,7
+20230727,"two, at the alarm",baseline,,807,1140,203,9,0,
+20230727,"two, at the alarm",per_pass,,838,1140,410,33,0,
+20230727,"two, at the alarm",together,,532,1140,58,3,0,
+20230727,"two, at the alarm",known,,838,1140,65,6,0,
+20230727,"two, at the alarm",5/2/24,perfect,832,1140,77,6,0,12
+20230727,"two, at the alarm",5/2/24,good,832,1140,77,6,0,12
+20230727,"two, at the alarm",5/2/24,poor,832,1140,77,6,0,12
+20230727,"two, at the alarm",5/2/24,very poor,819,1140,77,6,0,15
+20240127,none,baseline,,969,1136,233,9,430,
+20240127,none,per_pass,,973,1136,341,31,430,
+20240127,none,together,,970,1136,58,3,430,
+20240127,none,known,,970,1136,58,3,430,
+20240127,none,5/2/24,perfect,970,1136,58,3,430,0
+20240127,none,5/2/24,good,970,1136,58,3,430,0
+20240127,none,5/2/24,poor,970,1136,58,3,430,0
+20240127,none,5/2/24,very poor,964,1136,66,5,430,5
+20240127,"best, at the alarm",baseline,,903,1136,233,9,430,
+20240127,"best, at the alarm",per_pass,,919,1136,341,31,430,
+20240127,"best, at the alarm",together,,811,1136,58,3,430,
+20240127,"best, at the alarm",known,,919,1136,62,4,0,
+20240127,"best, at the alarm",5/2/24,perfect,919,1136,68,4,0,6
+20240127,"best, at the alarm",5/2/24,good,919,1136,68,4,0,6
+20240127,"best, at the alarm",5/2/24,poor,919,1136,68,4,0,6
+20240127,"best, at the alarm",5/2/24,very poor,903,1136,74,5,0,11
+20240127,"best, all week",baseline,,903,1136,233,9,430,
+20240127,"best, all week",per_pass,,919,1136,341,31,430,
+20240127,"best, all week",together,,760,1136,58,3,430,
+20240127,"best, all week",known,,919,1136,66,4,0,
+20240127,"best, all week",5/2/24,perfect,919,1136,73,4,0,8
+20240127,"best, all week",5/2/24,good,919,1136,73,4,0,8
+20240127,"best, all week",5/2/24,poor,919,1136,73,4,0,8
+20240127,"best, all week",5/2/24,very poor,913,1136,76,5,0,11
+20240127,"best, a day later",baseline,,966,1136,233,9,430,
+20240127,"best, a day later",per_pass,,970,1136,341,31,430,
+20240127,"best, a day later",together,,877,1136,58,3,430,
+20240127,"best, a day later",known,,970,1136,60,4,430,
+20240127,"best, a day later",5/2/24,perfect,967,1136,64,4,430,5
+20240127,"best, a day later",5/2/24,good,967,1136,64,4,430,5
+20240127,"best, a day later",5/2/24,poor,964,1136,64,4,430,6
+20240127,"best, a day later",5/2/24,very poor,958,1136,73,5,430,10
+20240127,"best, for one day",baseline,,906,1136,233,9,430,
+20240127,"best, for one day",per_pass,,922,1136,341,31,430,
+20240127,"best, for one day",together,,904,1136,58,3,430,
+20240127,"best, for one day",known,,919,1136,60,3,0,
+20240127,"best, for one day",5/2/24,perfect,919,1136,61,3,0,1
+20240127,"best, for one day",5/2/24,good,919,1136,61,3,0,1
+20240127,"best, for one day",5/2/24,poor,919,1136,61,3,0,1
+20240127,"best, for one day",5/2/24,very poor,906,1136,70,5,0,6
+20240127,"weakest, at the alarm",baseline,,969,1136,233,9,430,
+20240127,"weakest, at the alarm",per_pass,,973,1136,341,31,430,
+20240127,"weakest, at the alarm",together,,675,1136,58,3,430,
+20240127,"weakest, at the alarm",known,,970,1136,56,3,430,
+20240127,"weakest, at the alarm",5/2/24,perfect,966,1136,61,3,430,5
+20240127,"weakest, at the alarm",5/2/24,good,966,1136,61,3,430,5
+20240127,"weakest, at the alarm",5/2/24,poor,966,1136,61,3,430,5
+20240127,"weakest, at the alarm",5/2/24,very poor,961,1136,72,5,430,12
+20240127,"two, at the alarm",baseline,,903,1136,233,9,430,
+20240127,"two, at the alarm",per_pass,,919,1136,341,31,430,
+20240127,"two, at the alarm",together,,705,1136,58,3,430,
+20240127,"two, at the alarm",known,,919,1136,72,7,0,
+20240127,"two, at the alarm",5/2/24,perfect,912,1136,84,7,0,12
+20240127,"two, at the alarm",5/2/24,good,912,1136,84,7,0,12
+20240127,"two, at the alarm",5/2/24,poor,912,1136,84,7,0,12
+20240127,"two, at the alarm",5/2/24,very poor,893,1136,85,6,0,18
+20240208,none,baseline,,560,1136,111,9,900,
+20240208,none,per_pass,,650,1136,729,35,900,
+20240208,none,together,,650,1136,59,5,300,
+20240208,none,known,,650,1136,59,5,300,
+20240208,none,5/2/24,perfect,650,1136,59,5,300,0
+20240208,none,5/2/24,good,650,1136,59,5,300,0
+20240208,none,5/2/24,poor,650,1136,59,5,300,0
+20240208,none,5/2/24,very poor,650,1136,59,5,300,0
+20240208,"best, at the alarm",baseline,,429,1136,111,9,900,
+20240208,"best, at the alarm",per_pass,,538,1136,729,35,900,
+20240208,"best, at the alarm",together,,488,1136,59,5,300,
+20240208,"best, at the alarm",known,,538,1136,54,3,0,
+20240208,"best, at the alarm",5/2/24,perfect,538,1136,60,3,0,6
+20240208,"best, at the alarm",5/2/24,good,538,1136,60,3,0,6
+20240208,"best, at the alarm",5/2/24,poor,538,1136,60,3,0,6
+20240208,"best, at the alarm",5/2/24,very poor,538,1136,61,3,0,6
+20240208,"best, all week",baseline,,429,1136,111,9,900,
+20240208,"best, all week",per_pass,,538,1136,729,35,900,
+20240208,"best, all week",together,,442,1136,59,5,300,
+20240208,"best, all week",known,,538,1136,54,3,0,
+20240208,"best, all week",5/2/24,perfect,538,1136,60,3,0,7
+20240208,"best, all week",5/2/24,good,538,1136,60,3,0,7
+20240208,"best, all week",5/2/24,poor,538,1136,60,3,0,7
+20240208,"best, all week",5/2/24,very poor,532,1136,63,4,0,9
+20240208,"best, a day later",baseline,,432,1136,111,9,900,
+20240208,"best, a day later",per_pass,,541,1136,729,35,900,
+20240208,"best, a day later",together,,491,1136,59,5,300,
+20240208,"best, a day later",known,,541,1136,55,3,300,
+20240208,"best, a day later",5/2/24,perfect,537,1136,59,3,300,5
+20240208,"best, a day later",5/2/24,good,537,1136,59,3,300,5
+20240208,"best, a day later",5/2/24,poor,537,1136,59,3,300,5
+20240208,"best, a day later",5/2/24,very poor,537,1136,60,3,300,5
+20240208,"best, for one day",baseline,,557,1136,111,9,900,
+20240208,"best, for one day",per_pass,,647,1136,729,35,900,
+20240208,"best, for one day",together,,647,1136,59,5,300,
+20240208,"best, for one day",known,,647,1136,58,5,0,
+20240208,"best, for one day",5/2/24,perfect,647,1136,60,5,0,1
+20240208,"best, for one day",5/2/24,good,647,1136,60,5,0,1
+20240208,"best, for one day",5/2/24,poor,647,1136,60,5,0,1
+20240208,"best, for one day",5/2/24,very poor,647,1136,60,5,0,1
+20240208,"weakest, at the alarm",baseline,,560,1136,111,9,900,
+20240208,"weakest, at the alarm",per_pass,,650,1136,729,35,900,
+20240208,"weakest, at the alarm",together,,611,1136,59,5,300,
+20240208,"weakest, at the alarm",known,,647,1136,58,5,300,
+20240208,"weakest, at the alarm",5/2/24,perfect,643,1136,61,5,300,4
+20240208,"weakest, at the alarm",5/2/24,good,643,1136,61,5,300,4
+20240208,"weakest, at the alarm",5/2/24,poor,643,1136,61,5,300,4
+20240208,"weakest, at the alarm",5/2/24,very poor,564,1136,59,4,300,9
+20240208,"two, at the alarm",baseline,,429,1136,111,9,900,
+20240208,"two, at the alarm",per_pass,,538,1136,729,35,900,
+20240208,"two, at the alarm",together,,337,1136,59,5,300,
+20240208,"two, at the alarm",known,,538,1136,55,5,0,
+20240208,"two, at the alarm",5/2/24,perfect,534,1136,66,5,0,12
+20240208,"two, at the alarm",5/2/24,good,534,1136,66,5,0,12
+20240208,"two, at the alarm",5/2/24,poor,534,1136,66,5,0,12
+20240208,"two, at the alarm",5/2/24,very poor,519,1136,67,5,0,11
+20240321,none,baseline,,765,1136,187,9,800,
+20240321,none,per_pass,,809,1136,484,34,800,
+20240321,none,together,,806,1136,55,2,200,
+20240321,none,known,,806,1136,55,2,200,
+20240321,none,5/2/24,perfect,806,1136,55,2,200,0
+20240321,none,5/2/24,good,806,1136,55,2,200,0
+20240321,none,5/2/24,poor,806,1136,55,2,200,0
+20240321,none,5/2/24,very poor,803,1136,57,4,200,3
+20240321,"best, at the alarm",baseline,,715,1136,187,9,800,
+20240321,"best, at the alarm",per_pass,,767,1136,484,34,800,
+20240321,"best, at the alarm",together,,625,1136,55,2,200,
+20240321,"best, at the alarm",known,,767,1136,61,4,300,
+20240321,"best, at the alarm",5/2/24,perfect,767,1136,65,4,300,5
+20240321,"best, at the alarm",5/2/24,good,767,1136,65,4,300,5
+20240321,"best, at the alarm",5/2/24,poor,767,1136,65,4,300,5
+20240321,"best, at the alarm",5/2/24,very poor,764,1136,67,5,300,8
+20240321,"best, all week",baseline,,715,1136,187,9,800,
+20240321,"best, all week",per_pass,,767,1136,484,34,800,
+20240321,"best, all week",together,,576,1136,55,2,200,
+20240321,"best, all week",known,,767,1136,62,4,300,
+20240321,"best, all week",5/2/24,perfect,767,1136,68,4,300,7
+20240321,"best, all week",5/2/24,good,767,1136,68,4,300,7
+20240321,"best, all week",5/2/24,poor,767,1136,68,4,300,7
+20240321,"best, all week",5/2/24,very poor,764,1136,70,5,300,10
+20240321,"best, a day later",baseline,,732,1136,187,9,800,
+20240321,"best, a day later",per_pass,,780,1136,484,34,800,
+20240321,"best, a day later",together,,652,1136,55,2,200,
+20240321,"best, a day later",known,,780,1136,59,4,200,
+20240321,"best, a day later",5/2/24,perfect,776,1136,62,4,200,4
+20240321,"best, a day later",5/2/24,good,776,1136,62,4,200,4
+20240321,"best, a day later",5/2/24,poor,776,1136,62,4,200,4
+20240321,"best, a day later",5/2/24,very poor,773,1136,64,5,200,7
+20240321,"best, for one day",baseline,,748,1136,187,9,800,
+20240321,"best, for one day",per_pass,,796,1136,484,34,800,
+20240321,"best, for one day",together,,779,1136,55,2,200,
+20240321,"best, for one day",known,,793,1136,57,3,300,
+20240321,"best, for one day",5/2/24,perfect,793,1136,58,3,300,1
+20240321,"best, for one day",5/2/24,good,793,1136,58,3,300,1
+20240321,"best, for one day",5/2/24,poor,793,1136,58,3,300,1
+20240321,"best, for one day",5/2/24,very poor,790,1136,60,4,300,4
+20240321,"weakest, at the alarm",baseline,,765,1136,187,9,800,
+20240321,"weakest, at the alarm",per_pass,,809,1136,484,34,800,
+20240321,"weakest, at the alarm",together,,632,1136,55,2,200,
+20240321,"weakest, at the alarm",known,,806,1136,53,3,200,
+20240321,"weakest, at the alarm",5/2/24,perfect,802,1136,56,3,200,4
+20240321,"weakest, at the alarm",5/2/24,good,802,1136,56,3,200,4
+20240321,"weakest, at the alarm",5/2/24,poor,802,1136,56,3,200,4
+20240321,"weakest, at the alarm",5/2/24,very poor,773,1136,65,7,200,9
+20240321,"two, at the alarm",baseline,,715,1136,187,9,800,
+20240321,"two, at the alarm",per_pass,,767,1136,484,34,800,
+20240321,"two, at the alarm",together,,533,1136,55,2,200,
+20240321,"two, at the alarm",known,,767,1136,65,6,300,
+20240321,"two, at the alarm",5/2/24,perfect,761,1136,77,6,300,12
+20240321,"two, at the alarm",5/2/24,good,761,1136,77,6,300,12
+20240321,"two, at the alarm",5/2/24,poor,761,1136,77,6,300,12
+20240321,"two, at the alarm",5/2/24,very poor,628,1136,65,6,300,13
+20240508,none,baseline,,675,1136,147,9,300,
+20240508,none,per_pass,,735,1136,641,33,300,
+20240508,none,together,,729,1136,61,7,0,
+20240508,none,known,,729,1136,61,7,0,
+20240508,none,5/2/24,perfect,729,1136,61,7,0,0
+20240508,none,5/2/24,good,729,1136,61,7,0,0
+20240508,none,5/2/24,poor,729,1136,61,7,0,0
+20240508,none,5/2/24,very poor,637,1136,65,5,0,6
+20240508,"best, at the alarm",baseline,,483,1136,147,9,300,
+20240508,"best, at the alarm",per_pass,,559,1136,641,33,300,
+20240508,"best, at the alarm",together,,516,1136,61,7,0,
+20240508,"best, at the alarm",known,,559,1136,51,3,0,
+20240508,"best, at the alarm",5/2/24,perfect,559,1136,57,3,0,5
+20240508,"best, at the alarm",5/2/24,good,559,1136,57,3,0,5
+20240508,"best, at the alarm",5/2/24,poor,555,1136,56,3,0,5
+20240508,"best, at the alarm",5/2/24,very poor,542,1136,64,4,0,9
+20240508,"best, all week",baseline,,483,1136,147,9,300,
+20240508,"best, all week",per_pass,,559,1136,641,33,300,
+20240508,"best, all week",together,,459,1136,61,7,0,
+20240508,"best, all week",known,,559,1136,52,3,0,
+20240508,"best, all week",5/2/24,perfect,559,1136,58,3,0,7
+20240508,"best, all week",5/2/24,good,559,1136,58,3,0,7
+20240508,"best, all week",5/2/24,poor,555,1136,57,3,0,7
+20240508,"best, all week",5/2/24,very poor,549,1136,64,4,0,10
+20240508,"best, a day later",baseline,,514,1136,147,9,300,
+20240508,"best, a day later",per_pass,,594,1136,641,33,300,
+20240508,"best, a day later",together,,561,1136,61,7,0,
+20240508,"best, a day later",known,,594,1136,54,4,0,
+20240508,"best, a day later",5/2/24,perfect,594,1136,58,4,0,4
+20240508,"best, a day later",5/2/24,good,594,1136,58,4,0,4
+20240508,"best, a day later",5/2/24,poor,590,1136,57,4,0,4
+20240508,"best, a day later",5/2/24,very poor,542,1136,64,4,0,9
+20240508,"best, for one day",baseline,,644,1136,147,9,300,
+20240508,"best, for one day",per_pass,,700,1136,641,33,300,
+20240508,"best, for one day",together,,684,1136,61,7,0,
+20240508,"best, for one day",known,,694,1136,58,7,0,
+20240508,"best, for one day",5/2/24,perfect,694,1136,60,7,0,1
+20240508,"best, for one day",5/2/24,good,694,1136,60,7,0,1
+20240508,"best, for one day",5/2/24,poor,694,1136,60,7,0,1
+20240508,"best, for one day",5/2/24,very poor,637,1136,65,5,0,6
+20240508,"weakest, at the alarm",baseline,,675,1136,147,9,300,
+20240508,"weakest, at the alarm",per_pass,,735,1136,641,33,300,
+20240508,"weakest, at the alarm",together,,707,1136,61,7,0,
+20240508,"weakest, at the alarm",known,,729,1136,60,7,0,
+20240508,"weakest, at the alarm",5/2/24,perfect,725,1136,62,7,0,3
+20240508,"weakest, at the alarm",5/2/24,good,725,1136,62,7,0,3
+20240508,"weakest, at the alarm",5/2/24,poor,725,1136,62,7,0,3
+20240508,"weakest, at the alarm",5/2/24,very poor,638,1136,67,5,0,8
+20240508,"two, at the alarm",baseline,,483,1136,147,9,300,
+20240508,"two, at the alarm",per_pass,,559,1136,641,33,300,
+20240508,"two, at the alarm",together,,421,1136,61,7,0,
+20240508,"two, at the alarm",known,,552,1136,50,4,0,
+20240508,"two, at the alarm",5/2/24,perfect,552,1136,60,4,0,10
+20240508,"two, at the alarm",5/2/24,good,552,1136,60,4,0,10
+20240508,"two, at the alarm",5/2/24,poor,552,1136,60,4,0,10
+20240508,"two, at the alarm",5/2/24,very poor,514,1136,63,6,0,14
+20240606,none,baseline,,849,1144,202,10,440,
+20240606,none,per_pass,,881,1144,443,35,440,
+20240606,none,together,,875,1144,61,3,0,
+20240606,none,known,,875,1144,61,3,0,
+20240606,none,5/2/24,perfect,875,1144,61,3,0,0
+20240606,none,5/2/24,good,875,1144,61,3,0,0
+20240606,none,5/2/24,poor,875,1144,61,3,0,0
+20240606,none,5/2/24,very poor,871,1144,66,7,220,5
+20240606,"best, at the alarm",baseline,,807,1144,202,10,440,
+20240606,"best, at the alarm",per_pass,,843,1144,443,35,440,
+20240606,"best, at the alarm",together,,762,1144,61,3,0,
+20240606,"best, at the alarm",known,,833,1144,61,4,0,
+20240606,"best, at the alarm",5/2/24,perfect,829,1144,66,4,0,6
+20240606,"best, at the alarm",5/2/24,good,829,1144,66,4,0,6
+20240606,"best, at the alarm",5/2/24,poor,829,1144,66,4,0,6
+20240606,"best, at the alarm",5/2/24,very poor,731,1144,74,7,220,14
+20240606,"best, all week",baseline,,807,1144,202,10,440,
+20240606,"best, all week",per_pass,,843,1144,443,35,440,
+20240606,"best, all week",together,,682,1144,61,3,0,
+20240606,"best, all week",known,,836,1144,61,4,220,
+20240606,"best, all week",5/2/24,perfect,836,1144,67,4,220,7
+20240606,"best, all week",5/2/24,good,836,1144,67,4,220,7
+20240606,"best, all week",5/2/24,poor,836,1144,67,4,220,7
+20240606,"best, all week",5/2/24,very poor,735,1144,76,7,220,16
+20240606,"best, a day later",baseline,,807,1144,202,10,440,
+20240606,"best, a day later",per_pass,,847,1144,443,35,440,
+20240606,"best, a day later",together,,770,1144,61,3,0,
+20240606,"best, a day later",known,,837,1144,61,4,0,
+20240606,"best, a day later",5/2/24,perfect,837,1144,66,4,0,5
+20240606,"best, a day later",5/2/24,good,837,1144,66,4,0,5
+20240606,"best, a day later",5/2/24,poor,837,1144,66,4,0,5
+20240606,"best, a day later",5/2/24,very poor,739,1144,74,7,220,13
+20240606,"best, for one day",baseline,,849,1144,202,10,440,
+20240606,"best, for one day",per_pass,,877,1144,443,35,440,
+20240606,"best, for one day",together,,867,1144,61,3,0,
+20240606,"best, for one day",known,,871,1144,61,3,0,
+20240606,"best, for one day",5/2/24,perfect,867,1144,61,3,0,1
+20240606,"best, for one day",5/2/24,good,867,1144,61,3,0,1
+20240606,"best, for one day",5/2/24,poor,867,1144,61,3,0,1
+20240606,"best, for one day",5/2/24,very poor,863,1144,66,7,220,6
+20240606,"weakest, at the alarm",baseline,,849,1144,202,10,440,
+20240606,"weakest, at the alarm",per_pass,,881,1144,443,35,440,
+20240606,"weakest, at the alarm",together,,791,1144,61,3,0,
+20240606,"weakest, at the alarm",known,,875,1144,56,3,0,
+20240606,"weakest, at the alarm",5/2/24,perfect,875,1144,61,3,0,6
+20240606,"weakest, at the alarm",5/2/24,good,875,1144,61,3,0,6
+20240606,"weakest, at the alarm",5/2/24,poor,875,1144,61,3,0,6
+20240606,"weakest, at the alarm",5/2/24,very poor,871,1144,68,7,220,10
+20240606,"two, at the alarm",baseline,,807,1144,202,10,440,
+20240606,"two, at the alarm",per_pass,,843,1144,443,35,440,
+20240606,"two, at the alarm",together,,498,1144,61,3,0,
+20240606,"two, at the alarm",known,,840,1144,67,7,0,
+20240606,"two, at the alarm",5/2/24,perfect,832,1144,77,7,0,12
+20240606,"two, at the alarm",5/2/24,good,832,1144,77,7,0,12
+20240606,"two, at the alarm",5/2/24,poor,828,1144,76,7,0,11
+20240606,"two, at the alarm",5/2/24,very poor,670,1144,73,10,220,18
+20241007,none,baseline,,791,1136,198,9,0,
+20241007,none,per_pass,,822,1136,445,33,0,
+20241007,none,together,,819,1136,57,2,0,
+20241007,none,known,,819,1136,57,2,0,
+20241007,none,5/2/24,perfect,819,1136,57,2,0,0
+20241007,none,5/2/24,good,819,1136,57,2,0,0
+20241007,none,5/2/24,poor,819,1136,57,2,0,0
+20241007,none,5/2/24,very poor,812,1136,59,3,0,3
+20241007,"best, at the alarm",baseline,,773,1136,198,9,0,
+20241007,"best, at the alarm",per_pass,,804,1136,445,33,0,
+20241007,"best, at the alarm",together,,652,1136,57,2,0,
+20241007,"best, at the alarm",known,,804,1136,59,3,0,
+20241007,"best, at the alarm",5/2/24,perfect,804,1136,63,3,0,5
+20241007,"best, at the alarm",5/2/24,good,804,1136,63,3,0,5
+20241007,"best, at the alarm",5/2/24,poor,804,1136,63,3,0,5
+20241007,"best, at the alarm",5/2/24,very poor,804,1136,70,8,0,9
+20241007,"best, all week",baseline,,773,1136,198,9,0,
+20241007,"best, all week",per_pass,,804,1136,445,33,0,
+20241007,"best, all week",together,,639,1136,57,2,0,
+20241007,"best, all week",known,,804,1136,59,3,0,
+20241007,"best, all week",5/2/24,perfect,804,1136,65,3,0,7
+20241007,"best, all week",5/2/24,good,804,1136,65,3,0,7
+20241007,"best, all week",5/2/24,poor,804,1136,65,3,0,7
+20241007,"best, all week",5/2/24,very poor,801,1136,76,8,0,12
+20241007,"best, a day later",baseline,,776,1136,198,9,0,
+20241007,"best, a day later",per_pass,,807,1136,445,33,0,
+20241007,"best, a day later",together,,655,1136,57,2,0,
+20241007,"best, a day later",known,,807,1136,59,3,0,
+20241007,"best, a day later",5/2/24,perfect,803,1136,62,3,0,4
+20241007,"best, a day later",5/2/24,good,803,1136,62,3,0,4
+20241007,"best, a day later",5/2/24,poor,803,1136,62,3,0,4
+20241007,"best, a day later",5/2/24,very poor,803,1136,69,8,0,8
+20241007,"best, for one day",baseline,,788,1136,198,9,0,
+20241007,"best, for one day",per_pass,,819,1136,445,33,0,
+20241007,"best, for one day",together,,816,1136,57,2,0,
+20241007,"best, for one day",known,,816,1136,57,2,0,
+20241007,"best, for one day",5/2/24,perfect,816,1136,58,2,0,1
+20241007,"best, for one day",5/2/24,good,816,1136,58,2,0,1
+20241007,"best, for one day",5/2/24,poor,816,1136,58,2,0,1
+20241007,"best, for one day",5/2/24,very poor,809,1136,60,3,0,4
+20241007,"weakest, at the alarm",baseline,,791,1136,198,9,0,
+20241007,"weakest, at the alarm",per_pass,,819,1136,445,33,0,
+20241007,"weakest, at the alarm",together,,647,1136,57,2,0,
+20241007,"weakest, at the alarm",known,,816,1136,55,3,0,
+20241007,"weakest, at the alarm",5/2/24,perfect,812,1136,60,3,0,6
+20241007,"weakest, at the alarm",5/2/24,good,812,1136,60,3,0,6
+20241007,"weakest, at the alarm",5/2/24,poor,812,1136,60,3,0,6
+20241007,"weakest, at the alarm",5/2/24,very poor,812,1136,61,4,0,7
+20241007,"two, at the alarm",baseline,,773,1136,198,9,0,
+20241007,"two, at the alarm",per_pass,,804,1136,445,33,0,
+20241007,"two, at the alarm",together,,572,1136,57,2,0,
+20241007,"two, at the alarm",known,,804,1136,63,6,0,
+20241007,"two, at the alarm",5/2/24,perfect,800,1136,72,6,0,11
+20241007,"two, at the alarm",5/2/24,good,800,1136,72,6,0,11
+20241007,"two, at the alarm",5/2/24,poor,800,1136,72,6,0,11
+20241007,"two, at the alarm",5/2/24,very poor,773,1136,70,7,0,14
+20241025,none,baseline,,460,1133,96,10,0,
+20241025,none,per_pass,,565,1133,792,35,0,
+20241025,none,together,,565,1133,51,4,0,
+20241025,none,known,,565,1133,51,4,0,
+20241025,none,5/2/24,perfect,565,1133,51,4,0,0
+20241025,none,5/2/24,good,565,1133,51,4,0,0
+20241025,none,5/2/24,poor,565,1133,51,4,0,0
+20241025,none,5/2/24,very poor,558,1133,54,4,0,2
+20241025,"best, at the alarm",baseline,,384,1133,96,10,0,
+20241025,"best, at the alarm",per_pass,,501,1133,792,35,0,
+20241025,"best, at the alarm",together,,371,1133,51,4,0,
+20241025,"best, at the alarm",known,,501,1133,48,3,0,
+20241025,"best, at the alarm",5/2/24,perfect,494,1133,52,3,0,5
+20241025,"best, at the alarm",5/2/24,good,494,1133,52,3,0,5
+20241025,"best, at the alarm",5/2/24,poor,494,1133,52,3,0,5
+20241025,"best, at the alarm",5/2/24,very poor,487,1133,56,3,0,7
+20241025,"best, all week",baseline,,384,1133,96,10,0,
+20241025,"best, all week",per_pass,,501,1133,792,35,0,
+20241025,"best, all week",together,,309,1133,51,4,0,
+20241025,"best, all week",known,,498,1133,49,3,0,
+20241025,"best, all week",5/2/24,perfect,498,1133,55,3,0,7
+20241025,"best, all week",5/2/24,good,498,1133,55,3,0,7
+20241025,"best, all week",5/2/24,poor,498,1133,55,3,0,7
+20241025,"best, all week",5/2/24,very poor,497,1133,57,4,0,9
+20241025,"best, a day later",baseline,,384,1133,96,10,0,
+20241025,"best, a day later",per_pass,,501,1133,792,35,0,
+20241025,"best, a day later",together,,378,1133,51,4,0,
+20241025,"best, a day later",known,,501,1133,48,3,0,
+20241025,"best, a day later",5/2/24,perfect,494,1133,51,3,0,4
+20241025,"best, a day later",5/2/24,good,494,1133,51,3,0,4
+20241025,"best, a day later",5/2/24,poor,494,1133,51,3,0,4
+20241025,"best, a day later",5/2/24,very poor,490,1133,54,3,0,6
+20241025,"best, for one day",baseline,,460,1133,96,10,0,
+20241025,"best, for one day",per_pass,,565,1133,792,35,0,
+20241025,"best, for one day",together,,558,1133,51,4,0,
+20241025,"best, for one day",known,,565,1133,51,4,0,
+20241025,"best, for one day",5/2/24,perfect,558,1133,52,4,0,1
+20241025,"best, for one day",5/2/24,good,558,1133,52,4,0,1
+20241025,"best, for one day",5/2/24,poor,558,1133,52,4,0,1
+20241025,"best, for one day",5/2/24,very poor,555,1133,56,4,0,3
+20241025,"weakest, at the alarm",baseline,,460,1133,96,10,0,
+20241025,"weakest, at the alarm",per_pass,,565,1133,792,35,0,
+20241025,"weakest, at the alarm",together,,539,1133,51,4,0,
+20241025,"weakest, at the alarm",known,,565,1133,51,4,0,
+20241025,"weakest, at the alarm",5/2/24,perfect,561,1133,55,4,0,5
+20241025,"weakest, at the alarm",5/2/24,good,561,1133,55,4,0,5
+20241025,"weakest, at the alarm",5/2/24,poor,561,1133,55,4,0,5
+20241025,"weakest, at the alarm",5/2/24,very poor,545,1133,59,4,0,7
+20241025,"two, at the alarm",baseline,,384,1133,96,10,0,
+20241025,"two, at the alarm",per_pass,,501,1133,792,35,0,
+20241025,"two, at the alarm",together,,319,1133,51,4,0,
+20241025,"two, at the alarm",known,,501,1133,49,6,0,
+20241025,"two, at the alarm",5/2/24,perfect,490,1133,58,6,0,11
+20241025,"two, at the alarm",5/2/24,good,490,1133,58,6,0,11
+20241025,"two, at the alarm",5/2/24,poor,490,1133,58,6,0,11
+20241025,"two, at the alarm",5/2/24,very poor,477,1133,62,6,0,12
+20241119,none,baseline,,880,1136,214,9,600,
+20241119,none,per_pass,,907,1136,366,35,600,
+20241119,none,together,,907,1136,58,3,0,
+20241119,none,known,,907,1136,58,3,0,
+20241119,none,5/2/24,perfect,907,1136,58,3,0,0
+20241119,none,5/2/24,good,907,1136,58,3,0,0
+20241119,none,5/2/24,poor,907,1136,58,3,0,0
+20241119,none,5/2/24,very poor,898,1136,63,3,0,4
+20241119,"best, at the alarm",baseline,,868,1136,214,9,600,
+20241119,"best, at the alarm",per_pass,,895,1136,366,35,600,
+20241119,"best, at the alarm",together,,789,1136,58,3,0,
+20241119,"best, at the alarm",known,,895,1136,57,3,0,
+20241119,"best, at the alarm",5/2/24,perfect,888,1136,60,3,0,4
+20241119,"best, at the alarm",5/2/24,good,888,1136,60,3,0,4
+20241119,"best, at the alarm",5/2/24,poor,888,1136,60,3,0,4
+20241119,"best, at the alarm",5/2/24,very poor,860,1136,66,7,0,9
+20241119,"best, all week",baseline,,868,1136,214,9,600,
+20241119,"best, all week",per_pass,,895,1136,366,35,600,
+20241119,"best, all week",together,,694,1136,58,3,0,
+20241119,"best, all week",known,,892,1136,58,3,600,
+20241119,"best, all week",5/2/24,perfect,889,1136,64,3,600,7
+20241119,"best, all week",5/2/24,good,889,1136,64,3,600,7
+20241119,"best, all week",5/2/24,poor,889,1136,64,3,600,7
+20241119,"best, all week",5/2/24,very poor,861,1136,70,7,600,12
+20241119,"best, a day later",baseline,,871,1136,214,9,600,
+20241119,"best, a day later",per_pass,,898,1136,366,35,600,
+20241119,"best, a day later",together,,796,1136,58,3,0,
+20241119,"best, a day later",known,,898,1136,58,3,0,
+20241119,"best, a day later",5/2/24,perfect,895,1136,61,3,0,4
+20241119,"best, a day later",5/2/24,good,895,1136,61,3,0,4
+20241119,"best, a day later",5/2/24,poor,895,1136,61,3,0,4
+20241119,"best, a day later",5/2/24,very poor,867,1136,67,7,0,9
+20241119,"best, for one day",baseline,,877,1136,214,9,600,
+20241119,"best, for one day",per_pass,,904,1136,366,35,600,
+20241119,"best, for one day",together,,900,1136,58,3,0,
+20241119,"best, for one day",known,,904,1136,58,3,0,
+20241119,"best, for one day",5/2/24,perfect,894,1136,58,3,0,1
+20241119,"best, for one day",5/2/24,good,894,1136,58,3,0,1
+20241119,"best, for one day",5/2/24,poor,894,1136,58,3,0,1
+20241119,"best, for one day",5/2/24,very poor,891,1136,62,3,0,4
+20241119,"weakest, at the alarm",baseline,,880,1136,214,9,600,
+20241119,"weakest, at the alarm",per_pass,,907,1136,366,35,600,
+20241119,"weakest, at the alarm",together,,818,1136,58,3,0,
+20241119,"weakest, at the alarm",known,,904,1136,59,3,0,
+20241119,"weakest, at the alarm",5/2/24,perfect,900,1136,63,3,0,5
+20241119,"weakest, at the alarm",5/2/24,good,900,1136,63,3,0,5
+20241119,"weakest, at the alarm",5/2/24,poor,900,1136,63,3,0,5
+20241119,"weakest, at the alarm",5/2/24,very poor,893,1136,67,4,0,8
+20241119,"two, at the alarm",baseline,,868,1136,214,9,600,
+20241119,"two, at the alarm",per_pass,,895,1136,366,35,600,
+20241119,"two, at the alarm",together,,508,1136,58,3,0,
+20241119,"two, at the alarm",known,,895,1136,66,7,0,
+20241119,"two, at the alarm",5/2/24,perfect,884,1136,64,4,0,9
+20241119,"two, at the alarm",5/2/24,good,884,1136,64,4,0,9
+20241119,"two, at the alarm",5/2/24,poor,884,1136,64,4,0,9
+20241119,"two, at the alarm",5/2/24,very poor,836,1136,67,8,0,14
+20250330,none,baseline,,854,1137,214,10,120,
+20250330,none,per_pass,,882,1137,433,35,120,
+20250330,none,together,,876,1137,62,3,120,
+20250330,none,known,,876,1137,62,3,120,
+20250330,none,5/2/24,perfect,876,1137,62,3,120,0
+20250330,none,5/2/24,good,876,1137,62,3,120,0
+20250330,none,5/2/24,poor,876,1137,62,3,120,0
+20250330,none,5/2/24,very poor,860,1137,63,3,120,1
+20250330,"best, at the alarm",baseline,,815,1137,214,10,120,
+20250330,"best, at the alarm",per_pass,,847,1137,433,35,120,
+20250330,"best, at the alarm",together,,663,1137,62,3,120,
+20250330,"best, at the alarm",known,,844,1137,63,4,0,
+20250330,"best, at the alarm",5/2/24,perfect,841,1137,69,4,0,6
+20250330,"best, at the alarm",5/2/24,good,841,1137,69,4,0,6
+20250330,"best, at the alarm",5/2/24,poor,841,1137,69,4,0,6
+20250330,"best, at the alarm",5/2/24,very poor,837,1137,72,5,0,7
+20250330,"best, all week",baseline,,812,1137,214,10,120,
+20250330,"best, all week",per_pass,,844,1137,433,35,120,
+20250330,"best, all week",together,,657,1137,62,3,120,
+20250330,"best, all week",known,,844,1137,63,4,0,
+20250330,"best, all week",5/2/24,perfect,844,1137,69,4,0,7
+20250330,"best, all week",5/2/24,good,844,1137,69,4,0,7
+20250330,"best, all week",5/2/24,poor,844,1137,69,4,0,7
+20250330,"best, all week",5/2/24,very poor,840,1137,72,5,0,8
+20250330,"best, a day later",baseline,,821,1137,214,10,120,
+20250330,"best, a day later",per_pass,,853,1137,433,35,120,
+20250330,"best, a day later",together,,672,1137,62,3,120,
+20250330,"best, a day later",known,,847,1137,65,4,120,
+20250330,"best, a day later",5/2/24,perfect,843,1137,69,4,120,5
+20250330,"best, a day later",5/2/24,good,843,1137,69,4,120,5
+20250330,"best, a day later",5/2/24,poor,843,1137,69,4,120,5
+20250330,"best, a day later",5/2/24,very poor,839,1137,72,5,120,6
+20250330,"best, for one day",baseline,,848,1137,214,10,120,
+20250330,"best, for one day",per_pass,,876,1137,433,35,120,
+20250330,"best, for one day",together,,867,1137,62,3,120,
+20250330,"best, for one day",known,,873,1137,60,3,0,
+20250330,"best, for one day",5/2/24,perfect,870,1137,62,3,0,1
+20250330,"best, for one day",5/2/24,good,870,1137,62,3,0,1
+20250330,"best, for one day",5/2/24,poor,870,1137,62,3,0,1
+20250330,"best, for one day",5/2/24,very poor,870,1137,62,3,0,1
+20250330,"weakest, at the alarm",baseline,,854,1137,214,10,120,
+20250330,"weakest, at the alarm",per_pass,,882,1137,433,35,120,
+20250330,"weakest, at the alarm",together,,727,1137,62,3,120,
+20250330,"weakest, at the alarm",known,,876,1137,58,3,120,
+20250330,"weakest, at the alarm",5/2/24,perfect,872,1137,62,3,120,5
+20250330,"weakest, at the alarm",5/2/24,good,872,1137,62,3,120,5
+20250330,"weakest, at the alarm",5/2/24,poor,872,1137,62,3,120,5
+20250330,"weakest, at the alarm",5/2/24,very poor,854,1137,67,4,120,7
+20250330,"two, at the alarm",baseline,,815,1137,214,10,120,
+20250330,"two, at the alarm",per_pass,,847,1137,433,35,120,
+20250330,"two, at the alarm",together,,464,1137,62,3,120,
+20250330,"two, at the alarm",known,,841,1137,63,5,0,
+20250330,"two, at the alarm",5/2/24,perfect,838,1137,74,5,0,12
+20250330,"two, at the alarm",5/2/24,good,838,1137,74,5,0,12
+20250330,"two, at the alarm",5/2/24,poor,838,1137,74,5,0,12
+20250330,"two, at the alarm",5/2/24,very poor,801,1137,73,6,0,14
+20250530,none,baseline,,912,1134,224,10,580,
+20250530,none,per_pass,,931,1134,376,32,580,
+20250530,none,together,,928,1134,60,3,0,
+20250530,none,known,,928,1134,60,3,0,
+20250530,none,5/2/24,perfect,928,1134,60,3,0,0
+20250530,none,5/2/24,good,928,1134,60,3,0,0
+20250530,none,5/2/24,poor,928,1134,60,3,0,0
+20250530,none,5/2/24,very poor,922,1134,66,4,0,4
+20250530,"best, at the alarm",baseline,,859,1134,224,10,580,
+20250530,"best, at the alarm",per_pass,,886,1134,376,32,580,
+20250530,"best, at the alarm",together,,699,1134,60,3,0,
+20250530,"best, at the alarm",known,,886,1134,58,3,0,
+20250530,"best, at the alarm",5/2/24,perfect,886,1134,65,3,0,6
+20250530,"best, at the alarm",5/2/24,good,886,1134,65,3,0,6
+20250530,"best, at the alarm",5/2/24,poor,886,1134,65,3,0,6
+20250530,"best, at the alarm",5/2/24,very poor,880,1134,72,5,0,11
+20250530,"best, all week",baseline,,859,1134,224,10,580,
+20250530,"best, all week",per_pass,,886,1134,376,32,580,
+20250530,"best, all week",together,,673,1134,60,3,0,
+20250530,"best, all week",known,,883,1134,61,3,0,
+20250530,"best, all week",5/2/24,perfect,883,1134,67,3,0,7
+20250530,"best, all week",5/2/24,good,883,1134,67,3,0,7
+20250530,"best, all week",5/2/24,poor,883,1134,67,3,0,7
+20250530,"best, all week",5/2/24,very poor,813,1134,70,5,0,14
+20250530,"best, a day later",baseline,,875,1134,224,10,580,
+20250530,"best, a day later",per_pass,,898,1134,376,32,580,
+20250530,"best, a day later",together,,715,1134,60,3,0,
+20250530,"best, a day later",known,,898,1134,59,3,0,
+20250530,"best, a day later",5/2/24,perfect,898,1134,63,3,0,5
+20250530,"best, a day later",5/2/24,good,898,1134,63,3,0,5
+20250530,"best, a day later",5/2/24,poor,898,1134,63,3,0,5
+20250530,"best, a day later",5/2/24,very poor,888,1134,75,5,0,11
+20250530,"best, for one day",baseline,,896,1134,224,10,580,
+20250530,"best, for one day",per_pass,,919,1134,376,32,580,
+20250530,"best, for one day",together,,912,1134,60,3,0,
+20250530,"best, for one day",known,,909,1134,60,3,0,
+20250530,"best, for one day",5/2/24,perfect,899,1134,61,3,0,1
+20250530,"best, for one day",5/2/24,good,899,1134,61,3,0,1
+20250530,"best, for one day",5/2/24,poor,899,1134,61,3,0,1
+20250530,"best, for one day",5/2/24,very poor,893,1134,65,4,0,5
+20250530,"weakest, at the alarm",baseline,,912,1134,224,10,580,
+20250530,"weakest, at the alarm",per_pass,,931,1134,376,32,580,
+20250530,"weakest, at the alarm",together,,795,1134,60,3,0,
+20250530,"weakest, at the alarm",known,,925,1134,62,4,0,
+20250530,"weakest, at the alarm",5/2/24,perfect,918,1134,67,4,0,6
+20250530,"weakest, at the alarm",5/2/24,good,918,1134,67,4,0,6
+20250530,"weakest, at the alarm",5/2/24,poor,918,1134,67,4,0,6
+20250530,"weakest, at the alarm",5/2/24,very poor,918,1134,73,4,0,10
+20250530,"two, at the alarm",baseline,,856,1134,224,10,580,
+20250530,"two, at the alarm",per_pass,,883,1134,376,32,580,
+20250530,"two, at the alarm",together,,434,1134,60,3,0,
+20250530,"two, at the alarm",known,,880,1134,64,5,0,
+20250530,"two, at the alarm",5/2/24,perfect,877,1134,75,5,0,13
+20250530,"two, at the alarm",5/2/24,good,877,1134,75,5,0,13
+20250530,"two, at the alarm",5/2/24,poor,877,1134,75,5,0,13
+20250530,"two, at the alarm",5/2/24,very poor,866,1134,76,5,0,15
+20251109,none,baseline,,769,1136,182,9,860,
+20251109,none,per_pass,,809,1136,532,36,860,
+20251109,none,together,,799,1136,62,3,560,
+20251109,none,known,,799,1136,62,3,560,
+20251109,none,5/2/24,perfect,799,1136,62,3,560,0
+20251109,none,5/2/24,good,799,1136,62,3,560,0
+20251109,none,5/2/24,poor,799,1136,62,3,560,0
+20251109,none,5/2/24,very poor,799,1136,64,3,300,4
+20251109,"best, at the alarm",baseline,,706,1136,182,9,860,
+20251109,"best, at the alarm",per_pass,,758,1136,532,36,860,
+20251109,"best, at the alarm",together,,666,1136,62,3,560,
+20251109,"best, at the alarm",known,,751,1136,59,4,560,
+20251109,"best, at the alarm",5/2/24,perfect,747,1136,64,4,560,6
+20251109,"best, at the alarm",5/2/24,good,747,1136,64,4,560,6
+20251109,"best, at the alarm",5/2/24,poor,747,1136,64,4,560,6
+20251109,"best, at the alarm",5/2/24,very poor,736,1136,66,5,300,9
+20251109,"best, all week",baseline,,703,1136,182,9,860,
+20251109,"best, all week",per_pass,,755,1136,532,36,860,
+20251109,"best, all week",together,,651,1136,62,3,560,
+20251109,"best, all week",known,,751,1136,58,4,300,
+20251109,"best, all week",5/2/24,perfect,751,1136,64,4,300,6
+20251109,"best, all week",5/2/24,good,751,1136,64,4,300,6
+20251109,"best, all week",5/2/24,poor,751,1136,64,4,300,6
+20251109,"best, all week",5/2/24,very poor,740,1136,66,4,300,9
+20251109,"best, a day later",baseline,,757,1136,182,9,860,
+20251109,"best, a day later",per_pass,,797,1136,532,36,860,
+20251109,"best, a day later",together,,716,1136,62,3,560,
+20251109,"best, a day later",known,,787,1136,59,4,560,
+20251109,"best, a day later",5/2/24,perfect,783,1136,62,4,560,4
+20251109,"best, a day later",5/2/24,good,783,1136,62,4,560,4
+20251109,"best, a day later",5/2/24,poor,783,1136,62,4,560,4
+20251109,"best, a day later",5/2/24,very poor,786,1136,64,4,300,6
+20251109,"best, for one day",baseline,,718,1136,182,9,860,
+20251109,"best, for one day",per_pass,,770,1136,532,36,860,
+20251109,"best, for one day",together,,749,1136,62,3,560,
+20251109,"best, for one day",known,,763,1136,62,4,560,
+20251109,"best, for one day",5/2/24,perfect,759,1136,63,4,560,1
+20251109,"best, for one day",5/2/24,good,759,1136,63,4,560,1
+20251109,"best, for one day",5/2/24,poor,759,1136,63,4,560,1
+20251109,"best, for one day",5/2/24,very poor,756,1136,66,5,300,5
+20251109,"weakest, at the alarm",baseline,,766,1136,182,9,860,
+20251109,"weakest, at the alarm",per_pass,,806,1136,532,36,860,
+20251109,"weakest, at the alarm",together,,726,1136,62,3,560,
+20251109,"weakest, at the alarm",known,,800,1136,60,3,560,
+20251109,"weakest, at the alarm",5/2/24,perfect,788,1136,63,3,560,5
+20251109,"weakest, at the alarm",5/2/24,good,785,1136,63,3,560,4
+20251109,"weakest, at the alarm",5/2/24,poor,785,1136,63,3,560,4
+20251109,"weakest, at the alarm",5/2/24,very poor,778,1136,63,3,300,8
+20251109,"two, at the alarm",baseline,,706,1136,182,9,860,
+20251109,"two, at the alarm",per_pass,,758,1136,532,36,860,
+20251109,"two, at the alarm",together,,511,1136,62,3,560,
+20251109,"two, at the alarm",known,,751,1136,61,7,560,
+20251109,"two, at the alarm",5/2/24,perfect,741,1136,72,6,560,12
+20251109,"two, at the alarm",5/2/24,good,741,1136,72,6,560,12
+20251109,"two, at the alarm",5/2/24,poor,741,1136,72,6,560,12
+20251109,"two, at the alarm",5/2/24,very poor,667,1136,65,8,0,17
+20260117,none,baseline,,735,1133,179,9,150,
+20260117,none,per_pass,,771,1133,525,34,150,
+20260117,none,together,,768,1133,54,4,0,
+20260117,none,known,,768,1133,54,4,0,
+20260117,none,5/2/24,perfect,768,1133,54,4,0,0
+20260117,none,5/2/24,good,768,1133,54,4,0,0
+20260117,none,5/2/24,poor,768,1133,54,4,0,0
+20260117,none,5/2/24,very poor,768,1133,58,4,0,2
+20260117,"best, at the alarm",baseline,,682,1133,179,9,150,
+20260117,"best, at the alarm",per_pass,,718,1133,525,34,150,
+20260117,"best, at the alarm",together,,591,1133,54,4,0,
+20260117,"best, at the alarm",known,,715,1133,55,3,0,
+20260117,"best, at the alarm",5/2/24,perfect,712,1133,59,3,0,5
+20260117,"best, at the alarm",5/2/24,good,712,1133,59,3,0,5
+20260117,"best, at the alarm",5/2/24,poor,709,1133,62,5,0,6
+20260117,"best, at the alarm",5/2/24,very poor,664,1133,65,8,0,9
+20260117,"best, all week",baseline,,679,1133,179,9,150,
+20260117,"best, all week",per_pass,,715,1133,525,34,150,
+20260117,"best, all week",together,,512,1133,54,4,0,
+20260117,"best, all week",known,,715,1133,57,3,0,
+20260117,"best, all week",5/2/24,perfect,715,1133,63,3,0,7
+20260117,"best, all week",5/2/24,good,715,1133,63,3,0,7
+20260117,"best, all week",5/2/24,poor,712,1133,66,5,0,8
+20260117,"best, all week",5/2/24,very poor,664,1133,70,8,0,12
+20260117,"best, a day later",baseline,,682,1133,179,9,150,
+20260117,"best, a day later",per_pass,,718,1133,525,34,150,
+20260117,"best, a day later",together,,598,1133,54,4,0,
+20260117,"best, a day later",known,,715,1133,55,3,0,
+20260117,"best, a day later",5/2/24,perfect,715,1133,59,3,0,4
+20260117,"best, a day later",5/2/24,good,715,1133,59,3,0,4
+20260117,"best, a day later",5/2/24,poor,712,1133,62,5,0,5
+20260117,"best, a day later",5/2/24,very poor,667,1133,65,8,0,8
+20260117,"best, for one day",baseline,,735,1133,179,9,150,
+20260117,"best, for one day",per_pass,,771,1133,525,34,150,
+20260117,"best, for one day",together,,761,1133,54,4,0,
+20260117,"best, for one day",known,,768,1133,54,4,0,
+20260117,"best, for one day",5/2/24,perfect,765,1133,54,4,0,1
+20260117,"best, for one day",5/2/24,good,765,1133,54,4,0,1
+20260117,"best, for one day",5/2/24,poor,765,1133,54,4,0,1
+20260117,"best, for one day",5/2/24,very poor,765,1133,58,4,0,3
+20260117,"weakest, at the alarm",baseline,,735,1133,179,9,150,
+20260117,"weakest, at the alarm",per_pass,,771,1133,525,34,150,
+20260117,"weakest, at the alarm",together,,707,1133,54,4,0,
+20260117,"weakest, at the alarm",known,,768,1133,54,4,0,
+20260117,"weakest, at the alarm",5/2/24,perfect,764,1133,57,4,0,4
+20260117,"weakest, at the alarm",5/2/24,good,764,1133,57,4,0,4
+20260117,"weakest, at the alarm",5/2/24,poor,764,1133,57,4,0,4
+20260117,"weakest, at the alarm",5/2/24,very poor,754,1133,60,4,0,7
+20260117,"two, at the alarm",baseline,,682,1133,179,9,150,
+20260117,"two, at the alarm",per_pass,,718,1133,525,34,150,
+20260117,"two, at the alarm",together,,403,1133,54,4,0,
+20260117,"two, at the alarm",known,,715,1133,61,7,0,
+20260117,"two, at the alarm",5/2/24,perfect,708,1133,70,7,0,11
+20260117,"two, at the alarm",5/2/24,good,708,1133,70,7,0,11
+20260117,"two, at the alarm",5/2/24,poor,638,1133,70,8,0,12
+20260117,"two, at the alarm",5/2/24,very poor,638,1133,68,8,0,13

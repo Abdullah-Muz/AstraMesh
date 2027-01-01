@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
 
@@ -11,6 +13,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experiments"))
 import online_switching as on  # type: ignore[import-not-found,unused-ignore]
 import payload_check as pc  # type: ignore[import-not-found,unused-ignore]
+import payload_check_recount as again  # type: ignore[import-not-found,unused-ignore]
 
 STEP_S, WARMUP, STEPS = 10, 90, 20_000
 RULE = on.Rule(due=True, shared=True, best=True, owed=True, early_s=20)
@@ -167,3 +170,36 @@ def test_the_test_storms_were_not_built_on() -> None:
     assert not set(pc.fw.BUILD) & set(pc.fw.test_storms())
     assert {s for s, _, _ in pc.FULL} <= set(pc.fw.test_storms())
     assert pc.CHOSEN in pc.CANDIDATES
+
+
+def test_the_marks_follow_from_the_recorded_tables() -> None:
+    results = Path(__file__).resolve().parents[2] / "docs" / "results"
+
+    def read(part: str) -> tuple[list[dict[str, str]], dict[str, object]]:
+        with (results / f"payload_check_{part}.csv").open(newline="") as f:
+            meta = json.loads((results / f"payload_check_{part}_meta.json").read_text())
+            assert meta["git_dirty"] is False
+            return list(csv.DictReader(f)), meta
+
+    test, meta = read("test")
+    got = pc.judge(test)
+    assert got == meta["marks"]
+    assert {m: got[m] for m in "GKND"} == {"G": False, "K": True, "N": True, "D": True}
+    counted = again.main()
+    for q in pc.MARKED:
+        assert counted[q] == {m: got["by_quality"][q][m] for m in "GKND"}
+    assert {r["storm"] for r in test} == set(pc.fw.test_storms())
+    assert pc.differences(test) == []
+
+    full, meta = read("full")
+    assert [(r["storm"], r["death"], r["case"]) for r in full] == pc.FULL
+    assert meta["marks"] == {"C": pc.judge_full(full)} == {"C": True}
+
+    build, meta = read("build")
+    assert {r["storm"] for r in build} == set(pc.fw.BUILD)
+    t = pc.table(build)
+
+    def mean(check: str) -> float:
+        return float(sum(t[f"{d}|{check}|{q}"]["kept"] for d in pc.DEATHS for q in pc.MARKED))
+
+    assert mean(pc.CHOSEN) >= max(mean(c) for c in pc.CANDIDATES) - 1e-9

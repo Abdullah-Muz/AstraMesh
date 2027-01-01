@@ -1,0 +1,819 @@
+{
+  "experiment": "A payload check on board (DL-270), test",
+  "git_commit": "9643d20d885f0eb1b79c45f5a8db26a5c355ff6f",
+  "git_dirty": false,
+  "marks": {
+    "G": false,
+    "K": true,
+    "N": true,
+    "D": true,
+    "by_quality": {
+      "good": {
+        "G": true,
+        "K": true,
+        "N": true,
+        "D": true,
+        "kept_of_own_without_death": 1.0,
+        "most_lost_without_death": 0.0,
+        "danger_over_conventional_s": 0,
+        "danger_over_unchecked_mean_s": 0
+      },
+      "poor": {
+        "G": false,
+        "K": true,
+        "N": true,
+        "D": true,
+        "kept_of_own_without_death": 1.0,
+        "most_lost_without_death": 0.0,
+        "danger_over_conventional_s": 0,
+        "danger_over_unchecked_mean_s": 0
+      }
+    }
+  },
+  "table": {
+    "none|baseline|": {
+      "kept": 0.6148,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0449,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "none|per_pass|": {
+      "kept": 0.6616,
+      "gain": {
+        "n": 35,
+        "mean": 0.046898,
+        "ci_lo": 0.037531,
+        "ci_hi": 0.056265,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0035,
+      "below_known": -0.002,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "none|together|": {
+      "kept": 0.6596,
+      "gain": {
+        "n": 35,
+        "mean": 0.044887,
+        "ci_lo": 0.035347,
+        "ci_hi": 0.054426,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "none|known|": {
+      "kept": 0.6596,
+      "gain": {
+        "n": 35,
+        "mean": 0.044887,
+        "ci_lo": 0.035347,
+        "ci_hi": 0.054426,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "none|5/2/24|perfect": {
+      "kept": 0.6596,
+      "gain": {
+        "n": 35,
+        "mean": 0.044887,
+        "ci_lo": 0.035347,
+        "ci_hi": 0.054426,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "none|5/2/24|good": {
+      "kept": 0.6596,
+      "gain": {
+        "n": 35,
+        "mean": 0.044887,
+        "ci_lo": 0.035347,
+        "ci_hi": 0.054426,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "none|5/2/24|poor": {
+      "kept": 0.6596,
+      "gain": {
+        "n": 35,
+        "mean": 0.044887,
+        "ci_lo": 0.035347,
+        "ci_hi": 0.054426,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "none|5/2/24|very poor": {
+      "kept": 0.6485,
+      "gain": {
+        "n": 35,
+        "mean": 0.033715,
+        "ci_lo": 0.022242,
+        "ci_hi": 0.045188,
+        "wilcoxon_p": 1.1e-05
+      },
+      "worst_gain": -0.0379,
+      "below_known": 0.0112,
+      "switch_ons": 14.0,
+      "danger_powered_s": 152
+    },
+    "best, at the alarm|baseline|": {
+      "kept": 0.5557,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0551,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "best, at the alarm|per_pass|": {
+      "kept": 0.6118,
+      "gain": {
+        "n": 35,
+        "mean": 0.056085,
+        "ci_lo": 0.045925,
+        "ci_hi": 0.066246,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": -0.001,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "best, at the alarm|together|": {
+      "kept": 0.5221,
+      "gain": {
+        "n": 35,
+        "mean": -0.033613,
+        "ci_lo": -0.054309,
+        "ci_hi": -0.012917,
+        "wilcoxon_p": 0.004152
+      },
+      "worst_gain": -0.1412,
+      "below_known": 0.0887,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "best, at the alarm|known|": {
+      "kept": 0.6108,
+      "gain": {
+        "n": 35,
+        "mean": 0.055106,
+        "ci_lo": 0.044858,
+        "ci_hi": 0.065354,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 101
+    },
+    "best, at the alarm|5/2/24|perfect": {
+      "kept": 0.6088,
+      "gain": {
+        "n": 35,
+        "mean": 0.053094,
+        "ci_lo": 0.042761,
+        "ci_hi": 0.063427,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.002,
+      "switch_ons": 14.2,
+      "danger_powered_s": 114
+    },
+    "best, at the alarm|5/2/24|good": {
+      "kept": 0.6088,
+      "gain": {
+        "n": 35,
+        "mean": 0.053094,
+        "ci_lo": 0.042761,
+        "ci_hi": 0.063427,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.002,
+      "switch_ons": 14.2,
+      "danger_powered_s": 114
+    },
+    "best, at the alarm|5/2/24|poor": {
+      "kept": 0.6083,
+      "gain": {
+        "n": 35,
+        "mean": 0.05264,
+        "ci_lo": 0.042312,
+        "ci_hi": 0.062969,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0025,
+      "switch_ons": 14.2,
+      "danger_powered_s": 114
+    },
+    "best, at the alarm|5/2/24|very poor": {
+      "kept": 0.5967,
+      "gain": {
+        "n": 35,
+        "mean": 0.041017,
+        "ci_lo": 0.027148,
+        "ci_hi": 0.054886,
+        "wilcoxon_p": 2e-05
+      },
+      "worst_gain": -0.0664,
+      "below_known": 0.0141,
+      "switch_ons": 15.3,
+      "danger_powered_s": 121
+    },
+    "best, all week|baseline|": {
+      "kept": 0.5555,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0547,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "best, all week|per_pass|": {
+      "kept": 0.6116,
+      "gain": {
+        "n": 35,
+        "mean": 0.056085,
+        "ci_lo": 0.045925,
+        "ci_hi": 0.066246,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": -0.0014,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "best, all week|together|": {
+      "kept": 0.4861,
+      "gain": {
+        "n": 35,
+        "mean": -0.069328,
+        "ci_lo": -0.091361,
+        "ci_hi": -0.047295,
+        "wilcoxon_p": 1e-06
+      },
+      "worst_gain": -0.1974,
+      "below_known": 0.124,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "best, all week|known|": {
+      "kept": 0.6102,
+      "gain": {
+        "n": 35,
+        "mean": 0.054703,
+        "ci_lo": 0.044567,
+        "ci_hi": 0.064839,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0,
+      "switch_ons": 13.2,
+      "danger_powered_s": 131
+    },
+    "best, all week|5/2/24|perfect": {
+      "kept": 0.61,
+      "gain": {
+        "n": 35,
+        "mean": 0.054527,
+        "ci_lo": 0.044377,
+        "ci_hi": 0.064678,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0002,
+      "switch_ons": 14.7,
+      "danger_powered_s": 133
+    },
+    "best, all week|5/2/24|good": {
+      "kept": 0.61,
+      "gain": {
+        "n": 35,
+        "mean": 0.054527,
+        "ci_lo": 0.044377,
+        "ci_hi": 0.064678,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0002,
+      "switch_ons": 14.7,
+      "danger_powered_s": 133
+    },
+    "best, all week|5/2/24|poor": {
+      "kept": 0.6094,
+      "gain": {
+        "n": 35,
+        "mean": 0.053899,
+        "ci_lo": 0.043704,
+        "ci_hi": 0.064094,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0008,
+      "switch_ons": 14.7,
+      "danger_powered_s": 133
+    },
+    "best, all week|5/2/24|very poor": {
+      "kept": 0.5934,
+      "gain": {
+        "n": 35,
+        "mean": 0.037969,
+        "ci_lo": 0.023319,
+        "ci_hi": 0.052619,
+        "wilcoxon_p": 1.6e-05
+      },
+      "worst_gain": -0.0629,
+      "below_known": 0.0167,
+      "switch_ons": 15.8,
+      "danger_powered_s": 135
+    },
+    "best, a day later|baseline|": {
+      "kept": 0.5686,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0522,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "best, a day later|per_pass|": {
+      "kept": 0.6225,
+      "gain": {
+        "n": 35,
+        "mean": 0.05397,
+        "ci_lo": 0.043744,
+        "ci_hi": 0.064195,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0035,
+      "below_known": -0.0017,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "best, a day later|together|": {
+      "kept": 0.5383,
+      "gain": {
+        "n": 35,
+        "mean": -0.030321,
+        "ci_lo": -0.050714,
+        "ci_hi": -0.009927,
+        "wilcoxon_p": 0.006654
+      },
+      "worst_gain": -0.1447,
+      "below_known": 0.0826,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "best, a day later|known|": {
+      "kept": 0.6208,
+      "gain": {
+        "n": 35,
+        "mean": 0.052236,
+        "ci_lo": 0.041946,
+        "ci_hi": 0.062526,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0035,
+      "below_known": 0.0,
+      "switch_ons": 13.1,
+      "danger_powered_s": 136
+    },
+    "best, a day later|5/2/24|perfect": {
+      "kept": 0.6183,
+      "gain": {
+        "n": 35,
+        "mean": 0.049721,
+        "ci_lo": 0.039667,
+        "ci_hi": 0.059774,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0025,
+      "switch_ons": 14.0,
+      "danger_powered_s": 136
+    },
+    "best, a day later|5/2/24|good": {
+      "kept": 0.6183,
+      "gain": {
+        "n": 35,
+        "mean": 0.049721,
+        "ci_lo": 0.039667,
+        "ci_hi": 0.059774,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0025,
+      "switch_ons": 14.0,
+      "danger_powered_s": 136
+    },
+    "best, a day later|5/2/24|poor": {
+      "kept": 0.6179,
+      "gain": {
+        "n": 35,
+        "mean": 0.049368,
+        "ci_lo": 0.03933,
+        "ci_hi": 0.059406,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0018,
+      "below_known": 0.0029,
+      "switch_ons": 14.1,
+      "danger_powered_s": 136
+    },
+    "best, a day later|5/2/24|very poor": {
+      "kept": 0.6031,
+      "gain": {
+        "n": 35,
+        "mean": 0.034498,
+        "ci_lo": 0.020207,
+        "ci_hi": 0.048789,
+        "wilcoxon_p": 9.4e-05
+      },
+      "worst_gain": -0.0632,
+      "below_known": 0.0177,
+      "switch_ons": 15.2,
+      "danger_powered_s": 134
+    },
+    "best, for one day|baseline|": {
+      "kept": 0.6019,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0473,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "best, for one day|per_pass|": {
+      "kept": 0.6509,
+      "gain": {
+        "n": 35,
+        "mean": 0.049014,
+        "ci_lo": 0.039749,
+        "ci_hi": 0.058279,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": -0.0017,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "best, for one day|together|": {
+      "kept": 0.6434,
+      "gain": {
+        "n": 35,
+        "mean": 0.041494,
+        "ci_lo": 0.031545,
+        "ci_hi": 0.051443,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0035,
+      "below_known": 0.0058,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "best, for one day|known|": {
+      "kept": 0.6492,
+      "gain": {
+        "n": 35,
+        "mean": 0.047304,
+        "ci_lo": 0.037803,
+        "ci_hi": 0.056805,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0114,
+      "below_known": 0.0,
+      "switch_ons": 13.0,
+      "danger_powered_s": 113
+    },
+    "best, for one day|5/2/24|perfect": {
+      "kept": 0.6465,
+      "gain": {
+        "n": 35,
+        "mean": 0.044662,
+        "ci_lo": 0.034875,
+        "ci_hi": 0.054448,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0026,
+      "below_known": 0.0026,
+      "switch_ons": 13.2,
+      "danger_powered_s": 124
+    },
+    "best, for one day|5/2/24|good": {
+      "kept": 0.6465,
+      "gain": {
+        "n": 35,
+        "mean": 0.044662,
+        "ci_lo": 0.034875,
+        "ci_hi": 0.054448,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0026,
+      "below_known": 0.0026,
+      "switch_ons": 13.2,
+      "danger_powered_s": 124
+    },
+    "best, for one day|5/2/24|poor": {
+      "kept": 0.6464,
+      "gain": {
+        "n": 35,
+        "mean": 0.044486,
+        "ci_lo": 0.034651,
+        "ci_hi": 0.05432,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0026,
+      "below_known": 0.0028,
+      "switch_ons": 13.3,
+      "danger_powered_s": 124
+    },
+    "best, for one day|5/2/24|very poor": {
+      "kept": 0.6367,
+      "gain": {
+        "n": 35,
+        "mean": 0.034875,
+        "ci_lo": 0.024192,
+        "ci_hi": 0.045558,
+        "wilcoxon_p": 1e-06
+      },
+      "worst_gain": -0.0088,
+      "below_known": 0.0124,
+      "switch_ons": 14.2,
+      "danger_powered_s": 142
+    },
+    "weakest, at the alarm|baseline|": {
+      "kept": 0.6146,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0446,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "weakest, at the alarm|per_pass|": {
+      "kept": 0.6613,
+      "gain": {
+        "n": 35,
+        "mean": 0.046722,
+        "ci_lo": 0.037417,
+        "ci_hi": 0.056027,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0035,
+      "below_known": -0.0021,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "weakest, at the alarm|together|": {
+      "kept": 0.5742,
+      "gain": {
+        "n": 35,
+        "mean": -0.040374,
+        "ci_lo": -0.068777,
+        "ci_hi": -0.011971,
+        "wilcoxon_p": 0.011792
+      },
+      "worst_gain": -0.2588,
+      "below_known": 0.085,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "weakest, at the alarm|known|": {
+      "kept": 0.6592,
+      "gain": {
+        "n": 35,
+        "mean": 0.044636,
+        "ci_lo": 0.035107,
+        "ci_hi": 0.054166,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "below_known": 0.0,
+      "switch_ons": 12.8,
+      "danger_powered_s": 146
+    },
+    "weakest, at the alarm|5/2/24|perfect": {
+      "kept": 0.6553,
+      "gain": {
+        "n": 35,
+        "mean": 0.040686,
+        "ci_lo": 0.03122,
+        "ci_hi": 0.050151,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0026,
+      "below_known": 0.004,
+      "switch_ons": 13.7,
+      "danger_powered_s": 146
+    },
+    "weakest, at the alarm|5/2/24|good": {
+      "kept": 0.6552,
+      "gain": {
+        "n": 35,
+        "mean": 0.04061,
+        "ci_lo": 0.031123,
+        "ci_hi": 0.050097,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0026,
+      "below_known": 0.004,
+      "switch_ons": 13.7,
+      "danger_powered_s": 146
+    },
+    "weakest, at the alarm|5/2/24|poor": {
+      "kept": 0.655,
+      "gain": {
+        "n": 35,
+        "mean": 0.040434,
+        "ci_lo": 0.03098,
+        "ci_hi": 0.049889,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0026,
+      "below_known": 0.0042,
+      "switch_ons": 13.7,
+      "danger_powered_s": 147
+    },
+    "weakest, at the alarm|5/2/24|very poor": {
+      "kept": 0.6331,
+      "gain": {
+        "n": 35,
+        "mean": 0.018531,
+        "ci_lo": 0.003089,
+        "ci_hi": 0.033973,
+        "wilcoxon_p": 0.009357
+      },
+      "worst_gain": -0.1039,
+      "below_known": 0.0261,
+      "switch_ons": 14.6,
+      "danger_powered_s": 148
+    },
+    "two, at the alarm|baseline|": {
+      "kept": 0.5554,
+      "gain": {
+        "n": 35,
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "wilcoxon_p": 1.0
+      },
+      "worst_gain": 0.0,
+      "below_known": 0.0535,
+      "switch_ons": 36.5,
+      "danger_powered_s": 518
+    },
+    "two, at the alarm|per_pass|": {
+      "kept": 0.6112,
+      "gain": {
+        "n": 35,
+        "mean": 0.055884,
+        "ci_lo": 0.045732,
+        "ci_hi": 0.066036,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": -0.0024,
+      "switch_ons": 138.4,
+      "danger_powered_s": 518
+    },
+    "two, at the alarm|together|": {
+      "kept": 0.4009,
+      "gain": {
+        "n": 35,
+        "mean": -0.154439,
+        "ci_lo": -0.189313,
+        "ci_hi": -0.119565,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.3721,
+      "below_known": 0.208,
+      "switch_ons": 13.0,
+      "danger_powered_s": 147
+    },
+    "two, at the alarm|known|": {
+      "kept": 0.6089,
+      "gain": {
+        "n": 35,
+        "mean": 0.053521,
+        "ci_lo": 0.043499,
+        "ci_hi": 0.063544,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0141,
+      "below_known": 0.0,
+      "switch_ons": 13.5,
+      "danger_powered_s": 104
+    },
+    "two, at the alarm|5/2/24|perfect": {
+      "kept": 0.604,
+      "gain": {
+        "n": 35,
+        "mean": 0.048591,
+        "ci_lo": 0.038368,
+        "ci_hi": 0.058814,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0079,
+      "below_known": 0.0049,
+      "switch_ons": 15.9,
+      "danger_powered_s": 105
+    },
+    "two, at the alarm|5/2/24|good": {
+      "kept": 0.6039,
+      "gain": {
+        "n": 35,
+        "mean": 0.048491,
+        "ci_lo": 0.038318,
+        "ci_hi": 0.058664,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0079,
+      "below_known": 0.005,
+      "switch_ons": 15.9,
+      "danger_powered_s": 105
+    },
+    "two, at the alarm|5/2/24|poor": {
+      "kept": 0.6014,
+      "gain": {
+        "n": 35,
+        "mean": 0.045996,
+        "ci_lo": 0.034732,
+        "ci_hi": 0.05726,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0388,
+      "below_known": 0.0075,
+      "switch_ons": 15.9,
+      "danger_powered_s": 105
+    },
+    "two, at the alarm|5/2/24|very poor": {
+      "kept": 0.557,
+      "gain": {
+        "n": 35,
+        "mean": 0.001626,
+        "ci_lo": -0.021122,
+        "ci_hi": 0.024374,
+        "wilcoxon_p": 0.5439
+      },
+      "worst_gain": -0.1939,
+      "below_known": 0.0519,
+      "switch_ons": 15.9,
+      "danger_powered_s": 99
+    }
+  }
+}
