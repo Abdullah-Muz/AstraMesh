@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -149,7 +150,7 @@ def replayed(storm: str) -> list[Row]:
         return [agree(s, arm, o) for arm in ARMS for o in OUTAGES if o[0] != "calm" or calm]
 
 
-def full(job: tuple[str, str, str, bool]) -> Row:
+def full(job: tuple[str, str, str, bool], make: Callable[..., dict[str, Any]] = config) -> Row:
     """One simulation. What the supervisors allow is written down, nothing is replaced."""
     from astramesh.agents.supervisor import Supervisor
     from astramesh.core.config import NominalOperationsScenario, parse_scenario
@@ -160,7 +161,7 @@ def full(job: tuple[str, str, str, bool]) -> Row:
     storm, arm, kind, on = job
     s = load(storm)
     f = fault_of(s, ("none", 0.0) if kind == "none" else ("storm", -2.0))
-    cfg = parse_scenario(config(storm, arm, f, s.onset_s, on))
+    cfg = parse_scenario(make(storm, arm, f, s.onset_s, on))
     assert isinstance(cfg, NominalOperationsScenario)
     n, step_ns = s.tr.steps, s.sc.step_s * 10**9
     allowed = np.zeros((n, len(tf.EVERY)), dtype=bool)

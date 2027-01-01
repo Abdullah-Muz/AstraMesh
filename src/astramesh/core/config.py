@@ -118,8 +118,9 @@ class _ScenarioBase(_Model):
             pp.pop("early_warmup")  # DL-220: absent = warm up on a clear track only
         if isinstance(sv, dict) and sv.get("payload_warmup_s") == 0:
             sv.pop("payload_warmup_s")  # DL-183: 0 = the recorded supervisor
-        if isinstance(sv, dict) and sv.get("missing_feed_s", 0) is None:
-            sv.pop("missing_feed_s")  # DL-266: absent = the recorded supervisor
+        old = self.schema_version == 1
+        if old and isinstance(sv, dict) and sv.get("missing_feed_s", 0) is None:
+            sv.pop("missing_feed_s")  # DL-266: absent = the recorded supervisor; not so in 2
         env = d.get("environment")
         if isinstance(env, dict) and env.get("replay") is None:
             env.pop("replay", None)  # DL-069
@@ -802,6 +803,9 @@ class PerPassConfig(_Model):
     )
 
 
+MISSING_FEED_S = 2400.0  # the wait tested in DL-265, the default of schema_version 2 (DL-268)
+
+
 class SupervisorConfig(_Model):
     """Protection supervisor guards (DL-054; PROVISIONAL)."""
 
@@ -822,7 +826,8 @@ class SupervisorConfig(_Model):
         default=None,
         description="Without a new valid radiation reading for this long the spacecraft acts as "
         "in an alarm, off near the widest region that protons can reach [s] (DL-266; tested with "
-        "2400 on 35 storms, DL-265); absent = the recorded supervisor",
+        "2400 on 35 storms, DL-265); absent = the recorded supervisor under schema_version 1, "
+        "2400 in a storm replay under 2 (DL-268); null = none",
     )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)
@@ -853,8 +858,13 @@ class SupervisorConfig(_Model):
 
 
 class NominalOperationsScenario(MissionScenarioBase):
-    """Phase 2 S00: isolated agents execute a science plan over the crosslink network."""
+    """Phase 2 S00: isolated agents execute a science plan over the crosslink network.
 
+    ``schema_version`` 2 (DL-268) differs from 1 in one default: in a storm replay a missing
+    radiation feed counts as an alarm. Recorded configurations are version 1 and stay as they are.
+    """
+
+    schema_version: Literal[1, 2]  # type: ignore[assignment]
     scenario_type: Literal["nominal_operations"]
     network: NetworkConfig
     agents: AgentsConfig
@@ -864,6 +874,41 @@ class NominalOperationsScenario(MissionScenarioBase):
         default=None, description="Synthetic hazard forecasts; absent = no hazard model"
     )
     supervisor: SupervisorConfig = Field(default_factory=SupervisorConfig)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _missing_feed_by_default(cls, raw: Any) -> Any:
+        """Version 2, storm replay, nothing said: the tested alarm for a missing feed (DL-268)."""
+        if not isinstance(raw, dict) or raw.get("schema_version") != 2:
+            return raw
+        env, sv = raw.get("environment"), raw.get("supervisor", {})
+        if not isinstance(env, dict) or env.get("replay") is None or not isinstance(sv, dict):
+            return raw
+        if "missing_feed_s" in sv:
+            return raw
+        belt, rp = env.get("radiation_belt"), env["replay"]
+        pp, agents, ops = (sv.get("per_pass"), raw.get("agents"), raw.get("operations"))
+        untested = [
+            name
+            for name, found in (
+                ("no replay.access", isinstance(rp, dict) and rp.get("access") is None),
+                ("no radiation_belt.wider_zone",
+                 not isinstance(belt, dict) or belt.get("wider_zone") is None),
+                ("rule_b4", isinstance(ops, dict) and ops.get("algorithm") == "rule_b4"),
+                ("agents.handover",
+                 isinstance(agents, dict) and agents.get("handover") is not None),
+                ("per_pass.early_warmup",
+                 isinstance(pp, dict) and pp.get("early_warmup") is not None),
+            )
+            if found
+        ]  # fmt: skip
+        if untested:
+            raise ValueError(
+                "schema_version 2 counts a missing radiation feed as an alarm, which was not "
+                f"tested with: {', '.join(untested)}. Set supervisor.missing_feed_s yourself, "
+                "null for none (DL-268)"
+            )
+        return {**raw, "supervisor": {**sv, "missing_feed_s": MISSING_FEED_S}}
 
     @model_validator(mode="after")
     def _ops_timing_on_grid(self) -> NominalOperationsScenario:
