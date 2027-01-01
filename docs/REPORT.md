@@ -655,7 +655,7 @@ From [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md). Each row was drafted by the
 - **Task allocation.** CBBA (P06) is B3; its guarantees assume synchronous rounds and a static connected network with no loss model, which AstraMesh violates by design. Satellite variants (P03) and decomposition-based scheduling (P19; with P02 as a related version) assume idealised networks. Rule-based redistribution after a loss (P09) is weak precedent for B4.
 - **Faults.** Leader / follower fault separation in a swarm (P22) assumes instant communication.
 - **Space weather.** Storm impact on a LEO network varies between planes and satellites (R01, preprint). Forecast value is framed as a cost-loss or false go / no-go decision (R02, R03). Operators trade service against hazard and ask for localised warnings (R05, preprint). The cutoff model rests on R08 and R09.
-- **Gap.** Searches on 2026-11-10 found no paper that coordinates protection modes across a decentralised constellation under per-spacecraft space-weather risk. That is a statement about those searches, not proof that none exists, and G3 showed no improvement, so it is not claimed as a contribution.
+- **Gap.** Searches on 2026-11-10 found no paper that coordinates protection modes across a decentralised constellation under per-spacecraft space-weather risk. That is a statement about those searches, not proof that none exists, and G3 showed no improvement, so it is not claimed as a contribution. *(Added 2027-01-01.)* [`RESEARCH_MATRIX.md`](RESEARCH_MATRIX.md) sets each candidate contribution beside the prior work (assistant draft, owner review pending).
 
 ## 8. Limitations
 

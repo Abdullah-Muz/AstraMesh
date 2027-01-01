@@ -2,8 +2,11 @@
 
 Release versions of the AstraMesh software and results. The specification has its own version history (`ASTRAMESH_MASTER_SPEC.md`, currently v1.0); a software release number is not a specification version.
 
-## Unreleased
+## v2.3.0 — 2027-01-01
 
+**If you compare with v2.2.0:** recorded results and configuration hashes are unchanged. One default is new, for storm configurations that say `schema_version: 2`: a missing radiation feed counts as an alarm. All other new options are off by default.
+
+- **The research-gap matrix is written** (DL-274, [`RESEARCH_MATRIX.md`](docs/RESEARCH_MATRIX.md)), as a draft for the owner's review. No candidate contribution is defensible as new, and none is claimed. The [roadmap](docs/ROADMAP.md) lists what was done since v2.2.0 and what stays open.
 - **Corrections after an internal audit** (DL-239): repeated runs agree everywhere. Two faults in the program around the live trial are repaired before any storm. The comparison of a storm's dose with a belt day is limited to about 840 km, the leads of sharing name the shutdown they belong to, and the check with all counts of recent storms is told in full. No recorded result changed.
 - **The per-pass rule on the storms of 2023 – 2026** (DL-228, DL-229, [`RECENT_STORMS.md`](docs/results/RECENT_STORMS.md)): **two of the marks failed as registered**, because the archive's files of MetOp-01 and MetOp-03 hold each other's counts for up to 1 h 43 min. The detector's voltage shows which satellite the counts belong to. Without the misfiled ones the rule leaves 16 s of 369 h of measured danger open, 0 s in strong magnetic disturbance, and the marks are met; that is a result after the fact. No less cautious rule was found on the old storms. No option or default changes.
 - **A payload that observes all the time** (DL-230, DL-231, [`ALWAYS_ON.md`](docs/results/ALWAYS_ON.md)): per-pass protection gains 23 points of its observing time at a fifth of the limits, and 18 points of the time with at least one of the four payloads on. **One mark failed:** 4 switch-ons a day keep 18 % of the gain, not all of it as with few targets. Four satellites in turns keep 99.8 % with 8 a day each. Above 60° latitude there is no gain. A count on the replay; no option or default changes.

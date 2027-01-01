@@ -1,6 +1,6 @@
 # Roadmap and Gate Tracking
 
-> **Owner:** Abdullah Muzher · **Status:** ACTIVE · **Spec:** §13, §14, §17 · **Last updated:** 2026-12-24
+> **Owner:** Abdullah Muzher · **Status:** ACTIVE · **Spec:** §13, §14, §17 · **Last updated:** 2027-01-01
 
 Phase definitions and exit gates are defined in spec §13; this file tracks status only.
 
@@ -72,7 +72,38 @@ Phase definitions and exit gates are defined in spec §13; this file tracks stat
 | E | CI pins the uv release (setup-uv `version`; found in DL-137) | **Done**: DL-141 approved 2026-11-17 (`11d1815`; CI installed uv 0.13.9 as pinned) |
 | F | Calibration of the agents' health beliefs (spec §10.2; the gap disclosed in REPORT §8 by DL-136): H-B peer and H-C payload probabilities against simulator truth, from 360 reruns of the recorded health-comparison runs | Design DL-142 approved 2026-11-17; code DL-143 (`92555d4`); 360 runs recorded from `92555d4` in [`BELIEF_CALIBRATION.md`](results/BELIEF_CALIBRATION.md); results DL-144; **Done**, DL-143 and DL-144 approved 2026-11-17 |
 
-Release: v2.0.2 (2026-11-17, DL-139) carries B, C and A2; v2.0.3 (2026-11-17, DL-145) carries D, E and F. v2.1.0 (2026-12-24, DL-166) carries the follow-ups below. v2.2.0 (2026-12-25, DL-177) carries the test on 47 storms of 1997 – 2017, per-pass protection and the storm watch.
+Release: v2.0.2 (2026-11-17, DL-139) carries B, C and A2; v2.0.3 (2026-11-17, DL-145) carries D, E and F. v2.1.0 (2026-12-24, DL-166) carries the follow-ups below. v2.2.0 (2026-12-25, DL-177) carries the test on 47 storms of 1997 – 2017, per-pass protection and the storm watch. v2.3.0 (2027-01-01, DL-275) carries DL-178 – DL-274.
+
+## Studies after v2.2.0 (DL-178 – DL-274)
+
+Each has its marks fixed before its test where it has marks, and its page says which failed. All pages await the owner's review.
+
+| Subject | Pages in [`results/`](results/) | Status |
+|---|---|---|
+| The danger zone against real satellites | `POLAR_CHECK`, `RECENT_STORMS`, `TEN_MEV_CHECK`, `LOW_HEIGHT_CHECK` | **Done**; each missed at least one of its marks |
+| The radiation belt over the South Atlantic | `RADIATION_BELT`, `LOW_LIMIT_BELT`, `WIDER_ZONE`, `RECENT_ZONE`, `RECENT_BELT` | **Done**; the wider zone met its marks |
+| What storms cost, and lower limits | `YEARLY_STORM_COST`, `LOWER_LIMITS`, `SMALL_STORMS`, `RECENT_GAIN`, `SHUTDOWN_CEILING` | **Done** |
+| Restart times and switching | `SWITCHING_COST`, `RESTART_TIMES`, `OTHER_ORBITS`, `EARLY_WARMUP`, `SWITCH_BUDGET`, `ONLINE_SWITCHING`, `SWITCH_REPAIR`, `WORTH_RULE`, `PUBLISHED_RESTART_TIMES` | **Done** |
+| Other payloads, fleets and a real satellite | `ALWAYS_ON`, `FLEET_SIZE`, `CALIPSO_SHUTDOWNS` | **Done** |
+| Radiation met with the power on | `POWERED_DOSE`, `SHIELD_DOSE`, `PROTON_UPSETS`, `HEAVY_IONS`, `LARGER_MARGIN` | **Done**; upsets and heavy ions stay without an answer |
+| Other ways to draw the edge | `REAL_FIELD_MAP`, `LEARNED_EDGE`, `MAGNETIC_READING` | **Done**; neither new edge is used |
+| Everything together, faults and repairs | `ALL_TOGETHER`, `TOGETHER_ALWAYS`, `TOGETHER_FAULTS`, `FEED_WATCH`, `PAYLOAD_CHECK`, `PAYLOAD_POWER` | **Done**; the missing-feed alarm is the default under `schema_version: 2` |
+| Live trial | `LIVE_TRIAL` | **Running**, see below |
+| Research-gap matrix | [`RESEARCH_MATRIX.md`](RESEARCH_MATRIX.md) | **Draft written** (DL-274) |
+
+## Open after v2.3.0
+
+| What | Waits for |
+|---|---|
+| Live trial of the per-pass rule (DL-234) | Five storms with an hour of measured danger, or 31 December 2027. Each storm is scored about 3 days after it ends |
+| IERS data refresh (DL-021) | A release of `astropy-iers-data` with a later leap-second table; next check from 2027-01-12 |
+| Held-out test of the B4 status fix (DL-146 (8), DL-162) | The next qualifying storm after 2026-11-01 |
+| Results pages and decisions marked "owner review pending" | The owner |
+| Literature: [`VERIFICATION.md`](literature/VERIFICATION.md) Parts 4 and 5, and the draft research-gap matrix | The owner |
+| P01 and P21 in full | Access to the papers |
+| H4 on manoeuvres | Not planned: no planner here proposes manoeuvres |
+
+Nothing else is planned. The optional follow-ups that single studies name are not needed to close the project.
 
 ## Follow-ups after v2.0.3 (DL-146)
 
