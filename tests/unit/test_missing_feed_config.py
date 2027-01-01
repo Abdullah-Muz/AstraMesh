@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -71,3 +73,21 @@ def test_in_the_simulator_only_the_spacecraft_without_readings_acts() -> None:
     assert all(not v for a, v in acted.items() if a != "sc01")
     first = min(acted["sc01"]) / 1e9
     assert 3600 + 2400 - 300 <= first < 3 * 3600  # one reading every 5 min
+
+
+def test_the_marks_of_the_check_follow_from_its_tables() -> None:
+    results = Path(__file__).resolve().parents[2] / "docs" / "results"
+
+    def table(name: str) -> list[dict[str, str]]:
+        with (results / name).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    rows, runs = table("feed_watch_option.csv"), table("feed_watch_option_full.csv")
+    meta = json.loads((results / "feed_watch_option_meta.json").read_text())
+    assert fo.judge(rows, runs) == meta["marks"] == dict.fromkeys("ABDU", True)
+    assert meta["git_dirty"] is False
+    assert sum(int(r["steps"]) for r in rows) == meta["steps_compared"]
+    assert {r["storm"] for r in rows} == {*fo.fw.BUILD, *fo.fw.test_storms()}
+    assert len(runs) == 16
+    worse = [{**r, "danger_observed_s": "10"} for r in runs]
+    assert fo.judge(rows, [*worse[:1], *runs[1:]])["D"] is (worse[0]["option"] == "False")

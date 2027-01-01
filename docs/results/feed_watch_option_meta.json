@@ -1,0 +1,12 @@
+{
+  "experiment": "The supervisor's alarm for a missing feed (DL-266)",
+  "git_commit": "336076e094be3e7aba3d52ec1b744876eac1b78c",
+  "git_dirty": false,
+  "marks": {
+    "A": true,
+    "B": true,
+    "D": true,
+    "U": true
+  },
+  "steps_compared": 102183098
+}

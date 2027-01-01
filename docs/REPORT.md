@@ -610,6 +610,7 @@ A satellite that has had no new proton reading for 40 min acts as in an alarm. C
 - **What is left is the wait:** about 3 min per satellite and storm if the feed fails with the alarm itself.
 - **False alarms:** none that cost science without an outage. A day without data in calm costs 10 % of a quiet week.
 - **The combination keeps its lead** with outages, +0.031 [+0.022, +0.040].
+- **In the supervisor as an option,** off by default (DL-266, DL-267). On 43 storms it acts in exactly the steps of the tested rule. In 16 full simulations of two storms nothing was observed in danger with it, against 690 s and 590 s without.
 
 ## 6. Negative results
 

@@ -45,15 +45,40 @@ Power on in danger that the outage adds, seconds per storm, four spacecraft toge
 
 **Expected beforehand:** all four, since the building storms met them. A little danger left if the feed fails with the alarm.
 
+## In the simulator
+
+*Added 2026-12-31; design and marks DL-266, outcome DL-267, clean commit `336076e`.* The rule is now built into the supervisor. Two things were checked: that it is the rule tested above, and that it works in full simulations. **All four marks are met.**
+
+| Mark | Needed | Found |
+|---|---|---|
+| **A** Same steps with science allowed as the tested rule, 43 storms | all | all of 102 million |
+| **B** The same in 16 full simulations | never on where the rule is off; off where it is on in at most 0.1 % | no difference |
+| **D** Observed in danger with the option | no more than today without an outage (0 s) | 0 s |
+| **U** Science below the most that the permissions allow | at most 0.02 of a quiet week | 0.004 |
+
+Full simulations, feed gone for 24 h from 2 h before the alarm. Science in points; a quiet week has 1 151 and 1 153.
+
+| Storm | Protection | No outage | Outage, today | Outage, with the option | Observed in danger, today | with the option |
+|---|---|---|---|---|---|---|
+| July 2000 | conventional | 542 | 671 | 547 | 690 s | 0 |
+| July 2000 | per pass | 610 | 716 | 592 | 690 s | 0 |
+| March 2012 | conventional | 363 | 476 | 351 | 590 s | 0 |
+| March 2012 | per pass | 482 | 575 | 450 | 590 s | 0 |
+
+- **Without an outage the option changes nothing** in these two storms.
+- **Observed is less than powered.** The seconds here count observations only, four spacecraft together. The table under *Result* counts the power.
+- **The extra science of today's supervisor in an outage** is made without knowing of the danger.
+- **Two storms, one planner** (B3 with timeout). The combination is not checked here, because its limit on switch-ons is not part of the simulator.
+
 ## What this means
 
 - **It can be recommended for every kind of protection,** the conventional one included.
-- **It becomes an option of the supervisor, off by default,** as DL-264 says. It is not built in yet. Whether it becomes the default is the owner's decision.
+- **It is an option of the supervisor, off by default:** `supervisor.missing_feed_s: 2400` ([below](#in-the-simulator)). Whether it becomes the default is the owner's decision.
 - **It is no replacement for a second source.** With one, a gap would cost neither danger nor science.
 
 ## Limits
 
-- **A replay, not full simulations.** Who takes over which observation is not shown.
+- **The marks above rest on a replay.** Full simulations were made for two storms only.
 - **The whole feed fails, for all satellites, once.** A feed that repeats an old value with a new time stamp would not be noticed.
 - **The wait was chosen for a feed with a reading every 5 min.** A slower one needs its own.
 - **For G the means of five outages are taken for each storm.** Three storms are below zero, by at most 0.004. On the 14 recent storms the lead is +0.020, on the 21 older ones +0.038.
@@ -65,5 +90,6 @@ Power on in danger that the outage adds, seconds per storm, four spacecraft toge
     uv run python scripts/experiments/feed_watch.py --out <dir> --build --workers 7
     uv run python scripts/experiments/feed_watch.py --out <dir> --test --workers 2      # about 2 h
     uv run python scripts/experiments/feed_watch_recount.py
+    uv run python scripts/experiments/feed_watch_option.py --out <dir> --workers 3      # about 1 h 40 min
 
-Files: [`feed_watch_build.csv`](feed_watch_build.csv), [`feed_watch_test.csv`](feed_watch_test.csv), each with its `_meta.json`.
+Files: [`feed_watch_build.csv`](feed_watch_build.csv), [`feed_watch_test.csv`](feed_watch_test.csv), each with its `_meta.json`; [`feed_watch_option.csv`](feed_watch_option.csv) (replay) and [`feed_watch_option_full.csv`](feed_watch_option_full.csv) (simulations) with `feed_watch_option_meta.json`.
