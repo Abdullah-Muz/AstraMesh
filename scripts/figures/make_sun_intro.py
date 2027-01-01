@@ -430,8 +430,15 @@ def shield(second: float) -> Image.Image:
                        24, mc.MUTED, mc.REGULAR)], 90, ease((second - 0.5) / 0.6))  # fmt: skip
 
 
-def frame(n: int) -> Image.Image:
-    second = n / FPS
+def hurried(second: float) -> float:
+    """For the short film: second of the whole opening at a second of the short one."""
+    whole = np.cumsum([0.0, SUN_S, WAY_S, SHIELD_S])
+    short = np.cumsum([0.0, SUN_S / 1.45, WAY_S / 1.25, SHIELD_S / 1.1])
+    return float(np.interp(second, short, whole))
+
+
+def frame(n: int, short: bool = False) -> Image.Image:
+    second = hurried(n / FPS) if short else n / FPS
     if second < SUN_S - FADE_S:
         return eruption(second)
     if second < SUN_S:
@@ -442,16 +449,16 @@ def frame(n: int) -> Image.Image:
     return shield(second - SUN_S - WAY_S)
 
 
-def total() -> int:
-    return round(LENGTH * FPS)
+def total(short: bool = False) -> int:
+    return round((SUN_S / 1.45 + WAY_S / 1.25 + SHIELD_S / 1.1 if short else LENGTH) * FPS)
 
 
-def render(job: tuple[Path, int]) -> int:
-    folder, n = job
+def render(job: tuple[Path, int, bool]) -> int:
+    folder, n, short = job
     path = folder / f"{n:04d}.png"
     if not path.exists():
         part = path.with_suffix(".part")
-        frame(n).save(part, "PNG", compress_level=2)
+        frame(n, short).save(part, "PNG", compress_level=2)
         part.rename(path)
     return n
 
@@ -460,6 +467,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--fetch", action="store_true", help="download the images and the stars")
     ap.add_argument("--frames", type=Path, default=None, help="folder for the single frames")
+    ap.add_argument("--short", action="store_true", help="faster, for the short film")
     ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     if args.fetch:
@@ -468,9 +476,11 @@ def main() -> None:
         args.frames.mkdir(parents=True, exist_ok=True)
         stars(), earth()  # once, before the workers fork: loading it takes 2.6 GB for a moment
         with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
-            for _ in pool.map(render, [(args.frames, n) for n in range(total())]):
+            for _ in pool.map(
+                render, [(args.frames, n, args.short) for n in range(total(args.short))]
+            ):
                 pass
-        print(f"{LENGTH:.1f} s, {total()} frames")
+        print(f"{total(args.short)} frames")
 
 
 if __name__ == "__main__":

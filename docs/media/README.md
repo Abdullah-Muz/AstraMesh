@@ -64,6 +64,8 @@
 6. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
 7. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
 
+**Short version:** [`astramesh_film_short.mp4`](astramesh_film_short.mp4) (60 s, 12.3 MB). The opening runs 1.1 to 1.45 times faster. Of the storm it shows four scenes, between which hours pass, and of the model the 8 s in which its answer turns from *keep working* to *switch off*. Its last card says the same in fewer words.
+
 The four satellites of the simulated part do not use the model. MetOp-B is a real satellite; it did not use the model either, which was applied to its readings afterwards. What each video leaves out is in its own section. `tests/unit/test_film.py` checks the order and the numbers of the last card, `tests/unit/test_sun_intro.py` the times, the sizes and the light of the opening.
 
 **Images:** courtesy of NASA/SDO and the AIA science team. **Sky:** stars of the Yale Bright Star Catalogue (5th edition) at their places for the time shown, and the Milky Way of NASA's Scientific Visualization Studio (Deep Star Maps 2020). `scripts/figures/space_sources.json` lists the files with their hashes. NASA does not endorse this project.
@@ -74,6 +76,8 @@ The four satellites of the simulated part do not use the model. MetOp-B is a rea
     uv run --group viz python scripts/figures/make_sun_intro.py --fetch
     uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 6
     uv run --group viz python scripts/figures/make_film.py --intro <dir> --storm <dir> --model <dir> --frames <dir>
+
+For the short version give `--short` to the last two, with other folders for their frames.
 
 ## The machine learning model
 
