@@ -1,0 +1,10 @@
+{
+  "experiment": "The alarm for a missing feed as the default (DL-268)",
+  "git_commit": "1db5b436b42f3fd69a5b1f9fcf8c2020dd6516a5",
+  "git_dirty": false,
+  "marks": {
+    "P": true,
+    "D": true,
+    "N": true
+  }
+}

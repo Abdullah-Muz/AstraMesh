@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -105,3 +107,20 @@ def test_the_marks_can_fail() -> None:
     for field, value, mark in (("off_but_could_be_on", 2, "P"), ("danger_observed_s", 10, "D"),
                                ("utility", 479, "N")):  # fmt: skip
         assert fd.judge([{**runs[0], field: value}, *runs[1:]])[mark] is False
+
+
+def test_the_marks_follow_from_the_recorded_table() -> None:
+    results = ROOT / "docs" / "results"
+    with (results / "feed_default.csv").open(newline="") as f:
+        runs = list(csv.DictReader(f))
+    meta = json.loads((results / "feed_default_meta.json").read_text())
+    assert fd.judge(runs) == meta["marks"] == dict.fromkeys("PDN", True)
+    assert meta["git_dirty"] is False
+    assert {(r["storm"], r["arm"], r["planner"], r["outage"], r["option"]) for r in runs} == {
+        (*c, p, k, o)
+        for c in fd.CASES for p in fd.PLANNERS
+        for k in ("none", "outage") for o in ("True", "False")
+    }  # fmt: skip
+    gone = [int(r["danger_observed_s"]) for r in runs
+            if r["outage"] == "outage" and r["option"] == "False"]  # fmt: skip
+    assert (min(gone), max(gone)) == (690, 730)

@@ -70,15 +70,42 @@ Full simulations, feed gone for 24 h from 2 h before the alarm. Science in point
 - **The extra science of today's supervisor in an outage** is made without knowing of the danger.
 - **Two storms, one planner** (B3 with timeout). The combination is not checked here, because its limit on switch-ons is not part of the simulator.
 
+## As the default, with four more planners
+
+*Added 2026-12-31; design and marks DL-268, outcome DL-269, clean commit `1db5b43`.* Under `schema_version: 2` the rule works in every storm replay whose configuration says nothing about it. It was checked in 32 full simulations: November 2001 with the conventional shutdown and May 2024 per pass, each with B0, B1, B2 and B3. **All three marks are met.**
+
+| Mark | Needed | Found |
+|---|---|---|
+| **P** Same steps with science allowed as the tested rule | never on where it is off; off where it is on in at most 0.1 % | no difference |
+| **D** Observed in danger with the default | no more than without an outage (0 s) | 0 s in all 16 runs |
+| **N** Cost without an outage | at most 0.02 of a quiet week | none |
+
+Feed gone for 24 h from 2 h before the alarm. Science in points; a quiet week has 1 146 and 1 153 in all.
+
+| Storm | Planner | No outage | Outage, without the rule | Outage, with the default | Observed in danger, without | with |
+|---|---|---|---|---|---|---|
+| November 2001, conventional | B0 | 438 | 567 | 437 | 700 s | 0 |
+| | B1 | 448 | 580 | 450 | 730 s | 0 |
+| | B2 | 448 | 580 | 450 | 730 s | 0 |
+| | B3 | 487 | 616 | 486 | 730 s | 0 |
+| May 2024, per pass | B0 | 639 | 727 | 609 | 690 s | 0 |
+| | B1 | 599 | 695 | 577 | 690 s | 0 |
+| | B2 | 599 | 695 | 577 | 690 s | 0 |
+| | B3 | 788 | 846 | 728 | 690 s | 0 |
+
+- **What an outage costs with the default:** 0.10 to 0.11 of a quiet week against the same outage without the rule, and at most 0.05 against no outage.
+- **P says little about the planners.** The supervisor does not know which one runs, so agreement was expected. D is the mark that could have shown a planner observing where it should not.
+- **Each kind of protection had one storm here.** B3 with timeout has two more of each ([above](#in-the-simulator)).
+
 ## What this means
 
 - **It can be recommended for every kind of protection,** the conventional one included.
-- **It is an option of the supervisor, off by default:** `supervisor.missing_feed_s: 2400` ([below](#in-the-simulator)). Whether it becomes the default is the owner's decision.
+- **It is the default for new storm configurations,** those with `schema_version: 2` ([above](#as-the-default-with-four-more-planners)). Under version 1, which all recorded studies use, it is an option, `supervisor.missing_feed_s: 2400`, off unless set.
 - **It is no replacement for a second source.** With one, a gap would cost neither danger nor science.
 
 ## Limits
 
-- **The marks above rest on a replay.** Full simulations were made for two storms only.
+- **The four marks of the test rest on a replay.** Full simulations were made for four storms only.
 - **The whole feed fails, for all satellites, once.** A feed that repeats an old value with a new time stamp would not be noticed.
 - **The wait was chosen for a feed with a reading every 5 min.** A slower one needs its own.
 - **For G the means of five outages are taken for each storm.** Three storms are below zero, by at most 0.004. On the 14 recent storms the lead is +0.020, on the 21 older ones +0.038.
@@ -91,5 +118,6 @@ Full simulations, feed gone for 24 h from 2 h before the alarm. Science in point
     uv run python scripts/experiments/feed_watch.py --out <dir> --test --workers 2      # about 2 h
     uv run python scripts/experiments/feed_watch_recount.py
     uv run python scripts/experiments/feed_watch_option.py --out <dir> --workers 3      # about 1 h 40 min
+    uv run python scripts/experiments/feed_default.py --out <dir> --workers 8           # about 25 min
 
-Files: [`feed_watch_build.csv`](feed_watch_build.csv), [`feed_watch_test.csv`](feed_watch_test.csv), each with its `_meta.json`; [`feed_watch_option.csv`](feed_watch_option.csv) (replay) and [`feed_watch_option_full.csv`](feed_watch_option_full.csv) (simulations) with `feed_watch_option_meta.json`.
+Files: [`feed_watch_build.csv`](feed_watch_build.csv), [`feed_watch_test.csv`](feed_watch_test.csv), each with its `_meta.json`; [`feed_watch_option.csv`](feed_watch_option.csv) (replay) and [`feed_watch_option_full.csv`](feed_watch_option_full.csv) (simulations) with `feed_watch_option_meta.json`; [`feed_default.csv`](feed_default.csv) with `feed_default_meta.json`.

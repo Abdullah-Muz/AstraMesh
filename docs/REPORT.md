@@ -602,7 +602,7 @@ Per-pass protection, belt, wider zone, a restart of 15 min and at most 4 switch-
 
 ### 5.45 A missing radiation feed as an alarm *(added 2026-12-31)*
 
-([`FEED_WATCH.md`](results/FEED_WATCH.md), DL-264 and DL-265)
+([`FEED_WATCH.md`](results/FEED_WATCH.md), DL-264 to DL-269)
 
 A satellite that has had no new proton reading for 40 min acts as in an alarm. Chosen on 8 storms, tested once on 35 others in a replay. **All four marks are met,** for the conventional shutdown, per pass and the combination.
 
@@ -610,7 +610,8 @@ A satellite that has had no new proton reading for 40 min acts as in an alarm. C
 - **What is left is the wait:** about 3 min per satellite and storm if the feed fails with the alarm itself.
 - **False alarms:** none that cost science without an outage. A day without data in calm costs 10 % of a quiet week.
 - **The combination keeps its lead** with outages, +0.031 [+0.022, +0.040].
-- **In the supervisor as an option,** off by default (DL-266, DL-267). On 43 storms it acts in exactly the steps of the tested rule. In 16 full simulations of two storms nothing was observed in danger with it, against 690 s and 590 s without.
+- **In the supervisor as an option** (DL-266, DL-267). On 43 storms it acts in exactly the steps of the tested rule. In 16 full simulations of two storms nothing was observed in danger with it, against 690 s and 590 s without.
+- **The default for new storm configurations** (`schema_version: 2`, DL-268, DL-269). In 32 more simulations, of two other storms and four other planners, its three marks are met. Recorded studies are version 1 and unchanged.
 
 ## 6. Negative results
 
