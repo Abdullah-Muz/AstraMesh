@@ -76,7 +76,7 @@ from bisect import bisect_left
 from dataclasses import dataclass, field
 from itertools import product
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -182,8 +182,18 @@ def silence(steps: int, n: int, loss: float, seed: int) -> np.ndarray:
     return out
 
 
+class Gate(Protocol):
+    """A spacecraft's own check of its payload (``payload_check``, DL-270)."""
+
+    def holds(self, j: int, k: int, since: int | None) -> bool:
+        """``j`` keeps its payload off at step ``k``, whatever the rule says."""
+
+    def trusted(self, j: int) -> bool:
+        """``j`` tells the others when its payload is on. Else it reports it as off."""
+
+
 def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray | None = None,
-        ) -> tuple[np.ndarray, np.ndarray, int]:  # fmt: skip
+        gate: Gate | None = None) -> tuple[np.ndarray, np.ndarray, int]:  # fmt: skip
     """Steps with the payload powered and with it ready to observe, and the switch-ons, from
     decisions made in order. ``warmup`` in steps, ``heard`` from ``silence`` (default: every
     report arrives)."""
@@ -259,11 +269,14 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
         return sum(x > left[j] or (x == left[j] and q < j)
                    for q, (_, x, _) in news.items() if x > 0)  # fmt: skip
 
+    shut = [False] * n  # by the gate
     for k in range(steps):
         if k and k % v.per_day == 0 and budget is not None:
             left = [budget + min(x, 0) for x in left]  # less what was borrowed
         for j in range(n):
-            if not may[k][j]:
+            if gate is not None:
+                shut[j] = gate.holds(j, k, since[j])
+            if not may[k][j] or shut[j]:
                 since[j] = free[j] = None
             elif rule.ends and since[j] is None and not v.alarm[k, j]:
                 since[j], free[j] = k, None
@@ -282,7 +295,11 @@ def fly(v: View, rule: Rule, budget: int | None, warmup: int, heard: np.ndarray 
                     left[j] -= 1
                     count += 1
         power[k] = [s is not None for s in since]
-        reports.append((list(since), list(left)))
+        if gate is None:
+            reports.append((list(since), list(left)))
+        else:
+            reports.append(([x if gate.trusted(j) else None for j, x in enumerate(since)],
+                            [0 if shut[j] else x for j, x in enumerate(left)]))  # fmt: skip
     ready = power.copy()
     for j, a, b in sb.runs(power):
         if a > 0:
