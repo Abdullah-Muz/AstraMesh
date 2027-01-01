@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "experi
 import feed_watch as fw  # type: ignore[import-not-found,unused-ignore]
 import payload_check as pc  # type: ignore[import-not-found,unused-ignore]
 import payload_power_option as po  # type: ignore[import-not-found,unused-ignore]
+import payload_power_recount as again  # type: ignore[import-not-found,unused-ignore]
 
 from astramesh.agents.payload_power import CheckSettings, PowerSettings
 from astramesh.core.config import NominalOperationsScenario, parse_scenario
@@ -152,3 +155,40 @@ def test_recent_storms_are_known_while_a_job_runs(monkeypatch: pytest.MonkeyPatc
     with pytest.raises(Stop):
         po.full(("20240508", "option", "none", "none"))
     assert "20240508" not in po.ps.storms(po.ps.SMALL)
+
+
+def test_the_marks_follow_from_the_recorded_tables() -> None:
+    results = Path(__file__).resolve().parents[2] / "docs" / "results"
+
+    def read(part: str) -> tuple[list[dict[str, str]], dict[str, Any]]:
+        meta = json.loads((results / f"payload_power_{part}_meta.json").read_text())
+        assert meta["git_dirty"] is False
+        with (results / f"payload_power_{part}.csv").open(newline="") as f:
+            return list(csv.DictReader(f)), meta
+
+    replay, meta = read("replay")
+    assert {r["storm"] for r in replay} == {*fw.BUILD, *fw.test_storms()}
+    assert po.judge(replay) == meta["marks"] == {"A": True, "G": True, "D": False, "N": True}
+    assert po.table(replay) == meta["table"]
+    full, other = read("full")
+    assert {(r["storm"], r["arm"], r["dead"], r["feed"]) for r in full} == set(po.FULL)
+    assert po.judge_full(full) == other["marks"] == {"W": True, "C": True}
+    assert again.main() == {**meta["marks"], **other["marks"]}
+
+
+def test_the_mark_that_failed_failed_on_three_storms_without_a_dead_payload() -> None:
+    results = Path(__file__).resolve().parents[2] / "docs" / "results"
+    with (results / "payload_power_replay.csv").open(newline="") as f:
+        at = {(r["storm"], r["dead"], r["feed"], r["arm"]): int(r["danger_powered_s"])
+              for r in csv.DictReader(f)}  # fmt: skip
+    over = {
+        k[:3]: (at[*k[:3], "conventional"], at[*k[:3], "unrepaired"], s)
+        for k, s in at.items()
+        if k[0] in fw.test_storms() and k[3] == "option"
+        and s - at[*k[:3], "conventional"] > po.MORE_S
+    }  # fmt: skip
+    assert over == {
+        ("20150620", "none", "none"): (300, 600, 600),
+        ("20250330", "none", "none"): (0, 120, 120),
+        ("20011224", "none", "gone"): (0, 20570, 90),
+    }

@@ -87,7 +87,7 @@ Two storms, good check, B3 with timeout. Science in points.
 
 - **Few switch-ons with sharing should only be used with such a check.** It needs two bad results and fewer than about 1 % false alarms for each.
 - **A very poor check is not worth having for two dead payloads:** the gain is then 0.002, with an interval around 0. For one it still is.
-- **The simulator has no such check.** It was added from outside, as the limit on switch-ons is.
+- **The simulator had no such check** for this study. It was added from outside, as the limit on switch-ons was. *Both are options since DL-272 ([`PAYLOAD_POWER.md`](PAYLOAD_POWER.md)).*
 
 ## Limits
 

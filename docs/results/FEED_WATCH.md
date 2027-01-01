@@ -68,7 +68,7 @@ Full simulations, feed gone for 24 h from 2 h before the alarm. Science in point
 - **Without an outage the option changes nothing** in these two storms.
 - **Observed is less than powered.** The seconds here count observations only, four spacecraft together. The table under *Result* counts the power.
 - **The extra science of today's supervisor in an outage** is made without knowing of the danger.
-- **Two storms, one planner** (B3 with timeout). The combination is not checked here, because its limit on switch-ons is not part of the simulator.
+- **Two storms, one planner** (B3 with timeout). The combination is not checked here, because its limit on switch-ons was not part of the simulator. *Checked since, with both built in: [`PAYLOAD_POWER.md`](PAYLOAD_POWER.md).*
 
 ## As the default, with four more planners
 

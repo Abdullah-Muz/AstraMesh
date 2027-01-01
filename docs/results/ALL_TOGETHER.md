@@ -97,7 +97,7 @@ Switch-ons are for all four satellites and 8 days.
 ## Limits
 
 - **The 14 storms are not new.** Their gains without the limit were known. Only the limit, the restart after the belt and the simulation were new on them.
-- **Limit and restart are wrapped around the simulator,** not built into it.
+- **Limit and restart are wrapped around the simulator,** not built into it. *Since DL-272 they are an option of it ([`PAYLOAD_POWER.md`](PAYLOAD_POWER.md)).*
 - **No faults,** satellites in contact, one orbit, one seed, 16 targets, tracks taken as exact.
 - **Protons only.** The per-pass rule is not shown to be safe for heavy ions ([`HEAVY_IONS.md`](HEAVY_IONS.md)).
 

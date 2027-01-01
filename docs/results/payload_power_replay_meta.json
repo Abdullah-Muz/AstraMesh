@@ -1,0 +1,140 @@
+{
+  "experiment": "The payload power in the simulator (DL-272), replay",
+  "git_commit": "e0bd9c0c55aa7c243335773f5a6b1d49b3320e94",
+  "git_dirty": false,
+  "marks": {
+    "A": true,
+    "G": true,
+    "D": false,
+    "N": true
+  },
+  "table": {
+    "none|none": {
+      "kept": {
+        "conventional": 0.6056,
+        "unrepaired": 0.6503,
+        "option": 0.6501
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.044539,
+        "ci_lo": 0.035152,
+        "ci_hi": 0.053927,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0009,
+      "danger_powered_s": {
+        "conventional": 503,
+        "unrepaired": 147,
+        "option": 155
+      },
+      "most_danger_over_conventional_s": 300
+    },
+    "none|gone": {
+      "kept": {
+        "conventional": 0.5867,
+        "unrepaired": 0.7152,
+        "option": 0.6175
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.03076,
+        "ci_lo": 0.021688,
+        "ci_hi": 0.039832,
+        "wilcoxon_p": 1e-06
+      },
+      "worst_gain": -0.0052,
+      "danger_powered_s": {
+        "conventional": 444,
+        "unrepaired": 16449,
+        "option": 307
+      },
+      "most_danger_over_conventional_s": 90
+    },
+    "best|none": {
+      "kept": {
+        "conventional": 0.5474,
+        "unrepaired": 0.5144,
+        "option": 0.6005
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.053091,
+        "ci_lo": 0.042908,
+        "ci_hi": 0.063274,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0138,
+      "danger_powered_s": {
+        "conventional": 503,
+        "unrepaired": 147,
+        "option": 123
+      },
+      "most_danger_over_conventional_s": 0
+    },
+    "best|gone": {
+      "kept": {
+        "conventional": 0.5403,
+        "unrepaired": 0.5742,
+        "option": 0.5767
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.036435,
+        "ci_lo": 0.026596,
+        "ci_hi": 0.046275,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": -0.0026,
+      "danger_powered_s": {
+        "conventional": 444,
+        "unrepaired": 16449,
+        "option": 234
+      },
+      "most_danger_over_conventional_s": 0
+    },
+    "two|none": {
+      "kept": {
+        "conventional": 0.5471,
+        "unrepaired": 0.395,
+        "option": 0.5957
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.04863,
+        "ci_lo": 0.038383,
+        "ci_hi": 0.058877,
+        "wilcoxon_p": 0.0
+      },
+      "worst_gain": 0.0078,
+      "danger_powered_s": {
+        "conventional": 503,
+        "unrepaired": 147,
+        "option": 97
+      },
+      "most_danger_over_conventional_s": 0
+    },
+    "two|gone": {
+      "kept": {
+        "conventional": 0.54,
+        "unrepaired": 0.4363,
+        "option": 0.5715
+      },
+      "gain": {
+        "n": 35,
+        "mean": 0.031501,
+        "ci_lo": 0.021609,
+        "ci_hi": 0.041394,
+        "wilcoxon_p": 1e-06
+      },
+      "worst_gain": -0.0061,
+      "danger_powered_s": {
+        "conventional": 444,
+        "unrepaired": 16449,
+        "option": 167
+      },
+      "most_danger_over_conventional_s": 0
+    }
+  },
+  "steps_compared": 71269920
+}

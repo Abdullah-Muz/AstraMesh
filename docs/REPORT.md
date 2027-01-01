@@ -624,6 +624,17 @@ The satellite checks its payload after each restart and every 5 min. After two b
 - **Nothing is lost when nothing is dead,** and no danger is added on the mean.
 - **The conventional shutdown suffers from dead payloads as well:** its plan gives them observations. With two dead it makes 334 and 323 points of 416 and 483 possible.
 
+### 5.47 The combination and its repairs in the simulator *(added 2027-01-01)*
+
+([`PAYLOAD_POWER.md`](results/PAYLOAD_POWER.md), DL-272 and DL-273)
+
+Few switch-ons chosen on board and the payload check are now an option of the simulator, and were tested together with the alarm for a missing feed: 43 storms in a replay, six combinations of faults, and 16 full simulations. **One of six marks failed.**
+
+- **Failed:** on three of 35 storms the power is on in danger 90 to 300 s longer than with the conventional shutdown, where 60 s was allowed. The count leaves out restarts that the conventional shutdown broke off; with them both are equal on these storms.
+- **It is the rule that was studied:** the power is on in the same steps, 71 million of them, and the simulations make the same observations.
+- **Both repairs work together.** With the feed gone for a day the gain over the conventional shutdown is +0.036 [+0.027, +0.046] with one dead payload and +0.032 [+0.022, +0.041] with two.
+- **It stays off by default** and runs with one planner.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

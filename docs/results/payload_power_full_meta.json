@@ -1,0 +1,9 @@
+{
+  "experiment": "The payload power in the simulator (DL-272), full",
+  "git_commit": "e0bd9c0c55aa7c243335773f5a6b1d49b3320e94",
+  "git_dirty": false,
+  "marks": {
+    "W": true,
+    "C": true
+  }
+}
