@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field, replace
+from functools import partial
 from typing import Any
 
 from astramesh.agents.auction import AuctionState
@@ -50,10 +51,13 @@ from astramesh.agents.packets import (
     PayloadCheck,
     PlannedObservation,
     PlanUplink,
+    PowerOutlook,
     PublicTask,
     RiskForecast,
+    SelfCheck,
     TrackOutlook,
 )
+from astramesh.agents.payload_power import PayloadPower, PowerSettings
 from astramesh.agents.supervisor import (
     NOMINAL,
     STORM_WATCH,
@@ -117,6 +121,7 @@ class AgentSettings:
     provisional_hand_on: bool = False  # B4: a hand-on needs confirmation (DL-162)
     supervisor_enabled: bool = True  # False = H4 "without" arm: shadow supervisor (DL-146)
     forecast_service: bool = False  # True: nothing received yet is invalid input (DL-160)
+    power: PowerSettings | None = None  # few switch-ons and a payload check (DL-272)
 
     def __post_init__(self) -> None:
         if self.status_interval_ns <= 0 or self.status_lifetime_ns <= 0:
@@ -180,6 +185,8 @@ class SpacecraftAgent:
     _forecast: RiskForecast | None = None
     _new_reading_ns: int = 0  # when the latest new valid radiation input came (DL-266)
     _outlook: TrackOutlook | None = None
+    _power: PayloadPower | None = None  # DL-272
+    _self_check: SelfCheck | None = None
     _history_seen: int = 0
     _public: dict[str, PublicTask] = field(default_factory=dict)
     _finished: set[str] = field(default_factory=set)
@@ -201,6 +208,8 @@ class SpacecraftAgent:
         self._sup = Supervisor(self.settings.supervisor)
         if self.settings.payload_check is not None:
             self._payload = PayloadBelief(self.settings.payload_check)
+        if self.settings.power is not None:
+            self._power = PayloadPower(self.agent_id, self.settings.power)
 
     @property
     def payload_degraded(self) -> bool:
@@ -217,7 +226,9 @@ class SpacecraftAgent:
         | CatalogUplink
         | GroundNotice
         | RiskForecast
-        | PayloadCheck,
+        | PayloadCheck
+        | PowerOutlook
+        | SelfCheck,
     ) -> None:
         if isinstance(packet, NavigationFix):
             if self._nav is None or packet.t_ns >= self._nav.t_ns:
@@ -272,6 +283,11 @@ class SpacecraftAgent:
                 self._forecast = packet
         elif isinstance(packet, TrackOutlook):
             self._outlook = packet
+        elif isinstance(packet, SelfCheck):
+            self._self_check = packet
+        elif isinstance(packet, PowerOutlook):
+            if self._power is not None:
+                self._power.plan(packet)
         elif isinstance(packet, PayloadCheck):
             if self._payload is None:
                 self._log.append({"kind": "payload_check_ignored", "t_ns": packet.t_ns})
@@ -377,6 +393,24 @@ class SpacecraftAgent:
         """The payload is off for a storm alarm and warming up (DL-220)."""
         return self._sup is not None and self._sup.warming()
 
+    def power_state(self) -> PayloadPower | None:
+        """Read-only view of the payload's power (evaluation only; DL-272)."""
+        return self._power
+
+    def _powered(self, now_ns: int, may: bool, alarm: bool, blind: bool) -> bool:
+        """The payload is on and ready (DL-272)."""
+        assert self._power is not None
+        fc, limit, check = self._forecast, self.settings.forecast_max_age_ns, self._self_check
+        old = fc is None or (limit is not None and fc.issued_ns is not None
+                             and now_ns - fc.issued_ns > limit)  # fmt: skip
+        return self._power.step(
+            now_ns,
+            may=may,
+            alarm=alarm,
+            clear_below_deg=None if fc is None or old or blind else fc.clear_below_deg,
+            works=check.works if check is not None and check.t_ns == now_ns else None,
+        )
+
     def _supervise(self, now_ns: int) -> bool:
         """Update the supervisor from own housekeeping and forecast; True if science allowed."""
         sup = self._sup
@@ -400,6 +434,7 @@ class SpacecraftAgent:
             warmup_hold=now is not None and now.warmup_hold,
             feed_age_ns=now_ns - self._new_reading_ns,
             blind_clear=own is not None and own.t_ns == now_ns and own.clear,
+            power=None if self._power is None else partial(self._powered, now_ns),
         )
         if not self.settings.supervisor_enabled:  # H4 "without" arm: log, never act (DL-146)
             for t, old, new, why in sup.history[self._sup_seen :]:
@@ -519,6 +554,8 @@ class SpacecraftAgent:
         rec = self._peer_table[m.sender]
         rec.newest_seq = m.seq
         rec.last_heard_ns = d.delivered_ns
+        if self._power is not None:
+            self._power.hear(m.sender, m.created_ns, m.payload.get("power"))
         if self._health is not None:
             is_status = m.msg_type is MessageType.STATUS
             h = m.payload.get("health") if is_status else None
@@ -619,8 +656,10 @@ class SpacecraftAgent:
             if self.mode in TASKING_MODES and not self.payload_degraded:  # else: no bids
                 alloc.build_bundle(now_ns)
             self._refresh_plan(now_ns)
-            self._outbox.append(self._message(now_ns, MessageType.PLAN_SYNC,
-                                              alloc.message_payload()))  # fmt: skip
+            sync = alloc.message_payload()
+            if self._power is not None:
+                sync["power"] = self._power.report()
+            self._outbox.append(self._message(now_ns, MessageType.PLAN_SYNC, sync))
         elif isinstance(alloc, AuctionState):
             if not alloc.sent:
                 self._outbox.append(self._message(now_ns, MessageType.TASK_BID,
@@ -966,6 +1005,8 @@ class SpacecraftAgent:
                           for k, h in self._held.items()}  # fmt: skip
         if self._payload is not None:  # H-C only, so other runs' messages are unchanged
             payload["payload"] = "degraded" if self._payload.degraded else "ok"
+        if self._power is not None:  # DL-272 only
+            payload["power"] = self._power.report()
         if self.settings.handover is not None and self.settings.share_window:  # DL-094
             w = self._window_end_ns
             payload["window_end_ns"] = w if w is not None and w > now_ns else None

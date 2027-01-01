@@ -118,6 +118,8 @@ class _ScenarioBase(_Model):
             pp.pop("early_warmup")  # DL-220: absent = warm up on a clear track only
         if isinstance(sv, dict) and sv.get("payload_warmup_s") == 0:
             sv.pop("payload_warmup_s")  # DL-183: 0 = the recorded supervisor
+        if isinstance(sv, dict) and sv.get("payload_power", 0) is None:
+            sv.pop("payload_power")  # DL-272: absent = the payload is on whenever it may be
         old = self.schema_version == 1
         if old and isinstance(sv, dict) and sv.get("missing_feed_s", 0) is None:
             sv.pop("missing_feed_s")  # DL-266: absent = the recorded supervisor; not so in 2
@@ -803,6 +805,30 @@ class PerPassConfig(_Model):
     )
 
 
+class SelfCheckConfig(_Model):
+    """A check of the payload on board (DL-272), with the values tested in DL-271. How often it
+    errs is an assumption about the payload, not a measurement."""
+
+    every_s: PositiveSeconds = Field(default=300.0, description="While the payload is on [s]")
+    failures: int = Field(default=2, ge=1, description="Bad results in a row that switch it off")
+    repeat_s: PositiveSeconds = Field(default=60.0, description="After a bad result [s]")
+    retry_s: PositiveSeconds = Field(default=86400.0, description="Then off for so long [s]")
+    missed_fraction: float = Field(default=0.02, ge=0.0, lt=1.0, allow_inf_nan=False,
+                                   description="Of the checks of a dead payload")  # fmt: skip
+    false_fraction: float = Field(default=0.001, ge=0.0, lt=1.0, allow_inf_nan=False,
+                                  description="Of the checks of a sound payload")  # fmt: skip
+
+
+class PayloadPowerConfig(_Model):
+    """Few switch-ons a day, chosen on board (DL-272), each with ``payload_warmup_s``."""
+
+    switch_ons_per_day: int = Field(default=4, ge=1, description="By each spacecraft")
+    check: SelfCheckConfig | None = Field(
+        default=None, description="Check on board of the payload; absent = a dead payload stays "
+        "unnoticed"
+    )  # fmt: skip
+
+
 MISSING_FEED_S = 2400.0  # the wait tested in DL-265, the default of schema_version 2 (DL-268)
 
 
@@ -828,6 +854,11 @@ class SupervisorConfig(_Model):
         "in an alarm, off near the widest region that protons can reach [s] (DL-266; tested with "
         "2400 on 35 storms, DL-265); absent = the recorded supervisor under schema_version 1, "
         "2400 in a storm replay under 2 (DL-268); null = none",
+    )
+    payload_power: PayloadPowerConfig | None = Field(
+        default=None,
+        description="Few switch-ons a day, shared out on board, and a payload check (DL-272; the "
+        "combination of DL-257 and DL-270); absent = on whenever the supervisor allows it",
     )
     safe_battery_fraction: float = Field(default=0.10, ge=0.0, lt=1.0, allow_inf_nan=False)
     safe_exit_battery_fraction: float = Field(default=0.50, gt=0.0, le=1.0, allow_inf_nan=False)
@@ -957,6 +988,8 @@ class NominalOperationsScenario(MissionScenarioBase):
             self._check_per_pass(rp)
         if self.supervisor.missing_feed_s is not None:
             self._check_missing_feed(rp)
+        if self.supervisor.payload_power is not None:
+            self._check_payload_power(self.supervisor.payload_power)
         if self.environment is not None and self.environment.radiation_belt is not None:
             self._require_on_grid(self.environment.radiation_belt.guard_s,
                                   "environment.radiation_belt.guard_s")  # fmt: skip
@@ -1005,6 +1038,32 @@ class NominalOperationsScenario(MissionScenarioBase):
         if pp is not None and pp.early_warmup is not None:
             raise ValueError(f"{name} was not tested with per_pass.early_warmup (DL-266)")
         self._require_on_grid(self.supervisor.missing_feed_s or 0.0, name)
+
+    def _check_payload_power(self, pw: PayloadPowerConfig) -> None:
+        """What the choice of switch-ons (DL-272) was built and tested for."""
+        name, sv = "supervisor.payload_power", self.supervisor
+        belt = self.environment.radiation_belt if self.environment is not None else None
+        h = self.agents.health
+        needs = (
+            ("supervisor.per_pass without early_warmup",
+             sv.per_pass is not None and sv.per_pass.early_warmup is None),
+            ("environment.radiation_belt.wider_zone 'alarm'",
+             belt is not None and belt.wider_zone == "alarm"),
+            ("operations.algorithm cbba_b3_timeout",
+             self.operations.algorithm == "cbba_b3_timeout"),
+            ("supervisor.enabled", sv.enabled),
+            ("no agents.health.payload_check", h is None or h.payload_check is None),
+        )  # fmt: skip
+        if missing := [x for x, ok in needs if not ok]:
+            raise ValueError(f"{name} needs {', '.join(missing)} (DL-272)")
+        times = {"payload_warmup_s": sv.payload_warmup_s}
+        if pw.check is not None:
+            times |= {f"payload_power.check.{x}": getattr(pw.check, x)
+                      for x in ("every_s", "repeat_s", "retry_s")}  # fmt: skip
+        for x, value in times.items():
+            self._require_on_grid(value, f"supervisor.{x}")
+        for value in (30.0, 20.0, 60.0):  # turn, lead and report age of the tested rule
+            self._require_on_grid(value, f"the times of {name}")
 
     def _check_provisional_hand_on(self) -> None:
         """What the provisional hand-on (DL-162) was built and tested for."""

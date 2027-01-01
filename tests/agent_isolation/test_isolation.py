@@ -30,7 +30,8 @@ from astramesh.scenarios.agent_network import run_agent_network
 
 AGENTS_DIR = Path(__file__).resolve().parents[2] / "src" / "astramesh" / "agents"
 ALLOWED_ASTRAMESH = ("astramesh.agents", "astramesh.communications.messages")
-STDLIB_OK = {"__future__", "collections", "dataclasses", "typing", "math", "enum"}
+STDLIB_OK = {"__future__", "bisect", "collections", "dataclasses", "enum", "functools", "math",
+             "typing"}  # fmt: skip
 
 
 def _imports(path: Path) -> list[str]:

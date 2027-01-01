@@ -8,6 +8,7 @@ noise, not truth.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 
@@ -164,6 +165,7 @@ class RiskForecast:
     track_clear: bool = False  # own track clear of the reach of protons at t_ns (DL-170)
     warmup_start: bool = False  # a payload that is off may begin its warm-up now (DL-220)
     warmup_hold: bool = False  # and one that has begun may go on
+    clear_below_deg: float | None = None  # latitude that ``track_clear`` compares with (DL-272)
 
     def __post_init__(self) -> None:
         for r in (self.radiation, self.navcomms, self.orbital):
@@ -180,3 +182,34 @@ class TrackOutlook:
 
     t_ns: int
     clear: bool  # own track clear of the widest region that the storm model lets protons reach
+
+
+@dataclass(frozen=True, slots=True)
+class PredictedTrack:
+    """One spacecraft's track by step, from orbit prediction alone (DL-272)."""
+
+    highest_deg: tuple[float, ...]  # invariant latitude, the highest within the guard time
+    closed: bytes  # 1: closed by the belt map, guard time included
+    closed_in_alarm: bytes  # 1: closed by the map or, in an alarm, by the wider zone
+
+    def __post_init__(self) -> None:
+        if not len(self.highest_deg) == len(self.closed) == len(self.closed_in_alarm):
+            raise ValueError("a predicted track needs one value of each kind for every step")
+
+
+@dataclass(frozen=True, slots=True)
+class PowerOutlook:
+    """What the choice of switch-ons looks ahead to, for all spacecraft (DL-272)."""
+
+    t_ns: int
+    tasks: tuple[PublicTask, ...]
+    tracks: Mapping[str, PredictedTrack]
+    widest_clear_below_deg: float  # without a magnetic reading
+
+
+@dataclass(frozen=True, slots=True)
+class SelfCheck:
+    """What a check of the own payload would say at ``t_ns``. It can be wrong (DL-272)."""
+
+    t_ns: int
+    works: bool

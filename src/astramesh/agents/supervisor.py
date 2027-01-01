@@ -51,12 +51,17 @@ PROTECTIVE unless its own track is clear of the widest region that protons can r
 payload warms up again afterwards. The machine above runs on unchanged beneath. The option can
 only close: what is off stays off, and SAFE is never affected.
 
+Payload power (option, off by default; DL-272): ``update`` is given ``power``, which decides from
+what this machine allows whether the payload is on and ready (``agents/payload_power.py``). While
+it is not, the mode acted on is PAYLOAD_OFF, and the machine runs on unchanged beneath. This too
+can only close.
+
 Standard library only (agent isolation rule).
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 NOMINAL = "NOMINAL"
@@ -65,6 +70,7 @@ PROTECTIVE = "PROTECTIVE"
 RECOVERY = "RECOVERY"
 SAFE = "SAFE"
 STORM_CLEAR = "STORM_CLEAR"  # only with per-pass protection (DL-170)
+PAYLOAD_OFF = "PAYLOAD_OFF"  # allowed, but without power or warming up; only with DL-272
 MODES = (NOMINAL, STORM_WATCH, PROTECTIVE, RECOVERY, SAFE)
 SCIENCE_MODES = frozenset({NOMINAL, STORM_WATCH, STORM_CLEAR})  # payload allowed
 TASKING_MODES = SCIENCE_MODES  # available for new tasks (peers and own bidding)
@@ -119,6 +125,7 @@ class Supervisor:
     _alarm: str | None = None  # the alarm's own mode while STORM_CLEAR is acted on (DL-170)
     _beneath: str | None = None  # the mode without DL-266 while that holds the payload off
     _blind_ns: int | None = None  # last step on which it did, the warm-up not counted
+    _unpowered: str | None = None  # the mode beneath PAYLOAD_OFF (DL-272)
 
     def allows_payload(self) -> bool:
         return self.mode in SCIENCE_MODES
@@ -165,9 +172,61 @@ class Supervisor:
         warmup_hold: bool = False,
         feed_age_ns: int | None = None,
         blind_clear: bool = False,
+        power: Callable[[bool, bool, bool], bool] | None = None,
     ) -> None:
         """One step. ``track_clear`` matters only with ``per_pass`` (DL-170), the next two only
-        with ``early_warmup`` (DL-220), the last two only with ``missing_feed_ns`` (DL-266)."""
+        with ``early_warmup`` (DL-220), the two after them only with ``missing_feed_ns`` (DL-266).
+        ``power`` (DL-272) is told whether the payload may be on, whether an alarm is up and
+        whether the feed is missing, and says whether the payload is on and ready."""
+        acted, n, held = self.mode, len(self.history), self._unpowered is not None
+        if self._unpowered is not None:
+            self.mode, self._unpowered = self._unpowered, None
+        self._with_watch(
+            now_ns,
+            battery_fraction=battery_fraction,
+            critical_flags=critical_flags,
+            risks=risks,
+            forecast_enabled=forecast_enabled,
+            recovery_checks_ok=recovery_checks_ok,
+            track_clear=track_clear,
+            warmup_start=warmup_start,
+            warmup_hold=warmup_hold,
+            feed_age_ns=feed_age_ns,
+            blind_clear=blind_clear,
+        )
+        if power is None:
+            return
+        wait = self.settings.missing_feed_ns
+        blind = (wait is not None and forecast_enabled
+                 and feed_age_ns is not None and feed_age_ns >= wait)  # fmt: skip
+        alarm = blind or (self._alarm or self._beneath or self.mode) in (PROTECTIVE, RECOVERY)
+        may = self.mode in SCIENCE_MODES
+        off = not power(may, alarm, blind) and may
+        if off:
+            self._unpowered, self.mode = self.mode, PAYLOAD_OFF
+        if off or held:  # the history names the modes acted on
+            steps = self.history[n:]
+            del self.history[n:]
+            if self.mode != acted:
+                why = "payload_not_ready" if off else steps[-1][3] if steps else "payload_ready"
+                self.history.append((now_ns, acted, self.mode, why))
+
+    def _with_watch(
+        self,
+        now_ns: int,
+        *,
+        battery_fraction: float | None,
+        critical_flags: tuple[str, ...],
+        risks: Mapping[str, float | None],
+        forecast_enabled: bool,
+        recovery_checks_ok: bool,
+        track_clear: bool,
+        warmup_start: bool,
+        warmup_hold: bool,
+        feed_age_ns: int | None,
+        blind_clear: bool,
+    ) -> None:
+        """The machine with the watch over a missing feed (DL-266)."""
         acted, n, held = self.mode, len(self.history), self._beneath is not None
         if self._beneath is not None:
             self.mode, self._beneath = self._beneath, None

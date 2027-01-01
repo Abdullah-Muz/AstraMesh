@@ -23,6 +23,8 @@ duplicates. Evaluation uses truth; agents never see it.
 from __future__ import annotations
 
 import itertools
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -45,14 +47,19 @@ from astramesh.agents.packets import (
     PayloadCheck,
     PlannedObservation,
     PlanUplink,
+    PowerOutlook,
+    PredictedTrack,
     PublicSlot,
     PublicTask,
     RiskForecast,
+    SelfCheck,
     TrackOutlook,
 )
+from astramesh.agents.payload_power import DAY_NS, CheckSettings, PowerSettings
 from astramesh.agents.supervisor import (
     MODES,
     NOMINAL,
+    PAYLOAD_OFF,
     PROTECTIVE,
     RECOVERY,
     SCIENCE_MODES,
@@ -294,10 +301,44 @@ def supervisor_settings(config: NominalOperationsScenario) -> SupervisorSettings
         invalid_to_watch_ns=seconds_to_ns(sv.invalid_to_watch_s),
         recovery_min_dwell_ns=seconds_to_ns(sv.recovery_min_dwell_s),
         per_pass=sv.per_pass is not None,
-        payload_warmup_ns=seconds_to_ns(sv.payload_warmup_s),
+        # with DL-272 the supervisor says when the payload may have power, and that warms it up
+        payload_warmup_ns=0 if sv.payload_power is not None else seconds_to_ns(sv.payload_warmup_s),
         early_warmup=sv.per_pass is not None and sv.per_pass.early_warmup is not None,
         missing_feed_ns=None if sv.missing_feed_s is None else seconds_to_ns(sv.missing_feed_s),
     )
+
+
+def power_settings(config: NominalOperationsScenario) -> PowerSettings | None:
+    pw = config.supervisor.payload_power
+    if pw is None:
+        return None
+    c = pw.check
+    check = None if c is None else CheckSettings(
+        seconds_to_ns(c.every_s), seconds_to_ns(c.repeat_s), c.failures, seconds_to_ns(c.retry_s)
+    )  # fmt: skip
+    return PowerSettings(config.time.clock_spec().step_ns, pw.switch_ons_per_day,
+                         seconds_to_ns(config.supervisor.payload_warmup_s), check)  # fmt: skip
+
+
+def power_outlook(
+    ids: list[str], catalog: Iterable[Task], n_steps: int, n_ticks: int, step_ns: int,
+    guard_max: NDArray[np.float64], belt: _Belt, widest_deg: float,
+) -> PowerOutlook:  # fmt: skip
+    """All that orbit prediction tells every spacecraft (DL-272). No step after the final tick."""
+    assert belt.alarm is not None
+    n, wide = n_ticks - 1, belt.alarm
+    tasks = tuple(
+        PublicTask(t.task_id, t.priority, None, tuple(
+            PublicSlot(w.spacecraft, sl[0] * step_ns, sl[1] * step_ns) for w in t.windows
+            if (sl := observation_slot(w, n_steps, n_ticks)) is not None
+        ), 0.0)
+        for t in catalog
+    )  # fmt: skip
+    tracks = {a: PredictedTrack(tuple(guard_max[:n, j].tolist()),
+                                belt.closed[:n, j].astype(np.uint8).tobytes(),
+                                wide[:n, j].astype(np.uint8).tobytes())
+              for j, a in enumerate(ids)}  # fmt: skip
+    return PowerOutlook(0, tasks, tracks, widest_deg)
 
 
 def risk_ratio(config: NominalOperationsScenario, sc: str, dim: str, t_ns: int) -> float | None:
@@ -415,6 +456,7 @@ def run_nominal_operations(
         provisional_hand_on=config.agents.provisional_hand_on,
         supervisor_enabled=config.supervisor.enabled,
         forecast_service=config.environment is not None,
+        power=power_settings(config),
     )
     agents = {a: SpacecraftAgent(a, tuple(p for p in ids if p != a), settings) for a in ids}
     for a in ids:
@@ -494,8 +536,18 @@ def run_nominal_operations(
             early = early_warmup(config, lam, guard_max)
             if early is not None:  # powered but not in use (DL-220)
                 storm |= {k: dict.fromkeys(ids, 0.0) for k in ("warming_s", "warming_in_hazard_s")}
+            if settings.power is not None and belt is not None:  # DL-272
+                outlook = power_outlook(ids, catalog, n_steps, n_ticks, step_ns, guard_max, belt,
+                                        cutoff.cutoff_deg(None) - margins.margin_deg)  # fmt: skip
+                for a in ids:
+                    agents[a].observe(outlook)
         storm["in_access_s"] = {a: float(in_access[:, j].sum()) * step_s
                                 for j, a in enumerate(ids)}  # fmt: skip
+    powered = {k: dict.fromkeys(ids, 0.0) for k in ("powered_s", "powered_in_hazard_s")}  # DL-272
+    self_check = (config.supervisor.payload_power.check
+                  if config.supervisor.payload_power is not None else None)  # fmt: skip
+    luck = (streams.substream("sensors", "self_check").random((n_ticks, len(ids)))
+            if self_check is not None else None)  # fmt: skip
     # unprotected hazard as intervals, with what the spacecraft saw when each began (DL-106)
     unprotected: dict[str, list[dict[str, Any]]] = {a: [] for a in ids}
     active: dict[str, Segment] = {}
@@ -574,6 +626,9 @@ def run_nominal_operations(
                             clear,
                             start,
                             hold,
+                            None
+                            if settings.power is None or cutoff is None or per_pass is None
+                            else cutoff.cutoff_deg(series.indices(tu)[0]) - per_pass.margin_deg,
                         )
                     )
                 elif series is None and config.environment is not None:  # scheduled forecasts
@@ -583,6 +638,11 @@ def run_nominal_operations(
                 if sensor is not None and t > 0 and t % check_ns == 0:  # H-C onboard detector
                     bad = bool(faults) and not faults.payload_valid(a, t)
                     agents[a].observe(PayloadCheck(t, sensor.draw(sensor_rng, bad)))
+                if luck is not None and self_check is not None:  # DL-272
+                    sound = not faults or faults.payload_valid(a, t)
+                    u = float(luck[k, j])
+                    agents[a].observe(SelfCheck(t, u >= self_check.false_fraction if sound
+                                                else u < self_check.missed_fraction))  # fmt: skip
             if k == n_ticks - 1:
                 continue  # no step after the final tick
             cmd = None if down else agents[a].payload_command(t, step_ns, mb_per_step)
@@ -597,6 +657,9 @@ def run_nominal_operations(
             if series is not None and rp is not None and not down:  # S11 truth (DL-069)
                 flux = series.truth(epoch_unix_ns + t)
                 warming = early is not None and agents[a].payload_warming()
+                power = agents[a].power_state()
+                power_on = power is not None and power.since is not None
+                powered["powered_s"][a] += step_s * power_on
                 if warming:
                     storm["warming_s"][a] += step_s
                 if flux is None:
@@ -605,8 +668,9 @@ def run_nominal_operations(
                     if in_access is not None and not in_access[k, j]:
                         flux = 0.0  # below the cutoff: no access (DL-090)
                     hazard = flux >= rp.tolerance_pfu(j)
-                    protected = agents[a].mode in (PROTECTIVE, RECOVERY)
+                    protected = agents[a].mode in (PROTECTIVE, RECOVERY, PAYLOAD_OFF)
                     if hazard:
+                        powered["powered_in_hazard_s"][a] += step_s * power_on
                         storm["hazard_s"][a] += step_s
                         if warming:
                             storm["warming_in_hazard_s"][a] += step_s
@@ -708,6 +772,8 @@ def run_nominal_operations(
             extra["radiation_belt"]["alarm_zone_s"] = {
                 a: float(belt.alarm[:-1, j].sum()) * step_s for j, a in enumerate(ids)}  # fmt: skip
             extra["radiation_belt"]["observed_in_alarm_zone_s"] = in_zone_s
+    if settings.power is not None:
+        extra["payload_power"] = {**powered, **_power_summary(agents, ids)}
     if shadow_on:
         extra["supervisor_shadow"] = _shadow_summary(agents, ids, spec.duration_ns, unsafe,
                                                      unsafe_why)  # fmt: skip
@@ -899,6 +965,19 @@ def _shadow_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_ns: 
         "unsafe_payload_steps_by_mode": unsafe,
         "unsafe_payload_steps_by_reason": unsafe_why,
     }
+
+
+def _power_summary(agents: dict[str, SpacecraftAgent], ids: list[str]) -> dict[str, Any]:
+    """Switch-ons and what the check found (DL-272). A payload on at the start is free."""
+    out: dict[str, Any] = {"switch_ons": {}, "most_a_day": {}, "found_dead_s": {}}
+    for a in ids:
+        p = agents[a].power_state()
+        assert p is not None
+        days = Counter(t // DAY_NS for t in p.switch_ons)
+        out["switch_ons"][a] = len(p.switch_ons)
+        out["most_a_day"][a] = max(days.values(), default=0)
+        out["found_dead_s"][a] = [t / 1e9 for t in p.found_dead]
+    return out
 
 
 def _protection_summary(agents: dict[str, SpacecraftAgent], ids: list[str], end_ns: int,
