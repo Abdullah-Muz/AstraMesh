@@ -54,21 +54,23 @@
 
 ## The film: both videos in one
 
-[`astramesh_film.mp4`](astramesh_film.mp4) (101 s, 1920 × 1080, H.264, 16.4 MB) opens with the Sun and then joins the [May 2024 video](#may-2024-video) and the video of [how the model decides](#how-the-model-decides).
+[`astramesh_film.mp4`](astramesh_film.mp4) (111 s, 1920 × 1080, H.264, 21.7 MB) opens with the Sun and then joins the [May 2024 video](#may-2024-video) and the video of [how the model decides](#how-the-model-decides).
 
 1. **The Sun:** 25 images by NASA's Solar Dynamics Observatory (AIA, 131 Å) from 10 May 2024, 04:05 to 08:06 UTC, blended into each other and slowed down around the X3.9 flare that peaked at 06:54. The colour is false: orange here, teal at NASA.
 2. **The way to the Earth:** drawn. The Sun is 109 times as wide as the Earth in every frame. The distance is shortened: 2.6 radii of the Sun, really about 215. The particles are for show. The first fast protons were measured at the Earth at 13:35 UTC.
-3. **The storm:** the May 2024 video, with its result card.
-4. **A question:** where does the danger zone begin? Team B used a simple rule with a wide margin. The model was an attempt to find the edge more precisely.
-5. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
-6. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
+3. **The magnetic field of the Earth:** computed by `scripts/figures/make_field.py`. Blue: field lines of the dipole with the model of Tsyganenko (1989), from its level for Kp 2 to its highest, Kp 6 and more; the real storm reached Kp 9. Lines that open, leap between levels or come towards the camera are left out. Streaks: paths of single 10 MeV protons through this field, for a beam from the Sun, orange if they leave again and yellow if they reach the ground. They are a selection: the yellow ones were looked for, so their share means nothing, and orange ones that pass in front of or behind the Earth are not shown. Real protons come from all sides. Red: the danger zone of the simulation at its smallest and its widest in the hours shown, beyond 65.2° and 50.2° magnetic latitude; the edge comes from the project's own rule and not from these paths.
+4. **The storm:** the May 2024 video, with its result card.
+5. **A question:** where does the danger zone begin? Team B used a simple rule with a wide margin. The model was an attempt to find the edge more precisely.
+6. **The model:** readings of MetOp-B from 07:11 UTC on 11 May, six and a half hours after the simulated part ends. It runs a quarter faster than in its own video.
+7. **What it was worth:** as safe against protons on 14 recent storms, 0.9 percentage points more science at best (0.2 with a restart of 15 min), and more electrons let in. So the simulator keeps the simple rule ([`LEARNED_EDGE.md`](../results/LEARNED_EDGE.md)).
 
 The four satellites of the simulated part do not use the model. MetOp-B is a real satellite; it did not use the model either, which was applied to its readings afterwards. What each video leaves out is in its own section. `tests/unit/test_film.py` checks the order and the numbers of the last card, `tests/unit/test_sun_intro.py` the times, the sizes and the light of the opening.
 
 **Images:** courtesy of NASA/SDO and the AIA science team. **Sky:** stars of the Yale Bright Star Catalogue (5th edition) at their places for the time shown, and the Milky Way of NASA's Scientific Visualization Studio (Deep Star Maps 2020). `scripts/figures/space_sources.json` lists the files with their hashes. NASA does not endorse this project.
 
-**Regenerate** (about 6 min for the opening with 6 workers, then a few minutes; needs the single frames of both videos):
+**Regenerate** (about 10 min for the opening with 6 workers, then a few minutes; `make_field.py` needs 5 min and only runs if the field is to change; needs the single frames of both videos):
 
+    uv run --group viz --with geopack python scripts/figures/make_field.py
     uv run --group viz python scripts/figures/make_sun_intro.py --fetch
     uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 6
     uv run --group viz python scripts/figures/make_film.py --intro <dir> --storm <dir> --model <dir> --frames <dir>

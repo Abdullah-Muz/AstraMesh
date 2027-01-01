@@ -7,6 +7,7 @@ import gzip
 import json
 import math
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -102,3 +103,43 @@ def test_a_picture_is_placed_to_a_fraction_of_a_pixel() -> None:
         assert (light * (x + 0.5)).sum() / light.sum() == pytest.approx(at[0], abs=0.1)
         assert (light * (y + 0.5)).sum() / light.sum() == pytest.approx(at[1], abs=0.1)
     assert si.scaled(np.zeros((8, 8)), (-50.0, 20.0), 30.0) is None
+
+
+def test_the_shield_starts_where_the_way_to_the_earth_ends() -> None:
+    _, _, home, size = si.scene(si.WAY_S)
+    assert si.view(0.0) == (pytest.approx(home), pytest.approx(size))
+    sizes = [si.view(n / si.FPS)[1] for n in range(round(si.SHIELD_S * si.FPS) + 1)]
+    assert max(abs(b / a - 1) for a, b in pairwise(sizes)) < 0.05
+
+
+def test_the_danger_zone_of_the_shield_is_that_of_the_simulation() -> None:
+    edge = json.loads(si.sv.TRACE.read_text())["cutoff_deg"]
+    assert (round(max(edge), 1), round(min(edge), 1)) == si.EDGES
+
+
+def test_protons_reach_the_ground_only_near_the_poles_and_closer_to_the_equator_in_a_storm() -> (
+    None
+):
+    d = json.loads(si.FIELD.read_text())
+    c, s = math.cos(d["tilt_rad"]), math.sin(d["tilt_rad"])
+    lowest = {}
+    for level, kinds in d["tracks"].items():
+        for path in kinds["turned"]:
+            assert np.linalg.norm(path, axis=1).min() > 1.01
+        ends = np.array([path[-1] for path in kinds["arrived"]])
+        r = np.linalg.norm(ends, axis=1)
+        assert r.max() < 1.05
+        lowest[level] = np.degrees(np.arcsin(np.abs(ends @ [s, 0, c]) / r)).min()
+    assert lowest["7"] < lowest["3"]
+    assert lowest["7"] > 50
+
+
+def test_the_axes_of_the_field_point_to_the_sun_and_near_the_north() -> None:
+    import make_field as mf  # type: ignore[import-not-found,unused-ignore]
+
+    axes, north = mf.axes()
+    assert np.allclose(axes @ axes.T, np.eye(3))
+    assert np.linalg.det(axes) == pytest.approx(1)
+    assert north[2] > 0.98
+    d = json.loads(si.FIELD.read_text())
+    assert math.asin(float(north @ axes[0])) == pytest.approx(d["tilt_rad"], abs=1e-4)
