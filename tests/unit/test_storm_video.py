@@ -75,3 +75,22 @@ def test_the_takeover_is_work_of_the_lost_satellite(story: sv.Story) -> None:
     after = [g for g in story.made["together"] if g["start_s"] > story.lost["t_s"]]
     assert any(g["task"] in its for g in after)
     assert f"takes over work from satellite {gone + 1}" in story.captions[-1][1]
+
+
+def test_the_large_boxes_say_the_same_as_the_small_ones() -> None:
+    assert sv.SAYS.keys() == sv.STATES.keys()
+    for state, (word, why) in sv.SAYS.items():
+        small = sv.STATES[state][1]
+        assert small in (word, f"{word}: {why}")
+        assert (word == "OFF") is small.startswith("OFF")
+
+
+def test_no_large_box_changes_for_a_single_frame(story: sv.Story) -> None:
+    import make_film as mf  # type: ignore[import-not-found,unused-ignore]
+
+    for first, last in mf.SCENES:
+        times = [sv.simulated(n / sv.FPS) for n in range(first, last + 1)]
+        for team in ("baseline", "together"):
+            for j in range(story.n):
+                s = [story.state(team, j, x, sv.LARGE_FLASH_S) for x in times]
+                assert not any(a != b and b != c for a, b, c in zip(s, s[1:], s[2:], strict=False))

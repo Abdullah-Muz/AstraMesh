@@ -191,3 +191,10 @@ def test_a_knot_is_told_from_a_field_line() -> None:
     loop = np.stack([np.sin(a) ** 3, 0 * a, np.sin(a) ** 2 * np.cos(a)], axis=1)  # of a dipole
     knot = np.stack([np.cos(8 * a), np.sin(8 * a), a], axis=1)
     assert si.winding(8 * loop) < 400 < si.KNOT < si.winding(knot)
+
+
+def test_the_ring_round_the_flare_is_on_the_sun_and_its_name_beside_it() -> None:
+    assert math.hypot(*si.FLARE_AT) + 0.17 < 1
+    for second in (0.9, si.SUN_S):
+        radius = si.sun_radius(second)
+        assert math.hypot(1716 - 1330, 938 - 560) > radius

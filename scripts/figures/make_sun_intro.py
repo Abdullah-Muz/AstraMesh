@@ -63,6 +63,7 @@ GAS_PINS = mg.ROOT / "scripts/figures/sun_gas_sources.json"
 GAS_URL = "https://api.helioviewer.org/v2/getJP2Image/?date=2024-05-10T{}:{}:00Z&sourceId=13"
 GAS = sky.FOLDER / "sun304"
 GAS_R = 1583.5  # radius of the Sun in these images of 4096 pixels (R_SUN in their headers)
+FLARE_AT = (0.557, 0.245)  # right of and below the middle of the Sun, in its radii
 GAS_FROM, GAS_LEFT, GAS_TO = (dt.datetime(2024, 5, 10, h, m, tzinfo=dt.UTC)
                               for h, m in ((6, 24), (8, 0), (10, 18)))  # fmt: skip
 FIRE = ((0, (0, 0, 0)), (22, (40, 7, 1)), (60, (138, 36, 3)), (105, (232, 98, 12)),
@@ -290,6 +291,23 @@ def scene(second: float) -> tuple[tuple[float, float], float, tuple[float, float
     return (home - GAP * radius, 560.0), radius, (home, 560.0), radius / SUN_IN_EARTHS
 
 
+def pointed(im: Image.Image, radius: float, alpha: float) -> Image.Image:
+    """A ring round the flare, and its name beside the Sun."""
+    z = sv.Z
+    big = im.resize((W * z, H * z), Image.Resampling.BICUBIC)
+    layer = big.copy()
+    d = ImageDraw.Draw(layer)
+    x, y = (c + radius * part for c, part in zip((1330, 560), FLARE_AT, strict=True))
+    ring, end = 0.17 * radius, (1716.0, 938.0)
+    way = math.hypot(end[0] - x, end[1] - y)
+    edge = (x + (end[0] - x) * ring / way, y + (end[1] - y) * ring / way)
+    d.ellipse([(x - ring) * z, (y - ring) * z, (x + ring) * z, (y + ring) * z], outline=mc.WHITE,
+              width=3 * z)  # fmt: skip
+    d.line([(edge[0] * z, edge[1] * z), (end[0] * z, end[1] * z)], fill=mc.WHITE, width=3 * z)
+    sv.film().text(d, (1640, 944), "X3.9 flare", 44, mc.WHITE, mc.SEMI)
+    return Image.blend(big, layer, alpha).resize((W, H), Image.Resampling.LANCZOS)
+
+
 def eruption(second: float, moving: bool = False) -> Image.Image:
     when = gas_clock(second) if moving else clock(second)
     canvas = stars()[:, 100 : 100 + W].copy() * 0.55
@@ -314,6 +332,7 @@ def eruption(second: float, moving: bool = False) -> Image.Image:
             (1020, "Extreme ultraviolet, false colour. NASA/SDO and the AIA science team.", 24,
              mc.MUTED, mc.REGULAR),
         ]  # fmt: skip
+        im = pointed(im, sun_radius(second), ease((second - 0.9) / 0.4))
     return words(im, lines, 90, ease(second / 0.5))
 
 

@@ -4,7 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
-- **Short film:** the Sun shows its moving gas, from NASA images about a minute apart. The magnetic field of the Earth moves as the storm model TS05 gives it from the solar wind measured on 10 May 2024, with the danger zone and the Earth at the same time of day.
+- **Short film:** the Sun shows its moving gas, from NASA images about a minute apart. The magnetic field of the Earth moves as the storm model TS05 gives it from the solar wind measured on 10 May 2024, with the danger zone and the Earth at the same time of day. The flare is marked, and the boxes of the satellites can be read on a phone.
 
 ## v2.3.0 — 2027-01-01
 

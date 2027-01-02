@@ -48,6 +48,7 @@ OPEN_S, CLOSE_S, FADE_S = 3.8, 6.5, 0.5
 PACE = ((60.7, 1000.0), (66.35, 3000.0), (69.25, 900.0), (71.1, 500.0), (72.45, 0.0))
 GIF_SIZE, GIF_STEP, GIF_MS = (800, 450), 7, 110
 MARGIN_DEG, GUARD_S, FLASH_S = 5.0, 120.0, 540.0
+LARGE_FLASH_S = 600.0  # in the large boxes: no flicker between two observations in a row
 READ_S = 2600.0  # simulated time for which the caption of the exposure stays
 SPREAD_DEG = 4.5
 
@@ -81,6 +82,15 @@ WORKS = {"observed": "ON", "ready": "ON", "exposed": "ON", "restart": "WARM-UP"}
 SYSTEMS = ("Instrument", "Computer", "Navigation", "Power", "Radio")
 CARD = (584, 12, 912, 152, 160)  # in a panel: left, top, right, height, distance to the next
 MODEL = (164, 112)
+# The boxes of the short film, for a phone: fewer and larger words
+LARGE = (552, 12, 914, 152, 160)
+SAYS = {
+    "observed": ("OBSERVING", "instrument on"), "ready": ("ON", "ready"),
+    "restart": ("RESTARTING", "warming up"), "alarm": ("OFF", "storm alarm"),
+    "danger": ("OFF", "danger zone"), "belt": ("OFF", "South Atlantic"),
+    "standby": ("STANDBY", "no target"), "exposed": ("ON IN DANGER", "instrument on"),
+    "lost": ("SILENT", "no contact"),
+}  # fmt: skip
 Line = tuple[int, str, float, mg.Colour, str]  # height, words, size, colour, font
 Bar = tuple[int, str, float, mg.Colour]  # height, name, share, colour
 
@@ -282,6 +292,8 @@ class Earth(mc.Earth):
 
 
 class Film:
+    for_phone = False  # larger words in the boxes
+
     def __init__(self, trace: dict[str, Any]) -> None:
         self.s, self.trace = Story(trace), trace
         epoch = self.s.epoch
@@ -373,6 +385,10 @@ class Film:
         c, s = math.cos(a), math.sin(a)
         return np.array([c * p[0] - s * p[1], s * p[0] + c * p[1], p[2]])
 
+    def glow(self) -> float:
+        """Simulated time for which a satellite is shown as observing after it has."""
+        return LARGE_FLASH_S if self.for_phone else FLASH_S
+
     def globe(self, team: str, x: float, k: int) -> Image.Image:
         e, st = self.earth, self.s
         alarm = any(within(own, x) for own in self.trace["alarm_s"])
@@ -411,7 +427,7 @@ class Film:
         for j in reversed(range(st.n)):
             away = math.radians(((st.n - 1) / 2 - j) * SPREAD_DEG)
             at, nose = (e.project(self.along(x, away + step) * self.ratio) for step in (0.0, 0.04))
-            hue = STATES[st.state(team, j, x)][0]
+            hue = STATES[st.state(team, j, x, self.glow())][0]
             crafts.append((at, nose, hue, 1.0 if e.visible(at) else 0.4))
         halo = Image.new("RGB", im.size)
         glow = ImageDraw.Draw(halo)
@@ -462,14 +478,15 @@ class Film:
             self.text(d, (box[0] + 20, box[1] + 12), tag, 34, mc.WHITE, mc.SEMI)
             self.text(d, (box[0] + 54, box[1] + 15), name, 32)
             made = [g for g in self.s.made[team] if g["start_s"] <= x]
-            fresh = bool(made) and x < made[-1]["stop_s"] + FLASH_S
+            fresh = bool(made) and x < made[-1]["stop_s"] + self.glow()
             hue = OBSERVED if fresh else mc.WHITE
             self.text(d, (box[0] + 20, box[3] - 116), str(len(made)), 76, hue, mc.SEMI)
             noun = "observation" if len(made) == 1 else "observations"
             self.text(d, (box[0] + 20, box[3] - 36), noun, 25, mc.TEXT)
             for j in range(self.s.n):
-                self.satellite(im, d, (box[0], box[1] + CARD[1] + CARD[4] * j), j,
-                               self.s.state(team, j, x))  # fmt: skip
+                draw = self.large if self.for_phone else self.satellite
+                state = self.s.state(team, j, x, self.glow())
+                draw(im, d, (box[0], box[1] + CARD[1] + CARD[4] * j), j, state)
 
     def satellite(self, im: Image.Image, d: ImageDraw.ImageDraw, at: tuple[int, int], j: int,
                   state: str) -> None:  # fmt: skip
@@ -497,6 +514,26 @@ class Film:
                       mc.SEMI if q == 0 else mc.REGULAR, "lm")  # fmt: skip
             self.text(d, (left + 122, row), says, 20 if q == 0 else 19,
                       mc.shade(hue, 1.15 if q == 0 else 0.8), mc.SEMI, "lm")  # fmt: skip
+
+    def large(self, im: Image.Image, d: ImageDraw.ImageDraw, at: tuple[int, int], j: int,
+              state: str) -> None:  # fmt: skip
+        """As ``satellite``, for a small screen: the state of the instrument, why, and the rest in
+        one word, which is the same for all four other systems."""
+        colour, (word, why) = STATES[state][0], SAYS[state]
+        left, right, y = at[0] + LARGE[0], at[0] + LARGE[2], at[1]
+        d.rectangle([left * Z, y * Z, right * Z, (y + LARGE[3]) * Z], fill=mc.BG, outline=colour,
+                    width=2 * Z)  # fmt: skip
+        im.paste(self.drawing(state), ((right - 3 - MODEL[0]) * Z, (y + 38) * Z))
+        bar = tuple(round(0.5 * a + 0.5 * b) for a, b in zip(colour, mc.PANEL, strict=True))
+        d.rectangle([(left + 2) * Z, (y + 2) * Z, (right - 2) * Z, (y + 47) * Z], fill=bar)
+        self.text(d, (left + 13, y + 25), str(j + 1), 38, mc.WHITE, mc.SEMI, "lm")
+        self.text(d, (left + 48, y + 25), word, 38, mc.WHITE, mc.SEMI, "lm")
+        hue = tuple(round(0.55 * c + 0.45 * 255) for c in colour)
+        self.text(d, (left + 13, y + 69), why, 28, hue, mc.SEMI, "lm")
+        self.text(d, (left + 13, y + 103), "Other systems", 23, mc.TEXT, mc.REGULAR, "lm")
+        lost = state == "lost"
+        self.text(d, (left + 13, y + 131), "unknown" if lost else "ON", 27, LOST if lost else READY,
+                  mc.SEMI, "lm")  # fmt: skip
 
     def drawing(self, state: str) -> Image.Image:
         """The model with its instrument in the colour of the state; dark if it is silent."""
@@ -712,6 +749,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--still", type=Path, default=None, help="write six sample frames instead")
     ap.add_argument("--frames", type=Path, default=None, help="folder for the single frames")
+    ap.add_argument("--large", action="store_true",
+                    help="larger words in the boxes, for the short film; frames only")  # fmt: skip
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--mp4", type=Path, default=MP4)
     ap.add_argument("--gif", type=Path, default=GIF)
@@ -727,10 +766,13 @@ def main() -> None:
         return
     if args.frames is not None:
         args.frames.mkdir(parents=True, exist_ok=True)
-        film()  # once, before the workers fork: loading it takes 2.6 GB for a moment
+        # once, before the workers fork: loading it takes 2.6 GB for a moment
+        film().for_phone = args.large
         with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
             for _ in pool.map(render, [(args.frames, n) for n in range(total())]):
                 pass
+        if args.large:
+            return
         write_mp4(args.frames, args.mp4)
         n = write_gif(args.frames, args.gif)
         for path in (args.mp4, args.gif):
