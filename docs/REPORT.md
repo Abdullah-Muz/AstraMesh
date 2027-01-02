@@ -635,6 +635,16 @@ Few switch-ons chosen on board and the payload check are now an option of the si
 - **Both repairs work together.** With the feed gone for a day the gain over the conventional shutdown is +0.036 [+0.027, +0.046] with one dead payload and +0.032 [+0.022, +0.041] with two.
 - **It stays off by default** and runs with one planner.
 
+### 5.48 A model that learns from every new storm *(added 2027-01-02)*
+
+([`LEARNING_MODEL.md`](results/LEARNING_MODEL.md), DL-276 and DL-277)
+
+The learned edge of section 5.41 is fitted again after every storm, which the model is first judged on. Rehearsed once on the 14 storms since July 2023, in order of time. **One of three marks failed.**
+
+- **Failed:** the error on later storms did not fall: +0.0018 [−0.0012, +0.0047] in log loss against the model that never learns, better on 5 of 13 storms.
+- **It stays safe:** 0 s of 369 h of measured proton danger left open, and as much of the storm time cleared as before (49.05 % against 49.01 %).
+- **It runs since 2 January 2027** as a weekly job beside the live trial, on a branch of its own. Nothing in the simulator uses it.
+
 ## 6. Negative results
 
 ([`NEGATIVE_RESULTS.md`](results/NEGATIVE_RESULTS.md); 96 runs, hypotheses fixed before the run; [`RESYNC_COMPARISON.md`](results/RESYNC_COMPARISON.md); [F6](figures/rerun_current/README.md#f6-data-latency-and-onset-hazard), [F7](figures/rerun_current/README.md#f7-b4-ownership-re-sync-tasks-lost-while-available))

@@ -4,6 +4,7 @@ Release versions of the AstraMesh software and results. The specification has it
 
 ## Unreleased
 
+- **A model that learns from every new storm** (DL-276, DL-277, [`LEARNING_MODEL.md`](docs/results/LEARNING_MODEL.md)): a weekly job fits the learned edge of the danger zone again after each storm, which first tests it. **One of three marks failed:** in a rehearsal on 14 known storms it stayed safe and did not get better. It runs on the branch `learned-model`, apart from the live trial. No option or default changes.
 - **Short film:** the Sun shows its moving gas, from NASA images about a minute apart. The magnetic field of the Earth moves as the storm model TS05 gives it from the solar wind measured on 10 May 2024, with the danger zone and the Earth at the same time of day. The flare is marked, and the boxes of the satellites and the view of the machine learning model can be read on a phone. Its caption said that team A switches everything off; it switches only the instruments off.
 - **May 2024 video and both films:** the strip below the globes shows only the storm, when each team observed and when all of it was off. The title says that the satellites observe the ionosphere. The corrected caption is now in all three.
 

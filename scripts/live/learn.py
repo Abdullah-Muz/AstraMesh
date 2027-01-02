@@ -284,6 +284,9 @@ def page(state: Path) -> None:
         "worked. **Cleared**: share of the storm in which it may work. **Error**: log loss, lower "
         "is better. Nothing uses this model: the simulator and the live trial keep the fixed rule.",
         "",
+        "In a rehearsal on 14 known storms this was safe, and **it did not make the model better**."
+        " Whether it does on new storms is what this branch will show.",
+        "",
         "| Storm | Danger measured | Open: fixed rule, first model, this model "
         "| Cleared: the same | Error: first, this model |",
         "|---|---|---|---|---|",
@@ -305,6 +308,10 @@ class NotYet(Exception):
     """The data of a storm is not complete."""
 
 
+class Busy(Exception):
+    """An archive does not answer. Never taken for a missing file."""
+
+
 def get(url: str, path: Path) -> Path:
     try:
         with urllib.request.urlopen(url, timeout=180) as r:
@@ -312,7 +319,11 @@ def get(url: str, path: Path) -> Path:
     except urllib.error.HTTPError as e:
         if e.code == 404:
             raise NotYet(f"not in the archive: {url}") from e
-        raise
+        if e.code < 500:
+            raise
+        raise Busy(f"{e.code} from {url}") from e
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise Busy(f"no answer from {url}: {e}") from e
     return path
 
 
@@ -392,8 +403,8 @@ def update(state: Path, log: Path, now: dt.datetime) -> int:
         with tempfile.TemporaryDirectory() as tmp:
             try:
                 sats, files = gather(storm, log, Path(tmp), now)
-            except NotYet as e:
-                print(f"{storm['storm']}: wait, {e}")
+            except (NotYet, Busy) as e:
+                print(f"::warning::{storm['storm']}: wait, {e}")
                 continue
         own = joined(em.training(d) for d in sats)
         first, current = em.frozen(), em.Forest.load(state / "model.json")

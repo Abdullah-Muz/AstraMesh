@@ -1,0 +1,67 @@
+name: Learning model
+
+# Trains the learned edge of the danger zone again after each new storm (DL-276). The storm is
+# first judged by the model as it stands. The result goes to the branch learned-model, which holds
+# data only. The log of the live trial is read and never written to, and nothing uses the model.
+
+on:
+  schedule:
+    - cron: "47 5 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - scripts/live/learn.py
+      - .github/workflows/learn.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learned-model
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    if: github.repository == 'Abdullah-Muz/AstraMesh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+          enable-cache: true
+
+      - name: Install locked environment
+        run: uv sync --locked --no-dev
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: live-trial
+          path: trial
+          persist-credentials: false
+
+      # After the environment, so that no installation step runs with the write token on disk.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: learned-model
+          path: learned
+
+      - name: Learn from new storms
+        run: |
+          uv run --locked --no-dev python scripts/live/learn.py --state learned --log trial/log
+          git -C learned config user.name "github-actions[bot]"
+          git -C learned config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C learned add -A
+          if git -C learned diff --cached --quiet; then
+            echo "no new storm: nothing changes"
+            exit 0
+          fi
+          git -C learned commit -q -m "Learned from a storm $(date -u +%Y-%m-%d)"
+          git -C learned push origin HEAD:learned-model

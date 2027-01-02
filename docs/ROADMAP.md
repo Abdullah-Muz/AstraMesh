@@ -89,6 +89,7 @@ Each has its marks fixed before its test where it has marks, and its page says w
 | Other ways to draw the edge | `REAL_FIELD_MAP`, `LEARNED_EDGE`, `MAGNETIC_READING` | **Done**; neither new edge is used |
 | Everything together, faults and repairs | `ALL_TOGETHER`, `TOGETHER_ALWAYS`, `TOGETHER_FAULTS`, `FEED_WATCH`, `PAYLOAD_CHECK`, `PAYLOAD_POWER` | **Done**; the missing-feed alarm is the default under `schema_version: 2` |
 | Live trial | `LIVE_TRIAL` | **Running**, see below |
+| Model that learns from new storms | `LEARNING_MODEL` | **Running** since 2027-01-02, weekly; no new storm yet |
 | Research-gap matrix | [`RESEARCH_MATRIX.md`](RESEARCH_MATRIX.md) | **Draft written** (DL-274) |
 
 ## Open after v2.3.0

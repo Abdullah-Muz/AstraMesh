@@ -3,7 +3,9 @@ when its data are complete, and it is judged before it is learned from."""
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -102,14 +104,53 @@ def test_a_storm_is_judged_first_and_then_learned_from_once(
     assert (state / "model.json").read_bytes() != before
     assert row["model_sha256"] == learn.sha256(state / "model.json")
     assert "20270110" in (state / "README.md").read_text()
+    assert "did not make the model better" in (state / "README.md").read_text()
     assert learn.update(state, state, NOW) == 0
 
 
 def test_the_weekly_job_never_writes_to_the_live_trial() -> None:
     path = ROOT / ".github/workflows/learn.yml"
-    if not path.exists():
-        pytest.skip("not started yet")
     text = path.read_text()
     assert "HEAD:learned-model" in text
     assert "HEAD:live-trial" not in text
     assert "HEAD:main" not in text
+
+
+def test_a_silent_archive_is_not_a_missing_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fails(code: int) -> Any:
+        def opened(url: str, timeout: float) -> Any:
+            raise learn.urllib.error.HTTPError(url, code, "", None, None)  # type: ignore[arg-type,unused-ignore]
+
+        return opened
+
+    for code, kind in ((404, learn.NotYet), (503, learn.Busy)):
+        monkeypatch.setattr(learn.urllib.request, "urlopen", fails(code))
+        with pytest.raises(kind):
+            learn.get("https://example.org/x", tmp_path / "x")
+    assert not issubclass(learn.Busy, learn.NotYet)
+
+
+def test_the_marks_follow_from_the_published_tables() -> None:
+    folder = ROOT / "docs" / "results"
+
+    def table(name: str) -> Any:
+        with (folder / name).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    rows = table("learning_rehearsal.csv")
+    for r in rows:
+        r.update({k: float(v) for k, v in r.items() if k.endswith("_s") or k == "limit_pfu"})
+    got = learn.read(rows, table("learning_storms.csv"))
+    meta = json.loads((folder / "learning_rehearsal_meta.json").read_text())
+    assert got["marks"] == meta["marks"] == {"A": True, "B": False, "T": True}
+    assert got["storms_better"] == "5 of 13"
+    assert learn.same_as_recorded(rows) == []
+    assert not meta["git_dirty"]
+    page = (folder / "LEARNING_MODEL.md").read_text()
+    gain = got["loss_current_minus_first"]
+    text = f"{gain['mean']:+.4f} [{gain['ci_lo']:+.4f}, {gain['ci_hi']:+.4f}]".replace(
+        "-", "\u2212"
+    )
+    assert text in page
