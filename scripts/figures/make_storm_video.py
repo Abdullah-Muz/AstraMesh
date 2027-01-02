@@ -58,10 +58,7 @@ GLOBE = (926, 654)  # size of the picture in a panel
 RADIUS, CENTRE = 226, (286, 342)
 LINE_BOX = (20, 754, 1900, 1042)
 PLOT_X = (250, 1880)
-FLUX_Y = (772, 848)
-LANES = (862, 942)
-LANE_H = 17
-# The strip of the short film: one row for the storm and one for each team
+# The strip below the globes: one row for the storm and one for each team
 KEY_Y, STORM_Y, ROWS, ROW_H, HOURS_Y = 781, (804, 868), (882, 942), 50, 1006
 
 OBSERVED: mg.Colour = (92, 230, 140)
@@ -75,7 +72,7 @@ BELT: mg.Colour = (206, 92, 226)
 STATES: dict[str, tuple[mg.Colour, str]] = {
     "observed": (OBSERVED, "OBSERVING"), "ready": (READY, "ON"),
     "restart": (RESTART, "RESTARTING"), "alarm": (OFF, "OFF: storm alarm"),
-    "danger": (OFF, "OFF: danger zone"), "belt": (BELT, "OFF: South Atlantic"),
+    "danger": (OFF, "OFF: danger zone"), "belt": (BELT, "OFF: radiation belt"),
     "standby": (STANDBY, "STANDBY"), "exposed": (EXPOSED, "ON IN DANGER"), "lost": (LOST, "SILENT"),
 }  # fmt: skip
 # What is on in a satellite. In the simulation protection switches the instrument; the rest runs in
@@ -498,9 +495,7 @@ class Film:
             fresh = bool(made) and x < made[-1]["stop_s"] + self.glow()
             hue = OBSERVED if fresh else mc.WHITE
             self.text(d, (box[0] + 20, box[3] - 116), str(len(made)), 76, hue, mc.SEMI)
-            noun = "observation" if len(made) == 1 else "observations"
-            if self.for_phone:
-                noun = f"ionosphere {noun}"
+            noun = "ionosphere observation" + ("" if len(made) == 1 else "s")
             self.text(d, (box[0] + 20, box[3] - 36), noun, 25, mc.TEXT)
             for j in range(self.s.n):
                 draw = self.large if self.for_phone else self.satellite
@@ -582,56 +577,8 @@ class Film:
         self.drawn[state] = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
         return self.drawn[state]
 
-    def timeline(self, d: ImageDraw.ImageDraw, x: float) -> None:
-        s = self.s
-        d.rectangle([v * Z for v in LINE_BOX], fill=mc.PANEL, outline=mc.EDGE, width=Z)
-        x0, x1 = PLOT_X
-
-        def tx(at: float) -> float:
-            u = (min(max(at, START_S), STOP_S) - START_S) / (STOP_S - START_S)
-            return (x0 + (x1 - x0) * u) * Z
-
-        def fy(f: float) -> float:
-            u = math.log10(min(max(f, 1.0), 400.0)) / math.log10(400.0)
-            return (FLUX_Y[1] - (FLUX_Y[1] - FLUX_Y[0]) * u) * Z
-
-        past_hour = s.epoch.minute * 60 + s.epoch.second
-        first = math.ceil((START_S + past_hour) / 7200) * 7200 - past_hour
-        for at in range(round(first), round(STOP_S), 7200):
-            d.line([tx(at), FLUX_Y[0] * Z, tx(at), 1013 * Z], fill=mc.GRID, width=Z)
-            self.text(d, (tx(at) / Z, 1016), s.clock(at), 22, mc.TEXT, mc.MONO, "ma")
-        for limit in sorted(set(self.trace["limits_pfu"])):
-            for q in range(x0, x1, 12):
-                d.line([q * Z, fy(limit), (q + 6) * Z, fy(limit)], fill=mc.shade(mc.AMBER, 0.7),
-                       width=Z)  # fmt: skip
-        keep = (s.t >= START_S) & (s.t <= x) & ~np.isnan(s.flux)
-        curve = [(tx(a), fy(f)) for a, f in zip(s.t[keep], s.flux[keep], strict=True)]
-        if len(curve) > 1:
-            base = FLUX_Y[1] * Z
-            d.polygon([(curve[0][0], base), *curve, (curve[-1][0], base)], fill=(70, 30, 38))
-            d.line(curve, fill=mc.WHITE, width=round(2.4 * Z), joint="curve")
-        self.text(d, (38, FLUX_Y[0] + 14), "Storm protons", 26, mc.TEXT, mc.SEMI)
-        self.text(d, (38, FLUX_Y[0] + 42), "dashed: limits", 22, mc.MUTED)
-        step = 120.0
-        for (team, tag, _, _), top in zip(TEAMS, LANES, strict=True):
-            self.text(d, (38, top + 2 * LANE_H), f"Team {tag}", 26, mc.TEXT, mc.SEMI, "lm")
-            for j in range(s.n):
-                y = top + j * LANE_H
-                d.rectangle([x0 * Z, y * Z, x1 * Z, (y + LANE_H - 2) * Z], fill=mc.EMPTY)
-                for at in np.arange(START_S, x, step):
-                    colour = STATES[s.state(team, j, at, 0.0)][0]
-                    d.rectangle([tx(at), y * Z, tx(min(at + step, x)), (y + LANE_H - 2) * Z],
-                                fill=mc.shade(colour, 0.8))  # fmt: skip
-            for g in s.made[team]:
-                if g["start_s"] <= x:
-                    y, at = top + g["spacecraft"] * LANE_H, tx(g["start_s"])
-                    d.rectangle([at - 3 * Z, (y - 2) * Z, at + 3 * Z, (y + LANE_H) * Z],
-                                fill=OBSERVED)  # fmt: skip
-        d.line([tx(x), FLUX_Y[0] * Z, tx(x), 1013 * Z], fill=mc.WHITE, width=round(1.6 * Z))
-
     def strip(self, d: ImageDraw.ImageDraw, x: float) -> None:
-        """As ``timeline``, for a small screen: the storm, and for each team only when it observed
-        and when all of it was off."""
+        """The storm, and for each team when it observed and when all of it was off."""
         s, (x0, x1) = self.s, PLOT_X
         d.rectangle([v * Z for v in LINE_BOX], fill=mc.PANEL, outline=mc.EDGE, width=Z)
 
@@ -684,7 +631,7 @@ class Film:
         self.text(d, (1900, 20), f"{when:%d %b %Y  %H:%M} UTC".upper(), 30, mc.WHITE,
                   mc.MONO_MEDIUM, "ra")  # fmt: skip
         self.panels(im, d, x, k)
-        (self.strip if self.for_phone else self.timeline)(d, x)
+        self.strip(d, x)
         note = (
             "Simulated satellites, drawn wider apart. Storm: NOAA GOES, NASA OMNI. Red: protons "
             "get in. Dashed: margin. Purple: radiation belt. Aurora, particles, models: "
@@ -718,26 +665,16 @@ class Film:
         return self.scene(STOP_S)
 
     def opening(self) -> Image.Image:
-        if self.for_phone:
-            return self.card([
-                (190, "MAY 2024", 38, mc.AMBER, mc.SEMI),
-                (246, "The strongest solar storm in two decades", 72, mc.WHITE, mc.SEMI),
-                (390, "Four satellites are observing the ionosphere:", 48, OBSERVED, mc.SEMI),
-                (454, "the layer of the upper atmosphere that affects GPS and radio.", 44, mc.TEXT,
-                 mc.REGULAR),
-                (580, "How should they protect their instruments?", 48, mc.WHITE, mc.SEMI),
-                (668, "A   Switch off until the storm is over", 48, mc.TEXT, mc.REGULAR),
-                (740, "B   Switch off only near the danger zones", 48, mc.TEXT, mc.REGULAR),
-                (880, "Simulated satellites, measured storm", 32, mc.MUTED, mc.REGULAR),
-            ])  # fmt: skip
         return self.card([
-            (270, "MAY 2024", 34, mc.AMBER, mc.SEMI),
-            (322, "The strongest solar storm in two decades", 68, mc.WHITE, mc.SEMI),
-            (450, "Four satellites have to get through it without", 42, mc.TEXT, mc.REGULAR),
-            (504, "damaging their instruments. Two ways to try:", 42, mc.TEXT, mc.REGULAR),
-            (610, "A   Switch off until the storm is over", 46, mc.WHITE, mc.SEMI),
-            (680, "B   Switch off only near the danger zones", 46, mc.WHITE, mc.SEMI),
-            (800, "Simulated satellites, measured storm", 30, mc.MUTED, mc.REGULAR),
+            (190, "MAY 2024", 38, mc.AMBER, mc.SEMI),
+            (246, "The strongest solar storm in two decades", 72, mc.WHITE, mc.SEMI),
+            (390, "Four satellites are observing the ionosphere:", 48, OBSERVED, mc.SEMI),
+            (454, "the layer of the upper atmosphere that affects GPS and radio.", 44, mc.TEXT,
+             mc.REGULAR),
+            (580, "How should they protect their instruments?", 48, mc.WHITE, mc.SEMI),
+            (668, "A   Switch off until the storm is over", 48, mc.TEXT, mc.REGULAR),
+            (740, "B   Switch off only near the danger zones", 48, mc.TEXT, mc.REGULAR),
+            (880, "Simulated satellites, measured storm", 32, mc.MUTED, mc.REGULAR),
         ])  # fmt: skip
 
     def closing(self, link: bool = True) -> Image.Image:

@@ -80,7 +80,7 @@ def test_the_takeover_is_work_of_the_lost_satellite(story: sv.Story) -> None:
 def test_the_large_boxes_say_the_same_as_the_small_ones() -> None:
     assert sv.SAYS.keys() == sv.STATES.keys()
     for state, (word, why) in sv.SAYS.items():
-        small = sv.STATES[state][1].replace("South Atlantic", "radiation belt")
+        small = sv.STATES[state][1]
         assert small in (word, f"{word}: {why}")
         assert (word == "OFF") is small.startswith("OFF")
 
@@ -96,7 +96,7 @@ def test_no_large_box_changes_for_a_single_frame(story: sv.Story) -> None:
                 assert not any(a != b and b != c for a, b, c in zip(s, s[1:], s[2:], strict=False))
 
 
-def test_the_short_films_strip_shows_a_team_off_only_while_all_of_it_is_off(
+def test_the_strip_shows_a_team_off_only_while_all_of_it_is_off(
     story: sv.Story,
 ) -> None:
     off = {team: story.off_times(team) for team in TEAMS}
