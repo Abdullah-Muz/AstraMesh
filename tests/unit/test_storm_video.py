@@ -94,3 +94,17 @@ def test_no_large_box_changes_for_a_single_frame(story: sv.Story) -> None:
             for j in range(story.n):
                 s = [story.state(team, j, x, sv.LARGE_FLASH_S) for x in times]
                 assert not any(a != b and b != c for a, b, c in zip(s, s[1:], s[2:], strict=False))
+
+
+def test_the_short_films_strip_shows_a_team_off_only_while_all_of_it_is_off(
+    story: sv.Story,
+) -> None:
+    off = {team: story.off_times(team) for team in TEAMS}
+    for team in TEAMS:
+        assert all(a < b < c for (a, b), (c, _) in zip(off[team], off[team][1:], strict=False))
+        for a, b in off[team]:
+            assert not any(a <= g["start_s"] < b for g in story.made[team])
+            assert not any(a < stop and start < b - 60 for own in story.runs[team]["ready_s"]
+                           for start, stop in own)  # fmt: skip
+    longest = {team: max(b - a for a, b in off[team]) for team in TEAMS}
+    assert longest["baseline"] > 3 * 3600 > 3600 > longest["together"]

@@ -61,6 +61,8 @@ PLOT_X = (250, 1880)
 FLUX_Y = (772, 848)
 LANES = (862, 942)
 LANE_H = 17
+# The strip of the short film: one row for the storm and one for each team
+KEY_Y, STORM_Y, ROWS, ROW_H, HOURS_Y = 781, (804, 868), (882, 942), 50, 1006
 
 OBSERVED: mg.Colour = (92, 230, 140)
 READY: mg.Colour = (64, 178, 255)
@@ -166,6 +168,20 @@ class Story:
             return "danger"
         return "belt" if within(tr["zone_s" if alarm else "map_s"][j], x) else "standby"
 
+    def all_off(self, team: str, x: float) -> bool:
+        """Whether protection keeps off every satellite of the team that still answers."""
+        states = [self.state(team, j, x, 0.0) for j in range(self.n)]
+        return all(s in ("alarm", "danger", "belt", "lost") for s in states)
+
+    def off_times(self, team: str, step: float = 60.0) -> list[tuple[float, float]]:
+        """Stretches of the video in which the whole team is off."""
+        out: list[tuple[float, float]] = []
+        for at in np.arange(START_S, STOP_S, step):
+            if self.all_off(team, float(at)):
+                joined = bool(out) and out[-1][1] == at
+                out[-1:] = [(out[-1][0], at + step)] if joined else [*out[-1:], (at, at + step)]
+        return out
+
     def near(self, j: int, x: float) -> bool:
         at = np.linspace(x - GUARD_S, x + GUARD_S, 9)
         lat = np.interp(at, self.t, self.invariant[j])
@@ -203,7 +219,7 @@ class Story:
             ),
             (caught[0][0] + READ_S, "The storm keeps growing."),
             (all_off, "Team A switches its instruments off and waits."),
-            (woke, "Team B uses a safe gap to observe while team A is still off."),
+            (woke, "Team B uses a safe gap to observe the ionosphere while team A is off."),
             (PACE[1][0] * 3600, "Fast forward: three hours later."),
             (gone, "Satellite 4 falls silent in both teams."),
             (may, f"Protons fall below the limit of satellite {k + 1}: it may work again."),
@@ -322,6 +338,7 @@ class Film:
         self.model = sm.Picture((w * Z, h * Z), 31.0 * Z, (68.0 * Z, 50.0 * Z))
         self.drawn: dict[str, Image.Image] = {}
         self.lights: tuple[float, Image.Image] | None = None
+        self.off = {team: self.s.off_times(team) for team, *_ in TEAMS}
 
     def image(self, name: str, width: int = 3600) -> mg.Array:
         with Image.open(mc.ASSETS / name) as im:
@@ -482,6 +499,8 @@ class Film:
             hue = OBSERVED if fresh else mc.WHITE
             self.text(d, (box[0] + 20, box[3] - 116), str(len(made)), 76, hue, mc.SEMI)
             noun = "observation" if len(made) == 1 else "observations"
+            if self.for_phone:
+                noun = f"ionosphere {noun}"
             self.text(d, (box[0] + 20, box[3] - 36), noun, 25, mc.TEXT)
             for j in range(self.s.n):
                 draw = self.large if self.for_phone else self.satellite
@@ -610,6 +629,52 @@ class Film:
                                 fill=OBSERVED)  # fmt: skip
         d.line([tx(x), FLUX_Y[0] * Z, tx(x), 1013 * Z], fill=mc.WHITE, width=round(1.6 * Z))
 
+    def strip(self, d: ImageDraw.ImageDraw, x: float) -> None:
+        """As ``timeline``, for a small screen: the storm, and for each team only when it observed
+        and when all of it was off."""
+        s, (x0, x1) = self.s, PLOT_X
+        d.rectangle([v * Z for v in LINE_BOX], fill=mc.PANEL, outline=mc.EDGE, width=Z)
+
+        def tx(at: float) -> float:
+            u = (min(max(at, START_S), STOP_S) - START_S) / (STOP_S - START_S)
+            return (x0 + (x1 - x0) * u) * Z
+
+        def dot(at: float, y: float) -> None:
+            for size, hue in ((13, mc.BG), (10.5, OBSERVED)):
+                d.ellipse([at - size * Z, (y - size) * Z, at + size * Z, (y + size) * Z], fill=hue)
+
+        red = mc.shade(OFF, 0.72)
+        dot((x0 + 12) * Z, KEY_Y)
+        self.text(d, (x0 + 34, KEY_Y), "ionosphere observed", 28, mc.WHITE, mc.SEMI, "lm")
+        d.rectangle([(x0 + 350) * Z, (KEY_Y - 11) * Z, (x0 + 394) * Z, (KEY_Y + 11) * Z], fill=red)
+        self.text(d, (x0 + 406, KEY_Y), "whole team off for safety", 28, mc.WHITE, mc.SEMI, "lm")
+
+        past_hour = s.epoch.minute * 60 + s.epoch.second
+        first = math.ceil((START_S + past_hour) / 7200) * 7200 - past_hour
+        for at in range(round(first), round(STOP_S), 7200):
+            self.text(d, (tx(at) / Z, HOURS_Y), s.clock(at), 25, mc.TEXT, mc.MONO, "ma")
+        keep = (s.t >= START_S) & (s.t <= x) & ~np.isnan(s.flux)
+        low, high = STORM_Y[1] * Z, STORM_Y[0] * Z
+        curve = [(tx(a), low - (low - high) * math.log10(min(max(f, 1.0), 400.0)) / math.log10(400))
+                 for a, f in zip(s.t[keep], s.flux[keep], strict=True)]  # fmt: skip
+        d.line([x0 * Z, low, x1 * Z, low], fill=mc.EDGE, width=Z)
+        if len(curve) > 1:
+            d.polygon([(curve[0][0], low), *curve, (curve[-1][0], low)], fill=(92, 62, 30))
+            d.line(curve, fill=mc.AMBER, width=3 * Z, joint="curve")
+        self.text(d, (38, sum(STORM_Y) / 2), "Storm strength", 29, mc.WHITE, mc.SEMI, "lm")
+        for (team, tag, _, _), top in zip(TEAMS, ROWS, strict=True):
+            middle = top + ROW_H / 2
+            self.text(d, (38, middle), f"Team {tag}", 34, mc.WHITE, mc.SEMI, "lm")
+            d.rectangle([x0 * Z, top * Z, x1 * Z, (top + ROW_H) * Z], fill=mc.EMPTY)
+            d.rectangle([x0 * Z, top * Z, tx(x), (top + ROW_H) * Z], fill=mc.shade(STANDBY, 0.8))
+            for a, b in self.off[team]:
+                if a < x:
+                    d.rectangle([tx(a), top * Z, tx(min(b, x)), (top + ROW_H) * Z], fill=red)
+            for g in s.made[team]:
+                if g["start_s"] <= x:
+                    dot(tx(g["start_s"]), middle)
+        d.line([tx(x), high, tx(x), (ROWS[1] + ROW_H) * Z], fill=mc.WHITE, width=2 * Z)
+
     def scene(self, x: float) -> Image.Image:
         k = int(np.clip(np.searchsorted(self.s.t, x, side="right") - 1, 0, len(self.s.t) - 1))
         im = Image.new("RGB", (WIDTH * Z, HEIGHT * Z), mc.BG)
@@ -619,7 +684,7 @@ class Film:
         self.text(d, (1900, 20), f"{when:%d %b %Y  %H:%M} UTC".upper(), 30, mc.WHITE,
                   mc.MONO_MEDIUM, "ra")  # fmt: skip
         self.panels(im, d, x, k)
-        self.timeline(d, x)
+        (self.strip if self.for_phone else self.timeline)(d, x)
         note = (
             "Simulated satellites, drawn wider apart. Storm: NOAA GOES, NASA OMNI. Red: protons "
             "get in. Dashed: margin. Purple: radiation belt. Aurora, particles, models: "
@@ -653,6 +718,18 @@ class Film:
         return self.scene(STOP_S)
 
     def opening(self) -> Image.Image:
+        if self.for_phone:
+            return self.card([
+                (190, "MAY 2024", 38, mc.AMBER, mc.SEMI),
+                (246, "The strongest solar storm in two decades", 72, mc.WHITE, mc.SEMI),
+                (390, "Four satellites are observing the ionosphere:", 48, OBSERVED, mc.SEMI),
+                (454, "the layer of the upper atmosphere that affects GPS and radio.", 44, mc.TEXT,
+                 mc.REGULAR),
+                (580, "How should they protect their instruments?", 48, mc.WHITE, mc.SEMI),
+                (668, "A   Switch off until the storm is over", 48, mc.TEXT, mc.REGULAR),
+                (740, "B   Switch off only near the danger zones", 48, mc.TEXT, mc.REGULAR),
+                (880, "Simulated satellites, measured storm", 32, mc.MUTED, mc.REGULAR),
+            ])  # fmt: skip
         return self.card([
             (270, "MAY 2024", 34, mc.AMBER, mc.SEMI),
             (322, "The strongest solar storm in two decades", 68, mc.WHITE, mc.SEMI),
@@ -758,7 +835,7 @@ def main() -> None:
     if args.still is not None:
         s = film().s
         at = {text: t for t, text in s.captions}
-        times = [t + 500 for text, t in at.items() if "exposed" in text or "still off" in text
+        times = [t + 500 for text, t in at.items() if "exposed" in text or "safe gap" in text
                  or "takes over" in text]  # fmt: skip
         pictures = [card("opening"), *(film().scene(t) for t in times), card("closing")]
         for q, im in enumerate(pictures):

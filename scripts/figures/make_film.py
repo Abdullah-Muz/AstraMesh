@@ -28,9 +28,9 @@ RESULT, BRIDGE, END = 165, 175, 240  # frames of each card, its fade in included
 MP4 = sv.mg.ROOT / "docs/media/astramesh_film.mp4"
 SHORT = MP4.with_name("astramesh_film_short.mp4")
 # The short film: frames of the storm video and of the model's video that it shows
-SCENES = ((400, 519), (580, 724), (859, 954), (1200, 1341))
+SCENES = ((410, 519), (580, 724), (859, 954), (1200, 1341))
 DECIDES = (120, 359)
-TITLE, SUMS, ASKS, ENDS, QUICK = 100, 150, 85, 165, 8  # frames of its cards, and a fade
+TITLE, SUMS, ASKS, ENDS, QUICK = 135, 140, 85, 150, 8  # frames of its cards, and a fade
 Shot = tuple[Path, Path | None, float]  # a frame, the one it fades into, and how far
 
 
