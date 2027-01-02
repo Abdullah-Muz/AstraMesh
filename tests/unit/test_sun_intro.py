@@ -145,32 +145,6 @@ def test_the_axes_of_the_field_point_to_the_sun_and_near_the_north() -> None:
     assert math.asin(float(north @ axes[0])) == pytest.approx(d["tilt_rad"], abs=1e-4)
 
 
-def test_the_waves_in_the_field_leave_the_ground_alone_and_cross_no_lines() -> None:
-    rng = np.random.default_rng(3)
-    way = rng.normal(size=(4000, 3))
-    way /= np.linalg.norm(way, axis=1)[:, None]
-    places = way * rng.uniform(1, 25, 4000)[:, None]
-    tiny = 1e-5
-    for second in np.linspace(0, si.SHIELD_S, 25):
-        for storm in (0.0, 1.0):
-            assert np.allclose(si.sway(way, second, storm), way)
-            moved = si.sway(places, second, storm)
-            assert np.linalg.norm(moved - places, axis=1).max() < 1.4
-            turned = np.stack(
-                [(si.sway(places + tiny * e, second, storm) - moved) / tiny for e in np.eye(3)], 2
-            )
-            assert np.linalg.det(turned).min() > 0  # no fold: what is beside it stays beside it
-
-
-def test_the_field_moves_without_a_jump() -> None:
-    places = np.array([[-6.0, 2.0, 0.0], [4.0, -3.0, 1.0], [-3.0, 0.5, 0.0]])
-    at = [si.sway(places, n / si.FPS, si.ease((n / si.FPS - si.STORM_S) / 2))
-          for n in range(round(si.SHIELD_S * si.FPS))]  # fmt: skip
-    steps = np.linalg.norm(np.diff(at, axis=0), axis=2)
-    assert steps.max() < 0.2
-    assert np.ptp(at, axis=0)[:, 1].min() > 0.3
-
-
 def test_the_gas_of_the_sun_moves_at_one_speed_through_both_shots() -> None:
     names = sorted(json.loads(si.GAS_PINS.read_text()))
     assert (len(names), names[0], names[-1]) == (241, "sun304_0620.jp2", "sun304_1020.jp2")
@@ -184,3 +158,36 @@ def test_the_gas_of_the_sun_moves_at_one_speed_through_both_shots() -> None:
     minutes = [(t - day).total_seconds() / 60 for t in (times[0], times[-1])]
     assert minutes[0] > 6 * 60 + 20 + 2  # images on both sides of every moment
     assert minutes[1] <= 10 * 60 + 20 - 2
+
+
+def test_the_hours_of_the_real_field_hold_the_blow_and_the_growth_of_the_danger_zone() -> None:
+    d = json.loads(si.sv.TRACE.read_text())
+    epoch = dt.datetime.fromisoformat(d["epoch_utc"])
+    at = [si.real_hour(n / 30) for n in range(round(si.SHIELD_S * 30) + 1)]
+    assert (at[0], at[-1]) == (si.REAL_FROM, si.REAL_TO)
+    when = epoch + dt.timedelta(seconds=si.real_x(17.25))
+    assert when == dt.datetime(2024, 5, 10, 17, 15, tzinfo=dt.UTC)
+    assert d["t_s"][0] < si.real_x(at[0]) < si.real_x(at[-1]) < d["t_s"][-1]
+    edge = [float(np.interp(si.real_x(h), d["t_s"], d["cutoff_deg"])) for h in at]
+    says = round(si.REAL_WORDS[2][0] * 30)  # "the danger zone grows"
+    assert min(edge[:120]) > 64
+    assert edge[says] < 63
+    assert edge[-1] < edge[says] - 8
+
+
+def test_the_magnet_goes_round_with_the_earth_and_the_sun_stays_on_the_left() -> None:
+    norths = []
+    for hour in (14.5, 17.0, 22.25):
+        turn = si.facing(hour)
+        assert np.allclose(turn @ turn.T, np.eye(3))
+        assert turn[0, 0] < -0.9  # towards the Sun is to the left
+        norths.append(turn[:, 2])
+    swing = math.degrees(math.acos(float(norths[0] @ norths[2])))
+    assert 10 < swing < 19.4  # it is 9.7 deg from the pole
+
+
+def test_a_knot_is_told_from_a_field_line() -> None:
+    a = np.linspace(0, np.pi, 90)
+    loop = np.stack([np.sin(a) ** 3, 0 * a, np.sin(a) ** 2 * np.cos(a)], axis=1)  # of a dipole
+    knot = np.stack([np.cos(8 * a), np.sin(8 * a), a], axis=1)
+    assert si.winding(8 * loop) < 400 < si.KNOT < si.winding(knot)

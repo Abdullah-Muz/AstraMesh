@@ -5,8 +5,10 @@ in another false colour than NASA's. In the short film the images are of 304 ang
 72 s or less, so that the gas itself moves, in shot 2 too. Shot 2 is drawn: the Sun and the Earth
 have their true sizes beside each other in every frame, the distance is shortened. Shot 3 is
 computed: field lines and the paths of single protons from ``make_field.py``, and the edge of the
-danger zone that the simulation has before and in the magnetic storm; in the short film waves are
-drawn into the field. Stars as in ``space_sky.py``.
+danger zone that the simulation has before and in the magnetic storm. In the short film shot 3
+runs through eight hours of the day with the field that ``make_storm_field.py`` computes from the
+solar wind measured then, the danger zone of the simulation at the same time and the turning
+Earth. Stars as in ``space_sky.py``.
 
     uv run --group viz python scripts/figures/make_sun_intro.py --fetch
     uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 4
@@ -48,6 +50,11 @@ SHOW_S, LEAVE_S, NEAR_S = 1.5, 2.7, 5.3  # both in view; the zoom starts; it end
 FIELD = mg.ROOT / "scripts/figures/magnetic_field.json"
 STORM_S = 6.2  # of shot 3: the magnetic storm begins
 EDGES = (65.2, 50.2)  # deg, magnetic latitude of the danger zone in the trace: before, and widest
+# Shot 3 of the short film: hours of 10 May 2024, and the field of make_storm_field.py
+REAL_FIELD = sky.FOLDER / "storm_field.npz"
+REAL_FROM, REAL_TO, REAL_RED = 14.5, 22.25, 2.8  # the danger zone appears after so many seconds
+KNOT = 600.0  # degrees of winding(), from which a line is left out
+LEAP = 3.0  # radii of the Earth: a line that moves more in 5 min has joined another
 BLUE, ENTERS = (92, 168, 255), (255, 226, 130)
 SPEED = 52.0  # of the protons in shot 3, in points of their paths a second
 GOLD = ((0, (0, 0, 0)), (40, (58, 14, 2)), (110, (190, 72, 8)), (185, (255, 168, 40)),
@@ -235,11 +242,11 @@ def stars() -> Picture:
     return sv.film().earth.sky.picture(camera(), (H, W + 200), (W / 2 + 100, H / 2), 0.9)
 
 
-@cache
-def earth(edge: float = 120.0) -> tuple[Picture, Picture]:
-    """The Earth with the danger zone beyond ``edge`` (120: without one), and how much of each
-    pixel it covers."""
-    e, x = sv.film().earth, sv.START_S
+@lru_cache(16)
+def earth(edge: float = 120.0, x: float = sv.START_S) -> tuple[Picture, Picture]:
+    """The Earth with the danger zone beyond ``edge`` (120: without one), ``x`` seconds into the
+    simulation, and how much of each pixel it covers."""
+    e = sv.film().earth
     kept, level = e.cutoff, e.level
     e.look(camera())
     e.cutoff, e.level = [edge] * len(kept), np.full(len(kept), 3.0)
@@ -367,7 +374,8 @@ def journey(second: float, when: dt.datetime | None = None) -> Image.Image:
     elif at[0] + 1.3 * radius > 0:
         lay(canvas, gas(when), at, radius, GAS_R / 4096)
     canvas = 255 - (255 - canvas) * (255 - protons(second)) / 255
-    canvas = globe(canvas, home, size, earth())
+    look = earth() if when is None else earth(x=real_x(REAL_FROM))
+    canvas = globe(canvas, home, size, look)
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     label = ease((second - 1.2) / 0.4) * (1 - ease((second - LEAVE_S) / 0.4))
     if label > 0:
@@ -413,36 +421,127 @@ def paths(level: str, kind: str) -> list[Picture]:
     return at
 
 
-def view(second: float) -> tuple[tuple[float, float], float]:
+def view(second: float, closest: float = 150.0) -> tuple[tuple[float, float], float]:
     """Shot 3: where the Earth is and its radius. It starts as shot 2 ends."""
     _, _, first, size = scene(WAY_S)
     back, near = ease(second / 1.8), ease((second - 3.4) / 1.6)
     at = (first[0] + (1020 - first[0]) * back, 560 + 30 * back)
-    return at, size * (88 / size) ** back * (150 / 88) ** near
+    return at, size * (88 / size) ** back * (closest / 88) ** near
 
 
-def sway(points: Picture, second: float, storm: float) -> Picture:
-    """Drawn: waves that run through the field from the side of the Sun, in radii of the Earth.
-    None at the ground. The shift depends on the place alone, so that no two lines cross."""
-    r = np.linalg.norm(points, axis=-1)
-    a = (0.6 + 0.3 * storm) * np.clip((r - 1) / 5, 0, 1)
-    turn = 3.0 * second + 2.2 * max(second - STORM_S, 0.0)  # faster in the magnetic storm
-    up = a * np.sin(0.7 * points[..., 0] - turn)
-    out = 0.5 * a * np.sin(0.5 * points[..., 0] + 0.4 * points[..., 2] - 0.8 * turn + 1.0)
-    moved = points + (out / np.maximum(r, 1e-6))[..., None] * points
-    moved[..., 1] += up
-    return moved
+def real_hour(second: float) -> float:
+    """Of 10 May 2024, at a second of shot 3 in the short film."""
+    return REAL_FROM + (REAL_TO - REAL_FROM) * min(max(second / SHIELD_S, 0.0), 1.0)
 
 
-def glints(path: Picture, second: float, shift: float) -> Picture:
-    """Drawn: how much brighter a line is at each point, for light that runs along it."""
-    way = np.append(0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1)))
-    ridge: Picture = np.maximum(np.cos(math.pi * (way / 7 - 0.55 * second + shift)), 0.0) ** 10
-    return ridge
+def winding(path: Picture) -> Picture:
+    """All turns of each line added up, in degrees: about 180 to 560 for a field line. The model
+    winds a few into a knot where its field vanishes at the edge."""
+    step = np.diff(path, axis=-2)
+    step = step / np.maximum(np.linalg.norm(step, axis=-1, keepdims=True), 1e-9)
+    along = (step[..., 1:, :] * step[..., :-1, :]).sum(axis=-1)
+    out: Picture = np.degrees(np.arccos(np.clip(along, -1, 1))).sum(axis=-1)
+    return out
 
 
-def strokes(second: float, at: tuple[float, float], size: float, storm: float,
-            moving: bool = False) -> Picture:  # fmt: skip
+def real_x(hour: float) -> float:
+    """Seconds into the simulation."""
+    epoch = dt.datetime.fromisoformat(json.loads(sv.TRACE.read_text())["epoch_utc"])
+    day = dt.datetime(2024, 5, 10, tzinfo=dt.UTC)
+    return (day - epoch).total_seconds() + 3600 * hour
+
+
+def facing(hour: float) -> Picture:
+    """From the axes of the field at an hour to right, up and towards: the axis of the magnet goes
+    round with the Earth."""
+    import make_field as mf
+
+    when = dt.datetime(2024, 5, 10, tzinfo=dt.UTC) + dt.timedelta(hours=hour)
+    out: Picture = np.stack(camera()) @ mf.axes(when)[0].T
+    return out
+
+
+@cache
+def real() -> dict[str, Any]:
+    """The computed field and protons, all as seen by the camera."""
+    with np.load(REAL_FIELD) as f:
+        d = {k: f[k] for k in f.files}
+    hours = d["hours"]
+    at = np.stack([p @ facing(h).T for p, h in zip(d["lines"] / 200.0, hours, strict=True)])
+    front = ((np.hypot(at[..., 0], at[..., 1]) < 0.95) & (at[..., 2] > 1.2)).any(axis=2)
+    soft = np.ones(7) / 7  # those in front of the Earth go and come within half an hour
+    clear = np.stack([np.convolve(np.pad(c, 3, mode="edge"), soft, "valid")
+                      for c in (~front).T.astype(float)], axis=1)  # fmt: skip
+    clear = clear * (winding(at) < KNOT)
+    tracks = []
+    for path, hour, kind in zip(np.split(d["paths"] / 200.0, d["ends"][:-1]), d["when"], d["kind"],
+                                strict=True):  # fmt: skip
+        p = path @ facing(float(hour)).T
+        if kind == 1 or np.hypot(p[:, 0], p[:, 1]).min() > 1.6:
+            tracks.append((float(hour), int(kind), p))
+    return {"hours": hours, "lines": at, "clear": clear, "tracks": tracks,
+            "pressure": d["drivers"][:, 0]}  # fmt: skip
+
+
+Lines = list[tuple[Picture, float]]  # a field line, and how bright it is
+Streaks = list[tuple[Picture, float, float, bool]]  # a path, how far along, brightness, arrives
+
+
+def real_lines(hour: float) -> Lines:
+    """The lines move between two moments 5 min apart. One that has opened, closed or joined
+    another gives way to its new shape: that is how the field itself changes."""
+    d = real()
+    k = float(np.interp(hour, d["hours"], np.arange(len(d["hours"]))))
+    n = min(int(k), len(d["hours"]) - 2)
+    u, a, b = k - n, d["lines"][n], d["lines"][n + 1]
+    back = [np.linalg.norm(p[:, -1], axis=1) < 1.3 for p in (a, b)]
+    same = (back[0] == back[1]) & (np.linalg.norm(b - a, axis=2).max(axis=1) < LEAP)
+    before, after = (1 - u) * d["clear"][n], u * d["clear"][n + 1]
+    out: Lines = []
+    for p, q, one, v, w in zip(a, b, same, before, after, strict=True):
+        if one:
+            out.append((p + u * (q - p), float(v + w)))
+        else:
+            out += [(p, float(v)), (q, float(w))]
+    return out
+
+
+def real_streaks(second: float) -> Streaks:
+    out: Streaks = []
+    for hour, kind, path in real()["tracks"]:
+        middle = (hour - REAL_FROM) / (REAL_TO - REAL_FROM) * SHIELD_S
+        k = (second - middle) * SPEED + len(path) / 2
+        if 0 < k < len(path) + 4:
+            out.append((path, k, 1.0, kind == 1))
+    return out
+
+
+def model_lines(storm: float) -> Lines:
+    every, drawn = lines()
+    step = storm * (len(every) - 1)
+    n = min(int(step), len(every) - 2)
+    shape = every[n] + (step - n) * (every[n + 1] - every[n])
+    return [(p, float(w)) for p, w in zip(shape, drawn, strict=True)]
+
+
+def model_streaks(second: float, storm: float) -> Streaks:
+    rng = np.random.default_rng(5)
+    out: Streaks = []
+    for level, kind, when in (
+        ("3", "turned", 1 - storm),
+        ("7", "turned", storm),
+        ("3", "arrived", 1 - storm),
+        ("7", "arrived", storm),
+    ):
+        for path in paths(level, kind):
+            k = (second * SPEED + rng.uniform(0, 1e3)) % (len(path) + 8.0)
+            if when > 0 and k < len(path) + 4:
+                out.append((path, k, when, kind == "arrived"))
+    return out
+
+
+def strokes(second: float, at: tuple[float, float], size: float, shape: Lines, streaks: Streaks
+            ) -> Picture:  # fmt: skip
     """Field lines and protons, as light to add. What is behind the Earth is not drawn."""
     z = 2
     thin, dust = Image.new("RGB", (W * z, H * z)), Image.new("RGB", (W * z, H * z))
@@ -452,50 +551,31 @@ def strokes(second: float, at: tuple[float, float], size: float, storm: float,
         return np.stack([at[0] + size * p[:, 0], at[1] - size * p[:, 1]], 1) * z, ~hidden
 
     d = ImageDraw.Draw(thin)
-    every, drawn = lines()
-    step = storm * (len(every) - 1)
-    n = min(int(step), len(every) - 2)
-    shape = every[n] + (step - n) * (every[n + 1] - every[n])
-    if moving:
-        shape = sway(shape, second, storm)
     shown = ease((second - 0.5) / 1.3)
-    for number, (path, w) in enumerate(zip(shape, drawn, strict=True)):
+    for path, w in sorted(shape, key=lambda one: one[1]):  # the brightest on top
         if w == 0:
             continue
         q, seen = pixels(path)
         far = np.linalg.norm(path, axis=1)
-        light = (
-            shown * np.clip(1.15 - far / 26, 0.25, 1) * np.interp(path[:, 2], [-8, 8], [0.3, 0.8])
-        )
-        if moving:
-            light = np.minimum(light * (0.8 + 2.0 * glints(path, second, 0.618 * number)), 1.0)
+        light = w * shown * np.clip(1.15 - far / 26, 0.25, 1)
+        light *= np.interp(path[:, 2], [-8, 8], [0.3, 0.8])
         for k in range(len(q) - 1):
             if seen[k] and seen[k + 1]:
                 d.line([tuple(q[k]), tuple(q[k + 1])], width=3,
                        fill=tuple(round(float(light[k]) * c) for c in BLUE))  # fmt: skip
     d = ImageDraw.Draw(dust)
-    rng = np.random.default_rng(5)
-    for level, kind, when in (
-        ("3", "turned", 1 - storm),
-        ("7", "turned", storm),
-        ("3", "arrived", 1 - storm),
-        ("7", "arrived", storm),
-    ):
-        for path in paths(level, kind):
-            k = (second * SPEED + rng.uniform(0, 1e3)) % (len(path) + 8.0)
-            if when <= 0 or k >= len(path) + 4:
-                continue
-            span = np.linspace(k - 5, k, 8).clip(0, len(path) - 1)
-            p = np.stack([np.interp(span, np.arange(len(path)), path[:, i]) for i in range(3)], 1)
-            q, seen = pixels(p)
-            light = when * ease(second / 0.8) * min(k / 8, 1.0)
-            light *= 1.0 if kind == "arrived" else min(max(len(path) - k, 0) / 12, 1.0)
-            hue = mc.PARTICLE if kind == "turned" else ENTERS
-            for a in range(len(q) - 1):
-                if seen[a] and seen[a + 1]:
-                    fade = light * (0.2 + 0.8 * a / (len(q) - 2))
-                    d.line([tuple(q[a]), tuple(q[a + 1])], width=3 * z - 1,
-                           fill=tuple(round(fade * c) for c in hue))  # fmt: skip
+    for path, k, when, arrives in streaks:
+        span = np.linspace(k - 5, k, 8).clip(0, len(path) - 1)
+        p = np.stack([np.interp(span, np.arange(len(path)), path[:, i]) for i in range(3)], 1)
+        q, seen = pixels(p)
+        bright = when * ease(second / 0.8) * min(k / 8, 1.0)
+        bright *= 1.0 if arrives else min(max(len(path) - k, 0) / 12, 1.0)
+        hue = ENTERS if arrives else mc.PARTICLE
+        for a in range(len(q) - 1):
+            if seen[a] and seen[a + 1]:
+                fade = bright * (0.2 + 0.8 * a / (len(q) - 2))
+                d.line([tuple(q[a]), tuple(q[a + 1])], width=3 * z - 1,
+                       fill=tuple(round(fade * c) for c in hue))  # fmt: skip
     out = np.zeros((H, W, 3))
     for im, wide, gain in ((thin, 5, 0.7), (dust, 4, 1.2)):
         small = im.resize((W, H), Image.Resampling.LANCZOS)
@@ -505,41 +585,74 @@ def strokes(second: float, at: tuple[float, float], size: float, storm: float,
     return np.clip(out, 0, 255) * rows[:, None, None]
 
 
+MODEL_WORDS = (
+    (0.5, 3.2, "Earth's magnetic field turns most of them away."),
+    (3.5, 5.9, "Near the poles they get in. This is the danger zone."),
+    (6.2, 99.0, "A magnetic storm weakens the shield: the danger zone grows."),
+)
+REAL_WORDS = (
+    (0.4, 2.5, "Earth's magnetic field turns most of them away."),
+    (2.8, 4.8, "Near the poles they get in. This is the danger zone."),
+    (5.1, 99.0, "The storm distorts the shield: the danger zone grows."),
+)
+
+
+def red_earth(second: float, moving: bool) -> tuple[Picture, Picture]:
+    """The Earth of shot 3 with the danger zone that comes into view."""
+    if moving:
+        x = real_x(real_hour(second))
+        edge = float(np.interp(x, sv.film().s.t, sv.film().s.cutoff))
+        rgb, (plain, cover), since = earth(edge, x)[0], earth(x=x), REAL_RED
+    else:
+        step = ease((second - STORM_S) / 2.0) * 10
+        n = min(int(step), 9)
+        low, high = (earth(EDGES[0] + (EDGES[1] - EDGES[0]) * k / 10) for k in (n, n + 1))
+        rgb, (plain, cover), since = low[0] + (step - n) * (high[0] - low[0]), earth(), 3.5
+    return plain + ease((second - since) / 0.7) * (rgb - plain), cover
+
+
 def shield(second: float, moving: bool = False) -> Image.Image:
-    """Computed: what the field of the Earth does to protons, before and in a magnetic storm."""
-    at, size = view(second)
+    """Computed: what the field of the Earth does to protons, before and in a magnetic storm; or,
+    if it is ``moving``, hour by hour in the storm of May 2024."""
+    at, size = view(second, 108.0 if moving else 150.0)  # the edge of the field stays in view
     storm = ease((second - STORM_S) / 2.0)
     canvas = stars()[:, 200 : 200 + W].copy() * (1 - 0.35 * ease(second / 1.5))
     early = 1 - ease(second / 0.7)
     if early > 0:
         canvas = 255 - (255 - canvas) * (255 - early * protons(WAY_S + second)) / 255
-    red = ease((second - 3.5) / 0.7)
-    step = storm * 10
-    n = min(int(step), 9)
-    low, high = (earth(EDGES[0] + (EDGES[1] - EDGES[0]) * k / 10) for k in (n, n + 1))
-    rgb = low[0] + (step - n) * (high[0] - low[0])
-    plain, cover = earth()
-    canvas = globe(canvas, at, size, (plain + red * (rgb - plain), cover))
-    canvas = 255 - (255 - canvas) * (255 - strokes(second, at, size, storm, moving)) / 255
+    canvas = globe(canvas, at, size, red_earth(second, moving))
+    hour = real_hour(second)
+    if moving:
+        light = strokes(second, at, size, real_lines(hour), real_streaks(second))
+    else:
+        light = strokes(second, at, size, model_lines(storm), model_streaks(second, storm))
+    canvas = 255 - (255 - canvas) * (255 - light) / 255
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     if second < 0.5:  # those of shot 2 go
         im = words(im, [HEADLINE, NOTE], 90, 1 - ease(second / 0.45))
-    words_at = (
-        (0.5, 3.2, "Earth's magnetic field turns most of them away."),
-        (3.5, 5.9, "Near the poles they get in. This is the danger zone."),
-        (6.2, 99.0, "A magnetic storm weakens the shield: the danger zone grows."),
-    )
-    for a, b, text in words_at:
+    for a, b, text in REAL_WORDS if moving else MODEL_WORDS:
         shown = ease((second - a) / 0.4) * (1 - ease((second - b) / 0.3))
         if shown > 0:
             im = words(im, [(110, text, 60, mc.WHITE, mc.SEMI)], 90, shown)
     key = ease((second - 1.0) / 0.5)
     im = words(im, [(192, "Turned away", 34, mc.PARTICLE, mc.SEMI)], 90, key)
     im = words(im, [(192, "Getting in", 34, ENTERS, mc.SEMI)], 330, key)
-    model = "(Tsyganenko 1989; their waves are drawn)" if moving else "(Tsyganenko 1989 model)"
-    return words(im, [(1020, f"Computed: field lines {model} and paths of 10 MeV "
-                       "protons, a selection. Red: danger zone in the simulation, 10 May 2024.",
-                       24, mc.MUTED, mc.REGULAR)], 90, ease((second - 0.5) / 0.6))  # fmt: skip
+    note = (
+        "Computed: field lines (Tsyganenko 1989 model) and paths of 10 MeV protons, a selection. "
+        "Red: danger zone in the simulation, 10 May 2024."
+    )
+    if moving:
+        d = real()
+        press = float(np.interp(hour, d["hours"], d["pressure"]))
+        clock = f"{int(hour):02d}:{int(hour * 60) % 60:02d} UTC"
+        im = words(im, [(192, clock, 34, mc.AMBER, mc.MONO_MEDIUM)], 620, key)
+        im = words(im, [(192, f"Solar wind pressure {press:.0f} nPa, usually about 2", 34, mc.TEXT,
+                         mc.REGULAR)], 830, key)  # fmt: skip
+        note = (
+            "Computed from the solar wind measured on 10 May 2024 (NASA OMNI): field lines "
+            "(TS05 model) and paths of 10 MeV protons, a selection. Red: danger zone."
+        )
+    return words(im, [(1020, note, 24, mc.MUTED, mc.REGULAR)], 90, ease((second - 0.5) / 0.6))
 
 
 def hurried(second: float) -> float:
@@ -591,6 +704,8 @@ def main() -> None:
         fetch()
     if args.frames is not None:
         args.frames.mkdir(parents=True, exist_ok=True)
+        if args.short:
+            real()
         stars(), earth()  # once, before the workers fork: loading it takes 2.6 GB for a moment
         with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
             for _ in pool.map(

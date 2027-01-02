@@ -40,12 +40,14 @@ NEAR = 2.0
 Vector = np.ndarray[Any, Any]
 
 
-def axes() -> tuple[Vector, Vector]:
-    """Rows: GSM x, y and z in the frame of the film, at its start. And the magnetic north."""
+def axes(when: dt.datetime | None = None) -> tuple[Vector, Vector]:
+    """Rows: GSM x, y and z in the frame of the film, which does not turn with the Earth, at a
+    time or at the start of the film. And the magnetic north."""
     epoch = dt.datetime.fromisoformat(json.loads(sv.TRACE.read_text())["epoch_utc"])
-    when = epoch + dt.timedelta(seconds=sv.START_S)
-    x = mg.sun_direction(when, sv.START_S)
-    a = mg.EARTH_RATE_RAD_S * sv.START_S
+    when = when or epoch + dt.timedelta(seconds=sv.START_S)
+    seconds = (when - epoch).total_seconds()
+    x = mg.sun_direction(when, seconds)
+    a = mg.EARTH_RATE_RAD_S * seconds
     turn = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
     north = turn @ dipole_axis(decimal_year(epoch))
     y = np.cross(north, x)
