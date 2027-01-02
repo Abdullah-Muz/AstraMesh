@@ -2,6 +2,10 @@
 
 Release versions of the AstraMesh software and results. The specification has its own version history (`ASTRAMESH_MASTER_SPEC.md`, currently v1.0); a software release number is not a specification version.
 
+## Unreleased
+
+- **Short film:** the Sun shows its moving gas, from NASA images about a minute apart, and the field lines of the Earth move. The motion of the gas is real, that of the lines is drawn; the film says so.
+
 ## v2.3.0 — 2027-01-01
 
 **If you compare with v2.2.0:** recorded results and configuration hashes are unchanged. One default is new, for storm configurations that say `schema_version: 2`: a missing radiation feed counts as an alarm. All other new options are off by default.

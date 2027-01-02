@@ -1,10 +1,12 @@
 """Opening of the film: the flare of 10 May 2024 as NASA's SDO saw it, and the way to the Earth.
 
 Shot 1 is measured: images of the Atmospheric Imaging Assembly at 131 angstrom, one every 10 min,
-in another false colour than NASA's. Shot 2 is drawn: the Sun and the Earth have their true sizes
-beside each other in every frame, the distance is shortened. Shot 3 is computed: field lines and
-the paths of single protons from ``make_field.py``, and the edge of the danger zone that the
-simulation has before and in the magnetic storm. Stars as in ``space_sky.py``.
+in another false colour than NASA's. In the short film the images are of 304 angstrom, one every
+72 s or less, so that the gas itself moves, in shot 2 too. Shot 2 is drawn: the Sun and the Earth
+have their true sizes beside each other in every frame, the distance is shortened. Shot 3 is
+computed: field lines and the paths of single protons from ``make_field.py``, and the edge of the
+danger zone that the simulation has before and in the magnetic storm; in the short film waves are
+drawn into the field. Stars as in ``space_sky.py``.
 
     uv run --group viz python scripts/figures/make_sun_intro.py --fetch
     uv run --group viz python scripts/figures/make_sun_intro.py --frames <dir> --workers 4
@@ -17,10 +19,11 @@ import datetime as dt
 import hashlib
 import json
 import math
+import re
 import sys
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
-from functools import cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +52,14 @@ BLUE, ENTERS = (92, 168, 255), (255, 226, 130)
 SPEED = 52.0  # of the protons in shot 3, in points of their paths a second
 GOLD = ((0, (0, 0, 0)), (40, (58, 14, 2)), (110, (190, 72, 8)), (185, (255, 168, 40)),
         (255, (255, 252, 226)))  # fmt: skip
+GAS_PINS = mg.ROOT / "scripts/figures/sun_gas_sources.json"
+GAS_URL = "https://api.helioviewer.org/v2/getJP2Image/?date=2024-05-10T{}:{}:00Z&sourceId=13"
+GAS = sky.FOLDER / "sun304"
+GAS_R = 1583.5  # radius of the Sun in these images of 4096 pixels (R_SUN in their headers)
+GAS_FROM, GAS_LEFT, GAS_TO = (dt.datetime(2024, 5, 10, h, m, tzinfo=dt.UTC)
+                              for h, m in ((6, 24), (8, 0), (10, 18)))  # fmt: skip
+FIRE = ((0, (0, 0, 0)), (22, (40, 7, 1)), (60, (138, 36, 3)), (105, (232, 98, 12)),
+        (165, (255, 184, 66)), (255, (255, 252, 230)))  # fmt: skip
 Picture = np.ndarray[Any, Any]
 
 
@@ -63,6 +74,22 @@ def fetch() -> None:
         if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
             raise SystemExit(f"{path}: not the pinned file from {url}")
         print("ok", name)
+    fetch_gas()
+
+
+def fetch_gas() -> None:
+    """The images of the short film, from the archive of the Helioviewer Project: 260 MB."""
+    GAS.mkdir(parents=True, exist_ok=True)
+    pins = json.loads(GAS_PINS.read_text())
+    for name, sha256 in pins.items():
+        path = GAS / name
+        if not path.exists():
+            url = GAS_URL.format(name[7:9], name[9:11])
+            with urllib.request.urlopen(url, timeout=180) as r:
+                path.write_bytes(r.read())
+        if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
+            raise SystemExit(f"{path}: not the pinned file")
+    print("ok", len(pins), "images of 304 angstrom")
 
 
 def taken(path: Path) -> dt.datetime:
@@ -88,9 +115,53 @@ def sun(n: int) -> Picture:
     return grey * np.clip((1.27 - r) / 0.2, 0, 1)
 
 
-def gold(grey: Picture) -> Picture:
-    at = [a for a, _ in GOLD]
-    return np.stack([np.interp(grey, at, [c[q] for _, c in GOLD]) for q in range(3)], axis=2)
+def gold(grey: Picture, hues: Any = GOLD) -> Picture:
+    at = [a for a, _ in hues]
+    return np.stack([np.interp(grey, at, [c[q] for _, c in hues]) for q in range(3)], axis=2)
+
+
+@cache
+def gases() -> tuple[tuple[dt.datetime, Path], ...]:
+    """When each image of 304 angstrom was taken, as its header says."""
+    out = []
+    for path in sorted(GAS.glob("*.jp2")):
+        found = re.search(rb"<T_OBS>([^<Z]+)", path.read_bytes())
+        assert found, path
+        out.append((dt.datetime.fromisoformat(found[1].decode()).replace(tzinfo=dt.UTC), path))
+    return tuple(out)
+
+
+@lru_cache(8)
+def gas_image(n: int) -> Picture:
+    with Image.open(gases()[n][1]) as im:
+        im.reduce = 1  # half the size
+        return np.asarray(im.convert("L"), dtype=np.float32)
+
+
+@cache
+def gas_mask() -> Picture:
+    """Nothing far from the Sun, where the image ends."""
+    y, x = np.ogrid[0:2048, 0:2048]
+    r = np.hypot(x - 1023.5, y - 1023.5) / (GAS_R / 2)
+    mask: Picture = np.clip((1.28 - r) / 0.16, 0, 1).astype(np.float32)
+    return mask
+
+
+def gas(when: dt.datetime) -> Picture:
+    """The gas of the Sun at any time: a mean of the images around it, the nearest count most."""
+    away = np.array([(t - when).total_seconds() for t, _ in gases()])
+    near = np.flatnonzero(np.abs(away) < 130)
+    w = np.exp(-0.5 * (away[near] / 50) ** 2)
+    grey = sum(float(a) * gas_image(int(n)) for a, n in zip(w / w.sum(), near, strict=True))
+    grey = np.clip((grey * gas_mask() - 8) * 1.05, 0, 255)
+    return gold(grey, FIRE)
+
+
+def gas_clock(second: float) -> dt.datetime:
+    """In the short film half an hour passes in a second, without a stop between the shots."""
+    knots = (0.0, SUN_S, SUN_S + WAY_S)
+    when = [(t - GAS_FROM).total_seconds() for t in (GAS_FROM, GAS_LEFT, GAS_TO)]
+    return GAS_FROM + dt.timedelta(seconds=float(np.interp(second, knots, when)))
 
 
 def ease(u: float) -> float:
@@ -133,12 +204,13 @@ def scaled(picture: Picture, at: tuple[float, float], size: float
     return slice(y0, y1), slice(x0, x1), np.asarray(new, dtype=float)
 
 
-def lay(canvas: Picture, light: Picture, at: tuple[float, float], radius: float) -> None:
-    """Put the Sun around ``at``: no star shines through it."""
+def lay(canvas: Picture, light: Picture, at: tuple[float, float], radius: float,
+        part: float = SUN_R / 2048) -> None:  # fmt: skip
+    """Put the Sun around ``at``: no star shines through it. Its radius is ``part`` of the image."""
     y, x = np.ogrid[0:H, 0:W]
     far = np.hypot(x - at[0], y - at[1]) / radius
     canvas *= np.clip((far - 1.0) / 0.12, 0.0, 1.0)[..., None]
-    if at[0] + 1.3 * radius > 0 and (new := scaled(light, at, radius * 2048 / SUN_R)):
+    if at[0] + 1.3 * radius > 0 and (new := scaled(light, at, radius / part)):
         rows, columns, add = new
         canvas[rows, columns] = 255 - (255 - canvas[rows, columns]) * (255 - add) / 255
 
@@ -211,10 +283,13 @@ def scene(second: float) -> tuple[tuple[float, float], float, tuple[float, float
     return (home - GAP * radius, 560.0), radius, (home, 560.0), radius / SUN_IN_EARTHS
 
 
-def eruption(second: float) -> Image.Image:
-    when = clock(second)
+def eruption(second: float, moving: bool = False) -> Image.Image:
+    when = gas_clock(second) if moving else clock(second)
     canvas = stars()[:, 100 : 100 + W].copy() * 0.55
-    lay(canvas, disc(when), (1330, 560), sun_radius(second))
+    if moving:
+        lay(canvas, gas(when), (1330, 560), sun_radius(second), GAS_R / 4096)
+    else:
+        lay(canvas, disc(when), (1330, 560), sun_radius(second))
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     lines: list[sv.Line] = [
         (300, f"{when:%d %B %Y}".upper().lstrip("0"), 38, mc.AMBER, mc.SEMI),
@@ -225,6 +300,13 @@ def eruption(second: float) -> Image.Image:
         (1020, "Extreme ultraviolet, false colour. Images: NASA/SDO and the AIA science team.", 24,
          mc.MUTED, mc.REGULAR),
     ]  # fmt: skip
+    if moving:
+        lines[-1:] = [
+            (980, "Real images of its hot gas: half an hour passes in each second.", 24, mc.TEXT,
+             mc.REGULAR),
+            (1020, "Extreme ultraviolet, false colour. NASA/SDO and the AIA science team.", 24,
+             mc.MUTED, mc.REGULAR),
+        ]  # fmt: skip
     return words(im, lines, 90, ease(second / 0.5))
 
 
@@ -273,13 +355,17 @@ NOTE: sv.Line = (1020, "Sun and Earth: sizes to scale, distance shortened, parti
                  "Stars: real positions. Images: NASA.", 24, mc.MUTED, mc.REGULAR)  # fmt: skip
 
 
-def journey(second: float) -> Image.Image:
-    """Drawn: the Earth beside the Sun in true size, then closer to it with the particles."""
+def journey(second: float, when: dt.datetime | None = None) -> Image.Image:
+    """Drawn: the Earth beside the Sun in true size, then closer to it with the particles. The Sun
+    is the last image of shot 1, or its moving gas at the time ``when``."""
     drift = round(100 * ease(second / WAY_S))
     canvas = stars()[:, 100 + drift : 100 + drift + W].copy()
     canvas *= 0.55 + 0.45 * ease(second / SHOW_S)
     at, radius, home, size = scene(second)
-    lay(canvas, disc(images()[-1][0]), at, radius)
+    if when is None:
+        lay(canvas, disc(images()[-1][0]), at, radius)
+    elif at[0] + 1.3 * radius > 0:
+        lay(canvas, gas(when), at, radius, GAS_R / 4096)
     canvas = 255 - (255 - canvas) * (255 - protons(second)) / 255
     canvas = globe(canvas, home, size, earth())
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
@@ -335,7 +421,28 @@ def view(second: float) -> tuple[tuple[float, float], float]:
     return at, size * (88 / size) ** back * (150 / 88) ** near
 
 
-def strokes(second: float, at: tuple[float, float], size: float, storm: float) -> Picture:
+def sway(points: Picture, second: float, storm: float) -> Picture:
+    """Drawn: waves that run through the field from the side of the Sun, in radii of the Earth.
+    None at the ground. The shift depends on the place alone, so that no two lines cross."""
+    r = np.linalg.norm(points, axis=-1)
+    a = (0.6 + 0.3 * storm) * np.clip((r - 1) / 5, 0, 1)
+    turn = 3.0 * second + 2.2 * max(second - STORM_S, 0.0)  # faster in the magnetic storm
+    up = a * np.sin(0.7 * points[..., 0] - turn)
+    out = 0.5 * a * np.sin(0.5 * points[..., 0] + 0.4 * points[..., 2] - 0.8 * turn + 1.0)
+    moved = points + (out / np.maximum(r, 1e-6))[..., None] * points
+    moved[..., 1] += up
+    return moved
+
+
+def glints(path: Picture, second: float, shift: float) -> Picture:
+    """Drawn: how much brighter a line is at each point, for light that runs along it."""
+    way = np.append(0.0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1)))
+    ridge: Picture = np.maximum(np.cos(math.pi * (way / 7 - 0.55 * second + shift)), 0.0) ** 10
+    return ridge
+
+
+def strokes(second: float, at: tuple[float, float], size: float, storm: float,
+            moving: bool = False) -> Picture:  # fmt: skip
     """Field lines and protons, as light to add. What is behind the Earth is not drawn."""
     z = 2
     thin, dust = Image.new("RGB", (W * z, H * z)), Image.new("RGB", (W * z, H * z))
@@ -349,8 +456,10 @@ def strokes(second: float, at: tuple[float, float], size: float, storm: float) -
     step = storm * (len(every) - 1)
     n = min(int(step), len(every) - 2)
     shape = every[n] + (step - n) * (every[n + 1] - every[n])
+    if moving:
+        shape = sway(shape, second, storm)
     shown = ease((second - 0.5) / 1.3)
-    for path, w in zip(shape, drawn, strict=True):
+    for number, (path, w) in enumerate(zip(shape, drawn, strict=True)):
         if w == 0:
             continue
         q, seen = pixels(path)
@@ -358,6 +467,8 @@ def strokes(second: float, at: tuple[float, float], size: float, storm: float) -
         light = (
             shown * np.clip(1.15 - far / 26, 0.25, 1) * np.interp(path[:, 2], [-8, 8], [0.3, 0.8])
         )
+        if moving:
+            light = np.minimum(light * (0.8 + 2.0 * glints(path, second, 0.618 * number)), 1.0)
         for k in range(len(q) - 1):
             if seen[k] and seen[k + 1]:
                 d.line([tuple(q[k]), tuple(q[k + 1])], width=3,
@@ -394,7 +505,7 @@ def strokes(second: float, at: tuple[float, float], size: float, storm: float) -
     return np.clip(out, 0, 255) * rows[:, None, None]
 
 
-def shield(second: float) -> Image.Image:
+def shield(second: float, moving: bool = False) -> Image.Image:
     """Computed: what the field of the Earth does to protons, before and in a magnetic storm."""
     at, size = view(second)
     storm = ease((second - STORM_S) / 2.0)
@@ -409,7 +520,7 @@ def shield(second: float) -> Image.Image:
     rgb = low[0] + (step - n) * (high[0] - low[0])
     plain, cover = earth()
     canvas = globe(canvas, at, size, (plain + red * (rgb - plain), cover))
-    canvas = 255 - (255 - canvas) * (255 - strokes(second, at, size, storm)) / 255
+    canvas = 255 - (255 - canvas) * (255 - strokes(second, at, size, storm, moving)) / 255
     im = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
     if second < 0.5:  # those of shot 2 go
         im = words(im, [HEADLINE, NOTE], 90, 1 - ease(second / 0.45))
@@ -425,7 +536,8 @@ def shield(second: float) -> Image.Image:
     key = ease((second - 1.0) / 0.5)
     im = words(im, [(192, "Turned away", 34, mc.PARTICLE, mc.SEMI)], 90, key)
     im = words(im, [(192, "Getting in", 34, ENTERS, mc.SEMI)], 330, key)
-    return words(im, [(1020, "Computed: field lines (Tsyganenko 1989 model) and paths of 10 MeV "
+    model = "(Tsyganenko 1989; their waves are drawn)" if moving else "(Tsyganenko 1989 model)"
+    return words(im, [(1020, f"Computed: field lines {model} and paths of 10 MeV "
                        "protons, a selection. Red: danger zone in the simulation, 10 May 2024.",
                        24, mc.MUTED, mc.REGULAR)], 90, ease((second - 0.5) / 0.6))  # fmt: skip
 
@@ -440,13 +552,14 @@ def hurried(second: float) -> float:
 def frame(n: int, short: bool = False) -> Image.Image:
     second = hurried(n / FPS) if short else n / FPS
     if second < SUN_S - FADE_S:
-        return eruption(second)
+        return eruption(second, moving=short)
+    when = gas_clock(second) if short else None
     if second < SUN_S:
         u = ease((second - SUN_S + FADE_S) / FADE_S)
-        return Image.blend(eruption(second), journey(0.0), u)
+        return Image.blend(eruption(second, moving=short), journey(0.0, when), u)
     if second < SUN_S + WAY_S:
-        return journey(second - SUN_S)
-    return shield(second - SUN_S - WAY_S)
+        return journey(second - SUN_S, when)
+    return shield(second - SUN_S - WAY_S, moving=short)
 
 
 def total(short: bool = False) -> int:
@@ -467,7 +580,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--fetch", action="store_true", help="download the images and the stars")
     ap.add_argument("--frames", type=Path, default=None, help="folder for the single frames")
-    ap.add_argument("--short", action="store_true", help="faster, for the short film")
+    ap.add_argument(
+        "--short",
+        action="store_true",
+        help="for the short film: faster, the gas of the Sun and the field lines move",
+    )
     ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     if args.fetch:

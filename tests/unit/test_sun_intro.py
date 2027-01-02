@@ -143,3 +143,44 @@ def test_the_axes_of_the_field_point_to_the_sun_and_near_the_north() -> None:
     assert north[2] > 0.98
     d = json.loads(si.FIELD.read_text())
     assert math.asin(float(north @ axes[0])) == pytest.approx(d["tilt_rad"], abs=1e-4)
+
+
+def test_the_waves_in_the_field_leave_the_ground_alone_and_cross_no_lines() -> None:
+    rng = np.random.default_rng(3)
+    way = rng.normal(size=(4000, 3))
+    way /= np.linalg.norm(way, axis=1)[:, None]
+    places = way * rng.uniform(1, 25, 4000)[:, None]
+    tiny = 1e-5
+    for second in np.linspace(0, si.SHIELD_S, 25):
+        for storm in (0.0, 1.0):
+            assert np.allclose(si.sway(way, second, storm), way)
+            moved = si.sway(places, second, storm)
+            assert np.linalg.norm(moved - places, axis=1).max() < 1.4
+            turned = np.stack(
+                [(si.sway(places + tiny * e, second, storm) - moved) / tiny for e in np.eye(3)], 2
+            )
+            assert np.linalg.det(turned).min() > 0  # no fold: what is beside it stays beside it
+
+
+def test_the_field_moves_without_a_jump() -> None:
+    places = np.array([[-6.0, 2.0, 0.0], [4.0, -3.0, 1.0], [-3.0, 0.5, 0.0]])
+    at = [si.sway(places, n / si.FPS, si.ease((n / si.FPS - si.STORM_S) / 2))
+          for n in range(round(si.SHIELD_S * si.FPS))]  # fmt: skip
+    steps = np.linalg.norm(np.diff(at, axis=0), axis=2)
+    assert steps.max() < 0.2
+    assert np.ptp(at, axis=0)[:, 1].min() > 0.3
+
+
+def test_the_gas_of_the_sun_moves_at_one_speed_through_both_shots() -> None:
+    names = sorted(json.loads(si.GAS_PINS.read_text()))
+    assert (len(names), names[0], names[-1]) == (241, "sun304_0620.jp2", "sun304_1020.jp2")
+    last = round((si.SUN_S / 1.45 + si.WAY_S / 1.25) * si.FPS)
+    times = [si.gas_clock(si.hurried(n / si.FPS)) for n in range(last + 1)]
+    assert times[0] < si.FLARE < times[40]
+    steps = [(b - a).total_seconds() for a, b in pairwise(times)]
+    assert min(steps) > 55  # of the Sun in a frame: half an hour in a second
+    assert max(steps) < 65
+    day = si.FLARE.replace(hour=0, minute=0)
+    minutes = [(t - day).total_seconds() / 60 for t in (times[0], times[-1])]
+    assert minutes[0] > 6 * 60 + 20 + 2  # images on both sides of every moment
+    assert minutes[1] <= 10 * 60 + 20 - 2
