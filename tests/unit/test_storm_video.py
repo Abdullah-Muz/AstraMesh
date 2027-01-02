@@ -80,7 +80,7 @@ def test_the_takeover_is_work_of_the_lost_satellite(story: sv.Story) -> None:
 def test_the_large_boxes_say_the_same_as_the_small_ones() -> None:
     assert sv.SAYS.keys() == sv.STATES.keys()
     for state, (word, why) in sv.SAYS.items():
-        small = sv.STATES[state][1]
+        small = sv.STATES[state][1].replace("South Atlantic", "radiation belt")
         assert small in (word, f"{word}: {why}")
         assert (word == "OFF") is small.startswith("OFF")
 

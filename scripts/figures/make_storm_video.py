@@ -87,7 +87,7 @@ LARGE = (552, 12, 914, 152, 160)
 SAYS = {
     "observed": ("OBSERVING", "instrument on"), "ready": ("ON", "ready"),
     "restart": ("RESTARTING", "warming up"), "alarm": ("OFF", "storm alarm"),
-    "danger": ("OFF", "danger zone"), "belt": ("OFF", "South Atlantic"),
+    "danger": ("OFF", "danger zone"), "belt": ("OFF", "radiation belt"),
     "standby": ("STANDBY", "no target"), "exposed": ("ON IN DANGER", "instrument on"),
     "lost": ("SILENT", "no contact"),
 }  # fmt: skip
@@ -202,7 +202,7 @@ class Story:
                 f"The storm beats the warning: satellite {caught[0][1]} on team A is exposed.",
             ),
             (caught[0][0] + READ_S, "The storm keeps growing."),
-            (all_off, "Team A switches everything off and waits."),
+            (all_off, "Team A switches its instruments off and waits."),
             (woke, "Team B uses a safe gap to observe while team A is still off."),
             (PACE[1][0] * 3600, "Fast forward: three hours later."),
             (gone, "Satellite 4 falls silent in both teams."),

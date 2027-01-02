@@ -99,3 +99,12 @@ def test_every_colour_has_reached_the_trees_before_they_vote() -> None:
 
 def test_the_pulses_are_slow_enough_to_watch_safely() -> None:
     assert mx.FPS / mx.BETWEEN < 1.0  # fewer than one flash a second; the limit is three
+
+
+def test_the_large_page_shows_the_same_model(page: mx.Page) -> None:
+    large = mx.Page(page.d, large=True)
+    assert large.between(40, 50, 0.7)[1] == page.between(40, 50, 0.7)[1]
+    assert np.array_equal(large.reading(45)["vote"], page.reading(45)["vote"])
+    assert large.out[0] + sum(large.ring) < mx.W
+    assert max(large.trees[:, 0]) < large.out[0] - sum(large.ring)
+    assert large.rows.keys() == page.rows.keys()

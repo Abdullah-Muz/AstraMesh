@@ -55,6 +55,7 @@ NAMES = {
 NAME_X, VALUE_X, BAR_X, BAR_W = 48, 398, 430, 150
 TREE_X, TREE_Y, TREE_W, TREE_H = 850, 206, 190, 740
 OUT = (1310, 306)
+RING = (96.0, 12.0)  # its inner radius and its width
 BOX = np.array([3.6, 3.0, 2.5])
 LAT, FLUX = (46.0, 72.0), (0.0, 3.5)  # degrees; decades of pfu
 NET = (110, 90)
@@ -117,7 +118,14 @@ def comet(s: np.ndarray, head: np.ndarray) -> np.ndarray:
 
 
 class Page:
-    def __init__(self, d: dict[str, np.ndarray]) -> None:
+    """``large``: the version of the short film, for a phone. The same flow with the inputs named
+    by group, a larger output, and no surfaces."""
+
+    def __init__(self, d: dict[str, np.ndarray], large: bool = False) -> None:
+        self.large = large
+        places = (530, 990, 232) if large else (BAR_X, TREE_X, TREE_Y)
+        self.bar_x, self.tree_x, self.tree_y = places
+        self.out, self.ring = ((1610, 440), (176.0, 22.0)) if large else (OUT, RING)
         self.art = ma.Art(d)
         self.d, self.model = self.art.d, self.art.model
         self.weights = json.loads(WEIGHTS.read_text())
@@ -125,20 +133,21 @@ class Page:
         n = len(self.model.root)
         col, row = np.arange(n) % 10, np.arange(n) // 10
         jitter = self.rng.normal(0, 1.6, (n, 2))
-        self.trees = np.column_stack([TREE_X + col * TREE_W / 9, TREE_Y + 14 + row * TREE_H / 25,
+        self.trees = np.column_stack([self.tree_x + col * TREE_W / 9,
+                                      self.tree_y + 14 + row * TREE_H / 25,
                                       np.full(n, 10.0)])  # fmt: skip
         self.trees[:, :2] += jitter
         self.rows: dict[str, float] = {}
         self.heads: dict[str, float] = {}
-        y = 186.0
+        y = 240.0 if large else 186.0
         for g in ORDER:
             self.heads[g] = y
-            y += 34
+            y += 0 if large else 34
             names = sorted(ma.GROUPS[g], key=lambda f: -self.weights["rise"][f])
             for f in names:
                 self.rows[f] = y
                 y += 31
-            y += 19
+            y += 64 if large else 19
         self.group = {f: g for g, fs in ma.GROUPS.items() for f in fs}
         self.wave = self.rng.normal(0, 1, (len(self.art.tree), 2))
         self.nets = [learned(self.model, s, a) for s, a in zip(SYM, AE, strict=True)]
@@ -164,21 +173,23 @@ class Page:
         rng = np.random.default_rng(6)
         names = [em.FEATURES[k] for k in self.art.input]
         n, many = len(self.trees), len(names)
-        a = np.array([(BAR_X + 8 + self.bar(f), self.rows[f] + 13, 10.0) for f in names])
+        a = np.array([(self.bar_x + 8 + self.bar(f), self.rows[f] + 13, 10.0) for f in names])
         into = self.curve(a, self.trees[self.art.tree] - np.array([5.0, 0, 0]), self.wave)
-        end = np.column_stack([np.full(n, OUT[0] - 112.0), OUT[1] + rng.normal(0, 3, n),
+        edge = self.out[0] - sum(self.ring) - 4  # of the ring, on the left
+        end = np.column_stack([np.full(n, edge), self.out[1] + rng.normal(0, 3, n),
                                np.full(n, 10.0)])  # fmt: skip
         away = self.curve(self.trees + np.array([6.0, 0, 0]), end, self.wave[:n], 620)
         bars, tint, along = [], [], []
         for f, y in self.rows.items():
             m, w = 26_000, self.bar(f)
             u, v = rng.random((2, m))
-            bars.append(np.column_stack([BAR_X + u * w, y + 7 + v * 12, np.full(m, 10.0)]))
+            bars.append(np.column_stack([self.bar_x + u * w, y + 7 + v * 12, np.full(m, 10.0)]))
             tint.append(np.tile(HUES[self.group[f]] * 0.62 * w * 12 / m, (m, 1)))
             along.append(u * w / BAR_W)
         m = 260_000
-        turn, rad = rng.random(m) * 2 * np.pi, 96 + 12 * rng.random(m)
-        ring = np.column_stack([OUT[0] + rad * np.sin(turn), OUT[1] - rad * np.cos(turn),
+        turn, rad = rng.random(m) * 2 * np.pi, self.ring[0] + self.ring[1] * rng.random(m)
+        ring = np.column_stack([self.out[0] + rad * np.sin(turn),
+                                self.out[1] - rad * np.cos(turn),
                                 np.full(m, 10.0)])  # fmt: skip
         parts = (into.reshape(-1, 3), away.reshape(-1, 3), np.concatenate(bars), ring)
         xy = np.concatenate(parts)[:, :2]
@@ -204,7 +215,7 @@ class Page:
 
     def arrival(self) -> np.ndarray:
         """When in a beat the pulse reaches each tree: the left column first."""
-        far = (self.trees[:, 0] - TREE_X) / TREE_W
+        far = (self.trees[:, 0] - self.tree_x) / TREE_W
         return np.asarray(REACH + 0.07 * np.clip(far, 0, 1))
 
     def flow(self, light: ma.Light, now: dict[str, Any], chance: float,
@@ -245,6 +256,8 @@ class Page:
             bars = bars * (0.85 + 0.9 * wave)[:, None]
             late = beat - LAND if beat >= LAND else beat + 1 - LAND
             ring = 0.9 + 0.75 * math.exp(-late / 0.18)
+        area, usual = (width * (2 * inner + width) for inner, width in (self.ring, RING))
+        ring *= area / usual  # as bright when it is larger
         inside = w["turn"] < 2 * np.pi * chance
         arc = np.where(inside[:, None], DANGER * 0.9 + 0.1, np.array([0.1, 0.12, 0.15]))
         shine = np.concatenate([into.reshape(-1, 3), away.reshape(-1, 3), bars,
@@ -341,21 +354,59 @@ class Page:
         left = ma.Light(flat, 10.0)
         self.flow(left, now, chance, beat, clock)
         cam = Corner(turn)
-        right = ma.Light(cam, 13.5, 7.0)
-        self.room(right)
-        for z, hue in zip(self.nets, (CALM, STORM), strict=True):
-            self.net(right, z, hue)
+        shine = left.sharp()
+        if not self.large:
+            right = ma.Light(cam, 13.5, 7.0)
+            self.room(right)
+            for z, hue in zip(self.nets, (CALM, STORM), strict=True):
+                self.net(right, z, hue)
+            shine = shine + right.sharp()
         yy, xx = np.mgrid[0:H, 0:W]
         cold = np.exp(-(((xx - 300) / 800) ** 2 + ((yy - 200) / 600) ** 2))[..., None]
         warm = np.exp(-(((xx - 1650) / 650) ** 2 + ((yy - 850) / 420) ** 2))[..., None]
         base = np.array([0.026, 0.031, 0.040]) + cold * np.array([0.006, 0.014, 0.024])
         base = base + warm * np.array([0.018, 0.011, 0.006])
-        rgb = 1 - np.exp(-1.25 * (ma.bloom(left.sharp() + right.sharp()) + base))
+        rgb = 1 - np.exp(-1.25 * (ma.bloom(shine) + base))
         grey = rgb.mean(-1, keepdims=True)
         rgb = np.clip(grey + (rgb - grey) * 1.3, 0, 1)
         im = Image.fromarray((rgb ** (1 / 1.12) * 255 + 0.5).astype(np.uint8))
-        self.words(im, now, chance, cam)
+        if self.large:
+            self.few_words(im, now, chance)
+        else:
+            self.words(im, now, chance, cam)
         return im
+
+    def few_words(self, im: Image.Image, now: dict[str, Any], chance: float) -> None:
+        d = ImageDraw.Draw(im)
+
+        def put(at: tuple[float, float], text: str, size: int, hue: Any = (232, 238, 246),
+                face: str = mc.SEMI, anchor: str = "la") -> None:  # fmt: skip
+            font = ImageFont.truetype(str(mc.ASSETS / f"{face}.ttf"), size)
+            d.text(at, text, font=font, fill=hue, anchor=anchor)
+
+        def ink(hue: np.ndarray) -> tuple[int, ...]:
+            return tuple(int(v) for v in (hue * 0.72 + 0.28) * 255)
+
+        dim, x = (184, 196, 212), self.out[0]
+        when = dt.datetime.fromtimestamp(now["t"], dt.UTC)
+        put((48, 26), "How the machine learning model decides", 58)
+        story = f"Real readings of the {mv.SATELLITES[SAT]} satellite, {when:%d %B %Y, %H:%M} UTC"
+        put((48, 104), story, 34, dim, mc.REGULAR)
+        put((48, 176), "18 inputs", 40)
+        put((self.bar_x, 176), "What counts", 40)
+        put((self.tree_x - 12, 176), "250 trees vote", 40)
+        for g in ORDER:
+            y = [self.rows[f] for f in ma.GROUPS[g]]
+            put((48, (min(y) + max(y)) / 2 + 13), g, 42, ink(HUES[g]), anchor="lm")
+        put((self.tree_x - 12, 1006), "danger", 40, ink(DANGER))
+        put((self.tree_x + 142, 1006), "safe", 40, ink(SAFE))
+        put((x, self.out[1] - 16), f"{chance:.{0 if chance >= 0.0995 else 1}%}", 108, anchor="mm")
+        put((x, self.out[1] + 62), "chance of danger", 34, dim, mc.REGULAR, "mm")
+        off = now["off"]
+        put((x, 738), *(("SWITCH OFF", 78) if off else ("KEEP WORKING", 62)),
+            ink(DANGER if off else SAFE), anchor="mm")  # fmt: skip
+        put((x, 818), "Off at a chance of 1%,", 36, dim, mc.REGULAR, "mm")
+        put((x, 864), "or 3° before the usual edge", 36, dim, mc.REGULAR, "mm")
 
     def value(self, f: str, x: float) -> str:
         if f.startswith("log_flux"):
@@ -493,8 +544,8 @@ class Page:
 
 
 @cache
-def page(samples: Path) -> Page:
-    return Page(ma.readings(samples))
+def page(samples: Path, large: bool = False) -> Page:
+    return Page(ma.readings(samples), large)
 
 
 def example(d: dict[str, np.ndarray], at: dt.datetime) -> int:
@@ -509,11 +560,11 @@ def frames(d: dict[str, np.ndarray]) -> list[tuple[int, int, float]]:
     return [(a, b, n / BETWEEN) for a, b in beats for n in range(BETWEEN)]
 
 
-def frame(job: tuple[Path, Path, int]) -> int:
-    samples, folder, n = job
+def frame(job: tuple[Path, Path, int, bool]) -> int:
+    samples, folder, n, large = job
     path = folder / f"{n:04d}.png"
     if not path.exists():
-        p = page(samples)
+        p = page(samples, large)
         todo = frames(p.d)
         part = path.with_suffix(".part")
         turn = 38.0 + 7.0 * math.sin(2 * math.pi * n / len(todo))
@@ -528,20 +579,24 @@ def main() -> None:
     ap.add_argument("--samples", type=Path, required=True)
     ap.add_argument("--still", type=Path)
     ap.add_argument("--frames", type=Path)
+    ap.add_argument("--large", action="store_true",
+                    help="fewer and larger words, for the short film; frames only")  # fmt: skip
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--mp4", type=Path,
                     default=mv.mg.ROOT / "docs/media/learned_edge_explained.mp4")  # fmt: skip
     args = ap.parse_args()
     if args.still:
-        p = page(args.samples)
+        p = page(args.samples, args.large)
         p.scene(example(p.d, AT)).save(args.still)
     if args.frames:
         args.frames.mkdir(parents=True, exist_ok=True)
         many = len(frames(ma.readings(args.samples)))
-        jobs = [(args.samples, args.frames, n) for n in range(many)]
+        jobs = [(args.samples, args.frames, n, args.large) for n in range(many)]
         with ProcessPoolExecutor(args.workers) as pool:  # raises if a worker dies
             for _ in pool.map(frame, jobs):
                 pass
+        if args.large:
+            return
         ma.encode(args.frames, args.mp4, FPS, crf=28)  # the pulses take many bits
 
 
